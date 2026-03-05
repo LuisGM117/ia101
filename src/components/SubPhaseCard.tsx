@@ -14,8 +14,12 @@ interface SubPhaseCardProps {
   defaultExpanded?: boolean;
 }
 
+// Lessons available for specific concept IDs
+const availableLessons = new Set(["1-0-0"]);
+
 export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, defaultExpanded = false }: SubPhaseCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
+  const navigate = useNavigate();
 
   const completedCount = subPhase.concepts.filter((_, ci) =>
     isCompleted(`${phaseNumber}-${subIndex}-${ci}`)
