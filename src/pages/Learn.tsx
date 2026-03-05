@@ -3,13 +3,37 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/hooks/useProgress";
 import { LearnAIEstrecha } from "@/components/lessons/LearnAIEstrecha";
+import { LearnIASimbolica } from "@/components/lessons/LearnIASimbolica";
+import { LearnSupervisado } from "@/components/lessons/LearnSupervisado";
+import { LearnNoSupervisado } from "@/components/lessons/LearnNoSupervisado";
+import { LearnRefuerzo } from "@/components/lessons/LearnRefuerzo";
+import { LearnVisionComputadora } from "@/components/lessons/LearnVisionComputadora";
+import { LearnNLP } from "@/components/lessons/LearnNLP";
+import { LearnIAPredictiva } from "@/components/lessons/LearnIAPredictiva";
+import { LearnIAGenerativa } from "@/components/lessons/LearnIAGenerativa";
 
 const lessonComponents: Record<string, React.FC> = {
   "1-0-0": LearnAIEstrecha,
+  "1-0-1": LearnIASimbolica,
+  "1-1-0": LearnSupervisado,
+  "1-1-1": LearnNoSupervisado,
+  "1-1-2": LearnRefuerzo,
+  "1-2-0": LearnVisionComputadora,
+  "1-2-1": LearnNLP,
+  "1-3-0": LearnIAPredictiva,
+  "1-3-1": LearnIAGenerativa,
 };
 
 const lessonTitles: Record<string, string> = {
   "1-0-0": "IA Estrecha (ANI)",
+  "1-0-1": "IA Simbólica (GOFAI)",
+  "1-1-0": "Aprendizaje Supervisado",
+  "1-1-1": "Aprendizaje No Supervisado",
+  "1-1-2": "Aprendizaje por Refuerzo (RL)",
+  "1-2-0": "Visión por Computadora (CV)",
+  "1-2-1": "Procesamiento de Lenguaje Natural (NLP)",
+  "1-3-0": "IA Predictiva",
+  "1-3-1": "IA Generativa (GenAI)",
 };
 
 const Learn = () => {
