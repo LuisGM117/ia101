@@ -107,40 +107,59 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
             {subPhase.concepts.map((concept, ci) => {
               const itemId = `${phaseNumber}-${subIndex}-${ci}`;
               const checked = isCompleted(itemId);
+              const hasLesson = availableLessons.has(itemId);
               return (
-                <label
-                  key={ci}
-                  htmlFor={itemId}
-                  className={cn(
-                    "flex items-start gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-all duration-200 border ml-2 border-l-2",
-                    checked
-                      ? "bg-primary/8 border-primary/15 border-l-primary/40"
-                      : "border-border/30 border-l-border/40 hover:bg-secondary/40 hover:border-primary/20 hover:border-l-primary/30"
-                  )}
-                >
-                  <Checkbox
-                    id={itemId}
-                    checked={checked}
-                    onCheckedChange={() => toggleItem(itemId)}
-                    className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-transform duration-200 data-[state=checked]:scale-110"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <span className={cn(
-                      "font-medium text-base transition-all duration-300",
-                      checked ? "text-primary/70 line-through" : "text-foreground"
-                    )}>
-                      {concept.title}
-                    </span>
-                    {concept.description && (
-                      <p className={cn(
-                        "text-sm mt-1 transition-colors",
-                        checked ? "text-muted-foreground/50" : "text-muted-foreground"
-                      )}>
-                        {concept.description}
-                      </p>
+                <div key={ci} className="flex items-center gap-2">
+                  <label
+                    htmlFor={itemId}
+                    className={cn(
+                      "flex-1 flex items-start gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-all duration-200 border ml-2 border-l-2",
+                      checked
+                        ? "bg-primary/8 border-primary/15 border-l-primary/40"
+                        : "border-border/30 border-l-border/40 hover:bg-secondary/40 hover:border-primary/20 hover:border-l-primary/30"
                     )}
-                  </div>
-                </label>
+                  >
+                    <Checkbox
+                      id={itemId}
+                      checked={checked}
+                      onCheckedChange={() => toggleItem(itemId)}
+                      className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-transform duration-200 data-[state=checked]:scale-110"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <span className={cn(
+                        "font-medium text-base transition-all duration-300",
+                        checked ? "text-primary/70 line-through" : "text-foreground"
+                      )}>
+                        {concept.title}
+                      </span>
+                      {concept.description && (
+                        <p className={cn(
+                          "text-sm mt-1 transition-colors",
+                          checked ? "text-muted-foreground/50" : "text-muted-foreground"
+                        )}>
+                          {concept.description}
+                        </p>
+                      )}
+                    </div>
+                  </label>
+                  {hasLesson && (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(`/learn/${itemId}`);
+                      }}
+                      className={cn(
+                        "shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 border",
+                        checked
+                          ? "bg-primary/10 text-primary/70 border-primary/20"
+                          : "bg-primary/15 text-primary border-primary/30 hover:bg-primary/25 hover:scale-105"
+                      )}
+                    >
+                      <GraduationCap className="w-3.5 h-3.5" />
+                      Aprender
+                    </button>
+                  )}
+                </div>
               );
             })}
             </div>
