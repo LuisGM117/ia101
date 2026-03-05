@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ChevronDown, BookOpen, CheckCircle2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ChevronDown, BookOpen, CheckCircle2, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { SubPhase } from "@/data/roadmapData";
