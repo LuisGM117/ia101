@@ -1,0 +1,147 @@
+import { useState } from "react";
+import { ChevronDown, BookOpen, CheckCircle2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Checkbox } from "@/components/ui/checkbox";
+import type { SubPhase } from "@/data/roadmapData";
+
+interface SubPhaseCardProps {
+  subPhase: SubPhase;
+  phaseNumber: number;
+  subIndex: number;
+  isCompleted: (id: string) => boolean;
+  toggleItem: (id: string) => void;
+  defaultExpanded?: boolean;
+}
+
+export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, defaultExpanded = false }: SubPhaseCardProps) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
+
+  const completedCount = subPhase.concepts.filter((_, ci) =>
+    isCompleted(`${phaseNumber}-${subIndex}-${ci}`)
+  ).length;
+  const allDone = completedCount === subPhase.concepts.length;
+  const progressPercent = subPhase.concepts.length > 0 ? Math.round((completedCount / subPhase.concepts.length) * 100) : 0;
+
+  return (
+    <div className={cn(
+      "rounded-xl border overflow-hidden transition-all duration-300",
+      allDone
+        ? "border-primary/30 bg-primary/5"
+        : "border-border/40 bg-secondary/20 hover:border-border/60",
+      expanded && !allDone && "shadow-md border-primary/20 bg-secondary/30"
+    )}>
+      {/* SubPhase header */}
+      <button
+        onClick={() => setExpanded(!expanded)}
+        className="w-full flex items-center gap-3 p-4 transition-colors text-left group/sub"
+      >
+        {/* Icon */}
+        <div className={cn(
+          "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 border-2",
+          allDone
+            ? "bg-primary/20 border-primary/40 shadow-md shadow-primary/10"
+            : "bg-secondary/60 border-border/40 group-hover/sub:border-primary/30 group-hover/sub:bg-secondary/80"
+        )}>
+          {allDone ? (
+            <CheckCircle2 className="w-5 h-5 text-primary" />
+          ) : (
+            <BookOpen className="w-5 h-5 text-muted-foreground group-hover/sub:text-primary/70 transition-colors" />
+          )}
+        </div>
+
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <h3 className={cn(
+              "font-bold text-lg transition-colors duration-300",
+              allDone ? "text-primary" : "text-foreground"
+            )}>
+              {subPhase.title}
+            </h3>
+          </div>
+          <p className="text-sm text-muted-foreground mt-1">{subPhase.definition}</p>
+          {/* Micro progress bar */}
+          <div className="mt-2 flex items-center gap-2">
+            <div className="flex-1 h-1 bg-secondary/80 rounded-full overflow-hidden">
+              <div
+                className={cn(
+                  "h-full rounded-full transition-all duration-500",
+                  allDone ? "bg-primary" : "bg-primary/60"
+                )}
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+            <span className={cn(
+              "text-[10px] font-mono shrink-0 tabular-nums",
+              allDone ? "text-primary" : "text-muted-foreground"
+            )}>
+              {completedCount}/{subPhase.concepts.length}
+            </span>
+          </div>
+        </div>
+
+        <ChevronDown className={cn(
+          "w-4 h-4 text-muted-foreground transition-transform duration-200 shrink-0",
+          expanded && "rotate-180"
+        )} />
+      </button>
+
+      {/* Concepts list */}
+      <div className={cn(
+        "grid transition-all duration-300 ease-out",
+        expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+      )}>
+        <div className="overflow-hidden">
+          <div className="px-4 pb-4">
+            {/* Separator between header and items */}
+            <div className="flex items-center gap-2 mb-3">
+              <div className="flex-1 h-px bg-border/40" />
+              <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">Conceptos</span>
+              <div className="flex-1 h-px bg-border/40" />
+            </div>
+            <div className="space-y-1.5">
+            {subPhase.concepts.map((concept, ci) => {
+              const itemId = `${phaseNumber}-${subIndex}-${ci}`;
+              const checked = isCompleted(itemId);
+              return (
+                <label
+                  key={ci}
+                  htmlFor={itemId}
+                  className={cn(
+                    "flex items-start gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-all duration-200 border ml-2 border-l-2",
+                    checked
+                      ? "bg-primary/8 border-primary/15 border-l-primary/40"
+                      : "border-border/30 border-l-border/40 hover:bg-secondary/40 hover:border-primary/20 hover:border-l-primary/30"
+                  )}
+                >
+                  <Checkbox
+                    id={itemId}
+                    checked={checked}
+                    onCheckedChange={() => toggleItem(itemId)}
+                    className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-transform duration-200 data-[state=checked]:scale-110"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <span className={cn(
+                      "font-medium text-base transition-all duration-300",
+                      checked ? "text-primary/70 line-through" : "text-foreground"
+                    )}>
+                      {concept.title}
+                    </span>
+                    {concept.description && (
+                      <p className={cn(
+                        "text-sm mt-1 transition-colors",
+                        checked ? "text-muted-foreground/50" : "text-muted-foreground"
+                      )}>
+                        {concept.description}
+                      </p>
+                    )}
+                  </div>
+                </label>
+              );
+            })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

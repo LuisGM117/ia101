@@ -1,0 +1,337 @@
+import { useState, useEffect, useRef, useCallback } from "react";
+import { RoadmapPhase } from "@/components/RoadmapPhase";
+import { FloatingParticles } from "@/components/FloatingParticles";
+import BrainVector from "@/components/BrainVector";
+import { roadmapPhases } from "@/data/roadmapData";
+import { useProgress } from "@/hooks/useProgress";
+import { Sparkles, Trophy, Linkedin } from "lucide-react";
+import confetti from "canvas-confetti";
+import { cn } from "@/lib/utils";
+
+const Index = () => {
+  const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  const lastSubPhase = getLastCompletedSubPhase();
+  const lastPhase = getLastCompletedPhase();
+  const [expandedPhase, setExpandedPhase] = useState<number | null>(
+    lastPhase !== null ? lastPhase - 1 : 0
+  );
+
+  const overallProgress = totalProgress(roadmapPhases);
+  const prevPercentage = useRef(overallProgress.percentage);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const [progressPulse, setProgressPulse] = useState(false);
+  const scrollBackTargetRef = useRef<string | null>(null);
+
+  // Displayed progress lags behind actual progress for animation
+  const [displayedProgress, setDisplayedProgress] = useState(overallProgress);
+  const animatingRef = useRef(false);
+
+  // Sync displayed progress on mount / when not animating
+  useEffect(() => {
+    if (!animatingRef.current) {
+      setDisplayedProgress(overallProgress);
+    }
+  }, []); // only on mount
+
+  const handleToggleItem = useCallback((id: string) => {
+    const wasCompleted = isCompleted(id);
+    
+    if (wasCompleted) {
+      // Unchecking — update immediately, no animation
+      toggleItem(id);
+      // Sync displayed progress after state update
+      setTimeout(() => {
+        const newProgress = totalProgress(roadmapPhases);
+        setDisplayedProgress(newProgress);
+      }, 50);
+      return;
+    }
+
+    // Freeze displayed progress before toggling
+    const frozenProgress = { ...displayedProgress };
+    setDisplayedProgress(frozenProgress);
+    animatingRef.current = true;
+
+    // Toggle the item (actual progress updates)
+    toggleItem(id);
+
+    // Parse id for phase info
+    const [phaseNumStr, subIdxStr] = id.split('-');
+    const phaseNum = parseInt(phaseNumStr);
+    const subIdx = parseInt(subIdxStr);
+    scrollBackTargetRef.current = `phase-${phaseNum}`;
+
+    // Check if sub-phase will be complete
+    const phase = roadmapPhases.find(p => p.phaseNumber === phaseNum);
+    let subPhaseWillComplete = false;
+    let phaseWillComplete = false;
+
+    if (phase) {
+      const subPhase = phase.subPhases[subIdx];
+      if (subPhase) {
+        subPhaseWillComplete = subPhase.concepts.every((_, ci) => {
+          const cid = `${phaseNum}-${subIdx}-${ci}`;
+          return cid === id || isCompleted(cid);
+        });
+      }
+      phaseWillComplete = phase.subPhases.every((sub, si) =>
+        sub.concepts.every((_, ci) => {
+          const cid = `${phaseNum}-${si}-${ci}`;
+          return cid === id || isCompleted(cid);
+        })
+      );
+    }
+
+    // Step 1: Scroll to progress bar
+    setTimeout(() => {
+      progressBarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 200);
+
+    // Compute new progress manually (state hasn't updated yet)
+    const newCompleted = frozenProgress.completed + 1;
+    const newPercentage = frozenProgress.total > 0 ? Math.round((newCompleted / frozenProgress.total) * 100) : 0;
+    const newProgress = { completed: newCompleted, total: frozenProgress.total, percentage: newPercentage };
+
+    // Step 2: After arriving, animate the progress increase
+    setTimeout(() => {
+      setProgressPulse(true);
+      setDisplayedProgress(newProgress);
+    }, 900);
+
+    // Step 3: Remove pulse, scroll back
+    setTimeout(() => {
+      setProgressPulse(false);
+      animatingRef.current = false;
+
+      if (phaseWillComplete) {
+        const currentIdx = roadmapPhases.findIndex(p => p.phaseNumber === phaseNum);
+        const nextPhaseIdx = currentIdx + 1;
+        if (nextPhaseIdx < roadmapPhases.length) {
+          setExpandedPhase(roadmapPhases[nextPhaseIdx].phaseNumber - 1);
+          return;
+        }
+      }
+
+      // Scroll back to phase
+      const target = document.getElementById(scrollBackTargetRef.current || '');
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 2200);
+  }, [isCompleted, toggleItem, displayedProgress, totalProgress]);
+
+  useEffect(() => {
+    if (overallProgress.percentage === 100 && prevPercentage.current !== 100) {
+      const duration = 3000;
+      const end = Date.now() + duration;
+      const frame = () => {
+        confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      };
+      frame();
+    }
+    prevPercentage.current = overallProgress.percentage;
+  }, [overallProgress.percentage]);
+
+  // Use displayedProgress for rendering
+  const shownProgress = displayedProgress;
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Hero Section */}
+      <header className="relative overflow-hidden">
+        {/* Social Links - Top */}
+        <div className="absolute top-6 right-6 z-10 flex items-center gap-4">
+          <a href="https://x.com/iaconluis" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float">
+            <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/luisgm117/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:1s]">
+            <Linkedin className="w-8 h-8" />
+          </a>
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-chart-2/10" style={{ transform: `translateY(${scrollY * 0.15}px)` }} />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(var(--primary)/0.1),transparent_50%)]" style={{ transform: `translateY(${scrollY * 0.1}px)` }} />
+        <FloatingParticles count={25} />
+        
+        <div className="relative container mx-auto px-4 py-16 md:py-24">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-accent-foreground/20 mb-6 animate-fade-in opacity-0 [animation-delay:0.1s]"
+              style={{ animation: 'fade-in 0.6s ease-out forwards, spinPause 3s ease-in-out 1s infinite' }}
+            >
+              <Sparkles className="w-4 h-4 text-accent-foreground" />
+              <span className="text-sm font-medium text-accent-foreground">
+                Guía Interactiva
+              </span>
+            </div>
+            
+            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight animate-fade-in-up opacity-0 [animation-delay:0.2s]" style={{ transform: `translateY(${scrollY * 0.08}px)` }}>
+              Roadmap de
+              <br />
+              <span className="text-primary drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">Inteligencia Artificial</span>
+            </h1>
+            
+            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mx-auto mb-8 animate-fade-in opacity-0 [animation-delay:0.4s]" style={{ transform: `translateY(${scrollY * 0.2}px) scale(${1 - scrollY * 0.0003})`, opacity: Math.max(0, 1 - scrollY * 0.002) }}>
+              <BrainVector className="w-full h-full drop-shadow-[0_0_40px_hsl(var(--primary)/0.6)]" />
+            </div>
+
+            {/* Enhanced Progress Bar */}
+            <div 
+              ref={progressBarRef}
+              className={cn(
+                "max-w-2xl mx-auto mt-12 animate-scale-in opacity-0 [animation-delay:0.6s] transition-all duration-500",
+                progressPulse && "scale-105"
+              )}
+            >
+              <div className="flex items-center justify-between mb-5">
+                <span className="text-xl font-bold text-foreground">Tu progreso</span>
+                <div className="flex items-center gap-3">
+                  {shownProgress.percentage === 100 && (
+                    <Trophy className="w-7 h-7 text-primary animate-pulse" />
+                  )}
+                  <span className={cn(
+                    "text-2xl font-mono font-bold text-primary transition-all duration-700",
+                    progressPulse && "scale-125 text-chart-2"
+                  )}>
+                    {shownProgress.completed}/{shownProgress.total}
+                  </span>
+                </div>
+              </div>
+              
+              {/* Progress bar container with glow effect */}
+              <div className="relative">
+                {/* Glow effect behind */}
+                <div 
+                  className={cn(
+                    "absolute inset-0 rounded-2xl blur-2xl transition-all duration-700 scale-y-150",
+                    progressPulse ? "opacity-100" : "opacity-60"
+                  )}
+                  style={{
+                    background: `linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--chart-2)) ${shownProgress.percentage}%, transparent ${shownProgress.percentage}%)`,
+                  }}
+                />
+                
+                {/* Main progress bar */}
+                <div className={cn(
+                  "relative bg-secondary/60 rounded-2xl h-10 border-2 overflow-hidden backdrop-blur-sm shadow-lg transition-all duration-500",
+                  progressPulse 
+                    ? "border-primary/60 shadow-xl shadow-primary/30" 
+                    : "border-primary/20"
+                )}>
+                  <div 
+                    className="h-full rounded-2xl transition-all duration-700 ease-out relative overflow-hidden"
+                    style={{ 
+                      width: `${shownProgress.percentage}%`,
+                      background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--chart-2)), hsl(var(--primary)))',
+                      backgroundSize: '200% 100%',
+                      animation: 'gradientShift 3s ease infinite',
+                    }}
+                  >
+                    {/* Animated shine effect */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent" 
+                      style={{ animation: 'shimmer 2s infinite' }}
+                    />
+                  </div>
+                </div>
+                
+                {/* Percentage text */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className={cn(
+                    "text-base font-black text-foreground drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] tracking-wide transition-all duration-700",
+                    progressPulse && "text-lg"
+                  )}>
+                    {shownProgress.percentage}%
+                  </span>
+                </div>
+              </div>
+              
+              {/* Milestone markers */}
+              <div className="flex justify-between mt-2 px-1">
+                {[0, 25, 50, 75, 100].map((milestone) => (
+                  <div 
+                    key={milestone} 
+                    className={`text-xs font-mono transition-colors ${
+                      shownProgress.percentage >= milestone 
+                        ? 'text-primary' 
+                        : 'text-muted-foreground'
+                    }`}
+                  >
+                    {milestone}%
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Roadmap Section */}
+      <main className="container mx-auto px-4 py-16 md:py-24">
+        <div className="max-w-3xl mx-auto">
+          <div className="mb-14 text-center">
+            <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary mb-3">
+              Roadmap interactivo
+            </span>
+            <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-3">
+              Explora cada fase
+            </h2>
+            <p className="text-muted-foreground max-w-md mx-auto">
+              Avanza a tu ritmo y marca los conceptos que vayas dominando
+            </p>
+          </div>
+
+          <div className="space-y-5 relative">
+            {/* Vertical timeline line */}
+            <div className="absolute left-[2.15rem] md:left-[2.45rem] top-10 bottom-10 w-px bg-gradient-to-b from-primary/30 via-border/50 to-border/20 hidden md:block" />
+            {roadmapPhases.map((phase) => (
+              <RoadmapPhase
+                key={phase.phaseNumber}
+                {...phase}
+                progress={getPhaseProgress(phase)}
+                isCompleted={isCompleted}
+                toggleItem={handleToggleItem}
+                lastSubPhase={lastSubPhase}
+                isExpanded={expandedPhase === phase.phaseNumber - 1}
+                onToggle={() =>
+                  setExpandedPhase(
+                    expandedPhase === phase.phaseNumber - 1
+                      ? null
+                      : phase.phaseNumber - 1
+                  )
+                }
+              />
+            ))}
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t bg-card">
+        <div className="container mx-auto px-4 py-8">
+          <div className="text-center text-sm text-muted-foreground space-y-4">
+            <div className="flex items-center justify-center gap-5">
+              <a href="https://x.com/iaconluis" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float">
+                <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/luisgm117/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:1s]">
+                <Linkedin className="w-7 h-7" />
+              </a>
+            </div>
+            <p>
+              Creado para entender la IA de forma simple y visual 🧠
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;
