@@ -96,6 +96,13 @@ const lessonTitles: Record<string, string> = {
   "2-2-1": "SLMs (Small Language Models)",
   "2-2-2": "Mixture of Experts (MoE)",
   "2-2-3": "Pesos Abiertos vs. Código Abierto",
+  "3-0-0": "Tokenización",
+  "3-0-1": "K-V Cache",
+  "3-1-0": "Mecanismo de Auto-Atención",
+  "3-1-1": "Ventana de Contexto",
+  "3-2-0": "System 1 (Pensamiento Rápido)",
+  "3-2-1": "System 2 (Pensamiento Lento)",
+  "3-2-2": "Chain of Thought (CoT)",
 };
 
 const Learn = () => {
