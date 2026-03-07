@@ -61,6 +61,16 @@ const lessonComponents: Record<string, React.FC> = {
 };
 
 const lessonTitles: Record<string, string> = {
+  "0-0-0": "Juego de la Imitación",
+  "0-0-1": "Filosofía de la IA",
+  "0-1-0": "Padres Fundadores",
+  "0-1-1": "Optimismo Ingenuo",
+  "0-2-0": "Sobrepromesa",
+  "0-2-1": "Cortes de Fondos",
+  "0-3-0": "Sistemas Expertos",
+  "0-3-1": "Deep Blue vs. Kasparov",
+  "0-4-0": "Big Data",
+  "0-4-1": "AlexNet",
   "1-0-0": "IA Estrecha (ANI)",
   "1-0-1": "IA Simbólica (GOFAI)",
   "1-1-0": "Aprendizaje Supervisado",
