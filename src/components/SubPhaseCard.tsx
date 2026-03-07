@@ -15,7 +15,7 @@ interface SubPhaseCardProps {
 }
 
 // Lessons available for specific concept IDs
-const availableLessons = new Set(["1-0-0", "1-0-1", "1-1-0", "1-1-1", "1-1-2", "1-2-0", "1-2-1", "1-3-0", "1-3-1"]);
+const availableLessons = new Set(["1-0-0", "1-0-1", "1-1-0", "1-1-1", "1-1-2", "1-2-0", "1-2-1", "1-3-0", "1-3-1", "2-0-0", "2-0-1", "2-1-0", "2-1-1", "2-2-0", "2-2-1", "2-2-2", "2-2-3"]);
 
 export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, defaultExpanded = false }: SubPhaseCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);

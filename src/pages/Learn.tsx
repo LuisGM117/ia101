@@ -50,6 +50,14 @@ const lessonTitles: Record<string, string> = {
   "1-2-1": "Procesamiento de Lenguaje Natural (NLP)",
   "1-3-0": "IA Predictiva",
   "1-3-1": "IA Generativa (GenAI)",
+  "2-0-0": "Nodos, Pesos y Sesgos",
+  "2-0-1": "Espacio Latente",
+  "2-1-0": "Base de Datos Vectorial",
+  "2-1-1": "Similitud del Coseno",
+  "2-2-0": "Modelos Fundacionales (LLMs)",
+  "2-2-1": "SLMs (Small Language Models)",
+  "2-2-2": "Mixture of Experts (MoE)",
+  "2-2-3": "Pesos Abiertos vs. Código Abierto",
 };
 
 const Learn = () => {
