@@ -20,6 +20,7 @@ import { LearnSLMs } from "@/components/lessons/LearnSLMs";
 import { LearnMoE } from "@/components/lessons/LearnMoE";
 import { LearnPesosAbiertos } from "@/components/lessons/LearnPesosAbiertos";
 import { LearnTokenizacion, LearnKVCache, LearnSelfAttention, LearnVentanaContexto, LearnSystem1, LearnSystem2, LearnCoT } from "@/components/lessons/Phase3Lessons";
+import { LearnPreEntrenamiento, LearnFineTuning, LearnRLHF, LearnRLAIF, LearnSystemPrompt, LearnTemperatura, LearnTopPK, LearnGuardrails, LearnJailbreak } from "@/components/lessons/Phase4Lessons";
 import { LearnJuegoImitacion } from "@/components/lessons/LearnJuegoImitacion";
 import { LearnFilosofiaIA } from "@/components/lessons/LearnFilosofiaIA";
 import { LearnPadresFundadores } from "@/components/lessons/LearnPadresFundadores";
@@ -66,6 +67,15 @@ const lessonComponents: Record<string, React.FC> = {
   "3-2-0": LearnSystem1,
   "3-2-1": LearnSystem2,
   "3-2-2": LearnCoT,
+  "4-0-0": LearnPreEntrenamiento,
+  "4-0-1": LearnFineTuning,
+  "4-0-2": LearnRLHF,
+  "4-0-3": LearnRLAIF,
+  "4-1-0": LearnSystemPrompt,
+  "4-1-1": LearnTemperatura,
+  "4-1-2": LearnTopPK,
+  "4-2-0": LearnGuardrails,
+  "4-2-1": LearnJailbreak,
 };
 
 const lessonTitles: Record<string, string> = {
@@ -103,6 +113,15 @@ const lessonTitles: Record<string, string> = {
   "3-2-0": "System 1 (Pensamiento Rápido)",
   "3-2-1": "System 2 (Pensamiento Lento)",
   "3-2-2": "Chain of Thought (CoT)",
+  "4-0-0": "Pre-entrenamiento",
+  "4-0-1": "Fine-Tuning (SFT)",
+  "4-0-2": "RLHF",
+  "4-0-3": "RLAIF (Constitutional AI)",
+  "4-1-0": "System Prompt",
+  "4-1-1": "Temperatura",
+  "4-1-2": "Top-P y Top-K",
+  "4-2-0": "Guardrails (Barandillas)",
+  "4-2-1": "Jailbreak",
 };
 
 const Learn = () => {
