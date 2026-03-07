@@ -113,6 +113,15 @@ const lessonTitles: Record<string, string> = {
   "3-2-0": "System 1 (Pensamiento Rápido)",
   "3-2-1": "System 2 (Pensamiento Lento)",
   "3-2-2": "Chain of Thought (CoT)",
+  "4-0-0": "Pre-entrenamiento",
+  "4-0-1": "Fine-Tuning (SFT)",
+  "4-0-2": "RLHF",
+  "4-0-3": "RLAIF (Constitutional AI)",
+  "4-1-0": "System Prompt",
+  "4-1-1": "Temperatura",
+  "4-1-2": "Top-P y Top-K",
+  "4-2-0": "Guardrails (Barandillas)",
+  "4-2-1": "Jailbreak",
 };
 
 const Learn = () => {
