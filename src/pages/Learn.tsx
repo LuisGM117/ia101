@@ -21,6 +21,7 @@ import { LearnMoE } from "@/components/lessons/LearnMoE";
 import { LearnPesosAbiertos } from "@/components/lessons/LearnPesosAbiertos";
 import { LearnTokenizacion, LearnKVCache, LearnSelfAttention, LearnVentanaContexto, LearnSystem1, LearnSystem2, LearnCoT } from "@/components/lessons/Phase3Lessons";
 import { LearnPreEntrenamiento, LearnFineTuning, LearnRLHF, LearnRLAIF, LearnSystemPrompt, LearnTemperatura, LearnTopPK, LearnGuardrails, LearnJailbreak } from "@/components/lessons/Phase4Lessons";
+import { LearnSemanticChunking, LearnGrounding, LearnToolCalling, LearnAgenteRouter, LearnOrquestacion, LearnNavegacionWeb, LearnMultimodalidad, LearnAGI, LearnASI } from "@/components/lessons/Phase5Lessons";
 import { LearnJuegoImitacion } from "@/components/lessons/LearnJuegoImitacion";
 import { LearnFilosofiaIA } from "@/components/lessons/LearnFilosofiaIA";
 import { LearnPadresFundadores } from "@/components/lessons/LearnPadresFundadores";
@@ -76,6 +77,15 @@ const lessonComponents: Record<string, React.FC> = {
   "4-1-2": LearnTopPK,
   "4-2-0": LearnGuardrails,
   "4-2-1": LearnJailbreak,
+  "5-0-0": LearnSemanticChunking,
+  "5-0-1": LearnGrounding,
+  "5-1-0": LearnToolCalling,
+  "5-1-1": LearnAgenteRouter,
+  "5-1-2": LearnOrquestacion,
+  "5-2-0": LearnNavegacionWeb,
+  "5-2-1": LearnMultimodalidad,
+  "5-3-0": LearnAGI,
+  "5-3-1": LearnASI,
 };
 
 const lessonTitles: Record<string, string> = {
@@ -122,6 +132,15 @@ const lessonTitles: Record<string, string> = {
   "4-1-2": "Top-P y Top-K",
   "4-2-0": "Guardrails (Barandillas)",
   "4-2-1": "Jailbreak",
+  "5-0-0": "Semantic Chunking",
+  "5-0-1": "Grounding (Anclaje)",
+  "5-1-0": "Tool Calling",
+  "5-1-1": "Agente Enrutador (Router)",
+  "5-1-2": "Orquestación",
+  "5-2-0": "Navegación Web Recursiva",
+  "5-2-1": "Multimodalidad Nativa",
+  "5-3-0": "AGI (Inteligencia Artificial General)",
+  "5-3-1": "ASI (Súper Inteligencia Artificial)",
 };
 
 const Learn = () => {
