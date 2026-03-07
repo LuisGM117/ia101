@@ -19,8 +19,28 @@ import { LearnLLMs } from "@/components/lessons/LearnLLMs";
 import { LearnSLMs } from "@/components/lessons/LearnSLMs";
 import { LearnMoE } from "@/components/lessons/LearnMoE";
 import { LearnPesosAbiertos } from "@/components/lessons/LearnPesosAbiertos";
+import { LearnJuegoImitacion } from "@/components/lessons/LearnJuegoImitacion";
+import { LearnFilosofiaIA } from "@/components/lessons/LearnFilosofiaIA";
+import { LearnPadresFundadores } from "@/components/lessons/LearnPadresFundadores";
+import { LearnOptimismoIngenuo } from "@/components/lessons/LearnOptimismoIngenuo";
+import { LearnSobrepromesa } from "@/components/lessons/LearnSobrepromesa";
+import { LearnCortesFondos } from "@/components/lessons/LearnCortesFondos";
+import { LearnSistemasExpertos } from "@/components/lessons/LearnSistemasExpertos";
+import { LearnDeepBlue } from "@/components/lessons/LearnDeepBlue";
+import { LearnBigData } from "@/components/lessons/LearnBigData";
+import { LearnAlexNet } from "@/components/lessons/LearnAlexNet";
 
 const lessonComponents: Record<string, React.FC> = {
+  "0-0-0": LearnJuegoImitacion,
+  "0-0-1": LearnFilosofiaIA,
+  "0-1-0": LearnPadresFundadores,
+  "0-1-1": LearnOptimismoIngenuo,
+  "0-2-0": LearnSobrepromesa,
+  "0-2-1": LearnCortesFondos,
+  "0-3-0": LearnSistemasExpertos,
+  "0-3-1": LearnDeepBlue,
+  "0-4-0": LearnBigData,
+  "0-4-1": LearnAlexNet,
   "1-0-0": LearnAIEstrecha,
   "1-0-1": LearnIASimbolica,
   "1-1-0": LearnSupervisado,
