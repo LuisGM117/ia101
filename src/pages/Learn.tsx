@@ -21,6 +21,7 @@ import { LearnMoE } from "@/components/lessons/LearnMoE";
 import { LearnPesosAbiertos } from "@/components/lessons/LearnPesosAbiertos";
 import { LearnTokenizacion, LearnKVCache, LearnSelfAttention, LearnVentanaContexto, LearnSystem1, LearnSystem2, LearnCoT } from "@/components/lessons/Phase3Lessons";
 import { LearnPreEntrenamiento, LearnFineTuning, LearnRLHF, LearnRLAIF, LearnSystemPrompt, LearnTemperatura, LearnTopPK, LearnGuardrails, LearnJailbreak } from "@/components/lessons/Phase4Lessons";
+import { LearnSemanticChunking, LearnGrounding, LearnToolCalling, LearnAgenteRouter, LearnOrquestacion, LearnNavegacionWeb, LearnMultimodalidad, LearnAGI, LearnASI } from "@/components/lessons/Phase5Lessons";
 import { LearnJuegoImitacion } from "@/components/lessons/LearnJuegoImitacion";
 import { LearnFilosofiaIA } from "@/components/lessons/LearnFilosofiaIA";
 import { LearnPadresFundadores } from "@/components/lessons/LearnPadresFundadores";
