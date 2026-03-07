@@ -132,6 +132,15 @@ const lessonTitles: Record<string, string> = {
   "4-1-2": "Top-P y Top-K",
   "4-2-0": "Guardrails (Barandillas)",
   "4-2-1": "Jailbreak",
+  "5-0-0": "Semantic Chunking",
+  "5-0-1": "Grounding (Anclaje)",
+  "5-1-0": "Tool Calling",
+  "5-1-1": "Agente Enrutador (Router)",
+  "5-1-2": "Orquestación",
+  "5-2-0": "Navegación Web Recursiva",
+  "5-2-1": "Multimodalidad Nativa",
+  "5-3-0": "AGI (Inteligencia Artificial General)",
+  "5-3-1": "ASI (Súper Inteligencia Artificial)",
 };
 
 const Learn = () => {
