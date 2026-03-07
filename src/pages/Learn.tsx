@@ -19,6 +19,7 @@ import { LearnLLMs } from "@/components/lessons/LearnLLMs";
 import { LearnSLMs } from "@/components/lessons/LearnSLMs";
 import { LearnMoE } from "@/components/lessons/LearnMoE";
 import { LearnPesosAbiertos } from "@/components/lessons/LearnPesosAbiertos";
+import { LearnTokenizacion, LearnKVCache, LearnSelfAttention, LearnVentanaContexto, LearnSystem1, LearnSystem2, LearnCoT } from "@/components/lessons/Phase3Lessons";
 import { LearnJuegoImitacion } from "@/components/lessons/LearnJuegoImitacion";
 import { LearnFilosofiaIA } from "@/components/lessons/LearnFilosofiaIA";
 import { LearnPadresFundadores } from "@/components/lessons/LearnPadresFundadores";
