@@ -19,6 +19,7 @@ import { LearnLLMs } from "@/components/lessons/LearnLLMs";
 import { LearnSLMs } from "@/components/lessons/LearnSLMs";
 import { LearnMoE } from "@/components/lessons/LearnMoE";
 import { LearnPesosAbiertos } from "@/components/lessons/LearnPesosAbiertos";
+import { LearnTokenizacion, LearnKVCache, LearnSelfAttention, LearnVentanaContexto, LearnSystem1, LearnSystem2, LearnCoT } from "@/components/lessons/Phase3Lessons";
 import { LearnJuegoImitacion } from "@/components/lessons/LearnJuegoImitacion";
 import { LearnFilosofiaIA } from "@/components/lessons/LearnFilosofiaIA";
 import { LearnPadresFundadores } from "@/components/lessons/LearnPadresFundadores";
@@ -58,6 +59,13 @@ const lessonComponents: Record<string, React.FC> = {
   "2-2-1": LearnSLMs,
   "2-2-2": LearnMoE,
   "2-2-3": LearnPesosAbiertos,
+  "3-0-0": LearnTokenizacion,
+  "3-0-1": LearnKVCache,
+  "3-1-0": LearnSelfAttention,
+  "3-1-1": LearnVentanaContexto,
+  "3-2-0": LearnSystem1,
+  "3-2-1": LearnSystem2,
+  "3-2-2": LearnCoT,
 };
 
 const lessonTitles: Record<string, string> = {
@@ -88,6 +96,13 @@ const lessonTitles: Record<string, string> = {
   "2-2-1": "SLMs (Small Language Models)",
   "2-2-2": "Mixture of Experts (MoE)",
   "2-2-3": "Pesos Abiertos vs. Código Abierto",
+  "3-0-0": "Tokenización",
+  "3-0-1": "K-V Cache",
+  "3-1-0": "Mecanismo de Auto-Atención",
+  "3-1-1": "Ventana de Contexto",
+  "3-2-0": "System 1 (Pensamiento Rápido)",
+  "3-2-1": "System 2 (Pensamiento Lento)",
+  "3-2-2": "Chain of Thought (CoT)",
 };
 
 const Learn = () => {
