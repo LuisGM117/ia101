@@ -11,6 +11,14 @@ import { LearnVisionComputadora } from "@/components/lessons/LearnVisionComputad
 import { LearnNLP } from "@/components/lessons/LearnNLP";
 import { LearnIAPredictiva } from "@/components/lessons/LearnIAPredictiva";
 import { LearnIAGenerativa } from "@/components/lessons/LearnIAGenerativa";
+import { LearnNodosPesos } from "@/components/lessons/LearnNodosPesos";
+import { LearnEspacioLatente } from "@/components/lessons/LearnEspacioLatente";
+import { LearnBDVectorial } from "@/components/lessons/LearnBDVectorial";
+import { LearnSimilitudCoseno } from "@/components/lessons/LearnSimilitudCoseno";
+import { LearnLLMs } from "@/components/lessons/LearnLLMs";
+import { LearnSLMs } from "@/components/lessons/LearnSLMs";
+import { LearnMoE } from "@/components/lessons/LearnMoE";
+import { LearnPesosAbiertos } from "@/components/lessons/LearnPesosAbiertos";
 
 const lessonComponents: Record<string, React.FC> = {
   "1-0-0": LearnAIEstrecha,
@@ -22,6 +30,14 @@ const lessonComponents: Record<string, React.FC> = {
   "1-2-1": LearnNLP,
   "1-3-0": LearnIAPredictiva,
   "1-3-1": LearnIAGenerativa,
+  "2-0-0": LearnNodosPesos,
+  "2-0-1": LearnEspacioLatente,
+  "2-1-0": LearnBDVectorial,
+  "2-1-1": LearnSimilitudCoseno,
+  "2-2-0": LearnLLMs,
+  "2-2-1": LearnSLMs,
+  "2-2-2": LearnMoE,
+  "2-2-3": LearnPesosAbiertos,
 };
 
 const lessonTitles: Record<string, string> = {
@@ -34,6 +50,14 @@ const lessonTitles: Record<string, string> = {
   "1-2-1": "Procesamiento de Lenguaje Natural (NLP)",
   "1-3-0": "IA Predictiva",
   "1-3-1": "IA Generativa (GenAI)",
+  "2-0-0": "Nodos, Pesos y Sesgos",
+  "2-0-1": "Espacio Latente",
+  "2-1-0": "Base de Datos Vectorial",
+  "2-1-1": "Similitud del Coseno",
+  "2-2-0": "Modelos Fundacionales (LLMs)",
+  "2-2-1": "SLMs (Small Language Models)",
+  "2-2-2": "Mixture of Experts (MoE)",
+  "2-2-3": "Pesos Abiertos vs. Código Abierto",
 };
 
 const Learn = () => {
