@@ -77,6 +77,15 @@ const lessonComponents: Record<string, React.FC> = {
   "4-1-2": LearnTopPK,
   "4-2-0": LearnGuardrails,
   "4-2-1": LearnJailbreak,
+  "5-0-0": LearnSemanticChunking,
+  "5-0-1": LearnGrounding,
+  "5-1-0": LearnToolCalling,
+  "5-1-1": LearnAgenteRouter,
+  "5-1-2": LearnOrquestacion,
+  "5-2-0": LearnNavegacionWeb,
+  "5-2-1": LearnMultimodalidad,
+  "5-3-0": LearnAGI,
+  "5-3-1": LearnASI,
 };
 
 const lessonTitles: Record<string, string> = {
