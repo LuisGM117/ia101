@@ -475,17 +475,9 @@ const Index = () => {
           </div>
         </div>
       </footer>
-      <ScrollToggleButton activePhaseNumber={
-        (() => {
-          for (const phase of phases) {
-            const p = getPhaseProgress(phase);
-            if (p.completed > 0 && p.completed < p.total) return phase.phaseNumber;
-          }
-          return expandedPhase !== null ? expandedPhase + 1 : null;
-        })()
-      } />
     </div>
     </PageTransition>
+    </>
   );
 };
 
