@@ -205,7 +205,7 @@ const Index = () => {
         <div className="relative container mx-auto px-4 py-16 md:py-24">
           <div className="text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-accent-foreground/20 mb-6 animate-fade-in opacity-0 [animation-delay:0.1s]"
-              style={{ animation: 'fade-in 0.6s ease-out forwards, spinPause 3s ease-in-out 1s infinite' }}
+              style={{ animation: 'fade-in 0.6s ease-out forwards, spinPause 6s ease-in-out 1s infinite' }}
             >
               <Sparkles className="w-4 h-4 text-accent-foreground" />
               <span className="text-sm font-medium text-accent-foreground">
