@@ -4,7 +4,7 @@ import { FloatingParticles } from "@/components/FloatingParticles";
 import BrainVector from "@/components/BrainVector";
 import { roadmapPhases } from "@/data/roadmapData";
 import { useProgress } from "@/hooks/useProgress";
-import { Sparkles, Trophy, Linkedin } from "lucide-react";
+import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 
