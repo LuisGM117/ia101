@@ -52,7 +52,7 @@ const Index = () => {
       toggleItem(id);
       // Sync displayed progress after state update
       setTimeout(() => {
-        const newProgress = totalProgress(roadmapPhases);
+        const newProgress = totalProgress(phases);
         setDisplayedProgress(newProgress);
       }, 50);
       return;
