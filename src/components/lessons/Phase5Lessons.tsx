@@ -667,7 +667,7 @@ export function LearnOrquestacion() {
             {icon:"🔄",es:"Rondas de argumentos y contra-argumentos",en:"Rounds of arguments and counter-arguments"},
             {icon:"⚖️",es:"Un juez decide cuándo hay consenso",en:"A judge decides when there's consensus"},
             {icon:"🎯",es:"Reduce errores: múltiples perspectivas",en:"Reduces errors: multiple perspectives"},
-            {icon:"📈",es:"Calidad > velocidad",en:"Quality > speed"},
+            {icon:"📈",es:"Calidad {'>'} velocidad",en:"Quality {'>'} speed"},
             {icon:"🧠",es:"Simula pensamiento crítico humano",en:"Simulates human critical thinking"},
           ]} animate={animate} en={en}/>
         </g>
