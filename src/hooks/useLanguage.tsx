@@ -41,7 +41,7 @@ const translations: Record<string, Record<Language, string>> = {
   "learn.notFound": { es: "Lección no encontrada", en: "Lesson not found" },
 
   // Footer
-  "footer.tagline": { es: "Creado para entender la IA de forma simple y visual 🧠", en: "Built to understand AI in a simple and visual way 🧠" },
+  "footer.tagline": { es: "Creado para entender la IA de forma simple y visual", en: "Built to understand AI in a simple and visual way" },
 };
 
 const LanguageContext = createContext<LanguageContextType>({
