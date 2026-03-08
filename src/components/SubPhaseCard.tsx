@@ -158,7 +158,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
                       )}
                     >
                       <GraduationCap className="w-3.5 h-3.5" />
-                      Aprender
+                      {t("btn.learn")}
                     </button>
                   )}
                 </div>
