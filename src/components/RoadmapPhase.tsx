@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { ChevronDown, Check, PartyPopper, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SubPhaseCard } from "@/components/SubPhaseCard";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { SubPhase } from "@/data/roadmapData";
 
 interface RoadmapPhaseProps {
