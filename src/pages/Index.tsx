@@ -385,7 +385,11 @@ const Index = () => {
       </main>
 
       {/* Footer */}
-      <footer className="relative border-t border-border/30 bg-card/50 backdrop-blur-md overflow-hidden">
+      <footer className={cn(
+        "relative border-t overflow-hidden backdrop-blur-md",
+        "border-border/30 bg-card/50",
+        "light:bg-[hsl(0,0%,2%)] light:border-[hsl(0,0%,10%)]"
+      )}>
         {/* Subtle gradient glow */}
         <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent pointer-events-none" />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
@@ -409,7 +413,9 @@ const Index = () => {
                     "border border-border/40 bg-secondary/40 text-muted-foreground",
                     "transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
                     "hover:text-primary hover:border-primary/40 hover:bg-primary/10 hover:scale-110",
-                    "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]"
+                    "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]",
+                    "light:border-[hsl(0,0%,18%)] light:bg-[hsl(0,0%,8%)] light:text-[hsl(0,0%,60%)]",
+                    "light:hover:text-primary light:hover:border-primary/40 light:hover:bg-primary/10"
                   )}
                   style={{ animationDelay: `${i * 150}ms` }}
                 >
@@ -420,13 +426,13 @@ const Index = () => {
 
             {/* Divider */}
             <div className="flex items-center justify-center gap-3 max-w-xs mx-auto">
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-border/50" />
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-border/50 light:to-[hsl(0,0%,18%)]" />
               <Sparkles className="w-3 h-3 text-primary/40" />
-              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-border/50" />
+              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-border/50 light:to-[hsl(0,0%,18%)]" />
             </div>
 
             {/* Tagline */}
-            <p className="text-sm text-muted-foreground/70">
+            <p className="text-sm text-muted-foreground/70 light:text-[hsl(0,0%,50%)]">
               {t("footer.tagline")}
             </p>
           </div>
