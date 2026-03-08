@@ -33,7 +33,7 @@ export function useProgress() {
     });
   };
 
-  const isCompleted = (id: string) => completedItems.has(id);
+  const isCompleted = useCallback((id: string) => completedItems.has(id), [completedItems]);
 
   // Count total checkable items in a phase (all concepts across all subPhases)
   const getPhaseProgress = (phase: Phase) => {
