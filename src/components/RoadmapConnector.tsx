@@ -39,7 +39,7 @@ export function RoadmapConnector({ isCompleted, isNextActive, direction }: Roadm
           }
           fill="none"
           stroke={`url(#grad-${isLTR ? "ltr" : "rtl"}-${isCompleted ? "done" : isNextActive ? "active" : "idle"})`}
-          strokeWidth="2"
+          strokeWidth="3.5"
           strokeDasharray={isCompleted ? "none" : "6 4"}
           className="transition-all duration-700"
         />
