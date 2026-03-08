@@ -263,8 +263,3 @@ All colors MUST be HSL.
   20% { transform: rotateY(360deg); }
   100% { transform: rotateY(360deg); }
 }
-
-@keyframes dashTravel {
-  0% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -3000; }
-}
