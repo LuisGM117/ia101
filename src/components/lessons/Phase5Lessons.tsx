@@ -172,7 +172,7 @@ export function LearnSemanticChunking() {
               <text x={item.x+65} y={128} textAnchor="middle" fontSize="18">{item.icon}</text>
               <text x={item.x+65} y={148} textAnchor="middle" fill="hsl(0,70%,65%)" fontSize="12" fontWeight="600">{item.label}</text>
               <text x={item.x+65} y={163} textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="9">{item.sub}</text>
-              {i<3 && <text x={item.x+145} y={135} fill="hsl(0,70%,40%)" fontSize="16">→</text>}
+              {i<3 && <text x={item.x+145} y={135} fill="hsl(0,70%,40%)" fontSize="16">{"→"}</text>}
             </g>
           ))}
           <Items items={[
