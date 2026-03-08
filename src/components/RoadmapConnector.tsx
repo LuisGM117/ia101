@@ -41,10 +41,7 @@ export function RoadmapConnector({ isCompleted, isNextActive, direction }: Roadm
           stroke={`url(#grad-${isLTR ? "ltr" : "rtl"}-${isCompleted ? "done" : isNextActive ? "active" : "idle"})`}
           strokeWidth="2"
           strokeDasharray={isCompleted ? "none" : "6 4"}
-          className={cn(
-            "transition-all duration-700",
-            isNextActive && !isCompleted && "animate-pulse"
-          )}
+          className="transition-all duration-700"
         />
         {/* Glow effect for completed */}
         {isCompleted && (
