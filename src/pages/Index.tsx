@@ -15,6 +15,8 @@ import { PageTransition } from "@/components/PageTransition";
 const Index = () => {
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
   const { lang, t } = useLanguage();
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const phases = lang === "en" ? roadmapPhasesEN : roadmapPhases;
   const [scrollY, setScrollY] = useState(0);
 
