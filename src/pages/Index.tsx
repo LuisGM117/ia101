@@ -27,7 +27,7 @@ const Index = () => {
     lastPhase !== null ? lastPhase - 1 : 0
   );
 
-  const overallProgress = totalProgress(roadmapPhases);
+  const overallProgress = totalProgress(phases);
   const prevPercentage = useRef(overallProgress.percentage);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [progressPulse, setProgressPulse] = useState(false);
