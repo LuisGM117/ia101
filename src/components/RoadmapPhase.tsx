@@ -39,6 +39,20 @@ export function RoadmapPhase({
   const isInProgress = progress.completed > 0 && !allCompleted;
   const progressPercent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0;
   const ref = useRef<HTMLDivElement>(null);
+  const neonRef = useRef<SVGRectElement>(null);
+  const [perimeter, setPerimeter] = useState(0);
+
+  // Measure perimeter for neon animation
+  useEffect(() => {
+    if (!isInProgress || !neonRef.current) return;
+    const measure = () => {
+      const len = neonRef.current?.getTotalLength();
+      if (len) setPerimeter(len);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [isInProgress]);
 
   useEffect(() => {
     if (isExpanded && ref.current) {
