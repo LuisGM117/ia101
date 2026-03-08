@@ -196,7 +196,7 @@ export function RoadmapPhase({
               <div className="flex items-center gap-3 mb-5">
                 <Zap className="w-4 h-4 text-primary" />
                 <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                  {subPhases.length} sub-fases · {progress.total} conceptos
+                  {subPhases.length} {t("phase.subphases")} · {progress.total} {t("phase.concepts")}
                 </span>
                 <div className="flex-1 h-px bg-border/50" />
               </div>
