@@ -54,7 +54,12 @@ export function RoadmapPhase({
     return () => window.removeEventListener('resize', measure);
   }, [isInProgress]);
 
+  const initialRender = useRef(true);
   useEffect(() => {
+    if (initialRender.current) {
+      initialRender.current = false;
+      return;
+    }
     if (isExpanded && ref.current) {
       setTimeout(() => {
         const el = ref.current;
