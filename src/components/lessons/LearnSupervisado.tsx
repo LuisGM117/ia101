@@ -348,7 +348,7 @@ export function LearnSupervisado() {
           )}
 
           {/* Step 6: Summary */}
-          {step === 5 && (
+          {step === 6 && (
             <g>
               <text x="400" y="45" textAnchor="middle" fill="url(#sl-accent)" fontSize="20" fontWeight="bold" filter="url(#sl-glow)">
                 {en ? "Summary" : "Resumen"}

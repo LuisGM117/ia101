@@ -316,7 +316,7 @@ export function LearnRefuerzo() {
           )}
 
           {/* Step 6: Summary */}
-          {step === 5 && (
+          {step === 6 && (
             <g>
               <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
                 {en ? "Summary" : "Resumen"}
