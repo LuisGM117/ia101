@@ -326,6 +326,9 @@ const Index = () => {
               <a href="https://www.linkedin.com/in/luisgm117/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:1s]">
                 <Linkedin className="w-7 h-7" />
               </a>
+              <a href="https://www.youtube.com/@iaconluis" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:2s]">
+                <Youtube className="w-7 h-7" />
+              </a>
             </div>
             <p>
               Creado para entender la IA de forma simple y visual 🧠
