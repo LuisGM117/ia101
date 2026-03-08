@@ -52,7 +52,7 @@ export function RoadmapConnector({ isCompleted, isNextActive, direction }: Roadm
             }
             fill="none"
             stroke="hsl(25, 100%, 50%)"
-            strokeWidth="4"
+            strokeWidth="7"
             strokeOpacity="0.15"
             filter="blur(4px)"
           />
