@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
+import { PageTransition } from "@/components/PageTransition";
 import { LearnAIEstrecha } from "@/components/lessons/LearnAIEstrecha";
 import { LearnIASimbolica } from "@/components/lessons/LearnIASimbolica";
 import { LearnSupervisado } from "@/components/lessons/LearnSupervisado";
