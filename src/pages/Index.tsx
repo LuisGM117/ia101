@@ -335,7 +335,7 @@ const Index = () => {
               </a>
             </div>
             <p>
-              Creado para entender la IA de forma simple y visual 🧠
+              {t("footer.tagline")}
             </p>
           </div>
         </div>
