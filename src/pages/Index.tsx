@@ -12,6 +12,7 @@ import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 import { PageTransition } from "@/components/PageTransition";
+import { ScrollToggleButton } from "@/components/ScrollToggleButton";
 
 const Index = () => {
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
