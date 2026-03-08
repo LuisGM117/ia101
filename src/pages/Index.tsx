@@ -4,7 +4,7 @@ import { FloatingParticles } from "@/components/FloatingParticles";
 import BrainVector from "@/components/BrainVector";
 import { roadmapPhases } from "@/data/roadmapData";
 import { useProgress } from "@/hooks/useProgress";
-import { Sparkles, Trophy, Linkedin } from "lucide-react";
+import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 
@@ -155,6 +155,9 @@ const Index = () => {
           </a>
           <a href="https://www.linkedin.com/in/luisgm117/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:1s]">
             <Linkedin className="w-8 h-8" />
+          </a>
+          <a href="https://www.youtube.com/@iaconluis" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:2s]">
+            <Youtube className="w-8 h-8" />
           </a>
         </div>
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-chart-2/10" style={{ transform: `translateY(${scrollY * 0.15}px)` }} />
@@ -322,6 +325,9 @@ const Index = () => {
               </a>
               <a href="https://www.linkedin.com/in/luisgm117/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:1s]">
                 <Linkedin className="w-7 h-7" />
+              </a>
+              <a href="https://www.youtube.com/@iaconluis" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:2s]">
+                <Youtube className="w-7 h-7" />
               </a>
             </div>
             <p>
