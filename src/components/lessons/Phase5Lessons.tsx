@@ -606,7 +606,7 @@ export function LearnOrquestacion() {
       {step === 1 && (
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Research Team Example" : "Ejemplo: Equipo de Investigación"}</text>
-          {[
+          <Items items={[
             {icon:"🔍",es:"Agente 1 (Investigador): busca info en la web",en:"Agent 1 (Researcher): searches info on the web"},
             {icon:"📝",es:"Agente 2 (Escritor): redacta el informe",en:"Agent 2 (Writer): drafts the report"},
             {icon:"✅",es:"Agente 3 (Revisor): verifica hechos y corrige",en:"Agent 3 (Reviewer): verifies facts and corrects"},
