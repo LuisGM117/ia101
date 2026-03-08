@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ChevronDown, BookOpen, CheckCircle2, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { SubPhase } from "@/data/roadmapData";
 
 interface SubPhaseCardProps {
