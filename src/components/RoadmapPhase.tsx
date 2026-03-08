@@ -97,18 +97,29 @@ export function RoadmapPhase({
             : "bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover/phase:opacity-100"
         )} />
 
-        {/* Traveling neon light for in-progress phase */}
+        {/* Traveling neon bar for in-progress phase */}
         {isInProgress && (
-          <div className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-10">
-            <div
-              className="absolute w-16 h-16 rounded-full"
-              style={{
-                background: 'radial-gradient(circle, hsl(25, 100%, 50%) 0%, transparent 70%)',
-                filter: 'blur(8px)',
-                opacity: 0.6,
-                animation: 'travelBorder 4s linear infinite',
-              }}
-            />
+          <div className="absolute inset-0 rounded-2xl pointer-events-none z-10">
+            <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect
+                x="1" y="1"
+                width="calc(100% - 2px)" height="calc(100% - 2px)"
+                rx="16" ry="16"
+                fill="none"
+                stroke="url(#neon-travel)"
+                strokeWidth="2"
+                strokeDasharray="60 2000"
+                strokeLinecap="round"
+                style={{ animation: 'dashTravel 4s linear infinite' }}
+              />
+              <defs>
+                <linearGradient id="neon-travel" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="hsl(25, 100%, 50%)" stopOpacity="1" />
+                  <stop offset="50%" stopColor="hsl(35, 100%, 60%)" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="hsl(25, 100%, 50%)" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+            </svg>
           </div>
         )}
 
