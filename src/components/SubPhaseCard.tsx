@@ -102,7 +102,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
             {/* Separator between header and items */}
             <div className="flex items-center gap-2 mb-3">
               <div className="flex-1 h-px bg-border/40" />
-              <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">Conceptos</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">{t("phase.conceptsLabel")}</span>
               <div className="flex-1 h-px bg-border/40" />
             </div>
             <div className="space-y-1.5">
