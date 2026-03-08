@@ -94,11 +94,8 @@ export function CustomCursor() {
       document.removeEventListener("mousedown", onMouseDown);
       document.removeEventListener("mouseup", onMouseUp);
       document.removeEventListener("mouseleave", onMouseLeave);
-      observer.disconnect();
-      document.querySelectorAll(interactiveSelectors).forEach((el) => {
-        el.removeEventListener("mouseenter", onMouseEnterInteractive);
-        el.removeEventListener("mouseleave", onMouseLeaveInteractive);
-      });
+      document.removeEventListener("mouseover", onMouseOverDelegate);
+      document.removeEventListener("mouseout", onMouseOutDelegate);
     };
   }, []);
 
