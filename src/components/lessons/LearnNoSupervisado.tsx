@@ -3,7 +3,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 
 export function LearnNoSupervisado() {
   const [step, setStep] = useState(0);
-  const maxSteps = 6;
+  const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
   const { lang, t } = useLanguage();
   const en = lang === "en";
