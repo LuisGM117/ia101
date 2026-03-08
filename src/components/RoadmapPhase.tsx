@@ -184,19 +184,6 @@ export function RoadmapPhase({
                 isInProgress && "border-primary/30"
               )}
             >
-              {/* Animated ring behind icon for in-progress */}
-              {isInProgress && (
-                <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
-                  <div
-                    className="absolute inset-[-2px] rounded-2xl"
-                    style={{
-                      background: 'conic-gradient(from 0deg, hsl(var(--primary)), transparent 40%, transparent 60%, hsl(var(--primary)))',
-                      animation: 'iconSpin 3s linear infinite',
-                    }}
-                  />
-                  <div className="absolute inset-[2px] rounded-xl bg-secondary/80" />
-                </div>
-              )}
 
               {/* Pulse ring for completed */}
               {allCompleted && (
