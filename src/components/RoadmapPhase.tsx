@@ -97,6 +97,21 @@ export function RoadmapPhase({
             : "bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover/phase:opacity-100"
         )} />
 
+        {/* Traveling neon light for in-progress phase */}
+        {isInProgress && (
+          <div className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-10">
+            <div
+              className="absolute w-16 h-16 rounded-full"
+              style={{
+                background: 'radial-gradient(circle, hsl(25, 100%, 50%) 0%, transparent 70%)',
+                filter: 'blur(8px)',
+                opacity: 0.6,
+                animation: 'travelBorder 4s linear infinite',
+              }}
+            />
+          </div>
+        )}
+
         {/* Completed glow overlay */}
         {allCompleted && (
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/8 pointer-events-none animate-fade-in" />
