@@ -54,11 +54,14 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
     <div
       data-subphase={`${phaseNumber}-${subIndex}`}
       className={cn(
-      "rounded-xl border overflow-hidden transition-all duration-300",
+      "rounded-xl border overflow-hidden group/card",
+      "backdrop-blur-md bg-card/60",
+      "transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+      "hover:shadow-[0_0_20px_hsl(var(--primary)/0.12)]",
       allDone
         ? "border-primary/30 bg-primary/5"
-        : "border-border/40 bg-secondary/20 hover:border-border/60",
-      expanded && !allDone && "shadow-md border-primary/20 bg-secondary/30"
+        : "border-border/40 hover:border-primary/30",
+      expanded && !allDone && "shadow-lg shadow-primary/8 border-primary/25 bg-card/70"
     )}>
       {/* SubPhase header */}
       <button
