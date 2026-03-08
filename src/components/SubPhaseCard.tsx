@@ -159,12 +159,17 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
                         : "border-border/30 border-l-border/40 hover:bg-secondary/40 hover:border-primary/20 hover:border-l-primary/30"
                     )}
                   >
-                    <Checkbox
-                      id={itemId}
-                      checked={checked}
-                      onCheckedChange={() => toggleItem(itemId)}
-                      className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-transform duration-200 data-[state=checked]:scale-110"
-                    />
+                    <div className={cn(
+                      "transition-transform duration-300",
+                      animatingItems.has(itemId) && "scale-125"
+                    )}>
+                      <Checkbox
+                        id={itemId}
+                        checked={checked}
+                        onCheckedChange={() => handleToggle(itemId)}
+                        className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-all duration-200 data-[state=checked]:scale-110"
+                      />
+                    </div>
                     <div className="flex-1 min-w-0">
                       <span className={cn(
                         "font-medium text-base transition-all duration-300",
