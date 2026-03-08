@@ -24,6 +24,42 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
   const [expanded, setExpanded] = useState(defaultExpanded);
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const [animatingItems, setAnimatingItems] = useState<Set<string>>(new Set());
+
+  const handleToggle = (itemId: string) => {
+    const wasCompleted = isCompleted(itemId);
+    
+    if (!wasCompleted) {
+      // Add bounce animation
+      setAnimatingItems(prev => new Set(prev).add(itemId));
+      setTimeout(() => {
+        setAnimatingItems(prev => {
+          const next = new Set(prev);
+          next.delete(itemId);
+          return next;
+        });
+      }, 600);
+
+      // Check if this completes the sub-phase
+      const willComplete = subPhase.concepts.every((_, ci) => {
+        const cid = `${phaseNumber}-${subIndex}-${ci}`;
+        return cid === itemId || isCompleted(cid);
+      });
+
+      if (willComplete) {
+        setTimeout(() => {
+          confetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['hsl(25, 100%, 50%)', 'hsl(35, 100%, 55%)', 'hsl(15, 100%, 45%)'],
+          });
+        }, 400);
+      }
+    }
+
+    toggleItem(itemId);
+  };
 
   const completedCount = subPhase.concepts.filter((_, ci) =>
     isCompleted(`${phaseNumber}-${subIndex}-${ci}`)
