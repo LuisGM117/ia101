@@ -129,7 +129,7 @@ const Index = () => {
         target.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }, 2200);
-  }, [isCompleted, toggleItem, displayedProgress, totalProgress]);
+  }, [isCompleted, toggleItem, displayedProgress, totalProgress, phases]);
 
   useEffect(() => {
     if (overallProgress.percentage === 100 && prevPercentage.current !== 100) {
