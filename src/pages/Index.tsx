@@ -79,6 +79,20 @@ const Index = () => {
     }
   }, []); // only on mount
 
+  const fireSubPhaseConfetti = useCallback((phaseNum: number, subIdx: number) => {
+    const el = document.querySelector(`[data-subphase="${phaseNum}-${subIdx}"]`);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (rect.left + rect.width / 2) / window.innerWidth;
+    const y = (rect.top + rect.height / 2) / window.innerHeight;
+    confetti({
+      particleCount: 80,
+      spread: 60,
+      origin: { x, y },
+      colors: ['hsl(25, 100%, 50%)', 'hsl(35, 100%, 55%)', 'hsl(15, 100%, 45%)'],
+    });
+  }, []);
+
   const handleToggleItem = useCallback((id: string) => {
     const wasCompleted = isCompleted(id);
     
