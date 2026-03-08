@@ -472,19 +472,7 @@ export function LearnFilosofiaIA() {
             </g>
           )}
 
-          {/* Step dots inside SVG */}
-          <g>
-            {Array.from({ length: maxSteps }).map((_, i) => (
-              <circle
-                key={i}
-                cx={400 + (i - (maxSteps - 1) / 2) * 18}
-                cy="510"
-                r={i === step ? 4 : 2.5}
-                fill={i === step ? "hsl(280,70%,55%)" : "hsl(0,0%,25%)"}
-                className="transition-all duration-300"
-              />
-            ))}
-          </g>
+
         </svg>
       </div>
       <div className="flex items-center justify-center gap-6">
