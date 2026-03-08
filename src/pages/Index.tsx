@@ -184,6 +184,7 @@ const Index = () => {
   const shownProgress = displayedProgress;
 
   return (
+    <PageTransition>
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <header className="relative overflow-hidden">
