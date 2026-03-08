@@ -60,11 +60,11 @@ export function CustomCursor() {
       ring.style.opacity = "0";
     };
 
-    // Animate ring following with lerp
+    // Animate ring following with lerp (higher = snappier)
     let raf: number;
     const animate = () => {
-      ringPos.current.x += (pos.current.x - ringPos.current.x) * 0.15;
-      ringPos.current.y += (pos.current.y - ringPos.current.y) * 0.15;
+      ringPos.current.x += (pos.current.x - ringPos.current.x) * 0.35;
+      ringPos.current.y += (pos.current.y - ringPos.current.y) * 0.35;
       ring.style.transform = `translate(${ringPos.current.x}px, ${ringPos.current.y}px) translate(-50%, -50%)`;
       raf = requestAnimationFrame(animate);
     };
