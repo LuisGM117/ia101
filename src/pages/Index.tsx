@@ -16,6 +16,40 @@ const Index = () => {
   const phases = lang === "en" ? roadmapPhasesEN : roadmapPhases;
   const [scrollY, setScrollY] = useState(0);
 
+  // Typing effect for hero title
+  const title1 = t("hero.title1");
+  const title2 = t("hero.title2");
+  const fullText = `${title1}\n${title2}`;
+  const [displayedChars, setDisplayedChars] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    setDisplayedChars(0);
+    setIsDeleting(false);
+  }, [lang]);
+
+  useEffect(() => {
+    const total = fullText.length;
+    let timeout: ReturnType<typeof setTimeout>;
+    if (!isDeleting) {
+      if (displayedChars < total) {
+        timeout = setTimeout(() => setDisplayedChars(displayedChars + 1), 60);
+      } else {
+        timeout = setTimeout(() => setIsDeleting(true), 3000);
+      }
+    } else {
+      if (displayedChars > 0) {
+        timeout = setTimeout(() => setDisplayedChars(displayedChars - 1), 30);
+      } else {
+        timeout = setTimeout(() => setIsDeleting(false), 500);
+      }
+    }
+    return () => clearTimeout(timeout);
+  }, [displayedChars, isDeleting, fullText]);
+
+  const line1Chars = Math.min(displayedChars, title1.length);
+  const line2Chars = Math.max(0, displayedChars - title1.length - 1); // -1 for \n
+
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -171,7 +205,7 @@ const Index = () => {
         <div className="relative container mx-auto px-4 py-16 md:py-24">
           <div className="text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-accent-foreground/20 mb-6 animate-fade-in opacity-0 [animation-delay:0.1s]"
-              style={{ animation: 'fade-in 0.6s ease-out forwards, spinPause 3s ease-in-out 1s infinite' }}
+              style={{ animation: 'fade-in 0.6s ease-out forwards, spinPause 6s ease-in-out 1s infinite' }}
             >
               <Sparkles className="w-4 h-4 text-accent-foreground" />
               <span className="text-sm font-medium text-accent-foreground">
@@ -180,9 +214,13 @@ const Index = () => {
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight animate-fade-in-up opacity-0 [animation-delay:0.2s]" style={{ transform: `translateY(${scrollY * 0.08}px)` }}>
-              {t("hero.title1")}
+              {title1.slice(0, line1Chars)}
+              {displayedChars <= title1.length && <span className="inline-block w-[3px] h-[1em] bg-primary align-middle animate-pulse ml-0.5" />}
               <br />
-              <span className="text-primary dark:drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">{t("hero.title2")}</span>
+              <span className="text-primary dark:drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">
+                {title2.slice(0, line2Chars)}
+                {displayedChars > title1.length && <span className="inline-block w-[3px] h-[1em] bg-primary align-middle animate-pulse ml-0.5" />}
+              </span>
             </h1>
             
             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mx-auto mb-8 animate-fade-in opacity-0 [animation-delay:0.4s]" style={{ transform: `translateY(${scrollY * 0.2}px) scale(${1 - scrollY * 0.0003})`, opacity: Math.max(0, 1 - scrollY * 0.002) }}>
