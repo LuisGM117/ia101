@@ -2,6 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/hooks/useProgress";
+import { useLanguage } from "@/hooks/useLanguage";
 import { LearnAIEstrecha } from "@/components/lessons/LearnAIEstrecha";
 import { LearnIASimbolica } from "@/components/lessons/LearnIASimbolica";
 import { LearnSupervisado } from "@/components/lessons/LearnSupervisado";
