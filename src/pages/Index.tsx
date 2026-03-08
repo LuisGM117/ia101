@@ -89,7 +89,7 @@ const Index = () => {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const overallProgress = totalProgress(phases);
+  const overallProgress = useMemo(() => totalProgress(phases), [totalProgress, phases]);
   const prevPercentage = useRef(overallProgress.percentage);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [progressPulse, setProgressPulse] = useState(false);
