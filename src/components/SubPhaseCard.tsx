@@ -153,12 +153,12 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
                       className={cn(
                         "shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 border",
                         checked
-                          ? "bg-primary/10 text-primary/70 border-primary/20"
+                          ? "bg-green-500/15 text-green-500 border-green-500/30 line-through"
                           : "bg-primary/15 text-primary border-primary/30 hover:bg-primary/25 hover:scale-105"
                       )}
                     >
                       <GraduationCap className="w-3.5 h-3.5" />
-                      {t("btn.learn")}
+                      {checked ? "✓ " : ""}{t("btn.learn")}
                     </button>
                   )}
                 </div>
