@@ -61,7 +61,19 @@ export function RoadmapPhase({
         if (!el) return;
         const rect = el.getBoundingClientRect();
         const offset = 20;
-        window.scrollTo({ top: window.scrollY + rect.top - offset, behavior: "smooth" });
+        const targetY = window.scrollY + rect.top - offset;
+        const startY = window.scrollY;
+        const distance = targetY - startY;
+        const duration = Math.min(1500, Math.max(800, Math.abs(distance) * 0.8));
+        const startTime = performance.now();
+        const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const step = (now: number) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
       }, 400);
     }
   }, [isExpanded]);
