@@ -6,6 +6,7 @@ import { roadmapPhases } from "@/data/roadmapData";
 import { roadmapPhasesEN } from "@/data/roadmapDataEN";
 import { useProgress } from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useTheme } from "@/hooks/useTheme";
 import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
