@@ -36,7 +36,7 @@ export function useProgress() {
   const isCompleted = useCallback((id: string) => completedItems.has(id), [completedItems]);
 
   // Count total checkable items in a phase (all concepts across all subPhases)
-  const getPhaseProgress = (phase: Phase) => {
+  const getPhaseProgress = useCallback((phase: Phase) => {
     let completed = 0;
     let total = 0;
     phase.subPhases.forEach((sub, si) => {
@@ -48,7 +48,7 @@ export function useProgress() {
       });
     });
     return { completed, total };
-  };
+  }, [completedItems]);
 
   const totalProgress = (phases: Phase[]) => {
     let completed = 0;
