@@ -136,7 +136,7 @@ export function RoadmapPhase({
                 "text-xs font-mono uppercase tracking-wider",
                 allCompleted ? "text-primary" : "text-muted-foreground"
               )}>
-                Fase {phaseNumber}
+                {t("phase.label")} {phaseNumber}
               </span>
               {allCompleted ? (
                 <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-primary text-primary-foreground shadow-md shadow-primary/30 flex items-center gap-1">
