@@ -36,6 +36,7 @@ export function RoadmapPhase({
 }: RoadmapPhaseProps) {
   const { t } = useLanguage();
   const allCompleted = progress.completed === progress.total;
+  const isInProgress = progress.completed > 0 && !allCompleted;
   const progressPercent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0;
   const ref = useRef<HTMLDivElement>(null);
 
@@ -95,6 +96,21 @@ export function RoadmapPhase({
             ? "bg-primary"
             : "bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover/phase:opacity-100"
         )} />
+
+        {/* Traveling neon light for in-progress phase */}
+        {isInProgress && (
+          <div className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-10">
+            <div
+              className="absolute w-16 h-16 rounded-full"
+              style={{
+                background: 'radial-gradient(circle, hsl(25, 100%, 50%) 0%, transparent 70%)',
+                filter: 'blur(8px)',
+                opacity: 0.6,
+                animation: 'travelBorder 4s linear infinite',
+              }}
+            />
+          </div>
+        )}
 
         {/* Completed glow overlay */}
         {allCompleted && (
