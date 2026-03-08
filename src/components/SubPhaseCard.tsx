@@ -21,6 +21,7 @@ const availableLessons = new Set(["0-0-0", "0-0-1", "0-1-0", "0-1-1", "0-2-0", "
 export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, defaultExpanded = false }: SubPhaseCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const completedCount = subPhase.concepts.filter((_, ci) =>
     isCompleted(`${phaseNumber}-${subIndex}-${ci}`)
