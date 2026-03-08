@@ -75,11 +75,7 @@ const Index = () => {
   const line1Chars = Math.min(displayedChars, title1.length);
   const line2Chars = Math.max(0, displayedChars - title1.length - 1); // -1 for \n
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // Removed duplicate scroll listener — now handled above
   const lastSubPhase = getLastCompletedSubPhase();
   const lastPhase = getLastCompletedPhase();
   const targetPhase = lastPhase !== null ? lastPhase - 1 : 0;
