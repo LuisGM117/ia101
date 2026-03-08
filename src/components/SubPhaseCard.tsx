@@ -51,7 +51,9 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
   const progressPercent = subPhase.concepts.length > 0 ? Math.round((completedCount / subPhase.concepts.length) * 100) : 0;
 
   return (
-    <div className={cn(
+    <div
+      data-subphase={`${phaseNumber}-${subIndex}`}
+      className={cn(
       "rounded-xl border overflow-hidden transition-all duration-300",
       allDone
         ? "border-primary/30 bg-primary/5"
