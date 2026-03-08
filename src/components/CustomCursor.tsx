@@ -75,18 +75,18 @@ export function CustomCursor() {
     document.addEventListener("mouseup", onMouseUp);
     document.addEventListener("mouseleave", onMouseLeave);
 
-    // Add hover listeners to interactive elements
-    const interactiveSelectors = "a, button, label, input, [role='checkbox'], [role='button']";
-    const addInteractiveListeners = () => {
-      document.querySelectorAll(interactiveSelectors).forEach((el) => {
-        el.addEventListener("mouseenter", onMouseEnterInteractive);
-        el.addEventListener("mouseleave", onMouseLeaveInteractive);
-      });
+    // Use event delegation instead of per-element listeners
+    const onMouseOverDelegate = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest?.("a, button, label, input, [role='checkbox'], [role='button']");
+      if (target) onMouseEnterInteractive();
+    };
+    const onMouseOutDelegate = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest?.("a, button, label, input, [role='checkbox'], [role='button']");
+      if (target) onMouseLeaveInteractive();
     };
 
-    addInteractiveListeners();
-    const observer = new MutationObserver(addInteractiveListeners);
-    observer.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("mouseover", onMouseOverDelegate);
+    document.addEventListener("mouseout", onMouseOutDelegate);
 
     return () => {
       cancelAnimationFrame(raf);
