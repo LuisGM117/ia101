@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import type { Phase } from "@/data/roadmapData";
 
 const STORAGE_KEY = "ai-roadmap-progress";
