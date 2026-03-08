@@ -629,7 +629,7 @@ export function LearnOrquestacion() {
               <rect x={item.x} y={120} width="150" height="60" rx="12" fill="hsl(25,80%,8%)" stroke="hsl(25,80%,35%)" strokeWidth="1.5"/>
               <text x={item.x+75} y={148} textAnchor="middle" fill="hsl(25,80%,65%)" fontSize="16" fontWeight="bold">{item.label}</text>
               <text x={item.x+75} y={168} textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{item.desc}</text>
-              {i<3 && <text x={item.x+165} y={155} fill="hsl(25,80%,40%)" fontSize="18">→</text>}
+              {i<3 && <text x={item.x+165} y={155} fill="hsl(25,80%,40%)" fontSize="18">{"→"}</text>}
             </g>
           ))}
           <Items items={[
