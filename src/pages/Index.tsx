@@ -198,7 +198,7 @@ const Index = () => {
               )}
             >
               <div className="flex items-center justify-between mb-5">
-                <span className="text-xl font-bold text-foreground">Tu progreso</span>
+                <span className="text-xl font-bold text-foreground">{t("hero.progress")}</span>
                 <div className="flex items-center gap-3">
                   {shownProgress.percentage === 100 && (
                     <Trophy className="w-7 h-7 text-primary animate-pulse" />
