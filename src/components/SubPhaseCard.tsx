@@ -38,22 +38,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
         });
       }, 600);
 
-      // Check if this completes the sub-phase
-      const willComplete = subPhase.concepts.every((_, ci) => {
-        const cid = `${phaseNumber}-${subIndex}-${ci}`;
-        return cid === itemId || isCompleted(cid);
-      });
-
-      if (willComplete) {
-        setTimeout(() => {
-          confetti({
-            particleCount: 80,
-            spread: 70,
-            origin: { y: 0.6 },
-            colors: ['hsl(25, 100%, 50%)', 'hsl(35, 100%, 55%)', 'hsl(15, 100%, 45%)'],
-          });
-        }, 400);
-      }
+      // Check if this completes the sub-phase — no confetti here, handled by parent after scroll-back
     }
 
     toggleItem(itemId);
