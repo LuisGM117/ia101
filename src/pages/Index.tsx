@@ -63,9 +63,16 @@ const Index = () => {
   }, []);
   const lastSubPhase = getLastCompletedSubPhase();
   const lastPhase = getLastCompletedPhase();
-  const [expandedPhase, setExpandedPhase] = useState<number | null>(
-    lastPhase !== null ? lastPhase - 1 : 0
-  );
+  const targetPhase = lastPhase !== null ? lastPhase - 1 : 0;
+  const [expandedPhase, setExpandedPhase] = useState<number | null>(0);
+
+  // On mount, delay scroll to active phase so user sees the transition
+  useEffect(() => {
+    if (targetPhase > 0) {
+      const timer = setTimeout(() => setExpandedPhase(targetPhase), 1200);
+      return () => clearTimeout(timer);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const overallProgress = totalProgress(phases);
   const prevPercentage = useRef(overallProgress.percentage);
