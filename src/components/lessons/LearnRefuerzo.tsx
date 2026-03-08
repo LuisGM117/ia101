@@ -282,7 +282,40 @@ export function LearnRefuerzo() {
             </g>
           )}
 
-          {/* Step 5: Summary */}
+          {/* Step 5: Multi-Agent RL & Future */}
+          {step === 5 && (
+            <g>
+              <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
+                {en ? "Advanced RL: Multi-Agent & Sim-to-Real" : "RL Avanzado: Multi-Agente y Sim-to-Real"}
+              </text>
+              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
+                {en ? "The cutting-edge frontiers of Reinforcement Learning" : "Las fronteras de vanguardia del Aprendizaje por Refuerzo"}
+              </text>
+
+              {(en ? [
+                { icon: "👥", title: "Multi-Agent RL (MARL)", desc: "Multiple agents learn simultaneously, cooperating or competing", example: "OpenAI Five: 5 AIs playing Dota 2 as a team", color: "hsl(200,60%,40%)" },
+                { icon: "🏭", title: "Sim-to-Real Transfer", desc: "Train in a simulator, deploy in the real world", example: "Robot hands trained in simulation, then applied to real hardware", color: "hsl(280,50%,45%)" },
+                { icon: "🧠", title: "Model-Based RL", desc: "The agent builds an internal model of the world to plan ahead", example: "MuZero: masters Go, Chess, Atari without knowing the rules", color: "hsl(40,70%,40%)" },
+                { icon: "🔄", title: "Inverse RL", desc: "Instead of giving rewards, learn the reward function from expert demonstrations", example: "Self-driving cars learning from human drivers", color: "hsl(150,50%,40%)" },
+              ] : [
+                { icon: "👥", title: "RL Multi-Agente (MARL)", desc: "Múltiples agentes aprenden simultáneamente, cooperando o compitiendo", example: "OpenAI Five: 5 IAs jugando Dota 2 en equipo", color: "hsl(200,60%,40%)" },
+                { icon: "🏭", title: "Transferencia Sim-to-Real", desc: "Entrenar en un simulador, desplegar en el mundo real", example: "Manos robóticas entrenadas en simulación, luego aplicadas a hardware real", color: "hsl(280,50%,45%)" },
+                { icon: "🧠", title: "RL Basado en Modelo", desc: "El agente construye un modelo interno del mundo para planificar", example: "MuZero: domina Go, Ajedrez, Atari sin conocer las reglas", color: "hsl(40,70%,40%)" },
+                { icon: "🔄", title: "RL Inverso", desc: "En vez de dar recompensas, aprende la función de recompensa de demostraciones", example: "Autos autónomos aprendiendo de conductores humanos", color: "hsl(150,50%,40%)" },
+              ]).map((item, i) => (
+                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${i * 300}ms` }}>
+                  <rect x="80" y={95 + i * 100} width="640" height="82" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
+                  <circle cx="125" cy={130 + i * 100} r="22" fill={item.color} opacity="0.12" />
+                  <text x="125" y={137 + i * 100} textAnchor="middle" fontSize="24">{item.icon}</text>
+                  <text x="170" y={120 + i * 100} fill="hsl(0,0%,90%)" fontSize="14" fontWeight="700">{item.title}</text>
+                  <text x="170" y={142 + i * 100} fill="hsl(0,0%,55%)" fontSize="11">{item.desc}</text>
+                  <text x="170" y={162 + i * 100} fill="hsl(0,0%,40%)" fontSize="10" fontStyle="italic">{item.example}</text>
+                </g>
+              ))}
+            </g>
+          )}
+
+          {/* Step 6: Summary */}
           {step === 5 && (
             <g>
               <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
