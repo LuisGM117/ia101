@@ -118,7 +118,7 @@ const Index = () => {
         const currentIdx = phases.findIndex(p => p.phaseNumber === phaseNum);
         const nextPhaseIdx = currentIdx + 1;
         if (nextPhaseIdx < phases.length) {
-          setExpandedPhase(roadmapPhases[nextPhaseIdx].phaseNumber - 1);
+          setExpandedPhase(phases[nextPhaseIdx].phaseNumber - 1);
           return;
         }
       }
