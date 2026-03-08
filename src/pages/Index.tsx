@@ -16,6 +16,40 @@ const Index = () => {
   const phases = lang === "en" ? roadmapPhasesEN : roadmapPhases;
   const [scrollY, setScrollY] = useState(0);
 
+  // Typing effect for hero title
+  const title1 = t("hero.title1");
+  const title2 = t("hero.title2");
+  const fullText = `${title1}\n${title2}`;
+  const [displayedChars, setDisplayedChars] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    setDisplayedChars(0);
+    setIsDeleting(false);
+  }, [lang]);
+
+  useEffect(() => {
+    const total = fullText.length;
+    let timeout: ReturnType<typeof setTimeout>;
+    if (!isDeleting) {
+      if (displayedChars < total) {
+        timeout = setTimeout(() => setDisplayedChars(displayedChars + 1), 60);
+      } else {
+        timeout = setTimeout(() => setIsDeleting(true), 3000);
+      }
+    } else {
+      if (displayedChars > 0) {
+        timeout = setTimeout(() => setDisplayedChars(displayedChars - 1), 30);
+      } else {
+        timeout = setTimeout(() => setIsDeleting(false), 500);
+      }
+    }
+    return () => clearTimeout(timeout);
+  }, [displayedChars, isDeleting, fullText]);
+
+  const line1Chars = Math.min(displayedChars, title1.length);
+  const line2Chars = Math.max(0, displayedChars - title1.length - 1); // -1 for \n
+
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll, { passive: true });
