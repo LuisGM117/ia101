@@ -115,6 +115,14 @@ export function RoadmapPhase({
         {isInProgress && (
           <div className="absolute inset-0 rounded-2xl pointer-events-none z-10">
             <svg className="absolute inset-0 w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+              {perimeter > 0 && (
+                <style>{`
+                  @keyframes dashTravel-${phaseNumber} {
+                    0% { stroke-dashoffset: 0; }
+                    100% { stroke-dashoffset: -${perimeter}; }
+                  }
+                `}</style>
+              )}
               <rect
                 ref={neonRef}
                 x="1" y="1"
@@ -127,8 +135,7 @@ export function RoadmapPhase({
                 strokeDasharray={perimeter > 0 ? `80 ${perimeter - 80}` : '80 2000'}
                 strokeLinecap="round"
                 style={{
-                  animation: perimeter > 0 ? `dashTravel 3.5s linear infinite` : 'none',
-                  ['--perimeter' as string]: perimeter,
+                  animation: perimeter > 0 ? `dashTravel-${phaseNumber} 3.5s linear infinite` : 'none',
                 }}
               />
               {/* Duplicate for extra brightness */}
@@ -137,17 +144,17 @@ export function RoadmapPhase({
                 width="100%" height="100%"
                 rx="16" ry="16"
                 fill="none"
-                stroke="hsl(30, 100%, 65%)"
-                strokeWidth="1"
+                stroke="hsl(30, 100%, 70%)"
+                strokeWidth="1.5"
                 strokeDasharray={perimeter > 0 ? `80 ${perimeter - 80}` : '80 2000'}
                 strokeLinecap="round"
                 style={{
-                  animation: perimeter > 0 ? `dashTravel 3.5s linear infinite` : 'none',
+                  animation: perimeter > 0 ? `dashTravel-${phaseNumber} 3.5s linear infinite` : 'none',
                 }}
               />
               <defs>
                 <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feGaussianBlur stdDeviation="4" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
                     <feMergeNode in="SourceGraphic" />
