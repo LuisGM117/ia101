@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronDown, BookOpen, CheckCircle2, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/hooks/useLanguage";
+import confetti from "canvas-confetti";
 import type { SubPhase } from "@/data/roadmapData";
 
 interface SubPhaseCardProps {
@@ -22,6 +23,42 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
   const [expanded, setExpanded] = useState(defaultExpanded);
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const [animatingItems, setAnimatingItems] = useState<Set<string>>(new Set());
+
+  const handleToggle = (itemId: string) => {
+    const wasCompleted = isCompleted(itemId);
+    
+    if (!wasCompleted) {
+      // Add bounce animation
+      setAnimatingItems(prev => new Set(prev).add(itemId));
+      setTimeout(() => {
+        setAnimatingItems(prev => {
+          const next = new Set(prev);
+          next.delete(itemId);
+          return next;
+        });
+      }, 600);
+
+      // Check if this completes the sub-phase
+      const willComplete = subPhase.concepts.every((_, ci) => {
+        const cid = `${phaseNumber}-${subIndex}-${ci}`;
+        return cid === itemId || isCompleted(cid);
+      });
+
+      if (willComplete) {
+        setTimeout(() => {
+          confetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['hsl(25, 100%, 50%)', 'hsl(35, 100%, 55%)', 'hsl(15, 100%, 45%)'],
+          });
+        }, 400);
+      }
+    }
+
+    toggleItem(itemId);
+  };
 
   const completedCount = subPhase.concepts.filter((_, ci) =>
     isCompleted(`${phaseNumber}-${subIndex}-${ci}`)
@@ -121,12 +158,17 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
                         : "border-border/30 border-l-border/40 hover:bg-secondary/40 hover:border-primary/20 hover:border-l-primary/30"
                     )}
                   >
-                    <Checkbox
-                      id={itemId}
-                      checked={checked}
-                      onCheckedChange={() => toggleItem(itemId)}
-                      className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-transform duration-200 data-[state=checked]:scale-110"
-                    />
+                    <div className={cn(
+                      "transition-transform duration-300",
+                      animatingItems.has(itemId) && "scale-125"
+                    )}>
+                      <Checkbox
+                        id={itemId}
+                        checked={checked}
+                        onCheckedChange={() => handleToggle(itemId)}
+                        className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-all duration-200 data-[state=checked]:scale-110"
+                      />
+                    </div>
                     <div className="flex-1 min-w-0">
                       <span className={cn(
                         "font-medium text-base transition-all duration-300",

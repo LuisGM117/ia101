@@ -9,6 +9,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/PageTransition";
 
 const Index = () => {
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
@@ -183,6 +184,7 @@ const Index = () => {
   const shownProgress = displayedProgress;
 
   return (
+    <PageTransition>
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <header className="relative overflow-hidden">
@@ -381,6 +383,7 @@ const Index = () => {
         </div>
       </footer>
     </div>
+    </PageTransition>
   );
 };
 

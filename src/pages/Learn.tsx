@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
+import { PageTransition } from "@/components/PageTransition";
 import { LearnAIEstrecha } from "@/components/lessons/LearnAIEstrecha";
 import { LearnIASimbolica } from "@/components/lessons/LearnIASimbolica";
 import { LearnSupervisado } from "@/components/lessons/LearnSupervisado";
@@ -230,6 +231,7 @@ const Learn = () => {
   };
 
   return (
+    <PageTransition>
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/40">
@@ -265,6 +267,7 @@ const Learn = () => {
         <LessonComponent />
       </div>
     </div>
+    </PageTransition>
   );
 };
 
