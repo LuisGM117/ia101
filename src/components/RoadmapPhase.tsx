@@ -77,11 +77,14 @@ export function RoadmapPhase({
     >
       <div
         className={cn(
-          "relative rounded-2xl border transition-all duration-500 overflow-hidden group/phase",
+          "relative rounded-2xl border overflow-hidden group/phase",
+          "backdrop-blur-md bg-card/70",
+          "transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+          "hover:shadow-[0_0_30px_hsl(var(--primary)/0.1)]",
           allCompleted
-            ? "border-primary/50 bg-gradient-to-br from-card via-card to-primary/5"
-            : "border-border/60 bg-card hover:border-primary/30",
-          isExpanded && !allCompleted && "border-primary/40 shadow-xl shadow-primary/5",
+            ? "border-primary/50 bg-gradient-to-br from-card/80 via-card/70 to-primary/5"
+            : "border-border/60 hover:border-primary/30",
+          isExpanded && !allCompleted && "border-primary/40 shadow-xl shadow-primary/8",
           !isExpanded && !allCompleted && "hover:shadow-lg hover:shadow-primary/5"
         )}
       >
@@ -187,7 +190,7 @@ export function RoadmapPhase({
 
         {/* Content */}
         <div className={cn(
-          "grid transition-all duration-500 ease-out",
+          "grid transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
           isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         )}>
           <div className="overflow-hidden">
