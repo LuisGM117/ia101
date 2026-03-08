@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { RoadmapPhase } from "@/components/RoadmapPhase";
 import { RoadmapConnector } from "@/components/RoadmapConnector";
 import { FloatingParticles } from "@/components/FloatingParticles";
