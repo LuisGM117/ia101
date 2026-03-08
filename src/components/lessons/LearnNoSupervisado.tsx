@@ -299,7 +299,74 @@ export function LearnNoSupervisado() {
             </g>
           )}
 
-          {/* Step 5: Summary */}
+          {/* Step 5: Semi-Supervised & Self-Supervised */}
+          {step === 5 && (
+            <g>
+              <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
+                {en ? "Beyond Unsupervised: Hybrid Approaches" : "Más Allá: Enfoques Híbridos"}
+              </text>
+              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
+                {en ? "Modern techniques that combine labeled and unlabeled data" : "Técnicas modernas que combinan datos etiquetados y sin etiquetar"}
+              </text>
+
+              {/* Semi-supervised */}
+              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
+                <rect x="55" y="95" width="320" height="300" rx="16" fill="hsl(150,20%,6%)" stroke="hsl(150,50%,30%)" strokeWidth="1.5" />
+                <rect x="55" y="95" width="320" height="40" rx="16" fill="hsl(150,30%,10%)" />
+                <text x="215" y="121" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="15" fontWeight="700">
+                  🏷️+❓ {en ? "Semi-Supervised" : "Semi-Supervisado"}
+                </text>
+                <text x="215" y="165" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="12">
+                  {en ? "Few labels + lots of unlabeled data" : "Pocas etiquetas + muchos datos sin etiquetar"}
+                </text>
+                <text x="215" y="210" textAnchor="middle" fontSize="36">🏷️ 🏷️ ❓ ❓ ❓ ❓ ❓</text>
+                {(en ? [
+                  "• Label 1% of data manually",
+                  "• Use unsupervised to propagate",
+                  "• 90%+ accuracy with 10x less labels",
+                ] : [
+                  "• Etiquetar 1% de datos manualmente",
+                  "• Usar no supervisado para propagar",
+                  "• 90%+ precisión con 10x menos etiquetas",
+                ]).map((txt, i) => (
+                  <text key={i} x="85" y={260 + i * 30} fill="hsl(0,0%,60%)" fontSize="11">{txt}</text>
+                ))}
+              </g>
+
+              {/* Self-supervised */}
+              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "500ms" }}>
+                <rect x="425" y="95" width="320" height="300" rx="16" fill="hsl(280,20%,6%)" stroke="hsl(280,50%,35%)" strokeWidth="1.5" />
+                <rect x="425" y="95" width="320" height="40" rx="16" fill="hsl(280,30%,10%)" />
+                <text x="585" y="121" textAnchor="middle" fill="hsl(280,60%,60%)" fontSize="15" fontWeight="700">
+                  🧠 {en ? "Self-Supervised" : "Auto-Supervisado"}
+                </text>
+                <text x="585" y="165" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="12">
+                  {en ? "Data creates its own labels!" : "¡Los datos crean sus propias etiquetas!"}
+                </text>
+                <text x="585" y="210" textAnchor="middle" fontSize="36">📝 → 🧠 → 📝</text>
+                {(en ? [
+                  '• "Predict the next word" (GPT)',
+                  '• "Fill in the blank" (BERT)',
+                  "• Foundation of modern LLMs",
+                ] : [
+                  '• "Predice la siguiente palabra" (GPT)',
+                  '• "Rellena el espacio" (BERT)',
+                  "• Base de los LLMs modernos",
+                ]).map((txt, i) => (
+                  <text key={i} x="455" y={260 + i * 30} fill="hsl(0,0%,60%)" fontSize="11">{txt}</text>
+                ))}
+              </g>
+
+              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "900ms" }}>
+                <rect x="180" y="420" width="440" height="45" rx="16" fill="hsl(0,0%,8%)" stroke="hsl(0,0%,20%)" strokeWidth="1" />
+                <text x="400" y="448" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="12" fontWeight="600">
+                  {en ? "💡 Self-supervised learning is how GPT & BERT were trained!" : "💡 ¡El auto-supervisado es cómo se entrenaron GPT y BERT!"}
+                </text>
+              </g>
+            </g>
+          )}
+
+          {/* Step 6: Summary */}
           {step === 5 && (
             <g>
               <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
