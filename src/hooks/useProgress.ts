@@ -50,7 +50,7 @@ export function useProgress() {
     return { completed, total };
   }, [completedItems]);
 
-  const totalProgress = (phases: Phase[]) => {
+  const totalProgress = useCallback((phases: Phase[]) => {
     let completed = 0;
     let total = 0;
     phases.forEach((phase) => {
@@ -59,7 +59,7 @@ export function useProgress() {
       total += p.total;
     });
     return { completed, total, percentage: total > 0 ? Math.round((completed / total) * 100) : 0 };
-  };
+  }, [getPhaseProgress]);
 
   const getLastCompletedPhase = (): number | null => {
     const stored = localStorage.getItem(LAST_PHASE_KEY);
