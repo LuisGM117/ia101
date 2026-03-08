@@ -156,6 +156,9 @@ const Index = () => {
           <a href="https://www.linkedin.com/in/luisgm117/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:1s]">
             <Linkedin className="w-8 h-8" />
           </a>
+          <a href="https://www.youtube.com/@iaconluis" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:2s]">
+            <Youtube className="w-8 h-8" />
+          </a>
         </div>
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-chart-2/10" style={{ transform: `translateY(${scrollY * 0.15}px)` }} />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(var(--primary)/0.1),transparent_50%)]" style={{ transform: `translateY(${scrollY * 0.1}px)` }} />
