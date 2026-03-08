@@ -115,9 +115,9 @@ const Index = () => {
       animatingRef.current = false;
 
       if (phaseWillComplete) {
-        const currentIdx = roadmapPhases.findIndex(p => p.phaseNumber === phaseNum);
+        const currentIdx = phases.findIndex(p => p.phaseNumber === phaseNum);
         const nextPhaseIdx = currentIdx + 1;
-        if (nextPhaseIdx < roadmapPhases.length) {
+        if (nextPhaseIdx < phases.length) {
           setExpandedPhase(roadmapPhases[nextPhaseIdx].phaseNumber - 1);
           return;
         }
