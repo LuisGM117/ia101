@@ -2,6 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/hooks/useProgress";
+import { useLanguage } from "@/hooks/useLanguage";
 import { LearnAIEstrecha } from "@/components/lessons/LearnAIEstrecha";
 import { LearnIASimbolica } from "@/components/lessons/LearnIASimbolica";
 import { LearnSupervisado } from "@/components/lessons/LearnSupervisado";
@@ -88,7 +89,7 @@ const lessonComponents: Record<string, React.FC> = {
   "5-3-1": LearnASI,
 };
 
-const lessonTitles: Record<string, string> = {
+const lessonTitlesES: Record<string, string> = {
   "0-0-0": "Juego de la Imitación",
   "0-0-1": "Filosofía de la IA",
   "0-1-0": "Padres Fundadores",
@@ -143,18 +144,75 @@ const lessonTitles: Record<string, string> = {
   "5-3-1": "ASI (Súper Inteligencia Artificial)",
 };
 
+const lessonTitlesEN: Record<string, string> = {
+  "0-0-0": "The Imitation Game",
+  "0-0-1": "Philosophy of AI",
+  "0-1-0": "Founding Fathers",
+  "0-1-1": "Naïve Optimism",
+  "0-2-0": "Overpromise",
+  "0-2-1": "Funding Cuts",
+  "0-3-0": "Expert Systems",
+  "0-3-1": "Deep Blue vs. Kasparov",
+  "0-4-0": "Big Data",
+  "0-4-1": "AlexNet",
+  "1-0-0": "Narrow AI (ANI)",
+  "1-0-1": "Symbolic AI (GOFAI)",
+  "1-1-0": "Supervised Learning",
+  "1-1-1": "Unsupervised Learning",
+  "1-1-2": "Reinforcement Learning (RL)",
+  "1-2-0": "Computer Vision (CV)",
+  "1-2-1": "Natural Language Processing (NLP)",
+  "1-3-0": "Predictive AI",
+  "1-3-1": "Generative AI (GenAI)",
+  "2-0-0": "Nodes, Weights & Biases",
+  "2-0-1": "Latent Space",
+  "2-1-0": "Vector Database",
+  "2-1-1": "Cosine Similarity",
+  "2-2-0": "Foundation Models (LLMs)",
+  "2-2-1": "SLMs (Small Language Models)",
+  "2-2-2": "Mixture of Experts (MoE)",
+  "2-2-3": "Open Weights vs. Open Source",
+  "3-0-0": "Tokenization",
+  "3-0-1": "K-V Cache",
+  "3-1-0": "Self-Attention Mechanism",
+  "3-1-1": "Context Window",
+  "3-2-0": "System 1 (Fast Thinking)",
+  "3-2-1": "System 2 (Slow Thinking)",
+  "3-2-2": "Chain of Thought (CoT)",
+  "4-0-0": "Pre-training",
+  "4-0-1": "Fine-Tuning (SFT)",
+  "4-0-2": "RLHF",
+  "4-0-3": "RLAIF (Constitutional AI)",
+  "4-1-0": "System Prompt",
+  "4-1-1": "Temperature",
+  "4-1-2": "Top-P & Top-K",
+  "4-2-0": "Guardrails",
+  "4-2-1": "Jailbreak",
+  "5-0-0": "Semantic Chunking",
+  "5-0-1": "Grounding",
+  "5-1-0": "Tool Calling",
+  "5-1-1": "Router Agent",
+  "5-1-2": "Orchestration",
+  "5-2-0": "Recursive Web Browsing",
+  "5-2-1": "Native Multimodality",
+  "5-3-0": "AGI (Artificial General Intelligence)",
+  "5-3-1": "ASI (Artificial Superintelligence)",
+};
+
 const Learn = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { toggleItem, isCompleted } = useProgress();
+  const { lang, t } = useLanguage();
+  const lessonTitles = lang === "en" ? lessonTitlesEN : lessonTitlesES;
 
   if (!id || !lessonComponents[id]) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center space-y-4">
-          <p className="text-muted-foreground text-lg">Lección no encontrada</p>
+          <p className="text-muted-foreground text-lg">{t("learn.notFound")}</p>
           <Button variant="outline" onClick={() => navigate("/")}>
-            <ArrowLeft className="w-4 h-4 mr-2" /> Volver
+            <ArrowLeft className="w-4 h-4 mr-2" /> {t("btn.return")}
           </Button>
         </div>
       </div>
@@ -181,7 +239,7 @@ const Learn = () => {
             className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="text-sm font-medium">Volver al Roadmap</span>
+            <span className="text-sm font-medium">{t("btn.back")}</span>
           </button>
           <h1 className="text-sm font-bold text-foreground hidden sm:block">
             {lessonTitles[id]}
@@ -193,10 +251,10 @@ const Learn = () => {
           >
             {completed ? (
               <>
-                <CheckCircle2 className="w-4 h-4 mr-1" /> Completado
+                <CheckCircle2 className="w-4 h-4 mr-1" /> {t("btn.completed")}
               </>
             ) : (
-              "Marcar como completado"
+              t("btn.markComplete")
             )}
           </Button>
         </div>

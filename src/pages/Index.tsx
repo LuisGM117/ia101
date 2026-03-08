@@ -3,13 +3,17 @@ import { RoadmapPhase } from "@/components/RoadmapPhase";
 import { FloatingParticles } from "@/components/FloatingParticles";
 import BrainVector from "@/components/BrainVector";
 import { roadmapPhases } from "@/data/roadmapData";
+import { roadmapPhasesEN } from "@/data/roadmapDataEN";
 import { useProgress } from "@/hooks/useProgress";
+import { useLanguage } from "@/hooks/useLanguage";
 import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 
 const Index = () => {
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
+  const { lang, t } = useLanguage();
+  const phases = lang === "en" ? roadmapPhasesEN : roadmapPhases;
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
@@ -23,7 +27,7 @@ const Index = () => {
     lastPhase !== null ? lastPhase - 1 : 0
   );
 
-  const overallProgress = totalProgress(roadmapPhases);
+  const overallProgress = totalProgress(phases);
   const prevPercentage = useRef(overallProgress.percentage);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [progressPulse, setProgressPulse] = useState(false);
@@ -48,7 +52,7 @@ const Index = () => {
       toggleItem(id);
       // Sync displayed progress after state update
       setTimeout(() => {
-        const newProgress = totalProgress(roadmapPhases);
+        const newProgress = totalProgress(phases);
         setDisplayedProgress(newProgress);
       }, 50);
       return;
@@ -69,7 +73,7 @@ const Index = () => {
     scrollBackTargetRef.current = `phase-${phaseNum}`;
 
     // Check if sub-phase will be complete
-    const phase = roadmapPhases.find(p => p.phaseNumber === phaseNum);
+    const phase = phases.find(p => p.phaseNumber === phaseNum);
     let subPhaseWillComplete = false;
     let phaseWillComplete = false;
 
@@ -111,10 +115,10 @@ const Index = () => {
       animatingRef.current = false;
 
       if (phaseWillComplete) {
-        const currentIdx = roadmapPhases.findIndex(p => p.phaseNumber === phaseNum);
+        const currentIdx = phases.findIndex(p => p.phaseNumber === phaseNum);
         const nextPhaseIdx = currentIdx + 1;
-        if (nextPhaseIdx < roadmapPhases.length) {
-          setExpandedPhase(roadmapPhases[nextPhaseIdx].phaseNumber - 1);
+        if (nextPhaseIdx < phases.length) {
+          setExpandedPhase(phases[nextPhaseIdx].phaseNumber - 1);
           return;
         }
       }
@@ -125,7 +129,7 @@ const Index = () => {
         target.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }, 2200);
-  }, [isCompleted, toggleItem, displayedProgress, totalProgress]);
+  }, [isCompleted, toggleItem, displayedProgress, totalProgress, phases]);
 
   useEffect(() => {
     if (overallProgress.percentage === 100 && prevPercentage.current !== 100) {
@@ -171,14 +175,14 @@ const Index = () => {
             >
               <Sparkles className="w-4 h-4 text-accent-foreground" />
               <span className="text-sm font-medium text-accent-foreground">
-                Guía Interactiva
+                {t("hero.badge")}
               </span>
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight animate-fade-in-up opacity-0 [animation-delay:0.2s]" style={{ transform: `translateY(${scrollY * 0.08}px)` }}>
-              Roadmap de
+              {t("hero.title1")}
               <br />
-              <span className="text-primary drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">Inteligencia Artificial</span>
+              <span className="text-primary drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">{t("hero.title2")}</span>
             </h1>
             
             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mx-auto mb-8 animate-fade-in opacity-0 [animation-delay:0.4s]" style={{ transform: `translateY(${scrollY * 0.2}px) scale(${1 - scrollY * 0.0003})`, opacity: Math.max(0, 1 - scrollY * 0.002) }}>
@@ -194,7 +198,7 @@ const Index = () => {
               )}
             >
               <div className="flex items-center justify-between mb-5">
-                <span className="text-xl font-bold text-foreground">Tu progreso</span>
+                <span className="text-xl font-bold text-foreground">{t("hero.progress")}</span>
                 <div className="flex items-center gap-3">
                   {shownProgress.percentage === 100 && (
                     <Trophy className="w-7 h-7 text-primary animate-pulse" />
@@ -280,20 +284,20 @@ const Index = () => {
         <div className="max-w-3xl mx-auto">
           <div className="mb-14 text-center">
             <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary mb-3">
-              Roadmap interactivo
+              {t("roadmap.badge")}
             </span>
             <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-3">
-              Explora cada fase
+              {t("roadmap.title")}
             </h2>
             <p className="text-muted-foreground max-w-md mx-auto">
-              Avanza a tu ritmo y marca los conceptos que vayas dominando
+              {t("roadmap.subtitle")}
             </p>
           </div>
 
           <div className="space-y-5 relative">
             {/* Vertical timeline line */}
             <div className="absolute left-[2.15rem] md:left-[2.45rem] top-10 bottom-10 w-px bg-gradient-to-b from-primary/30 via-border/50 to-border/20 hidden md:block" />
-            {roadmapPhases.map((phase) => (
+            {phases.map((phase) => (
               <RoadmapPhase
                 key={phase.phaseNumber}
                 {...phase}
@@ -331,7 +335,7 @@ const Index = () => {
               </a>
             </div>
             <p>
-              Creado para entender la IA de forma simple y visual 🧠
+              {t("footer.tagline")}
             </p>
           </div>
         </div>

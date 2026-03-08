@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ChevronDown, BookOpen, CheckCircle2, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { SubPhase } from "@/data/roadmapData";
 
 interface SubPhaseCardProps {
@@ -20,6 +21,7 @@ const availableLessons = new Set(["0-0-0", "0-0-1", "0-1-0", "0-1-1", "0-2-0", "
 export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, defaultExpanded = false }: SubPhaseCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const completedCount = subPhase.concepts.filter((_, ci) =>
     isCompleted(`${phaseNumber}-${subIndex}-${ci}`)
@@ -100,7 +102,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
             {/* Separator between header and items */}
             <div className="flex items-center gap-2 mb-3">
               <div className="flex-1 h-px bg-border/40" />
-              <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">Conceptos</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">{t("phase.conceptsLabel")}</span>
               <div className="flex-1 h-px bg-border/40" />
             </div>
             <div className="space-y-1.5">
@@ -156,7 +158,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
                       )}
                     >
                       <GraduationCap className="w-3.5 h-3.5" />
-                      Aprender
+                      {t("btn.learn")}
                     </button>
                   )}
                 </div>

@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { ChevronDown, Check, PartyPopper, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SubPhaseCard } from "@/components/SubPhaseCard";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { SubPhase } from "@/data/roadmapData";
 
 interface RoadmapPhaseProps {
@@ -33,6 +34,7 @@ export function RoadmapPhase({
   toggleItem,
   lastSubPhase,
 }: RoadmapPhaseProps) {
+  const { t } = useLanguage();
   const allCompleted = progress.completed === progress.total;
   const progressPercent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0;
   const ref = useRef<HTMLDivElement>(null);
@@ -134,11 +136,11 @@ export function RoadmapPhase({
                 "text-xs font-mono uppercase tracking-wider",
                 allCompleted ? "text-primary" : "text-muted-foreground"
               )}>
-                Fase {phaseNumber}
+                {t("phase.label")} {phaseNumber}
               </span>
               {allCompleted ? (
                 <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-primary text-primary-foreground shadow-md shadow-primary/30 flex items-center gap-1">
-                  <Check className="w-3 h-3" strokeWidth={3} /> Completada
+                  <Check className="w-3 h-3" strokeWidth={3} /> {t("phase.completed")}
                 </span>
               ) : progress.completed > 0 ? (
                 <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-primary/15 text-primary border border-primary/20">
@@ -194,7 +196,7 @@ export function RoadmapPhase({
               <div className="flex items-center gap-3 mb-5">
                 <Zap className="w-4 h-4 text-primary" />
                 <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                  {subPhases.length} sub-fases · {progress.total} conceptos
+                  {subPhases.length} {t("phase.subphases")} · {progress.total} {t("phase.concepts")}
                 </span>
                 <div className="flex-1 h-px bg-border/50" />
               </div>
