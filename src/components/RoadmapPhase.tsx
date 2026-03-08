@@ -180,10 +180,42 @@ export function RoadmapPhase({
                 allCompleted
                   ? "bg-primary/15 border-primary/40 shadow-lg shadow-primary/20"
                   : "bg-secondary/80 border-border/40",
-                isExpanded && !allCompleted && "scale-105 shadow-lg shadow-primary/10 border-primary/30"
+                isExpanded && !allCompleted && "scale-105 shadow-lg shadow-primary/10 border-primary/30",
+                isInProgress && "border-primary/30"
               )}
             >
-              <span className="transition-transform duration-300 group-hover/phase:scale-110">{icon}</span>
+              {/* Animated ring behind icon for in-progress */}
+              {isInProgress && (
+                <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
+                  <div
+                    className="absolute inset-[-2px] rounded-2xl"
+                    style={{
+                      background: 'conic-gradient(from 0deg, hsl(var(--primary)), transparent 40%, transparent 60%, hsl(var(--primary)))',
+                      animation: 'iconSpin 3s linear infinite',
+                    }}
+                  />
+                  <div className="absolute inset-[2px] rounded-xl bg-secondary/80" />
+                </div>
+              )}
+
+              {/* Pulse ring for completed */}
+              {allCompleted && (
+                <div className="absolute inset-0 rounded-2xl pointer-events-none">
+                  <div className="absolute inset-0 rounded-2xl border-2 border-primary/40" style={{ animation: 'iconPulseRing 2s ease-out infinite' }} />
+                </div>
+              )}
+
+              <span
+                className={cn(
+                  "relative z-10 transition-transform duration-300 group-hover/phase:scale-110",
+                  isInProgress && "animate-bounce [animation-duration:2s]",
+                  allCompleted && "[animation:iconCelebrate_1.5s_ease-in-out_infinite]"
+                )}
+                style={allCompleted ? { animation: 'iconCelebrate 1.5s ease-in-out infinite' } : undefined}
+              >
+                {icon}
+              </span>
+
               {allCompleted && (
                 <div className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/50 animate-scale-in ring-2 ring-card">
                   <Check className="w-3.5 h-3.5 text-primary-foreground" strokeWidth={3} />
@@ -192,10 +224,12 @@ export function RoadmapPhase({
             </div>
             {/* Phase number badge */}
             <div className={cn(
-              "absolute -top-2 -left-2 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ring-2 ring-card z-20",
+              "absolute -top-2 -left-2 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ring-2 ring-card z-20 transition-all duration-500",
               allCompleted
                 ? "bg-primary text-primary-foreground"
-                : "bg-secondary text-muted-foreground"
+                : isInProgress
+                  ? "bg-primary/80 text-primary-foreground"
+                  : "bg-secondary text-muted-foreground"
             )}>
               {phaseNumber}
             </div>
