@@ -175,7 +175,7 @@ const Index = () => {
             >
               <Sparkles className="w-4 h-4 text-accent-foreground" />
               <span className="text-sm font-medium text-accent-foreground">
-                Guía Interactiva
+                {t("hero.badge")}
               </span>
             </div>
             
