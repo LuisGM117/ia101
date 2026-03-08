@@ -212,6 +212,16 @@ const Index = () => {
   const shownProgress = displayedProgress;
 
   return (
+    <>
+    <ScrollToggleButton activePhaseNumber={
+      (() => {
+        for (const phase of phases) {
+          const p = getPhaseProgress(phase);
+          if (p.completed > 0 && p.completed < p.total) return phase.phaseNumber;
+        }
+        return expandedPhase !== null ? expandedPhase + 1 : null;
+      })()
+    } />
     <PageTransition>
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
