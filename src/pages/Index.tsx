@@ -20,7 +20,26 @@ const Index = () => {
   const { theme } = useTheme();
   const isLight = theme === "light";
   const phases = lang === "en" ? roadmapPhasesEN : roadmapPhases;
-  const [scrollY, setScrollY] = useState(0);
+  const scrollYRef = useRef(0);
+  const [, forceScrollUpdate] = useState(0);
+
+  // Throttled scroll — update ref always, but re-render max ~15fps for parallax
+  useEffect(() => {
+    let ticking = false;
+    const handleScroll = () => {
+      scrollYRef.current = window.scrollY;
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          forceScrollUpdate(scrollYRef.current);
+          ticking = false;
+        });
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  const scrollY = scrollYRef.current;
 
   // Typing effect for hero title
   const title1 = t("hero.title1");
