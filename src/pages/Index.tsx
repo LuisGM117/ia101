@@ -385,21 +385,48 @@ const Index = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t bg-card">
-        <div className="container mx-auto px-4 py-8">
-          <div className="text-center text-sm text-muted-foreground space-y-4">
-            <div className="flex items-center justify-center gap-5">
-              <a href="https://x.com/iaconluis" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float">
-                <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/luisgm117/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:1s]">
-                <Linkedin className="w-7 h-7" />
-              </a>
-              <a href="https://www.youtube.com/@iaconluis" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/70 transition-colors animate-float [animation-delay:2s]">
-                <Youtube className="w-7 h-7" />
-              </a>
+      <footer className="relative border-t border-border/30 bg-card/50 backdrop-blur-md overflow-hidden">
+        {/* Subtle gradient glow */}
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+
+        <div className="relative container mx-auto px-4 py-10">
+          <div className="text-center space-y-6">
+            {/* Social icons with glow hover */}
+            <div className="flex items-center justify-center gap-6">
+              {[
+                { href: "https://x.com/iaconluis", label: "X", icon: <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
+                { href: "https://www.linkedin.com/in/luisgm117/", label: "LinkedIn", icon: <Linkedin className="w-5 h-5" /> },
+                { href: "https://www.youtube.com/@iaconluis", label: "YouTube", icon: <Youtube className="w-5 h-5" /> },
+              ].map((social, i) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "group/social relative w-10 h-10 rounded-xl flex items-center justify-center",
+                    "border border-border/40 bg-secondary/40 text-muted-foreground",
+                    "transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+                    "hover:text-primary hover:border-primary/40 hover:bg-primary/10 hover:scale-110",
+                    "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]"
+                  )}
+                  style={{ animationDelay: `${i * 150}ms` }}
+                >
+                  {social.icon}
+                </a>
+              ))}
             </div>
-            <p>
+
+            {/* Divider */}
+            <div className="flex items-center justify-center gap-3 max-w-xs mx-auto">
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-border/50" />
+              <Sparkles className="w-3 h-3 text-primary/40" />
+              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-border/50" />
+            </div>
+
+            {/* Tagline */}
+            <p className="text-sm text-muted-foreground/70">
               {t("footer.tagline")}
             </p>
           </div>
