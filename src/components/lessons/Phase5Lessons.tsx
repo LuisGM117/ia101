@@ -1,3 +1,4 @@
+/* Phase 5 Lessons - Sistemas Complejos */
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
 
