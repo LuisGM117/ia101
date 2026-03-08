@@ -73,7 +73,7 @@ const Index = () => {
     scrollBackTargetRef.current = `phase-${phaseNum}`;
 
     // Check if sub-phase will be complete
-    const phase = roadmapPhases.find(p => p.phaseNumber === phaseNum);
+    const phase = phases.find(p => p.phaseNumber === phaseNum);
     let subPhaseWillComplete = false;
     let phaseWillComplete = false;
 
