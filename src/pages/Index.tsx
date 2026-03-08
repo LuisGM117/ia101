@@ -419,7 +419,7 @@ const Index = () => {
                     "hover:text-primary hover:border-primary/40 hover:bg-primary/10 hover:scale-110",
                     "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]",
                     isLight
-                      ? "border border-[hsl(0,0%,15%)] bg-[hsl(0,0%,6%)] text-[hsl(0,0%,55%)]"
+                      ? "border border-[hsl(0,0%,22%)] bg-[hsl(0,0%,10%)] text-[hsl(0,0%,90%)]"
                       : "border border-border/40 bg-secondary/40 text-muted-foreground"
                   )}
                 >
