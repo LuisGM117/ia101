@@ -79,6 +79,20 @@ const Index = () => {
     }
   }, []); // only on mount
 
+  const fireSubPhaseConfetti = useCallback((phaseNum: number, subIdx: number) => {
+    const el = document.querySelector(`[data-subphase="${phaseNum}-${subIdx}"]`);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (rect.left + rect.width / 2) / window.innerWidth;
+    const y = (rect.top + rect.height / 2) / window.innerHeight;
+    confetti({
+      particleCount: 80,
+      spread: 60,
+      origin: { x, y },
+      colors: ['hsl(25, 100%, 50%)', 'hsl(35, 100%, 55%)', 'hsl(15, 100%, 45%)'],
+    });
+  }, []);
+
   const handleToggleItem = useCallback((id: string) => {
     const wasCompleted = isCompleted(id);
     
@@ -154,6 +168,10 @@ const Index = () => {
         const nextPhaseIdx = currentIdx + 1;
         if (nextPhaseIdx < phases.length) {
           setExpandedPhase(phases[nextPhaseIdx].phaseNumber - 1);
+          // Fire confetti from sub-phase card after scroll
+          if (subPhaseWillComplete) {
+            setTimeout(() => fireSubPhaseConfetti(phaseNum, subIdx), 800);
+          }
           return;
         }
       }
@@ -162,6 +180,11 @@ const Index = () => {
       const target = document.getElementById(scrollBackTargetRef.current || '');
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      // Fire confetti from sub-phase card after scroll-back completes
+      if (subPhaseWillComplete) {
+        setTimeout(() => fireSubPhaseConfetti(phaseNum, subIdx), 800);
       }
     }, 2200);
   }, [isCompleted, toggleItem, displayedProgress, totalProgress, phases]);

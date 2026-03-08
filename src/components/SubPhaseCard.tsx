@@ -1,10 +1,9 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronDown, BookOpen, CheckCircle2, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/hooks/useLanguage";
-import confetti from "canvas-confetti";
 import type { SubPhase } from "@/data/roadmapData";
 
 interface SubPhaseCardProps {
@@ -39,22 +38,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
         });
       }, 600);
 
-      // Check if this completes the sub-phase
-      const willComplete = subPhase.concepts.every((_, ci) => {
-        const cid = `${phaseNumber}-${subIndex}-${ci}`;
-        return cid === itemId || isCompleted(cid);
-      });
-
-      if (willComplete) {
-        setTimeout(() => {
-          confetti({
-            particleCount: 80,
-            spread: 70,
-            origin: { y: 0.6 },
-            colors: ['hsl(25, 100%, 50%)', 'hsl(35, 100%, 55%)', 'hsl(15, 100%, 45%)'],
-          });
-        }, 400);
-      }
+      // Check if this completes the sub-phase — no confetti here, handled by parent after scroll-back
     }
 
     toggleItem(itemId);
@@ -67,7 +51,9 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
   const progressPercent = subPhase.concepts.length > 0 ? Math.round((completedCount / subPhase.concepts.length) * 100) : 0;
 
   return (
-    <div className={cn(
+    <div
+      data-subphase={`${phaseNumber}-${subIndex}`}
+      className={cn(
       "rounded-xl border overflow-hidden transition-all duration-300",
       allDone
         ? "border-primary/30 bg-primary/5"
