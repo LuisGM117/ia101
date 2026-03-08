@@ -120,7 +120,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
 
       {/* Concepts list */}
       <div className={cn(
-        "grid transition-all duration-300 ease-out",
+        "grid transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
         expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       )}>
         <div className="overflow-hidden">
