@@ -34,6 +34,7 @@ export function RoadmapPhase({
   toggleItem,
   lastSubPhase,
 }: RoadmapPhaseProps) {
+  const { t } = useLanguage();
   const allCompleted = progress.completed === progress.total;
   const progressPercent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0;
   const ref = useRef<HTMLDivElement>(null);
