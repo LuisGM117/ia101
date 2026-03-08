@@ -6,7 +6,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/hooks/useLanguage";
 import confetti from "canvas-confetti";
 import type { SubPhase } from "@/data/roadmapData";
-import type { SubPhase } from "@/data/roadmapData";
 
 interface SubPhaseCardProps {
   subPhase: SubPhase;
