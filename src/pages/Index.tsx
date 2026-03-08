@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 
 const Index = () => {
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
+  const { lang, t } = useLanguage();
+  const phases = lang === "en" ? roadmapPhasesEN : roadmapPhases;
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
