@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { RoadmapPhase } from "@/components/RoadmapPhase";
+import { RoadmapConnector } from "@/components/RoadmapConnector";
 import { FloatingParticles } from "@/components/FloatingParticles";
 import BrainVector from "@/components/BrainVector";
 import { roadmapPhases } from "@/data/roadmapData";
@@ -362,27 +363,40 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="space-y-5 relative">
-            {/* Vertical timeline line */}
-            <div className="absolute left-[2.15rem] md:left-[2.45rem] top-10 bottom-10 w-px bg-gradient-to-b from-primary/30 via-border/50 to-border/20 hidden md:block" />
-            {phases.map((phase) => (
-              <RoadmapPhase
-                key={phase.phaseNumber}
-                {...phase}
-                progress={getPhaseProgress(phase)}
-                isCompleted={isCompleted}
-                toggleItem={handleToggleItem}
-                lastSubPhase={lastSubPhase}
-                isExpanded={expandedPhase === phase.phaseNumber - 1}
-                onToggle={() =>
-                  setExpandedPhase(
-                    expandedPhase === phase.phaseNumber - 1
-                      ? null
-                      : phase.phaseNumber - 1
-                  )
-                }
-              />
-            ))}
+          <div className="space-y-0 relative">
+            {phases.map((phase, idx) => {
+              const phaseProgress = getPhaseProgress(phase);
+              const phaseCompleted = phaseProgress.completed === phaseProgress.total;
+              const isLast = idx === phases.length - 1;
+              const nextPhaseHasProgress = !isLast && getPhaseProgress(phases[idx + 1]).completed > 0;
+
+              return (
+                <div key={phase.phaseNumber}>
+                  <RoadmapPhase
+                    {...phase}
+                    progress={phaseProgress}
+                    isCompleted={isCompleted}
+                    toggleItem={handleToggleItem}
+                    lastSubPhase={lastSubPhase}
+                    isExpanded={expandedPhase === phase.phaseNumber - 1}
+                    onToggle={() =>
+                      setExpandedPhase(
+                        expandedPhase === phase.phaseNumber - 1
+                          ? null
+                          : phase.phaseNumber - 1
+                      )
+                    }
+                  />
+                  {!isLast && (
+                    <RoadmapConnector
+                      phaseNumber={phase.phaseNumber}
+                      isCompleted={phaseCompleted}
+                      isNextActive={phaseCompleted || nextPhaseHasProgress}
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </main>
