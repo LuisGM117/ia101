@@ -315,7 +315,39 @@ export function LearnSupervisado() {
             </g>
           )}
 
-          {/* Step 5: Summary */}
+          {/* Step 5: Supervised vs Other Paradigms */}
+          {step === 5 && (
+            <g>
+              <text x="400" y="45" textAnchor="middle" fill="url(#sl-accent)" fontSize="20" fontWeight="bold" filter="url(#sl-glow)">
+                {en ? "Supervised vs. Other Paradigms" : "Supervisado vs. Otros Paradigmas"}
+              </text>
+              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
+                {en ? "How does it compare to Unsupervised and Reinforcement Learning?" : "¿Cómo se compara con No Supervisado y por Refuerzo?"}
+              </text>
+
+              {(en ? [
+                { icon: "🏷️", title: "Supervised", desc: "Learns from labeled data (input → correct answer)", strength: "Highest accuracy when labels are available", color: "hsl(25,100%,50%)", y: 95 },
+                { icon: "🔍", title: "Unsupervised", desc: "Finds patterns in unlabeled data (no answers given)", strength: "Discovers hidden structure without human effort", color: "hsl(200,60%,50%)", y: 225 },
+                { icon: "🎮", title: "Reinforcement", desc: "Learns by trial and error with rewards/penalties", strength: "Best for sequential decision-making tasks", color: "hsl(150,60%,45%)", y: 355 },
+              ] : [
+                { icon: "🏷️", title: "Supervisado", desc: "Aprende de datos etiquetados (entrada → respuesta correcta)", strength: "Mayor precisión cuando hay etiquetas disponibles", color: "hsl(25,100%,50%)", y: 95 },
+                { icon: "🔍", title: "No Supervisado", desc: "Encuentra patrones en datos sin etiquetar (sin respuestas)", strength: "Descubre estructura oculta sin esfuerzo humano", color: "hsl(200,60%,50%)", y: 225 },
+                { icon: "🎮", title: "Por Refuerzo", desc: "Aprende por prueba y error con premios/castigos", strength: "Mejor para tareas de decisiones secuenciales", color: "hsl(150,60%,45%)", y: 355 },
+              ]).map((item, i) => (
+                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${i * 350}ms` }}>
+                  <rect x="80" y={item.y} width="640" height="110" rx="16" fill="hsl(0,0%,7%)" stroke={item.color} strokeWidth={i === 0 ? "2.5" : "1.5"} />
+                  <circle cx="135" cy={item.y + 40} r="26" fill={item.color} opacity="0.15" />
+                  <text x="135" y={item.y + 47} textAnchor="middle" fontSize="26">{item.icon}</text>
+                  <text x="185" y={item.y + 30} fill="hsl(0,0%,90%)" fontSize="15" fontWeight="700">{item.title}</text>
+                  <text x="185" y={item.y + 52} fill="hsl(0,0%,55%)" fontSize="12">{item.desc}</text>
+                  <text x="185" y={item.y + 80} fill={item.color} fontSize="11" fontWeight="500">✦ {item.strength}</text>
+                  {i === 0 && <text x="690" y={item.y + 20} textAnchor="end" fill={item.color} fontSize="10" fontWeight="700">{en ? "← YOU ARE HERE" : "← ESTÁS AQUÍ"}</text>}
+                </g>
+              ))}
+            </g>
+          )}
+
+          {/* Step 6: Summary */}
           {step === 5 && (
             <g>
               <text x="400" y="45" textAnchor="middle" fill="url(#sl-accent)" fontSize="20" fontWeight="bold" filter="url(#sl-glow)">
