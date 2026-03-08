@@ -39,6 +39,20 @@ export function RoadmapPhase({
   const isInProgress = progress.completed > 0 && !allCompleted;
   const progressPercent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0;
   const ref = useRef<HTMLDivElement>(null);
+  const neonRef = useRef<SVGRectElement>(null);
+  const [perimeter, setPerimeter] = useState(0);
+
+  // Measure perimeter for neon animation
+  useEffect(() => {
+    if (!isInProgress || !neonRef.current) return;
+    const measure = () => {
+      const len = neonRef.current?.getTotalLength();
+      if (len) setPerimeter(len);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [isInProgress]);
 
   useEffect(() => {
     if (isExpanded && ref.current) {
@@ -100,24 +114,52 @@ export function RoadmapPhase({
         {/* Traveling neon bar for in-progress phase */}
         {isInProgress && (
           <div className="absolute inset-0 rounded-2xl pointer-events-none z-10">
-            <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <svg className="absolute inset-0 w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+              {perimeter > 0 && (
+                <style>{`
+                  @keyframes dashTravel-${phaseNumber} {
+                    0% { stroke-dashoffset: 0; }
+                    100% { stroke-dashoffset: -${perimeter}; }
+                  }
+                `}</style>
+              )}
               <rect
+                ref={neonRef}
                 x="1" y="1"
-                width="calc(100% - 2px)" height="calc(100% - 2px)"
+                width="100%" height="100%"
                 rx="16" ry="16"
                 fill="none"
-                stroke="url(#neon-travel)"
-                strokeWidth="2"
-                strokeDasharray="60 2000"
+                stroke="hsl(25, 100%, 55%)"
+                strokeWidth="2.5"
+                filter="url(#neonGlow)"
+                strokeDasharray={perimeter > 0 ? `80 ${perimeter - 80}` : '80 2000'}
                 strokeLinecap="round"
-                style={{ animation: 'dashTravel 4s linear infinite' }}
+                style={{
+                  animation: perimeter > 0 ? `dashTravel-${phaseNumber} 3.5s linear infinite` : 'none',
+                }}
+              />
+              {/* Duplicate for extra brightness */}
+              <rect
+                x="1" y="1"
+                width="100%" height="100%"
+                rx="16" ry="16"
+                fill="none"
+                stroke="hsl(30, 100%, 70%)"
+                strokeWidth="1.5"
+                strokeDasharray={perimeter > 0 ? `80 ${perimeter - 80}` : '80 2000'}
+                strokeLinecap="round"
+                style={{
+                  animation: perimeter > 0 ? `dashTravel-${phaseNumber} 3.5s linear infinite` : 'none',
+                }}
               />
               <defs>
-                <linearGradient id="neon-travel" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="hsl(25, 100%, 50%)" stopOpacity="1" />
-                  <stop offset="50%" stopColor="hsl(35, 100%, 60%)" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="hsl(25, 100%, 50%)" stopOpacity="0" />
-                </linearGradient>
+                <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
               </defs>
             </svg>
           </div>
