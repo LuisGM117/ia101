@@ -6,6 +6,7 @@ import { roadmapPhases } from "@/data/roadmapData";
 import { roadmapPhasesEN } from "@/data/roadmapDataEN";
 import { useProgress } from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useTheme } from "@/hooks/useTheme";
 import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,8 @@ import { PageTransition } from "@/components/PageTransition";
 const Index = () => {
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
   const { lang, t } = useLanguage();
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const phases = lang === "en" ? roadmapPhasesEN : roadmapPhases;
   const [scrollY, setScrollY] = useState(0);
 
@@ -385,7 +388,12 @@ const Index = () => {
       </main>
 
       {/* Footer */}
-      <footer className="relative border-t border-border/30 bg-card/50 backdrop-blur-md overflow-hidden">
+      <footer className={cn(
+        "relative border-t overflow-hidden backdrop-blur-md",
+        isLight
+          ? "bg-[hsl(0,0%,2%)] border-[hsl(0,0%,10%)]"
+          : "border-border/30 bg-card/50"
+      )}>
         {/* Subtle gradient glow */}
         <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent pointer-events-none" />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
@@ -406,10 +414,12 @@ const Index = () => {
                   rel="noopener noreferrer"
                   className={cn(
                     "group/social relative w-10 h-10 rounded-xl flex items-center justify-center",
-                    "border border-border/40 bg-secondary/40 text-muted-foreground",
                     "transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
                     "hover:text-primary hover:border-primary/40 hover:bg-primary/10 hover:scale-110",
-                    "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]"
+                    "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]",
+                    isLight
+                      ? "border border-[hsl(0,0%,18%)] bg-[hsl(0,0%,8%)] text-[hsl(0,0%,60%)]"
+                      : "border border-border/40 bg-secondary/40 text-muted-foreground"
                   )}
                   style={{ animationDelay: `${i * 150}ms` }}
                 >
@@ -420,13 +430,13 @@ const Index = () => {
 
             {/* Divider */}
             <div className="flex items-center justify-center gap-3 max-w-xs mx-auto">
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-border/50" />
+              <div className={cn("flex-1 h-px bg-gradient-to-r from-transparent", isLight ? "to-[hsl(0,0%,18%)]" : "to-border/50")} />
               <Sparkles className="w-3 h-3 text-primary/40" />
-              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-border/50" />
+              <div className={cn("flex-1 h-px bg-gradient-to-l from-transparent", isLight ? "to-[hsl(0,0%,18%)]" : "to-border/50")} />
             </div>
 
             {/* Tagline */}
-            <p className="text-sm text-muted-foreground/70">
+            <p className={cn("text-sm", isLight ? "text-[hsl(0,0%,50%)]" : "text-muted-foreground/70")}>
               {t("footer.tagline")}
             </p>
           </div>
