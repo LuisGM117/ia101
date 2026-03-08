@@ -12,6 +12,7 @@ import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 import { PageTransition } from "@/components/PageTransition";
+import { ScrollToggleButton } from "@/components/ScrollToggleButton";
 
 const Index = () => {
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
@@ -464,6 +465,15 @@ const Index = () => {
           </div>
         </div>
       </footer>
+      <ScrollToggleButton activePhaseNumber={
+        (() => {
+          for (const phase of phases) {
+            const p = getPhaseProgress(phase);
+            if (p.completed > 0 && p.completed < p.total) return phase.phaseNumber;
+          }
+          return expandedPhase !== null ? expandedPhase + 1 : null;
+        })()
+      } />
     </div>
     </PageTransition>
   );
