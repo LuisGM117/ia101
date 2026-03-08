@@ -297,7 +297,7 @@ const Index = () => {
           <div className="space-y-5 relative">
             {/* Vertical timeline line */}
             <div className="absolute left-[2.15rem] md:left-[2.45rem] top-10 bottom-10 w-px bg-gradient-to-b from-primary/30 via-border/50 to-border/20 hidden md:block" />
-            {roadmapPhases.map((phase) => (
+            {phases.map((phase) => (
               <RoadmapPhase
                 key={phase.phaseNumber}
                 {...phase}
