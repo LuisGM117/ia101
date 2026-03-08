@@ -267,6 +267,7 @@ const Learn = () => {
         <LessonComponent />
       </div>
     </div>
+    </PageTransition>
   );
 };
 
