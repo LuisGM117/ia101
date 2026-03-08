@@ -350,7 +350,7 @@ const Index = () => {
 
       {/* Roadmap Section */}
       <main className="container mx-auto px-4 py-16 md:py-24">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div className="mb-14 text-center">
             <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary mb-3">
               {t("roadmap.badge")}
@@ -363,35 +363,43 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="space-y-0 relative">
+          <div className="relative">
             {phases.map((phase, idx) => {
               const phaseProgress = getPhaseProgress(phase);
               const phaseCompleted = phaseProgress.completed === phaseProgress.total;
               const isLast = idx === phases.length - 1;
               const nextPhaseHasProgress = !isLast && getPhaseProgress(phases[idx + 1]).completed > 0;
+              const isEven = idx % 2 === 0;
 
               return (
                 <div key={phase.phaseNumber}>
-                  <RoadmapPhase
-                    {...phase}
-                    progress={phaseProgress}
-                    isCompleted={isCompleted}
-                    toggleItem={handleToggleItem}
-                    lastSubPhase={lastSubPhase}
-                    isExpanded={expandedPhase === phase.phaseNumber - 1}
-                    onToggle={() =>
-                      setExpandedPhase(
-                        expandedPhase === phase.phaseNumber - 1
-                          ? null
-                          : phase.phaseNumber - 1
-                      )
-                    }
-                  />
+                  {/* Phase card — alternating alignment on desktop */}
+                  <div className={cn(
+                    "md:w-[85%] transition-all duration-500",
+                    isEven ? "md:mr-auto" : "md:ml-auto"
+                  )}>
+                    <RoadmapPhase
+                      {...phase}
+                      progress={phaseProgress}
+                      isCompleted={isCompleted}
+                      toggleItem={handleToggleItem}
+                      lastSubPhase={lastSubPhase}
+                      isExpanded={expandedPhase === phase.phaseNumber - 1}
+                      onToggle={() =>
+                        setExpandedPhase(
+                          expandedPhase === phase.phaseNumber - 1
+                            ? null
+                            : phase.phaseNumber - 1
+                        )
+                      }
+                    />
+                  </div>
                   {!isLast && (
                     <RoadmapConnector
                       phaseNumber={phase.phaseNumber}
                       isCompleted={phaseCompleted}
                       isNextActive={phaseCompleted || nextPhaseHasProgress}
+                      direction={isEven ? "left-to-right" : "right-to-left"}
                     />
                   )}
                 </div>
