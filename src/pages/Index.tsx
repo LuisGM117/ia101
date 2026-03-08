@@ -284,13 +284,13 @@ const Index = () => {
         <div className="max-w-3xl mx-auto">
           <div className="mb-14 text-center">
             <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary mb-3">
-              Roadmap interactivo
+              {t("roadmap.badge")}
             </span>
             <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-3">
-              Explora cada fase
+              {t("roadmap.title")}
             </h2>
             <p className="text-muted-foreground max-w-md mx-auto">
-              Avanza a tu ritmo y marca los conceptos que vayas dominando
+              {t("roadmap.subtitle")}
             </p>
           </div>
 
