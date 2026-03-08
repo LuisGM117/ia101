@@ -154,6 +154,10 @@ const Index = () => {
         const nextPhaseIdx = currentIdx + 1;
         if (nextPhaseIdx < phases.length) {
           setExpandedPhase(phases[nextPhaseIdx].phaseNumber - 1);
+          // Fire confetti from sub-phase card after scroll
+          if (subPhaseWillComplete) {
+            setTimeout(() => fireSubPhaseConfetti(phaseNum, subIdx), 800);
+          }
           return;
         }
       }
@@ -162,6 +166,11 @@ const Index = () => {
       const target = document.getElementById(scrollBackTargetRef.current || '');
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      // Fire confetti from sub-phase card after scroll-back completes
+      if (subPhaseWillComplete) {
+        setTimeout(() => fireSubPhaseConfetti(phaseNum, subIdx), 800);
       }
     }, 2200);
   }, [isCompleted, toggleItem, displayedProgress, totalProgress, phases]);
