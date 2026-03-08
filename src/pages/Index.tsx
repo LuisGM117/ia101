@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { RoadmapPhase } from "@/components/RoadmapPhase";
 import { RoadmapConnector } from "@/components/RoadmapConnector";
 import { FloatingParticles } from "@/components/FloatingParticles";
@@ -20,7 +20,26 @@ const Index = () => {
   const { theme } = useTheme();
   const isLight = theme === "light";
   const phases = lang === "en" ? roadmapPhasesEN : roadmapPhases;
-  const [scrollY, setScrollY] = useState(0);
+  const scrollYRef = useRef(0);
+  const [, forceScrollUpdate] = useState(0);
+
+  // Throttled scroll — update ref always, but re-render max ~15fps for parallax
+  useEffect(() => {
+    let ticking = false;
+    const handleScroll = () => {
+      scrollYRef.current = window.scrollY;
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          forceScrollUpdate(scrollYRef.current);
+          ticking = false;
+        });
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  const scrollY = scrollYRef.current;
 
   // Typing effect for hero title
   const title1 = t("hero.title1");
@@ -56,11 +75,7 @@ const Index = () => {
   const line1Chars = Math.min(displayedChars, title1.length);
   const line2Chars = Math.max(0, displayedChars - title1.length - 1); // -1 for \n
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // Removed duplicate scroll listener — now handled above
   const lastSubPhase = getLastCompletedSubPhase();
   const lastPhase = getLastCompletedPhase();
   const targetPhase = lastPhase !== null ? lastPhase - 1 : 0;
@@ -74,7 +89,7 @@ const Index = () => {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const overallProgress = totalProgress(phases);
+  const overallProgress = useMemo(() => totalProgress(phases), [totalProgress, phases]);
   const prevPercentage = useRef(overallProgress.percentage);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [progressPulse, setProgressPulse] = useState(false);

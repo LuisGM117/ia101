@@ -148,7 +148,7 @@ export function RoadmapPhase({
                 fill="none"
                 stroke="hsl(25, 100%, 55%)"
                 strokeWidth="2.5"
-                filter="url(#neonGlow)"
+                filter={`url(#neonGlow-${phaseNumber})`}
                 strokeDasharray={perimeter > 0 ? `80 ${perimeter - 80}` : '80 2000'}
                 strokeLinecap="round"
                 style={{
@@ -170,7 +170,7 @@ export function RoadmapPhase({
                 }}
               />
               <defs>
-                <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <filter id={`neonGlow-${phaseNumber}`} x="-50%" y="-50%" width="200%" height="200%">
                   <feGaussianBlur stdDeviation="4" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
