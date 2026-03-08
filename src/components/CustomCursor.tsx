@@ -60,11 +60,11 @@ export function CustomCursor() {
       ring.style.opacity = "0";
     };
 
-    // Animate ring following with lerp
+    // Animate ring following with lerp (higher = snappier)
     let raf: number;
     const animate = () => {
-      ringPos.current.x += (pos.current.x - ringPos.current.x) * 0.15;
-      ringPos.current.y += (pos.current.y - ringPos.current.y) * 0.15;
+      ringPos.current.x += (pos.current.x - ringPos.current.x) * 0.35;
+      ringPos.current.y += (pos.current.y - ringPos.current.y) * 0.35;
       ring.style.transform = `translate(${ringPos.current.x}px, ${ringPos.current.y}px) translate(-50%, -50%)`;
       raf = requestAnimationFrame(animate);
     };
@@ -75,18 +75,18 @@ export function CustomCursor() {
     document.addEventListener("mouseup", onMouseUp);
     document.addEventListener("mouseleave", onMouseLeave);
 
-    // Add hover listeners to interactive elements
-    const interactiveSelectors = "a, button, label, input, [role='checkbox'], [role='button']";
-    const addInteractiveListeners = () => {
-      document.querySelectorAll(interactiveSelectors).forEach((el) => {
-        el.addEventListener("mouseenter", onMouseEnterInteractive);
-        el.addEventListener("mouseleave", onMouseLeaveInteractive);
-      });
+    // Use event delegation instead of per-element listeners
+    const onMouseOverDelegate = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest?.("a, button, label, input, [role='checkbox'], [role='button']");
+      if (target) onMouseEnterInteractive();
+    };
+    const onMouseOutDelegate = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest?.("a, button, label, input, [role='checkbox'], [role='button']");
+      if (target) onMouseLeaveInteractive();
     };
 
-    addInteractiveListeners();
-    const observer = new MutationObserver(addInteractiveListeners);
-    observer.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("mouseover", onMouseOverDelegate);
+    document.addEventListener("mouseout", onMouseOutDelegate);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -94,11 +94,8 @@ export function CustomCursor() {
       document.removeEventListener("mousedown", onMouseDown);
       document.removeEventListener("mouseup", onMouseUp);
       document.removeEventListener("mouseleave", onMouseLeave);
-      observer.disconnect();
-      document.querySelectorAll(interactiveSelectors).forEach((el) => {
-        el.removeEventListener("mouseenter", onMouseEnterInteractive);
-        el.removeEventListener("mouseleave", onMouseLeaveInteractive);
-      });
+      document.removeEventListener("mouseover", onMouseOverDelegate);
+      document.removeEventListener("mouseout", onMouseOutDelegate);
     };
   }, []);
 
