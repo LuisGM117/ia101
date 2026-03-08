@@ -23,7 +23,7 @@ export function RoadmapConnector({ isCompleted, isNextActive, direction }: Roadm
             <stop
               offset="0%"
               stopColor={isCompleted ? "hsl(25, 100%, 50%)" : isNextActive ? "hsl(25, 100%, 50%)" : "hsl(0, 0%, 30%)"}
-              stopOpacity={isCompleted ? 0.8 : isNextActive ? 0.4 : 0.2}
+              stopOpacity={isCompleted ? 1 : isNextActive ? 0.7 : 0.35}
             />
             <stop
               offset="100%"
