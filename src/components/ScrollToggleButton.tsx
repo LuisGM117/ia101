@@ -27,8 +27,9 @@ export function ScrollToggleButton({ activePhaseNumber }: ScrollToggleButtonProp
     }
   };
 
-  // Hide if at top and no active phase to scroll to
-  if (isAtTop && activePhaseNumber === null) return null;
+  // Don't show if at top and nowhere to go
+  const showButton = !isAtTop || activePhaseNumber !== null;
+  if (!showButton) return null;
 
   return (
     <button
