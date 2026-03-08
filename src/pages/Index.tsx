@@ -390,8 +390,9 @@ const Index = () => {
       {/* Footer */}
       <footer className={cn(
         "relative border-t overflow-hidden backdrop-blur-md",
-        "border-border/30 bg-card/50",
-        "light:bg-[hsl(0,0%,2%)] light:border-[hsl(0,0%,10%)]"
+        isLight
+          ? "bg-[hsl(0,0%,2%)] border-[hsl(0,0%,10%)]"
+          : "border-border/30 bg-card/50"
       )}>
         {/* Subtle gradient glow */}
         <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent pointer-events-none" />
@@ -413,12 +414,12 @@ const Index = () => {
                   rel="noopener noreferrer"
                   className={cn(
                     "group/social relative w-10 h-10 rounded-xl flex items-center justify-center",
-                    "border border-border/40 bg-secondary/40 text-muted-foreground",
                     "transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
                     "hover:text-primary hover:border-primary/40 hover:bg-primary/10 hover:scale-110",
                     "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]",
-                    "light:border-[hsl(0,0%,18%)] light:bg-[hsl(0,0%,8%)] light:text-[hsl(0,0%,60%)]",
-                    "light:hover:text-primary light:hover:border-primary/40 light:hover:bg-primary/10"
+                    isLight
+                      ? "border border-[hsl(0,0%,18%)] bg-[hsl(0,0%,8%)] text-[hsl(0,0%,60%)]"
+                      : "border border-border/40 bg-secondary/40 text-muted-foreground"
                   )}
                   style={{ animationDelay: `${i * 150}ms` }}
                 >
@@ -429,13 +430,13 @@ const Index = () => {
 
             {/* Divider */}
             <div className="flex items-center justify-center gap-3 max-w-xs mx-auto">
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-border/50 light:to-[hsl(0,0%,18%)]" />
+              <div className={cn("flex-1 h-px bg-gradient-to-r from-transparent", isLight ? "to-[hsl(0,0%,18%)]" : "to-border/50")} />
               <Sparkles className="w-3 h-3 text-primary/40" />
-              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-border/50 light:to-[hsl(0,0%,18%)]" />
+              <div className={cn("flex-1 h-px bg-gradient-to-l from-transparent", isLight ? "to-[hsl(0,0%,18%)]" : "to-border/50")} />
             </div>
 
             {/* Tagline */}
-            <p className="text-sm text-muted-foreground/70 light:text-[hsl(0,0%,50%)]">
+            <p className={cn("text-sm", isLight ? "text-[hsl(0,0%,50%)]" : "text-muted-foreground/70")}>
               {t("footer.tagline")}
             </p>
           </div>
