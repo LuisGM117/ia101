@@ -430,8 +430,8 @@ const Index = () => {
 
             {/* Divider */}
             <div className="flex items-center justify-center gap-3 max-w-[200px] mx-auto">
-              <div className={cn("flex-1 h-px bg-gradient-to-r from-transparent", isLight ? "to-[hsl(0,0%,15%)]" : "to-border/50")} />
-              <div className={cn("w-1 h-1 rounded-full", isLight ? "bg-[hsl(0,0%,20%)]" : "bg-border/60")} />
+              <div className={cn("flex-1 h-px bg-gradient-to-r from-transparent", isLight ? "to-[hsl(0,0%,25%)]" : "to-border/50")} />
+              <div className={cn("w-1 h-1 rounded-full", isLight ? "bg-[hsl(0,0%,35%)]" : "bg-border/60")} />
               <div className={cn("flex-1 h-px bg-gradient-to-l from-transparent", isLight ? "to-[hsl(0,0%,15%)]" : "to-border/50")} />
             </div>
 
