@@ -140,7 +140,7 @@ export function RoadmapPhase({
               </span>
               {allCompleted ? (
                 <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-primary text-primary-foreground shadow-md shadow-primary/30 flex items-center gap-1">
-                  <Check className="w-3 h-3" strokeWidth={3} /> Completada
+                  <Check className="w-3 h-3" strokeWidth={3} /> {t("phase.completed")}
                 </span>
               ) : progress.completed > 0 ? (
                 <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-primary/15 text-primary border border-primary/20">
