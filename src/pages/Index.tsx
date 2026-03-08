@@ -180,9 +180,9 @@ const Index = () => {
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight animate-fade-in-up opacity-0 [animation-delay:0.2s]" style={{ transform: `translateY(${scrollY * 0.08}px)` }}>
-              Roadmap de
+              {t("hero.title1")}
               <br />
-              <span className="text-primary drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">Inteligencia Artificial</span>
+              <span className="text-primary drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">{t("hero.title2")}</span>
             </h1>
             
             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mx-auto mb-8 animate-fade-in opacity-0 [animation-delay:0.4s]" style={{ transform: `translateY(${scrollY * 0.2}px) scale(${1 - scrollY * 0.0003})`, opacity: Math.max(0, 1 - scrollY * 0.002) }}>
