@@ -468,8 +468,8 @@ const Index = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className={cn(
-                    "group/social relative w-9 h-9 rounded-lg flex items-center justify-center",
+                   className={cn(
+                    "group/social relative w-12 h-12 rounded-lg flex items-center justify-center",
                     "transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
                     "hover:text-primary hover:border-primary/40 hover:bg-primary/10 hover:scale-110",
                     "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]",
