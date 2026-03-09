@@ -266,22 +266,22 @@ export function LearnSobrepromesa() {
 
               {(en ? [
                 { icon: "📢", text: "Exaggerated promises create unsustainable expectations", color: "hsl(45,70%,60%)" },
-                { icon: "📉", text: "When reality doesn't match, the backlash is severe", color: "hsl(0,60%,55%)" },
-                { icon: "❄️", text: "Funding cuts can freeze an entire field for a decade", color: "hsl(200,60%,55%)" },
-                { icon: "🔄", text: "This pattern has repeated at least twice in AI history", color: "hsl(30,60%,55%)" },
+                { icon: "📉", text: "When reality doesn't match, backlash is severe", color: "hsl(0,60%,55%)" },
+                { icon: "❄️", text: "Funding cuts can freeze a field for a decade", color: "hsl(200,60%,55%)" },
+                { icon: "🔄", text: "This pattern repeated at least twice in AI history", color: "hsl(30,60%,55%)" },
                 { icon: "🧠", text: "Critical thinking about AI claims is essential", color: "hsl(280,50%,55%)" },
                 { icon: "⚠️", text: "Today with GenAI: be excited, but skeptical", color: "hsl(0,70%,55%)" },
               ] : [
-                { icon: "📢", text: "Las promesas exageradas crean expectativas insostenibles", color: "hsl(45,70%,60%)" },
+                { icon: "📢", text: "Promesas exageradas crean expectativas insostenibles", color: "hsl(45,70%,60%)" },
                 { icon: "📉", text: "Cuando la realidad no cumple, la reacción es severa", color: "hsl(0,60%,55%)" },
-                { icon: "❄️", text: "Los cortes de fondos pueden congelar un campo por una década", color: "hsl(200,60%,55%)" },
-                { icon: "🔄", text: "Este patrón se ha repetido al menos dos veces en la historia de la IA", color: "hsl(30,60%,55%)" },
-                { icon: "🧠", text: "El pensamiento crítico sobre las afirmaciones de IA es esencial", color: "hsl(280,50%,55%)" },
-                { icon: "⚠️", text: "Hoy con GenAI: entusiasmo sí, pero con escepticismo", color: "hsl(0,70%,55%)" },
+                { icon: "❄️", text: "Cortes de fondos congelan un campo por una década", color: "hsl(200,60%,55%)" },
+                { icon: "🔄", text: "Este patrón se repitió al menos dos veces en IA", color: "hsl(30,60%,55%)" },
+                { icon: "🧠", text: "Pensamiento crítico sobre IA es esencial", color: "hsl(280,50%,55%)" },
+                { icon: "⚠️", text: "Hoy con GenAI: entusiasmo sí, con escepticismo", color: "hsl(0,70%,55%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*200}ms` }}>
-                  <text x="140" y={140 + i * 46} fontSize="22">{item.icon}</text>
-                  <text x="180" y={140 + i * 46} fill={item.color} fontSize="14" fontWeight="500">{item.text}</text>
+                  <text x="140" y={140 + i * 46} fontSize="20">{item.icon}</text>
+                  <text x="175" y={140 + i * 46} fill={item.color} fontSize="13" fontWeight="500">{item.text}</text>
                 </g>
               ))}
 
