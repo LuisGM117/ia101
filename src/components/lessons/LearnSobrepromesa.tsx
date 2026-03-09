@@ -158,23 +158,24 @@ export function LearnSobrepromesa() {
               <text x="400" y="50" textAnchor="middle" fill="url(#sp-red)" fontSize="24" fontWeight="bold" filter="url(#sp-glow-sm)">{en ? "Who Made the Promises?" : "¿Quién Hizo las Promesas?"}</text>
 
               {(en ? [
-                { x: 200, y: 170, name: "Herbert Simon", year: "1957", quote: '"In 10 years a computer will be world chess champion"', icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
-                { x: 600, y: 170, name: "Marvin Minsky", year: "1967", quote: '"In one generation, AI will be solved"', icon: "🧠", color: "hsl(280,50%,55%)" },
-                { x: 200, y: 340, name: "John McCarthy", year: "1958", quote: '"We\'ll need a few months to create thinking programs"', icon: "💻", color: "hsl(45,70%,50%)" },
-                { x: 600, y: 340, name: "DARPA", year: "1970s", quote: '"Automatic translation will replace interpreters"', icon: "🏛️", color: "hsl(0,60%,50%)" },
+                { x: 200, y: 170, name: "Herbert Simon", year: "1957", lines: ['"In 10 years a computer will', 'be world chess champion"'], icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
+                { x: 600, y: 170, name: "Marvin Minsky", year: "1967", lines: ['"In one generation,', 'AI will be solved"'], icon: "🧠", color: "hsl(280,50%,55%)" },
+                { x: 200, y: 340, name: "John McCarthy", year: "1958", lines: ['"A few months to create', 'thinking programs"'], icon: "💻", color: "hsl(45,70%,50%)" },
+                { x: 600, y: 340, name: "DARPA", year: "1970s", lines: ['"Auto translation will', 'replace interpreters"'], icon: "🏛️", color: "hsl(0,60%,50%)" },
               ] : [
-                { x: 200, y: 170, name: "Herbert Simon", year: "1957", quote: '"En 10 años una computadora será campeona de ajedrez"', icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
-                { x: 600, y: 170, name: "Marvin Minsky", year: "1967", quote: '"En una generación, la IA estará resuelta"', icon: "🧠", color: "hsl(280,50%,55%)" },
-                { x: 200, y: 340, name: "John McCarthy", year: "1958", quote: '"Necesitaremos unos meses para crear programas pensantes"', icon: "💻", color: "hsl(45,70%,50%)" },
-                { x: 600, y: 340, name: "DARPA", year: "1970s", quote: '"La traducción automática reemplazará a los intérpretes"', icon: "🏛️", color: "hsl(0,60%,50%)" },
+                { x: 200, y: 170, name: "Herbert Simon", year: "1957", lines: ['"En 10 años una computadora', 'será campeona de ajedrez"'], icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
+                { x: 600, y: 170, name: "Marvin Minsky", year: "1967", lines: ['"En una generación,', 'la IA estará resuelta"'], icon: "🧠", color: "hsl(280,50%,55%)" },
+                { x: 200, y: 340, name: "John McCarthy", year: "1958", lines: ['"Unos meses para crear', 'programas pensantes"'], icon: "💻", color: "hsl(45,70%,50%)" },
+                { x: 600, y: 340, name: "DARPA", year: "1970s", lines: ['"La traducción automática', 'reemplazará intérpretes"'], icon: "🏛️", color: "hsl(0,60%,50%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*300}ms` }}>
                   <rect x={item.x - 130} y={item.y - 50} width="260" height="120" rx="16" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <text x={item.x - 100} y={item.y - 18} fontSize="24">{item.icon}</text>
-                  <text x={item.x - 70} y={item.y - 18} fill={item.color} fontSize="14" fontWeight="bold">{item.name}</text>
+                  <text x={item.x - 100} y={item.y - 18} fontSize="20">{item.icon}</text>
+                  <text x={item.x - 70} y={item.y - 18} fill={item.color} fontSize="13" fontWeight="bold">{item.name}</text>
                   <text x={item.x - 70} y={item.y} fill="hsl(0,0%,45%)" fontSize="11">{item.year}</text>
-                  <text x={item.x - 110} y={item.y + 25} fill="hsl(0,0%,65%)" fontSize="10">{item.quote.slice(0, 45)}</text>
-                  {item.quote.length > 45 && <text x={item.x - 110} y={item.y + 40} fill="hsl(0,0%,65%)" fontSize="10">{item.quote.slice(45)}</text>}
+                  {item.lines.map((line, li) => (
+                    <text key={li} x={item.x - 110} y={item.y + 25 + li * 15} fill="hsl(0,0%,65%)" fontSize="10">{line}</text>
+                  ))}
                 </g>
               ))}
 
