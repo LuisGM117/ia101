@@ -150,15 +150,15 @@ export function LearnPadresFundadores() {
               </g>
 
               {(en ? [
-                { icon: "🔬", title: "Co-founded MIT AI Lab", desc: "With McCarthy in 1959 — became the world's leading AI center", color: "hsl(280,50%,40%)" },
-                { icon: "🧬", title: "Pioneered Neural Networks", desc: "Built one of the first neural network machines (SNARC, 1951)", color: "hsl(200,60%,40%)" },
-                { icon: "📖", title: '"Perceptrons" (1969)', desc: "Book that (controversially) slowed neural network research for years", color: "hsl(0,50%,40%)" },
+                { icon: "🔬", title: "Co-founded MIT AI Lab", desc: "With McCarthy in 1959 — world's leading AI center", color: "hsl(280,50%,40%)" },
+                { icon: "🧬", title: "Pioneered Neural Networks", desc: "Built one of the first NN machines (SNARC, 1951)", color: "hsl(200,60%,40%)" },
+                { icon: "📖", title: '"Perceptrons" (1969)', desc: "Book that slowed neural network research for years", color: "hsl(0,50%,40%)" },
                 { icon: "🧩", title: "Frames Theory", desc: "Proposed how to structure knowledge for AI systems", color: "hsl(150,50%,35%)" },
               ] : [
-                { icon: "🔬", title: "Cofundó el MIT AI Lab", desc: "Con McCarthy en 1959 — se convirtió en el centro líder mundial en IA", color: "hsl(280,50%,40%)" },
-                { icon: "🧬", title: "Pionero en Redes Neuronales", desc: "Construyó una de las primeras máquinas de redes neuronales (SNARC, 1951)", color: "hsl(200,60%,40%)" },
-                { icon: "📖", title: '"Perceptrons" (1969)', desc: "Libro que (controversialmente) frenó la investigación en redes neuronales", color: "hsl(0,50%,40%)" },
-                { icon: "🧩", title: "Teoría de Frames", desc: "Propuso cómo estructurar el conocimiento para sistemas de IA", color: "hsl(150,50%,35%)" },
+                { icon: "🔬", title: "Cofundó el MIT AI Lab", desc: "Con McCarthy en 1959 — centro líder mundial en IA", color: "hsl(280,50%,40%)" },
+                { icon: "🧬", title: "Pionero en Redes Neuronales", desc: "Construyó una de las primeras máquinas de NN (SNARC, 1951)", color: "hsl(200,60%,40%)" },
+                { icon: "📖", title: '"Perceptrons" (1969)', desc: "Libro que frenó la investigación en redes neuronales", color: "hsl(0,50%,40%)" },
+                { icon: "🧩", title: "Teoría de Frames", desc: "Propuso cómo estructurar conocimiento para sistemas de IA", color: "hsl(150,50%,35%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${500 + i * 250}ms` }}>
                   <rect x="130" y={230 + i * 65} width="540" height="52" rx="12" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
@@ -189,13 +189,13 @@ export function LearnPadresFundadores() {
               {(en ? [
                 { icon: "📐", title: "Information Theory (1948)", desc: "Defined how to measure and transmit information mathematically", color: "hsl(200,60%,40%)" },
                 { icon: "🔢", title: 'Invented the "Bit"', desc: "The fundamental unit of digital information (0 or 1)", color: "hsl(45,80%,40%)" },
-                { icon: "⚡", title: "Boolean Logic in Circuits", desc: "Proved electrical circuits can perform logical operations (1937)", color: "hsl(150,50%,40%)" },
-                { icon: "🤖", title: "Built Theseus (1950)", desc: 'A maze-solving mouse — one of the first "learning machines"', color: "hsl(280,50%,40%)" },
+                { icon: "⚡", title: "Boolean Logic in Circuits", desc: "Proved circuits can perform logical operations (1937)", color: "hsl(150,50%,40%)" },
+                { icon: "🤖", title: "Built Theseus (1950)", desc: 'Maze-solving mouse — one of the first "learning machines"', color: "hsl(280,50%,40%)" },
               ] : [
                 { icon: "📐", title: "Teoría de la Información (1948)", desc: "Definió cómo medir y transmitir información matemáticamente", color: "hsl(200,60%,40%)" },
                 { icon: "🔢", title: 'Inventó el "Bit"', desc: "La unidad fundamental de información digital (0 o 1)", color: "hsl(45,80%,40%)" },
-                { icon: "⚡", title: "Lógica Booleana en Circuitos", desc: "Demostró que los circuitos eléctricos pueden realizar operaciones lógicas (1937)", color: "hsl(150,50%,40%)" },
-                { icon: "🤖", title: "Construyó Theseus (1950)", desc: 'Un ratón que resolvía laberintos — una de las primeras "máquinas de aprendizaje"', color: "hsl(280,50%,40%)" },
+                { icon: "⚡", title: "Lógica Booleana en Circuitos", desc: "Demostró que circuitos pueden hacer operaciones lógicas (1937)", color: "hsl(150,50%,40%)" },
+                { icon: "🤖", title: "Construyó Theseus (1950)", desc: 'Ratón que resolvía laberintos — primera "máquina de aprendizaje"', color: "hsl(280,50%,40%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${500 + i * 250}ms` }}>
                   <rect x="130" y={230 + i * 65} width="540" height="52" rx="12" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
@@ -218,17 +218,17 @@ export function LearnPadresFundadores() {
               </text>
 
               {(en ? [
-                { icon: "🎯", name: "Nathaniel Rochester", desc: "IBM engineer, designed the IBM 701 — first general-purpose computer", color: "hsl(200,55%,40%)" },
-                { icon: "📝", name: "Allen Newell", desc: "Co-created the Logic Theorist — first AI program (1956)", color: "hsl(150,50%,38%)" },
-                { icon: "🏗️", name: "Herbert Simon", desc: "Nobel laureate, pioneered bounded rationality and AI problem-solving", color: "hsl(45,70%,42%)" },
-                { icon: "🔀", name: "Arthur Samuel", desc: 'Coined "machine learning" — wrote a checkers program that improved itself', color: "hsl(280,50%,42%)" },
-                { icon: "📊", name: "Ray Solomonoff", desc: "Founded algorithmic probability — the mathematical basis for induction", color: "hsl(0,50%,42%)" },
+                { icon: "🎯", name: "Nathaniel Rochester", desc: "IBM engineer, designed IBM 701 — first general-purpose computer", color: "hsl(200,55%,40%)" },
+                { icon: "📝", name: "Allen Newell", desc: "Co-created Logic Theorist — first AI program (1956)", color: "hsl(150,50%,38%)" },
+                { icon: "🏗️", name: "Herbert Simon", desc: "Nobel laureate, pioneered bounded rationality & AI problem-solving", color: "hsl(45,70%,42%)" },
+                { icon: "🔀", name: "Arthur Samuel", desc: 'Coined "machine learning" — checkers program that improved itself', color: "hsl(280,50%,42%)" },
+                { icon: "📊", name: "Ray Solomonoff", desc: "Founded algorithmic probability — mathematical basis for induction", color: "hsl(0,50%,42%)" },
               ] : [
-                { icon: "🎯", name: "Nathaniel Rochester", desc: "Ingeniero de IBM, diseñó la IBM 701 — primera computadora de propósito general", color: "hsl(200,55%,40%)" },
-                { icon: "📝", name: "Allen Newell", desc: "Co-creó el Logic Theorist — primer programa de IA (1956)", color: "hsl(150,50%,38%)" },
-                { icon: "🏗️", name: "Herbert Simon", desc: "Premio Nobel, pionero en racionalidad limitada y resolución de problemas por IA", color: "hsl(45,70%,42%)" },
-                { icon: "🔀", name: "Arthur Samuel", desc: 'Acuñó "machine learning" — escribió un programa de damas que mejoraba solo', color: "hsl(280,50%,42%)" },
-                { icon: "📊", name: "Ray Solomonoff", desc: "Fundó la probabilidad algorítmica — la base matemática para la inducción", color: "hsl(0,50%,42%)" },
+                { icon: "🎯", name: "Nathaniel Rochester", desc: "Ingeniero de IBM, diseñó IBM 701 — primera PC de propósito general", color: "hsl(200,55%,40%)" },
+                { icon: "📝", name: "Allen Newell", desc: "Co-creó Logic Theorist — primer programa de IA (1956)", color: "hsl(150,50%,38%)" },
+                { icon: "🏗️", name: "Herbert Simon", desc: "Premio Nobel, pionero en racionalidad limitada y resolución de problemas", color: "hsl(45,70%,42%)" },
+                { icon: "🔀", name: "Arthur Samuel", desc: 'Acuñó "machine learning" — programa de damas que mejoraba solo', color: "hsl(280,50%,42%)" },
+                { icon: "📊", name: "Ray Solomonoff", desc: "Fundó probabilidad algorítmica — base matemática para la inducción", color: "hsl(0,50%,42%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 220}ms` }}>
                   <rect x="80" y={90 + i * 80} width="640" height="65" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />

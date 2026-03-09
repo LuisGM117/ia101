@@ -191,15 +191,15 @@ export function LearnSistemasExpertos() {
               <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13">{en ? "The fatal flaws of expert systems" : "Los defectos fatales de los sistemas expertos"}</text>
 
               {(en ? [
-                { icon: "📝", title: "Rule Explosion", desc: "Thousands of rules became impossible to maintain. One change broke everything.", color: "hsl(0,55%,55%)" },
-                { icon: "🔒", title: "No Learning", desc: "They couldn't improve from experience. Every new case needed new manual rules.", color: "hsl(45,70%,55%)" },
+                { icon: "📝", title: "Rule Explosion", desc: "Thousands of rules became impossible to maintain.", color: "hsl(0,55%,55%)" },
+                { icon: "🔒", title: "No Learning", desc: "Couldn't improve from experience. Every case needed new rules.", color: "hsl(45,70%,55%)" },
                 { icon: "💻", title: "Expensive Hardware", desc: "LISP machines cost $100K each. Then regular PCs caught up.", color: "hsl(200,60%,55%)" },
                 { icon: "🌍", title: "Brittle in Real World", desc: "Any situation not covered by rules → system failed completely.", color: "hsl(280,50%,55%)" },
               ] : [
-                { icon: "📝", title: "Explosión de Reglas", desc: "Miles de reglas se volvieron imposibles de mantener. Un cambio rompía todo.", color: "hsl(0,55%,55%)" },
-                { icon: "🔒", title: "Sin Aprendizaje", desc: "No podían mejorar con la experiencia. Cada caso nuevo requería reglas manuales.", color: "hsl(45,70%,55%)" },
-                { icon: "💻", title: "Hardware Costoso", desc: "Las máquinas LISP costaban $100K cada una. Luego las PCs normales las alcanzaron.", color: "hsl(200,60%,55%)" },
-                { icon: "🌍", title: "Frágiles en el Mundo Real", desc: "Cualquier situación no cubierta por reglas → el sistema fallaba por completo.", color: "hsl(280,50%,55%)" },
+                { icon: "📝", title: "Explosión de Reglas", desc: "Miles de reglas imposibles de mantener. Un cambio rompía todo.", color: "hsl(0,55%,55%)" },
+                { icon: "🔒", title: "Sin Aprendizaje", desc: "No mejoraban con experiencia. Cada caso requería reglas nuevas.", color: "hsl(45,70%,55%)" },
+                { icon: "💻", title: "Hardware Costoso", desc: "Máquinas LISP costaban $100K c/u. Luego las PCs las alcanzaron.", color: "hsl(200,60%,55%)" },
+                { icon: "🌍", title: "Frágiles en el Mundo Real", desc: "Situación no cubierta por reglas → el sistema fallaba totalmente.", color: "hsl(280,50%,55%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*300}ms` }}>
                   <rect x="100" y={100 + i * 85} width="600" height="72" rx="16" fill="hsl(0,0%,7%)" stroke={item.color} strokeWidth="1.5" />

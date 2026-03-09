@@ -150,11 +150,11 @@ export function LearnCortesFondos() {
                 "🇬🇧 UK eliminated virtually all AI research programs",
                 '🏫 Universities stopped offering AI courses',
               ] : [
-                "🇺🇸 DARPA redujo presupuesto de IA de $300M → $30M",
-                "🇬🇧 UK eliminó virtualmente todos los programas de investigación en IA",
+                "🇺🇸 DARPA redujo presupuesto de $300M → $30M",
+                "🇬🇧 UK eliminó todos los programas de investigación en IA",
                 '🏫 Universidades dejaron de ofrecer cursos de IA',
               ]).map((text, i) => (
-                <text key={i} x="180" y={370 + i * 22} fill="hsl(0,0%,65%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${1600+i*200}ms` }}>{text}</text>
+                <text key={i} x="180" y={370 + i * 22} fill="hsl(0,0%,65%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${1600+i*200}ms` }}>{text}</text>
               ))}
             </g>
           )}
@@ -197,31 +197,31 @@ export function LearnCortesFondos() {
               <text x="400" y="120" textAnchor="middle" fill="hsl(0,60%,60%)" fontSize="16" fontWeight="bold">{en ? "💥 The LISP Machine Crash" : "💥 El Colapso de las Máquinas LISP"}</text>
               {(en ? [
                 "Specialized AI hardware ($100K each) became obsolete overnight.",
-                "Regular PCs could now do the same tasks. The $500M market vanished.",
+                "Regular PCs could now do the same. The $500M market vanished.",
               ] : [
-                "Hardware especializado de IA ($100K c/u) se volvió obsoleto de la noche a la mañana.",
-                "Las PCs normales podían hacer las mismas tareas. El mercado de $500M desapareció.",
+                "Hardware de IA ($100K c/u) se volvió obsoleto de la noche a la mañana.",
+                "Las PCs normales hacían lo mismo. El mercado de $500M desapareció.",
               ]).map((line, i) => (
-                <text key={i} x="400" y={150 + i * 22} textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+1)*300}ms` }}>{line}</text>
+                <text key={i} x="400" y={150 + i * 22} textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+1)*300}ms` }}>{line}</text>
               ))}
 
               {/* Who was affected */}
               {(en ? [
                 { icon: "🏭", text: "Companies: Symbolics, IntelliCorp → bankrupt", color: "hsl(0,55%,55%)" },
-                { icon: "🇯🇵", text: "Japan's 5th Gen Computer Project → $400M wasted", color: "hsl(0,55%,55%)" },
+                { icon: "🇯🇵", text: "Japan's 5th Gen Project → $400M wasted", color: "hsl(0,55%,55%)" },
                 { icon: "🇺🇸", text: "U.S. Strategic Computing Initiative → cancelled", color: "hsl(0,55%,55%)" },
-                { icon: "👨‍🔬", text: "Researchers avoided the term 'AI' for years", color: "hsl(200,50%,55%)" },
+                { icon: "👨‍🔬", text: 'Researchers avoided the term "AI" for years', color: "hsl(200,50%,55%)" },
                 { icon: "📰", text: 'Media declared "AI is dead"', color: "hsl(200,50%,55%)" },
               ] : [
-                { icon: "🏭", text: "Empresas: Symbolics, IntelliCorp → bancarrota", color: "hsl(0,55%,55%)" },
-                { icon: "🇯🇵", text: "Proyecto 5ta Gen de Japón → $400M desperdiciados", color: "hsl(0,55%,55%)" },
-                { icon: "🇺🇸", text: "Iniciativa de Computación Estratégica de EE.UU. → cancelada", color: "hsl(0,55%,55%)" },
-                { icon: "👨‍🔬", text: 'Investigadores evitaban el término "IA" por años', color: "hsl(200,50%,55%)" },
+                { icon: "🏭", text: "Symbolics, IntelliCorp → bancarrota", color: "hsl(0,55%,55%)" },
+                { icon: "🇯🇵", text: "Proyecto 5ta Gen de Japón → $400M perdidos", color: "hsl(0,55%,55%)" },
+                { icon: "🇺🇸", text: "Iniciativa Computación Estratégica → cancelada", color: "hsl(0,55%,55%)" },
+                { icon: "👨‍🔬", text: 'Investigadores evitaban el término "IA"', color: "hsl(200,50%,55%)" },
                 { icon: "📰", text: 'Los medios declararon "la IA está muerta"', color: "hsl(200,50%,55%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${(i+2)*250}ms` }}>
-                  <text x="150" y={255 + i * 40} fontSize="20">{item.icon}</text>
-                  <text x="185" y={255 + i * 40} fill={item.color} fontSize="13">{item.text}</text>
+                  <text x="150" y={255 + i * 40} fontSize="18">{item.icon}</text>
+                  <text x="185" y={255 + i * 40} fill={item.color} fontSize="12">{item.text}</text>
                 </g>
               ))}
             </g>
