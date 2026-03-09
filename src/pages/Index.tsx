@@ -491,7 +491,7 @@ const Index = () => {
             </div>
 
             {/* Tagline */}
-            <p className={cn("text-xs tracking-wide", isLight ? "text-[hsl(0,0%,75%)]" : "text-muted-foreground/60")}>
+            <p className={cn("text-sm tracking-wide", isLight ? "text-[hsl(0,0%,75%)]" : "text-muted-foreground/60")}>
               {t("footer.tagline")}
             </p>
           </div>
