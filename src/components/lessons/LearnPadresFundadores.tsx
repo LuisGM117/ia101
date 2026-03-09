@@ -150,15 +150,15 @@ export function LearnPadresFundadores() {
               </g>
 
               {(en ? [
-                { icon: "🔬", title: "Co-founded MIT AI Lab", desc: "With McCarthy in 1959 — became the world's leading AI center", color: "hsl(280,50%,40%)" },
-                { icon: "🧬", title: "Pioneered Neural Networks", desc: "Built one of the first neural network machines (SNARC, 1951)", color: "hsl(200,60%,40%)" },
-                { icon: "📖", title: '"Perceptrons" (1969)', desc: "Book that (controversially) slowed neural network research for years", color: "hsl(0,50%,40%)" },
+                { icon: "🔬", title: "Co-founded MIT AI Lab", desc: "With McCarthy in 1959 — world's leading AI center", color: "hsl(280,50%,40%)" },
+                { icon: "🧬", title: "Pioneered Neural Networks", desc: "Built one of the first NN machines (SNARC, 1951)", color: "hsl(200,60%,40%)" },
+                { icon: "📖", title: '"Perceptrons" (1969)', desc: "Book that slowed neural network research for years", color: "hsl(0,50%,40%)" },
                 { icon: "🧩", title: "Frames Theory", desc: "Proposed how to structure knowledge for AI systems", color: "hsl(150,50%,35%)" },
               ] : [
-                { icon: "🔬", title: "Cofundó el MIT AI Lab", desc: "Con McCarthy en 1959 — se convirtió en el centro líder mundial en IA", color: "hsl(280,50%,40%)" },
-                { icon: "🧬", title: "Pionero en Redes Neuronales", desc: "Construyó una de las primeras máquinas de redes neuronales (SNARC, 1951)", color: "hsl(200,60%,40%)" },
-                { icon: "📖", title: '"Perceptrons" (1969)', desc: "Libro que (controversialmente) frenó la investigación en redes neuronales", color: "hsl(0,50%,40%)" },
-                { icon: "🧩", title: "Teoría de Frames", desc: "Propuso cómo estructurar el conocimiento para sistemas de IA", color: "hsl(150,50%,35%)" },
+                { icon: "🔬", title: "Cofundó el MIT AI Lab", desc: "Con McCarthy en 1959 — centro líder mundial en IA", color: "hsl(280,50%,40%)" },
+                { icon: "🧬", title: "Pionero en Redes Neuronales", desc: "Construyó una de las primeras máquinas de NN (SNARC, 1951)", color: "hsl(200,60%,40%)" },
+                { icon: "📖", title: '"Perceptrons" (1969)', desc: "Libro que frenó la investigación en redes neuronales", color: "hsl(0,50%,40%)" },
+                { icon: "🧩", title: "Teoría de Frames", desc: "Propuso cómo estructurar conocimiento para sistemas de IA", color: "hsl(150,50%,35%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${500 + i * 250}ms` }}>
                   <rect x="130" y={230 + i * 65} width="540" height="52" rx="12" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
