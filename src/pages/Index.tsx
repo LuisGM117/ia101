@@ -458,9 +458,9 @@ const Index = () => {
             {/* Social icons with glow hover */}
             <div className="flex items-center justify-center gap-4">
               {[
-                { href: "https://x.com/iaconluis", label: "X", icon: <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
-                { href: "https://www.linkedin.com/in/luisgm117/", label: "LinkedIn", icon: <Linkedin className="w-[18px] h-[18px]" /> },
-                { href: "https://www.youtube.com/@iaconluis", label: "YouTube", icon: <Youtube className="w-[18px] h-[18px]" /> },
+                { href: "https://x.com/iaconluis", label: "X", icon: <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
+                { href: "https://www.linkedin.com/in/luisgm117/", label: "LinkedIn", icon: <Linkedin className="w-6 h-6" /> },
+                { href: "https://www.youtube.com/@iaconluis", label: "YouTube", icon: <Youtube className="w-6 h-6" /> },
               ].map((social, i) => (
                 <a
                   key={social.label}
@@ -468,8 +468,8 @@ const Index = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className={cn(
-                    "group/social relative w-9 h-9 rounded-lg flex items-center justify-center",
+                   className={cn(
+                    "group/social relative w-12 h-12 rounded-lg flex items-center justify-center",
                     "transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
                     "hover:text-primary hover:border-primary/40 hover:bg-primary/10 hover:scale-110",
                     "hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)]",
@@ -491,7 +491,7 @@ const Index = () => {
             </div>
 
             {/* Tagline */}
-            <p className={cn("text-xs tracking-wide", isLight ? "text-[hsl(0,0%,75%)]" : "text-muted-foreground/60")}>
+            <p className={cn("text-sm tracking-wide", isLight ? "text-[hsl(0,0%,75%)]" : "text-muted-foreground/60")}>
               {t("footer.tagline")}
             </p>
           </div>
