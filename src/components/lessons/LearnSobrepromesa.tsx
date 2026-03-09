@@ -128,26 +128,26 @@ export function LearnSobrepromesa() {
 
               {(en ? [
                 { promise: "Smart domestic robots (70s)", reality: "Roomba (2002): only vacuums", icon: "🤖" },
-                { promise: "Perfect machine translation", reality: "60 years later, still imperfect", icon: "🗣️" },
+                { promise: "Perfect machine translation", reality: "60 yrs later, still imperfect", icon: "🗣️" },
                 { promise: "Common sense in machines", reality: "GPT-4 still hallucinates", icon: "🧠" },
-                { promise: "Self-driving cars (2020)", reality: "2026: still not fully autonomous", icon: "🚗" },
-                { promise: "Solve chess = solve intelligence", reality: "Deep Blue won but didn't think", icon: "♟️" },
+                { promise: "Self-driving cars (2020)", reality: "2026: not fully autonomous", icon: "🚗" },
+                { promise: "Solve chess = solve intelligence", reality: "Deep Blue won, didn't think", icon: "♟️" },
               ] : [
-                { promise: "Robots domésticos inteligentes (70s)", reality: "Roomba (2002): solo aspira", icon: "🤖" },
-                { promise: "Traducción perfecta automática", reality: "60 años después, aún imperfecta", icon: "🗣️" },
+                { promise: "Robots domésticos inteligentes", reality: "Roomba (2002): solo aspira", icon: "🤖" },
+                { promise: "Traducción perfecta automática", reality: "60 años después, imperfecta", icon: "🗣️" },
                 { promise: "Sentido común en máquinas", reality: "GPT-4 aún alucina", icon: "🧠" },
-                { promise: "Autos autónomos para 2020", reality: "2026: aún no son 100% autónomos", icon: "🚗" },
-                { promise: "Resolver ajedrez = resolver inteligencia", reality: "Deep Blue ganó pero no pensaba", icon: "♟️" },
+                { promise: "Autos autónomos para 2020", reality: "2026: no son 100% autónomos", icon: "🚗" },
+                { promise: "Ajedrez = resolver inteligencia", reality: "Deep Blue ganó, no pensaba", icon: "♟️" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <rect x="80" y={130 + i * 62} width="300" height="50" rx="10" fill="hsl(45,70%,6%)" stroke="hsl(45,50%,20%)" strokeWidth="0.8" />
-                  <text x="100" y={160 + i * 62} fontSize="18">{item.icon}</text>
-                  <text x="130" y={160 + i * 62} fill="hsl(45,70%,70%)" fontSize="12">{item.promise}</text>
+                  <text x="100" y={160 + i * 62} fontSize="16">{item.icon}</text>
+                  <text x="128" y={160 + i * 62} fill="hsl(45,70%,70%)" fontSize="11">{item.promise}</text>
 
                   <text x="395" y={160 + i * 62} fill="hsl(0,0%,40%)" fontSize="16">→</text>
 
                   <rect x="420" y={130 + i * 62} width="300" height="50" rx="10" fill="hsl(0,50%,6%)" stroke="hsl(0,40%,20%)" strokeWidth="0.8" />
-                  <text x="440" y={160 + i * 62} fill="hsl(0,50%,60%)" fontSize="12">❌ {item.reality}</text>
+                  <text x="438" y={160 + i * 62} fill="hsl(0,50%,60%)" fontSize="11">❌ {item.reality}</text>
                 </g>
               ))}
             </g>
