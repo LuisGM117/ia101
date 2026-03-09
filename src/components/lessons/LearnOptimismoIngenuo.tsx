@@ -185,15 +185,15 @@ export function LearnOptimismoIngenuo() {
               </text>
 
               {(en ? [
-                { icon: "💻", title: "Hardware Power", desc: "Computers in 1956 had less power than a modern calculator", detail: "Moore's Law hadn't even been formulated yet (1965)", color: "hsl(200,60%,40%)" },
+                { icon: "💻", title: "Hardware Power", desc: "Computers in 1956 had less power than a modern calculator", detail: "Moore's Law hadn't been formulated yet (1965)", color: "hsl(200,60%,40%)" },
                 { icon: "📊", title: "Data Availability", desc: "No internet, no digital data — everything was analog", detail: "Big Data wouldn't exist for another 50 years", color: "hsl(150,50%,35%)" },
-                { icon: "🧮", title: "Algorithm Maturity", desc: "Neural networks existed in theory but couldn't be trained", detail: "Backpropagation wasn't practical until the 1980s", color: "hsl(280,50%,40%)" },
-                { icon: "🧠", title: "Complexity of Intelligence", desc: "They thought intelligence was a \"simple\" problem to formalize", detail: 'Even "common sense" remains unsolved today', color: "hsl(0,55%,42%)" },
+                { icon: "🧮", title: "Algorithm Maturity", desc: "Neural networks existed in theory but couldn't train", detail: "Backpropagation wasn't practical until the 1980s", color: "hsl(280,50%,40%)" },
+                { icon: "🧠", title: "Complexity of Intelligence", desc: "They thought intelligence was a simple problem to formalize", detail: 'Even "common sense" remains unsolved today', color: "hsl(0,55%,42%)" },
               ] : [
-                { icon: "💻", title: "Poder del Hardware", desc: "Las computadoras de 1956 tenían menos poder que una calculadora moderna", detail: "La Ley de Moore ni siquiera se había formulado (1965)", color: "hsl(200,60%,40%)" },
-                { icon: "📊", title: "Disponibilidad de Datos", desc: "No había internet, ni datos digitales — todo era analógico", detail: "El Big Data no existiría por otros 50 años", color: "hsl(150,50%,35%)" },
-                { icon: "🧮", title: "Madurez de Algoritmos", desc: "Las redes neuronales existían en teoría pero no se podían entrenar", detail: "El backpropagation no fue práctico hasta los años 80", color: "hsl(280,50%,40%)" },
-                { icon: "🧠", title: "Complejidad de la Inteligencia", desc: 'Pensaron que la inteligencia era un problema "simple" de formalizar', detail: 'Incluso el "sentido común" sigue sin resolverse hoy', color: "hsl(0,55%,42%)" },
+                { icon: "💻", title: "Poder del Hardware", desc: "Computadoras de 1956: menos poder que una calculadora", detail: "La Ley de Moore ni se había formulado (1965)", color: "hsl(200,60%,40%)" },
+                { icon: "📊", title: "Disponibilidad de Datos", desc: "No había internet ni datos digitales — todo era analógico", detail: "El Big Data no existiría por otros 50 años", color: "hsl(150,50%,35%)" },
+                { icon: "🧮", title: "Madurez de Algoritmos", desc: "Redes neuronales existían en teoría pero no se entrenaban", detail: "Backpropagation no fue práctico hasta los 80", color: "hsl(280,50%,40%)" },
+                { icon: "🧠", title: "Complejidad de la Inteligencia", desc: 'Pensaron que la inteligencia era un problema simple', detail: 'El "sentido común" sigue sin resolverse hoy', color: "hsl(0,55%,42%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${i * 300}ms` }}>
                   <rect x="80" y={100 + i * 100} width="640" height="82" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />

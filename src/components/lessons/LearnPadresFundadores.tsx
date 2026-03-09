@@ -218,17 +218,17 @@ export function LearnPadresFundadores() {
               </text>
 
               {(en ? [
-                { icon: "🎯", name: "Nathaniel Rochester", desc: "IBM engineer, designed the IBM 701 — first general-purpose computer", color: "hsl(200,55%,40%)" },
-                { icon: "📝", name: "Allen Newell", desc: "Co-created the Logic Theorist — first AI program (1956)", color: "hsl(150,50%,38%)" },
-                { icon: "🏗️", name: "Herbert Simon", desc: "Nobel laureate, pioneered bounded rationality and AI problem-solving", color: "hsl(45,70%,42%)" },
-                { icon: "🔀", name: "Arthur Samuel", desc: 'Coined "machine learning" — wrote a checkers program that improved itself', color: "hsl(280,50%,42%)" },
-                { icon: "📊", name: "Ray Solomonoff", desc: "Founded algorithmic probability — the mathematical basis for induction", color: "hsl(0,50%,42%)" },
+                { icon: "🎯", name: "Nathaniel Rochester", desc: "IBM engineer, designed IBM 701 — first general-purpose computer", color: "hsl(200,55%,40%)" },
+                { icon: "📝", name: "Allen Newell", desc: "Co-created Logic Theorist — first AI program (1956)", color: "hsl(150,50%,38%)" },
+                { icon: "🏗️", name: "Herbert Simon", desc: "Nobel laureate, pioneered bounded rationality & AI problem-solving", color: "hsl(45,70%,42%)" },
+                { icon: "🔀", name: "Arthur Samuel", desc: 'Coined "machine learning" — checkers program that improved itself', color: "hsl(280,50%,42%)" },
+                { icon: "📊", name: "Ray Solomonoff", desc: "Founded algorithmic probability — mathematical basis for induction", color: "hsl(0,50%,42%)" },
               ] : [
-                { icon: "🎯", name: "Nathaniel Rochester", desc: "Ingeniero de IBM, diseñó la IBM 701 — primera computadora de propósito general", color: "hsl(200,55%,40%)" },
-                { icon: "📝", name: "Allen Newell", desc: "Co-creó el Logic Theorist — primer programa de IA (1956)", color: "hsl(150,50%,38%)" },
-                { icon: "🏗️", name: "Herbert Simon", desc: "Premio Nobel, pionero en racionalidad limitada y resolución de problemas por IA", color: "hsl(45,70%,42%)" },
-                { icon: "🔀", name: "Arthur Samuel", desc: 'Acuñó "machine learning" — escribió un programa de damas que mejoraba solo', color: "hsl(280,50%,42%)" },
-                { icon: "📊", name: "Ray Solomonoff", desc: "Fundó la probabilidad algorítmica — la base matemática para la inducción", color: "hsl(0,50%,42%)" },
+                { icon: "🎯", name: "Nathaniel Rochester", desc: "Ingeniero de IBM, diseñó IBM 701 — primera PC de propósito general", color: "hsl(200,55%,40%)" },
+                { icon: "📝", name: "Allen Newell", desc: "Co-creó Logic Theorist — primer programa de IA (1956)", color: "hsl(150,50%,38%)" },
+                { icon: "🏗️", name: "Herbert Simon", desc: "Premio Nobel, pionero en racionalidad limitada y resolución de problemas", color: "hsl(45,70%,42%)" },
+                { icon: "🔀", name: "Arthur Samuel", desc: 'Acuñó "machine learning" — programa de damas que mejoraba solo', color: "hsl(280,50%,42%)" },
+                { icon: "📊", name: "Ray Solomonoff", desc: "Fundó probabilidad algorítmica — base matemática para la inducción", color: "hsl(0,50%,42%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 220}ms` }}>
                   <rect x="80" y={90 + i * 80} width="640" height="65" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />

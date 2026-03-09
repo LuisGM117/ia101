@@ -149,17 +149,17 @@ export function LearnDeepBlue() {
               <text x="400" y="275" textAnchor="middle" fill="hsl(0,60%,55%)" fontSize="16" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1000ms" }}>{en ? "The Psychological Impact" : "El Impacto Psicológico"}</text>
 
               {(en ? [
-                { icon: "😰", text: "Kasparov became paranoid about the machine's abilities", color: "hsl(0,55%,55%)" },
-                { icon: "🤔", text: "He accused IBM of cheating (human help between games)", color: "hsl(45,70%,55%)" },
-                { icon: "😤", text: "He demanded a rematch — IBM refused and dismantled Deep Blue", color: "hsl(0,60%,55%)" },
+                { icon: "😰", text: "Kasparov became paranoid about the machine", color: "hsl(0,55%,55%)" },
+                { icon: "🤔", text: "He accused IBM of cheating (human help)", color: "hsl(45,70%,55%)" },
+                { icon: "😤", text: "He demanded a rematch — IBM refused", color: "hsl(0,60%,55%)" },
               ] : [
-                { icon: "😰", text: "Kasparov se volvió paranoico sobre las capacidades de la máquina", color: "hsl(0,55%,55%)" },
-                { icon: "🤔", text: "Acusó a IBM de hacer trampa (ayuda humana entre partidas)", color: "hsl(45,70%,55%)" },
-                { icon: "😤", text: "Exigió una revancha — IBM rechazó y desmanteló Deep Blue", color: "hsl(0,60%,55%)" },
+                { icon: "😰", text: "Kasparov se volvió paranoico sobre la máquina", color: "hsl(0,55%,55%)" },
+                { icon: "🤔", text: "Acusó a IBM de trampa (ayuda humana)", color: "hsl(45,70%,55%)" },
+                { icon: "😤", text: "Exigió revancha — IBM rechazó y desmanteló DB", color: "hsl(0,60%,55%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${1200+i*300}ms` }}>
-                  <text x="150" y={315 + i * 45} fontSize="22">{item.icon}</text>
-                  <text x="185" y={315 + i * 45} fill={item.color} fontSize="13">{item.text}</text>
+                  <text x="150" y={315 + i * 45} fontSize="20">{item.icon}</text>
+                  <text x="185" y={315 + i * 45} fill={item.color} fontSize="12">{item.text}</text>
                 </g>
               ))}
             </g>

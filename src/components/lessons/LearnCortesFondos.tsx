@@ -208,20 +208,20 @@ export function LearnCortesFondos() {
               {/* Who was affected */}
               {(en ? [
                 { icon: "🏭", text: "Companies: Symbolics, IntelliCorp → bankrupt", color: "hsl(0,55%,55%)" },
-                { icon: "🇯🇵", text: "Japan's 5th Gen Computer Project → $400M wasted", color: "hsl(0,55%,55%)" },
+                { icon: "🇯🇵", text: "Japan's 5th Gen Project → $400M wasted", color: "hsl(0,55%,55%)" },
                 { icon: "🇺🇸", text: "U.S. Strategic Computing Initiative → cancelled", color: "hsl(0,55%,55%)" },
-                { icon: "👨‍🔬", text: "Researchers avoided the term 'AI' for years", color: "hsl(200,50%,55%)" },
+                { icon: "👨‍🔬", text: 'Researchers avoided the term "AI" for years', color: "hsl(200,50%,55%)" },
                 { icon: "📰", text: 'Media declared "AI is dead"', color: "hsl(200,50%,55%)" },
               ] : [
-                { icon: "🏭", text: "Empresas: Symbolics, IntelliCorp → bancarrota", color: "hsl(0,55%,55%)" },
-                { icon: "🇯🇵", text: "Proyecto 5ta Gen de Japón → $400M desperdiciados", color: "hsl(0,55%,55%)" },
-                { icon: "🇺🇸", text: "Iniciativa de Computación Estratégica de EE.UU. → cancelada", color: "hsl(0,55%,55%)" },
-                { icon: "👨‍🔬", text: 'Investigadores evitaban el término "IA" por años', color: "hsl(200,50%,55%)" },
+                { icon: "🏭", text: "Symbolics, IntelliCorp → bancarrota", color: "hsl(0,55%,55%)" },
+                { icon: "🇯🇵", text: "Proyecto 5ta Gen de Japón → $400M perdidos", color: "hsl(0,55%,55%)" },
+                { icon: "🇺🇸", text: "Iniciativa Computación Estratégica → cancelada", color: "hsl(0,55%,55%)" },
+                { icon: "👨‍🔬", text: 'Investigadores evitaban el término "IA"', color: "hsl(200,50%,55%)" },
                 { icon: "📰", text: 'Los medios declararon "la IA está muerta"', color: "hsl(200,50%,55%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${(i+2)*250}ms` }}>
-                  <text x="150" y={255 + i * 40} fontSize="20">{item.icon}</text>
-                  <text x="185" y={255 + i * 40} fill={item.color} fontSize="13">{item.text}</text>
+                  <text x="150" y={255 + i * 40} fontSize="18">{item.icon}</text>
+                  <text x="185" y={255 + i * 40} fill={item.color} fontSize="12">{item.text}</text>
                 </g>
               ))}
             </g>
