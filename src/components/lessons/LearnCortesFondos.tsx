@@ -150,11 +150,11 @@ export function LearnCortesFondos() {
                 "🇬🇧 UK eliminated virtually all AI research programs",
                 '🏫 Universities stopped offering AI courses',
               ] : [
-                "🇺🇸 DARPA redujo presupuesto de IA de $300M → $30M",
-                "🇬🇧 UK eliminó virtualmente todos los programas de investigación en IA",
+                "🇺🇸 DARPA redujo presupuesto de $300M → $30M",
+                "🇬🇧 UK eliminó todos los programas de investigación en IA",
                 '🏫 Universidades dejaron de ofrecer cursos de IA',
               ]).map((text, i) => (
-                <text key={i} x="180" y={370 + i * 22} fill="hsl(0,0%,65%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${1600+i*200}ms` }}>{text}</text>
+                <text key={i} x="180" y={370 + i * 22} fill="hsl(0,0%,65%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${1600+i*200}ms` }}>{text}</text>
               ))}
             </g>
           )}
