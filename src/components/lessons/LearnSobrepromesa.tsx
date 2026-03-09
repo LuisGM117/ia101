@@ -56,19 +56,19 @@ export function LearnSobrepromesa() {
 
               {/* Promises flying out */}
               {(en ? [
-                { x: 360, y: 150, text: '"Intelligent robots by 1970"', delay: 200 },
-                { x: 400, y: 195, text: '"Machines will think like humans"', delay: 400 },
-                { x: 380, y: 240, text: '"Perfect translation in 5 years"', delay: 600 },
-                { x: 420, y: 280, text: '"AI will solve everything"', delay: 800 },
+                { x: 360, y: 150, text: '"Intelligent robots by 1970"', w: 230, delay: 200 },
+                { x: 370, y: 195, text: '"Machines will think like humans"', w: 260, delay: 400 },
+                { x: 360, y: 240, text: '"Perfect translation in 5 years"', w: 250, delay: 600 },
+                { x: 370, y: 280, text: '"AI will solve everything"', w: 210, delay: 800 },
               ] : [
-                { x: 360, y: 150, text: '"Robots inteligentes para 1970"', delay: 200 },
-                { x: 400, y: 195, text: '"Máquinas pensarán como humanos"', delay: 400 },
-                { x: 380, y: 240, text: '"Traducción perfecta en 5 años"', delay: 600 },
-                { x: 420, y: 280, text: '"La IA resolverá todo"', delay: 800 },
+                { x: 360, y: 150, text: '"Robots inteligentes para 1970"', w: 250, delay: 200 },
+                { x: 370, y: 195, text: '"Máquinas pensarán como humanos"', w: 270, delay: 400 },
+                { x: 360, y: 240, text: '"Traducción perfecta en 5 años"', w: 260, delay: 600 },
+                { x: 370, y: 280, text: '"La IA resolverá todo"', w: 200, delay: 800 },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${item.delay}ms` }}>
-                  <rect x={item.x - 10} y={item.y - 16} width={item.text.length * 7.5} height="24" rx="12" fill="hsl(45,80%,12%)" stroke="hsl(45,70%,35%)" strokeWidth="1" />
-                  <text x={item.x + 5} y={item.y + 1} fill="hsl(45,80%,70%)" fontSize="12" fontWeight="500">{item.text}</text>
+                  <rect x={item.x - 10} y={item.y - 16} width={item.w} height="24" rx="12" fill="hsl(45,80%,12%)" stroke="hsl(45,70%,35%)" strokeWidth="1" />
+                  <text x={item.x + 5} y={item.y + 1} fill="hsl(45,80%,70%)" fontSize="11" fontWeight="500">{item.text}</text>
                 </g>
               ))}
 
@@ -128,26 +128,26 @@ export function LearnSobrepromesa() {
 
               {(en ? [
                 { promise: "Smart domestic robots (70s)", reality: "Roomba (2002): only vacuums", icon: "🤖" },
-                { promise: "Perfect machine translation", reality: "60 years later, still imperfect", icon: "🗣️" },
+                { promise: "Perfect machine translation", reality: "60 yrs later, still imperfect", icon: "🗣️" },
                 { promise: "Common sense in machines", reality: "GPT-4 still hallucinates", icon: "🧠" },
-                { promise: "Self-driving cars (2020)", reality: "2026: still not fully autonomous", icon: "🚗" },
-                { promise: "Solve chess = solve intelligence", reality: "Deep Blue won but didn't think", icon: "♟️" },
+                { promise: "Self-driving cars (2020)", reality: "2026: not fully autonomous", icon: "🚗" },
+                { promise: "Solve chess = solve intelligence", reality: "Deep Blue won, didn't think", icon: "♟️" },
               ] : [
-                { promise: "Robots domésticos inteligentes (70s)", reality: "Roomba (2002): solo aspira", icon: "🤖" },
-                { promise: "Traducción perfecta automática", reality: "60 años después, aún imperfecta", icon: "🗣️" },
+                { promise: "Robots domésticos inteligentes", reality: "Roomba (2002): solo aspira", icon: "🤖" },
+                { promise: "Traducción perfecta automática", reality: "60 años después, imperfecta", icon: "🗣️" },
                 { promise: "Sentido común en máquinas", reality: "GPT-4 aún alucina", icon: "🧠" },
-                { promise: "Autos autónomos para 2020", reality: "2026: aún no son 100% autónomos", icon: "🚗" },
-                { promise: "Resolver ajedrez = resolver inteligencia", reality: "Deep Blue ganó pero no pensaba", icon: "♟️" },
+                { promise: "Autos autónomos para 2020", reality: "2026: no son 100% autónomos", icon: "🚗" },
+                { promise: "Ajedrez = resolver inteligencia", reality: "Deep Blue ganó, no pensaba", icon: "♟️" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <rect x="80" y={130 + i * 62} width="300" height="50" rx="10" fill="hsl(45,70%,6%)" stroke="hsl(45,50%,20%)" strokeWidth="0.8" />
-                  <text x="100" y={160 + i * 62} fontSize="18">{item.icon}</text>
-                  <text x="130" y={160 + i * 62} fill="hsl(45,70%,70%)" fontSize="12">{item.promise}</text>
+                  <text x="100" y={160 + i * 62} fontSize="16">{item.icon}</text>
+                  <text x="128" y={160 + i * 62} fill="hsl(45,70%,70%)" fontSize="11">{item.promise}</text>
 
                   <text x="395" y={160 + i * 62} fill="hsl(0,0%,40%)" fontSize="16">→</text>
 
                   <rect x="420" y={130 + i * 62} width="300" height="50" rx="10" fill="hsl(0,50%,6%)" stroke="hsl(0,40%,20%)" strokeWidth="0.8" />
-                  <text x="440" y={160 + i * 62} fill="hsl(0,50%,60%)" fontSize="12">❌ {item.reality}</text>
+                  <text x="438" y={160 + i * 62} fill="hsl(0,50%,60%)" fontSize="11">❌ {item.reality}</text>
                 </g>
               ))}
             </g>
@@ -158,23 +158,24 @@ export function LearnSobrepromesa() {
               <text x="400" y="50" textAnchor="middle" fill="url(#sp-red)" fontSize="24" fontWeight="bold" filter="url(#sp-glow-sm)">{en ? "Who Made the Promises?" : "¿Quién Hizo las Promesas?"}</text>
 
               {(en ? [
-                { x: 200, y: 170, name: "Herbert Simon", year: "1957", quote: '"In 10 years a computer will be world chess champion"', icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
-                { x: 600, y: 170, name: "Marvin Minsky", year: "1967", quote: '"In one generation, AI will be solved"', icon: "🧠", color: "hsl(280,50%,55%)" },
-                { x: 200, y: 340, name: "John McCarthy", year: "1958", quote: '"We\'ll need a few months to create thinking programs"', icon: "💻", color: "hsl(45,70%,50%)" },
-                { x: 600, y: 340, name: "DARPA", year: "1970s", quote: '"Automatic translation will replace interpreters"', icon: "🏛️", color: "hsl(0,60%,50%)" },
+                { x: 200, y: 170, name: "Herbert Simon", year: "1957", lines: ['"In 10 years a computer will', 'be world chess champion"'], icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
+                { x: 600, y: 170, name: "Marvin Minsky", year: "1967", lines: ['"In one generation,', 'AI will be solved"'], icon: "🧠", color: "hsl(280,50%,55%)" },
+                { x: 200, y: 340, name: "John McCarthy", year: "1958", lines: ['"A few months to create', 'thinking programs"'], icon: "💻", color: "hsl(45,70%,50%)" },
+                { x: 600, y: 340, name: "DARPA", year: "1970s", lines: ['"Auto translation will', 'replace interpreters"'], icon: "🏛️", color: "hsl(0,60%,50%)" },
               ] : [
-                { x: 200, y: 170, name: "Herbert Simon", year: "1957", quote: '"En 10 años una computadora será campeona de ajedrez"', icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
-                { x: 600, y: 170, name: "Marvin Minsky", year: "1967", quote: '"En una generación, la IA estará resuelta"', icon: "🧠", color: "hsl(280,50%,55%)" },
-                { x: 200, y: 340, name: "John McCarthy", year: "1958", quote: '"Necesitaremos unos meses para crear programas pensantes"', icon: "💻", color: "hsl(45,70%,50%)" },
-                { x: 600, y: 340, name: "DARPA", year: "1970s", quote: '"La traducción automática reemplazará a los intérpretes"', icon: "🏛️", color: "hsl(0,60%,50%)" },
+                { x: 200, y: 170, name: "Herbert Simon", year: "1957", lines: ['"En 10 años una computadora', 'será campeona de ajedrez"'], icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
+                { x: 600, y: 170, name: "Marvin Minsky", year: "1967", lines: ['"En una generación,', 'la IA estará resuelta"'], icon: "🧠", color: "hsl(280,50%,55%)" },
+                { x: 200, y: 340, name: "John McCarthy", year: "1958", lines: ['"Unos meses para crear', 'programas pensantes"'], icon: "💻", color: "hsl(45,70%,50%)" },
+                { x: 600, y: 340, name: "DARPA", year: "1970s", lines: ['"La traducción automática', 'reemplazará intérpretes"'], icon: "🏛️", color: "hsl(0,60%,50%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*300}ms` }}>
                   <rect x={item.x - 130} y={item.y - 50} width="260" height="120" rx="16" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <text x={item.x - 100} y={item.y - 18} fontSize="24">{item.icon}</text>
-                  <text x={item.x - 70} y={item.y - 18} fill={item.color} fontSize="14" fontWeight="bold">{item.name}</text>
+                  <text x={item.x - 100} y={item.y - 18} fontSize="20">{item.icon}</text>
+                  <text x={item.x - 70} y={item.y - 18} fill={item.color} fontSize="13" fontWeight="bold">{item.name}</text>
                   <text x={item.x - 70} y={item.y} fill="hsl(0,0%,45%)" fontSize="11">{item.year}</text>
-                  <text x={item.x - 110} y={item.y + 25} fill="hsl(0,0%,65%)" fontSize="10">{item.quote.slice(0, 45)}</text>
-                  {item.quote.length > 45 && <text x={item.x - 110} y={item.y + 40} fill="hsl(0,0%,65%)" fontSize="10">{item.quote.slice(45)}</text>}
+                  {item.lines.map((line, li) => (
+                    <text key={li} x={item.x - 110} y={item.y + 25 + li * 15} fill="hsl(0,0%,65%)" fontSize="10">{line}</text>
+                  ))}
                 </g>
               ))}
 
@@ -265,22 +266,22 @@ export function LearnSobrepromesa() {
 
               {(en ? [
                 { icon: "📢", text: "Exaggerated promises create unsustainable expectations", color: "hsl(45,70%,60%)" },
-                { icon: "📉", text: "When reality doesn't match, the backlash is severe", color: "hsl(0,60%,55%)" },
-                { icon: "❄️", text: "Funding cuts can freeze an entire field for a decade", color: "hsl(200,60%,55%)" },
-                { icon: "🔄", text: "This pattern has repeated at least twice in AI history", color: "hsl(30,60%,55%)" },
+                { icon: "📉", text: "When reality doesn't match, backlash is severe", color: "hsl(0,60%,55%)" },
+                { icon: "❄️", text: "Funding cuts can freeze a field for a decade", color: "hsl(200,60%,55%)" },
+                { icon: "🔄", text: "This pattern repeated at least twice in AI history", color: "hsl(30,60%,55%)" },
                 { icon: "🧠", text: "Critical thinking about AI claims is essential", color: "hsl(280,50%,55%)" },
                 { icon: "⚠️", text: "Today with GenAI: be excited, but skeptical", color: "hsl(0,70%,55%)" },
               ] : [
-                { icon: "📢", text: "Las promesas exageradas crean expectativas insostenibles", color: "hsl(45,70%,60%)" },
+                { icon: "📢", text: "Promesas exageradas crean expectativas insostenibles", color: "hsl(45,70%,60%)" },
                 { icon: "📉", text: "Cuando la realidad no cumple, la reacción es severa", color: "hsl(0,60%,55%)" },
-                { icon: "❄️", text: "Los cortes de fondos pueden congelar un campo por una década", color: "hsl(200,60%,55%)" },
-                { icon: "🔄", text: "Este patrón se ha repetido al menos dos veces en la historia de la IA", color: "hsl(30,60%,55%)" },
-                { icon: "🧠", text: "El pensamiento crítico sobre las afirmaciones de IA es esencial", color: "hsl(280,50%,55%)" },
-                { icon: "⚠️", text: "Hoy con GenAI: entusiasmo sí, pero con escepticismo", color: "hsl(0,70%,55%)" },
+                { icon: "❄️", text: "Cortes de fondos congelan un campo por una década", color: "hsl(200,60%,55%)" },
+                { icon: "🔄", text: "Este patrón se repitió al menos dos veces en IA", color: "hsl(30,60%,55%)" },
+                { icon: "🧠", text: "Pensamiento crítico sobre IA es esencial", color: "hsl(280,50%,55%)" },
+                { icon: "⚠️", text: "Hoy con GenAI: entusiasmo sí, con escepticismo", color: "hsl(0,70%,55%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*200}ms` }}>
-                  <text x="140" y={140 + i * 46} fontSize="22">{item.icon}</text>
-                  <text x="180" y={140 + i * 46} fill={item.color} fontSize="14" fontWeight="500">{item.text}</text>
+                  <text x="140" y={140 + i * 46} fontSize="20">{item.icon}</text>
+                  <text x="175" y={140 + i * 46} fill={item.color} fontSize="13" fontWeight="500">{item.text}</text>
                 </g>
               ))}
 
