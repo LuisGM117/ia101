@@ -105,21 +105,21 @@ export function LearnOptimismoIngenuo() {
 
               {(en ? [
                 { year: "1957", who: "Herbert Simon", quote: '"AI will beat humans at chess within 10 years"', real: "Took 40 years (Deep Blue, 1997)", color: "hsl(200,60%,40%)" },
-                { year: "1965", who: "Herbert Simon", quote: '"Machines will be capable of doing any work a man can do within 20 years"', real: "Still not achieved in 2024", color: "hsl(280,50%,40%)" },
-                { year: "1967", who: "Marvin Minsky", quote: '"Within a generation, the problem of AI will be substantially solved"', real: "Multiple AI winters followed", color: "hsl(0,50%,42%)" },
-                { year: "1970", who: "Marvin Minsky", quote: '"In 3 to 8 years we will have a machine with general intelligence"', real: "AGI still doesn't exist", color: "hsl(45,70%,42%)" },
+                { year: "1965", who: "Herbert Simon", quote: '"Machines will do any human work within 20 years"', real: "Still not achieved in 2024", color: "hsl(280,50%,40%)" },
+                { year: "1967", who: "Marvin Minsky", quote: '"In a generation, AI will be substantially solved"', real: "Multiple AI winters followed", color: "hsl(0,50%,42%)" },
+                { year: "1970", who: "Marvin Minsky", quote: '"In 3-8 years: a machine with general intelligence"', real: "AGI still doesn't exist", color: "hsl(45,70%,42%)" },
               ] : [
                 { year: "1957", who: "Herbert Simon", quote: '"La IA vencerá a humanos en ajedrez en 10 años"', real: "Tomó 40 años (Deep Blue, 1997)", color: "hsl(200,60%,40%)" },
-                { year: "1965", who: "Herbert Simon", quote: '"Las máquinas podrán hacer cualquier trabajo humano en 20 años"', real: "Aún no se ha logrado en 2024", color: "hsl(280,50%,40%)" },
-                { year: "1967", who: "Marvin Minsky", quote: '"En una generación, el problema de la IA estará sustancialmente resuelto"', real: "Siguieron múltiples inviernos de IA", color: "hsl(0,50%,42%)" },
-                { year: "1970", who: "Marvin Minsky", quote: '"En 3 a 8 años tendremos una máquina con inteligencia general"', real: "La AGI aún no existe", color: "hsl(45,70%,42%)" },
+                { year: "1965", who: "Herbert Simon", quote: '"Máquinas harán cualquier trabajo humano en 20 años"', real: "Aún no se ha logrado en 2024", color: "hsl(280,50%,40%)" },
+                { year: "1967", who: "Marvin Minsky", quote: '"En una generación, la IA estará resuelta"', real: "Siguieron múltiples inviernos de IA", color: "hsl(0,50%,42%)" },
+                { year: "1970", who: "Marvin Minsky", quote: '"En 3-8 años: máquina con inteligencia general"', real: "La AGI aún no existe", color: "hsl(45,70%,42%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${i * 300}ms` }}>
                   <rect x="80" y={95 + i * 100} width="640" height="82" rx="14" fill="hsl(0,0%,7%)" stroke={item.color} strokeWidth="1.5" />
                   <text x="110" y={122 + i * 100} fill={item.color} fontSize="13" fontWeight="700">{item.year}</text>
                   <text x="170" y={122 + i * 100} fill="hsl(0,0%,75%)" fontSize="11" fontWeight="600">{item.who}:</text>
-                  <text x="110" y={143 + i * 100} fill="hsl(150,50%,55%)" fontSize="11" fontStyle="italic">{item.quote}</text>
-                  <text x="110" y={163 + i * 100} fill="hsl(0,50%,55%)" fontSize="11">❌ {item.real}</text>
+                  <text x="110" y={143 + i * 100} fill="hsl(150,50%,55%)" fontSize="10" fontStyle="italic">{item.quote}</text>
+                  <text x="110" y={163 + i * 100} fill="hsl(0,50%,55%)" fontSize="10">❌ {item.real}</text>
                 </g>
               ))}
             </g>
