@@ -189,13 +189,13 @@ export function LearnPadresFundadores() {
               {(en ? [
                 { icon: "📐", title: "Information Theory (1948)", desc: "Defined how to measure and transmit information mathematically", color: "hsl(200,60%,40%)" },
                 { icon: "🔢", title: 'Invented the "Bit"', desc: "The fundamental unit of digital information (0 or 1)", color: "hsl(45,80%,40%)" },
-                { icon: "⚡", title: "Boolean Logic in Circuits", desc: "Proved electrical circuits can perform logical operations (1937)", color: "hsl(150,50%,40%)" },
-                { icon: "🤖", title: "Built Theseus (1950)", desc: 'A maze-solving mouse — one of the first "learning machines"', color: "hsl(280,50%,40%)" },
+                { icon: "⚡", title: "Boolean Logic in Circuits", desc: "Proved circuits can perform logical operations (1937)", color: "hsl(150,50%,40%)" },
+                { icon: "🤖", title: "Built Theseus (1950)", desc: 'Maze-solving mouse — one of the first "learning machines"', color: "hsl(280,50%,40%)" },
               ] : [
                 { icon: "📐", title: "Teoría de la Información (1948)", desc: "Definió cómo medir y transmitir información matemáticamente", color: "hsl(200,60%,40%)" },
                 { icon: "🔢", title: 'Inventó el "Bit"', desc: "La unidad fundamental de información digital (0 o 1)", color: "hsl(45,80%,40%)" },
-                { icon: "⚡", title: "Lógica Booleana en Circuitos", desc: "Demostró que los circuitos eléctricos pueden realizar operaciones lógicas (1937)", color: "hsl(150,50%,40%)" },
-                { icon: "🤖", title: "Construyó Theseus (1950)", desc: 'Un ratón que resolvía laberintos — una de las primeras "máquinas de aprendizaje"', color: "hsl(280,50%,40%)" },
+                { icon: "⚡", title: "Lógica Booleana en Circuitos", desc: "Demostró que circuitos pueden hacer operaciones lógicas (1937)", color: "hsl(150,50%,40%)" },
+                { icon: "🤖", title: "Construyó Theseus (1950)", desc: 'Ratón que resolvía laberintos — primera "máquina de aprendizaje"', color: "hsl(280,50%,40%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${500 + i * 250}ms` }}>
                   <rect x="130" y={230 + i * 65} width="540" height="52" rx="12" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
