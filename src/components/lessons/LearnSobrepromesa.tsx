@@ -56,19 +56,19 @@ export function LearnSobrepromesa() {
 
               {/* Promises flying out */}
               {(en ? [
-                { x: 360, y: 150, text: '"Intelligent robots by 1970"', delay: 200 },
-                { x: 400, y: 195, text: '"Machines will think like humans"', delay: 400 },
-                { x: 380, y: 240, text: '"Perfect translation in 5 years"', delay: 600 },
-                { x: 420, y: 280, text: '"AI will solve everything"', delay: 800 },
+                { x: 360, y: 150, text: '"Intelligent robots by 1970"', w: 230, delay: 200 },
+                { x: 370, y: 195, text: '"Machines will think like humans"', w: 260, delay: 400 },
+                { x: 360, y: 240, text: '"Perfect translation in 5 years"', w: 250, delay: 600 },
+                { x: 370, y: 280, text: '"AI will solve everything"', w: 210, delay: 800 },
               ] : [
-                { x: 360, y: 150, text: '"Robots inteligentes para 1970"', delay: 200 },
-                { x: 400, y: 195, text: '"Máquinas pensarán como humanos"', delay: 400 },
-                { x: 380, y: 240, text: '"Traducción perfecta en 5 años"', delay: 600 },
-                { x: 420, y: 280, text: '"La IA resolverá todo"', delay: 800 },
+                { x: 360, y: 150, text: '"Robots inteligentes para 1970"', w: 250, delay: 200 },
+                { x: 370, y: 195, text: '"Máquinas pensarán como humanos"', w: 270, delay: 400 },
+                { x: 360, y: 240, text: '"Traducción perfecta en 5 años"', w: 260, delay: 600 },
+                { x: 370, y: 280, text: '"La IA resolverá todo"', w: 200, delay: 800 },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${item.delay}ms` }}>
-                  <rect x={item.x - 10} y={item.y - 16} width={item.text.length * 7.5} height="24" rx="12" fill="hsl(45,80%,12%)" stroke="hsl(45,70%,35%)" strokeWidth="1" />
-                  <text x={item.x + 5} y={item.y + 1} fill="hsl(45,80%,70%)" fontSize="12" fontWeight="500">{item.text}</text>
+                  <rect x={item.x - 10} y={item.y - 16} width={item.w} height="24" rx="12" fill="hsl(45,80%,12%)" stroke="hsl(45,70%,35%)" strokeWidth="1" />
+                  <text x={item.x + 5} y={item.y + 1} fill="hsl(45,80%,70%)" fontSize="11" fontWeight="500">{item.text}</text>
                 </g>
               ))}
 
