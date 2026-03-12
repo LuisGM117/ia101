@@ -225,9 +225,11 @@ const Learn = () => {
 
   const handleComplete = () => {
     if (!completed) {
-      toggleItem(id);
+      // Navigate back with state so Index auto-completes with animations
+      navigate("/", { state: { autoCompleteId: id } });
+    } else {
+      navigate("/");
     }
-    navigate("/");
   };
 
   return (

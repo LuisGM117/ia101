@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { RoadmapPhase } from "@/components/RoadmapPhase";
 import { RoadmapConnector } from "@/components/RoadmapConnector";
 import { FloatingParticles } from "@/components/FloatingParticles";
@@ -15,6 +16,8 @@ import { PageTransition } from "@/components/PageTransition";
 import { ScrollToggleButton } from "@/components/ScrollToggleButton";
 
 const Index = () => {
+  const location = useLocation();
+  const navNavigate = useNavigate();
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
   const { lang, t } = useLanguage();
   const { theme } = useTheme();
@@ -215,6 +218,44 @@ const Index = () => {
       }
     }, 2200);
   }, [isCompleted, toggleItem, displayedProgress, totalProgress, phases]);
+
+  // Auto-complete item when returning from a lesson
+  useEffect(() => {
+    const state = location.state as { autoCompleteId?: string } | null;
+    if (state?.autoCompleteId) {
+      const id = state.autoCompleteId;
+      // Clear the state so it doesn't re-trigger
+      navNavigate("/", { replace: true, state: {} });
+
+      // Parse phase/sub to expand the correct phase first
+      const [phaseNumStr, subIdxStr] = id.split('-');
+      const phaseNum = parseInt(phaseNumStr);
+      const phaseIdx = phases.findIndex(p => p.phaseNumber === phaseNum);
+      if (phaseIdx >= 0) {
+        setExpandedPhase(phaseIdx);
+      }
+
+      // Wait for phase to expand, then expand the SubPhaseCard, scroll, and toggle
+      setTimeout(() => {
+        const subEl = document.querySelector(`[data-subphase="${phaseNumStr}-${subIdxStr}"]`);
+        if (subEl) {
+          // Click the header button to expand the SubPhaseCard if collapsed
+          const headerBtn = subEl.querySelector('button');
+          if (headerBtn) {
+            headerBtn.click();
+          }
+          // Scroll to the sub-phase card
+          setTimeout(() => {
+            subEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            // Trigger the checkbox with all animations after scroll settles
+            setTimeout(() => {
+              handleToggleItem(id);
+            }, 800);
+          }, 400);
+        }
+      }, 1000);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (overallProgress.percentage === 100 && prevPercentage.current !== 100) {
