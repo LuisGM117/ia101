@@ -219,7 +219,37 @@ const Index = () => {
     }, 2200);
   }, [isCompleted, toggleItem, displayedProgress, totalProgress, phases]);
 
+  // Auto-complete item when returning from a lesson
   useEffect(() => {
+    const state = location.state as { autoCompleteId?: string } | null;
+    if (state?.autoCompleteId) {
+      const id = state.autoCompleteId;
+      // Clear the state so it doesn't re-trigger
+      navNavigate("/", { replace: true, state: {} });
+
+      // Parse phase/sub to expand the correct phase first
+      const [phaseNumStr, subIdxStr] = id.split('-');
+      const phaseNum = parseInt(phaseNumStr);
+      const phaseIdx = phases.findIndex(p => p.phaseNumber === phaseNum);
+      if (phaseIdx >= 0) {
+        setExpandedPhase(phaseIdx);
+      }
+
+      // Wait for phase to expand and render, then scroll and toggle
+      setTimeout(() => {
+        const subEl = document.querySelector(`[data-subphase="${phaseNumStr}-${subIdxStr}"]`);
+        if (subEl) {
+          subEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        // Trigger the checkbox with all animations after scroll settles
+        setTimeout(() => {
+          handleToggleItem(id);
+        }, 600);
+      }, 800);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+
     if (overallProgress.percentage === 100 && prevPercentage.current !== 100) {
       const duration = 3000;
       const end = Date.now() + duration;
