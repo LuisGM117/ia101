@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { PageTransition } from "@/components/PageTransition";
 import { ScrollToggleButton } from "@/components/ScrollToggleButton";
 
+const Index = () => {
   const location = useLocation();
   const navNavigate = useNavigate();
   const { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase } = useProgress();
