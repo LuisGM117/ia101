@@ -249,7 +249,7 @@ const Index = () => {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-
+  useEffect(() => {
     if (overallProgress.percentage === 100 && prevPercentage.current !== 100) {
       const duration = 3000;
       const end = Date.now() + duration;
