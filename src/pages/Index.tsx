@@ -235,17 +235,25 @@ const Index = () => {
         setExpandedPhase(phaseIdx);
       }
 
-      // Wait for phase to expand and render, then scroll and toggle
+      // Wait for phase to expand, then expand the SubPhaseCard, scroll, and toggle
       setTimeout(() => {
         const subEl = document.querySelector(`[data-subphase="${phaseNumStr}-${subIdxStr}"]`);
         if (subEl) {
-          subEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          // Click the header button to expand the SubPhaseCard if collapsed
+          const headerBtn = subEl.querySelector('button');
+          if (headerBtn) {
+            headerBtn.click();
+          }
+          // Scroll to the sub-phase card
+          setTimeout(() => {
+            subEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            // Trigger the checkbox with all animations after scroll settles
+            setTimeout(() => {
+              handleToggleItem(id);
+            }, 800);
+          }, 400);
         }
-        // Trigger the checkbox with all animations after scroll settles
-        setTimeout(() => {
-          handleToggleItem(id);
-        }, 600);
-      }, 800);
+      }, 1000);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
