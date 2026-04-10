@@ -243,10 +243,8 @@ const Index = () => {
       // Parse phase/sub to expand the correct phase first
       const [phaseNumStr, subIdxStr] = id.split('-');
       const phaseNum = parseInt(phaseNumStr);
-      const phaseIdx = phases.findIndex(p => p.phaseNumber === phaseNum);
-      if (phaseIdx >= 0) {
-        setExpandedPhase(phaseIdx);
-      }
+      // expandedPhase uses phaseNumber - 1 as key
+      setExpandedPhase(phaseNum - 1);
 
       // Wait for phase to expand and render
       const expandAndScroll = () => {
