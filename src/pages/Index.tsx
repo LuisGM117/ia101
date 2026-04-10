@@ -81,8 +81,9 @@ const Index = () => {
   // Removed duplicate scroll listener — now handled above
   const lastSubPhase = getLastCompletedSubPhase();
   const lastPhase = getLastCompletedPhase();
-  const targetPhase = lastPhase !== null ? lastPhase - 1 : 0;
-  const [expandedPhase, setExpandedPhase] = useState<number | null>(0);
+  // expandedPhase uses phaseNumber - 1 as its key
+  const targetExpandedPhase = lastPhase !== null ? lastPhase - 1 : null;
+  const [expandedPhase, setExpandedPhase] = useState<number | null>(targetExpandedPhase ?? 0);
 
   // On mount, delay scroll to active phase so user sees the transition
   useEffect(() => {
@@ -90,12 +91,12 @@ const Index = () => {
     // Skip auto-scroll if we're about to auto-complete (that effect handles its own scroll)
     if (state?.autoCompleteId) return;
 
-    if (targetPhase > 0) {
+    if (lastPhase !== null && lastPhase > 0) {
       const timer = setTimeout(() => {
-        setExpandedPhase(targetPhase);
+        setExpandedPhase(lastPhase - 1);
         // After phase expands, scroll to it
         setTimeout(() => {
-          const phaseEl = document.getElementById(`phase-${targetPhase + 1}`);
+          const phaseEl = document.getElementById(`phase-${lastPhase}`);
           if (phaseEl) {
             phaseEl.scrollIntoView({ behavior: "smooth", block: "start" });
           }
