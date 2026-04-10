@@ -86,8 +86,21 @@ const Index = () => {
 
   // On mount, delay scroll to active phase so user sees the transition
   useEffect(() => {
+    const state = location.state as { autoCompleteId?: string } | null;
+    // Skip auto-scroll if we're about to auto-complete (that effect handles its own scroll)
+    if (state?.autoCompleteId) return;
+
     if (targetPhase > 0) {
-      const timer = setTimeout(() => setExpandedPhase(targetPhase), 1200);
+      const timer = setTimeout(() => {
+        setExpandedPhase(targetPhase);
+        // After phase expands, scroll to it
+        setTimeout(() => {
+          const phaseEl = document.getElementById(`phase-${targetPhase + 1}`);
+          if (phaseEl) {
+            phaseEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 500);
+      }, 1200);
       return () => clearTimeout(timer);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
