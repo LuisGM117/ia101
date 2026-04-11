@@ -189,7 +189,7 @@ const Index = () => {
     // Step 1: Scroll to progress bar
     setTimeout(() => {
       progressBarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 200);
+    }, 400);
 
     // Compute new progress manually (state hasn't updated yet)
     const newCompleted = frozenProgress.completed + 1;
@@ -200,7 +200,7 @@ const Index = () => {
     setTimeout(() => {
       setProgressPulse(true);
       setDisplayedProgress(newProgress);
-    }, 900);
+    }, 1400);
 
     // Step 3: Remove pulse, scroll back
     setTimeout(() => {
@@ -212,9 +212,8 @@ const Index = () => {
         const nextPhaseIdx = currentIdx + 1;
         if (nextPhaseIdx < phases.length) {
           setExpandedPhase(phases[nextPhaseIdx].phaseNumber - 1);
-          // Fire confetti from sub-phase card after scroll
           if (subPhaseWillComplete) {
-            setTimeout(() => fireSubPhaseConfetti(phaseNum, subIdx), 800);
+            setTimeout(() => fireSubPhaseConfetti(phaseNum, subIdx), 1200);
           }
           return;
         }
@@ -226,11 +225,10 @@ const Index = () => {
         target.scrollIntoView({ behavior: "smooth", block: "center" });
       }
 
-      // Fire confetti from sub-phase card after scroll-back completes
       if (subPhaseWillComplete) {
-        setTimeout(() => fireSubPhaseConfetti(phaseNum, subIdx), 800);
+        setTimeout(() => fireSubPhaseConfetti(phaseNum, subIdx), 1200);
       }
-    }, 2200);
+    }, 3200);
   }, [isCompleted, toggleItem, displayedProgress, totalProgress, phases]);
 
   // Auto-complete item when returning from a lesson
@@ -269,16 +267,16 @@ const Index = () => {
               subEl.scrollIntoView({ behavior: "smooth", block: "center" });
               setTimeout(() => {
                 handleToggleItem(id);
-              }, 800);
-            }, 500);
+              }, 1200);
+            }, 800);
           } else if (attempts < maxAttempts) {
-            setTimeout(tryFind, 200);
+            setTimeout(tryFind, 250);
           }
         };
         tryFind();
       };
 
-      setTimeout(expandAndScroll, 600);
+      setTimeout(expandAndScroll, 900);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
