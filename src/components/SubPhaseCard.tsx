@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronDown, BookOpen, CheckCircle2, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -23,6 +23,12 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
   const navigate = useNavigate();
   const { t } = useLanguage();
   const [animatingItems, setAnimatingItems] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (defaultExpanded) {
+      setExpanded(true);
+    }
+  }, [defaultExpanded]);
 
   const handleToggle = (itemId: string) => {
     const wasCompleted = isCompleted(itemId);
@@ -53,6 +59,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
   return (
     <div
       data-subphase={`${phaseNumber}-${subIndex}`}
+      data-expanded={expanded ? "true" : "false"}
       className={cn(
       "rounded-xl border overflow-hidden group/card",
       "backdrop-blur-md bg-card/60",
@@ -65,6 +72,8 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
     )}>
       {/* SubPhase header */}
       <button
+        type="button"
+        aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
         className="w-full flex items-center gap-3 p-4 transition-colors text-left group/sub"
       >

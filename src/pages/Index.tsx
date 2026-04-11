@@ -79,7 +79,9 @@ const Index = () => {
   const line2Chars = Math.max(0, displayedChars - title1.length - 1); // -1 for \n
 
   // Removed duplicate scroll listener — now handled above
-  const lastSubPhase = getLastCompletedSubPhase();
+  const persistedLastSubPhase = getLastCompletedSubPhase();
+  const [forcedSubPhase, setForcedSubPhase] = useState<string | null>(null);
+  const lastSubPhase = forcedSubPhase ?? persistedLastSubPhase;
   const lastPhase = getLastCompletedPhase();
   // expandedPhase uses phaseNumber - 1 as its key
   const targetExpandedPhase = lastPhase !== null ? lastPhase - 1 : null;
@@ -242,37 +244,35 @@ const Index = () => {
       // Parse phase/sub to expand the correct phase first
       const [phaseNumStr, subIdxStr] = id.split('-');
       const phaseNum = parseInt(phaseNumStr);
+      const targetSubPhase = `${phaseNumStr}-${subIdxStr}`;
+
       // expandedPhase uses phaseNumber - 1 as key
       setExpandedPhase(phaseNum - 1);
+      setForcedSubPhase(targetSubPhase);
 
-      // Wait for phase to expand and render
+      // Wait for phase + subphase to expand and render before scrolling/toggling
       const expandAndScroll = () => {
-        const maxAttempts = 20;
+        const maxAttempts = 24;
         let attempts = 0;
+
         const tryFind = () => {
           attempts++;
-          const subEl = document.querySelector(`[data-subphase="${phaseNumStr}-${subIdxStr}"]`);
-          if (subEl) {
-            // Check if SubPhaseCard is collapsed by checking content overflow area height
-            const overflowDiv = subEl.querySelector('.overflow-hidden');
-            const isExpanded = overflowDiv && overflowDiv.scrollHeight > 10;
-            if (!isExpanded) {
-              const headerBtn = subEl.querySelector('button');
-              if (headerBtn) {
-                headerBtn.click();
-              }
-            }
-            // Wait for subphase to expand, then scroll and toggle
+          const subEl = document.querySelector(`[data-subphase="${targetSubPhase}"]`);
+          const isExpanded = subEl?.getAttribute("data-expanded") === "true";
+
+          if (subEl && isExpanded) {
+            subEl.scrollIntoView({ behavior: "smooth", block: "center" });
             setTimeout(() => {
-              subEl.scrollIntoView({ behavior: "smooth", block: "center" });
-              setTimeout(() => {
-                handleToggleItem(id);
-              }, 1200);
-            }, 800);
+              handleToggleItem(id);
+              setTimeout(() => setForcedSubPhase(null), 100);
+            }, 1200);
           } else if (attempts < maxAttempts) {
-            setTimeout(tryFind, 250);
+            setTimeout(tryFind, 200);
+          } else {
+            setForcedSubPhase(null);
           }
         };
+
         tryFind();
       };
 
