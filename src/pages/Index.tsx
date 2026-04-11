@@ -255,10 +255,14 @@ const Index = () => {
           attempts++;
           const subEl = document.querySelector(`[data-subphase="${phaseNumStr}-${subIdxStr}"]`);
           if (subEl) {
-            // Click the header button to expand the SubPhaseCard if collapsed
-            const headerBtn = subEl.querySelector('button');
-            if (headerBtn) {
-              headerBtn.click();
+            // Check if SubPhaseCard is collapsed by checking content overflow area height
+            const overflowDiv = subEl.querySelector('.overflow-hidden');
+            const isExpanded = overflowDiv && overflowDiv.scrollHeight > 10;
+            if (!isExpanded) {
+              const headerBtn = subEl.querySelector('button');
+              if (headerBtn) {
+                headerBtn.click();
+              }
             }
             // Wait for subphase to expand, then scroll and toggle
             setTimeout(() => {
