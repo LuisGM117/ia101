@@ -255,8 +255,9 @@ const Index = () => {
           attempts++;
           const subEl = document.querySelector(`[data-subphase="${phaseNumStr}-${subIdxStr}"]`);
           if (subEl) {
-            // Check if SubPhaseCard is collapsed by looking for the expanded content
-            const isExpanded = subEl.querySelector('[class*="grid-rows-[1fr]"]') !== null;
+            // Check if SubPhaseCard is collapsed by checking content overflow area height
+            const overflowDiv = subEl.querySelector('.overflow-hidden');
+            const isExpanded = overflowDiv && overflowDiv.scrollHeight > 10;
             if (!isExpanded) {
               const headerBtn = subEl.querySelector('button');
               if (headerBtn) {
