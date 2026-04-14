@@ -183,20 +183,20 @@ export function LearnFilosofiaIA() {
               {/* Analogy arrows */}
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
                 <rect x="80" y="100" width="280" height="100" rx="14" fill="hsl(40,30%,8%)" stroke="hsl(40,60%,30%)" strokeWidth="1.5" />
-                <text x="120" y="135" fontSize="28">🧑📖</text>
-                <text x="170" y="135" fill="hsl(40,70%,65%)" fontSize="14" fontWeight="600">{en ? "Person + Rulebook" : "Persona + Manual"}</text>
-                <text x="120" y="165" fill="hsl(0,0%,55%)" fontSize="12">{en ? "Follows rules → correct output" : "Sigue reglas → resultado correcto"}</text>
-                <text x="120" y="185" fill="hsl(0,60%,50%)" fontSize="12" fontWeight="600">{en ? "❌ Does NOT understand Chinese" : "❌ NO entiende chino"}</text>
+                <text x="220" y="125" textAnchor="middle" fontSize="22">🧑 📖</text>
+                <text x="220" y="148" textAnchor="middle" fill="hsl(40,70%,65%)" fontSize="13" fontWeight="600">{en ? "Person + Rulebook" : "Persona + Manual"}</text>
+                <text x="220" y="168" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Follows rules → correct output" : "Sigue reglas → resultado correcto"}</text>
+                <text x="220" y="186" textAnchor="middle" fill="hsl(0,60%,50%)" fontSize="11" fontWeight="600">{en ? "❌ Does NOT understand Chinese" : "❌ NO entiende chino"}</text>
               </g>
 
               <text x="400" y="170" textAnchor="middle" fill="hsl(280,60%,50%)" fontSize="22" fontWeight="bold" opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: "500ms" }}>=</text>
 
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "600ms" }}>
                 <rect x="440" y="100" width="280" height="100" rx="14" fill="hsl(200,30%,8%)" stroke="hsl(200,50%,30%)" strokeWidth="1.5" />
-                <text x="480" y="135" fontSize="28">🤖⚙️</text>
-                <text x="530" y="135" fill="hsl(200,60%,65%)" fontSize="14" fontWeight="600">{en ? "AI + Algorithm" : "IA + Algoritmo"}</text>
-                <text x="480" y="165" fill="hsl(0,0%,55%)" fontSize="12">{en ? "Processes data → correct output" : "Procesa datos → resultado correcto"}</text>
-                <text x="480" y="185" fill="hsl(0,60%,50%)" fontSize="12" fontWeight="600">{en ? "❌ Does NOT understand meaning" : "❌ NO entiende significado"}</text>
+                <text x="580" y="125" textAnchor="middle" fontSize="22">🤖 ⚙️</text>
+                <text x="580" y="148" textAnchor="middle" fill="hsl(200,60%,65%)" fontSize="13" fontWeight="600">{en ? "AI + Algorithm" : "IA + Algoritmo"}</text>
+                <text x="580" y="168" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Processes data → correct output" : "Procesa datos → resultado correcto"}</text>
+                <text x="580" y="186" textAnchor="middle" fill="hsl(0,60%,50%)" fontSize="11" fontWeight="600">{en ? "❌ Does NOT understand meaning" : "❌ NO entiende significado"}</text>
               </g>
 
               {/* Conclusion */}
