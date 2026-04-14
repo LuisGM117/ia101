@@ -251,7 +251,7 @@ const Learn = () => {
           <Button
             size="sm"
             onClick={handleComplete}
-            className={completed ? "bg-primary/20 text-primary border border-primary/30" : ""}
+            className={completed ? "bg-primary/20 text-primary border border-primary/30 hover:bg-primary/30" : "hover:scale-105 hover:shadow-lg hover:shadow-primary/20 active:scale-95 transition-all duration-300"}
           >
             {completed ? (
               <>
