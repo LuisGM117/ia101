@@ -241,11 +241,11 @@ export function LearnOptimismoIngenuo() {
 
               {/* Connecting arrows (simplified) */}
               <g opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: "1500ms" }}>
-                <path d="M 435 155 Q 540 180 595 225" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <path d="M 630 285 Q 600 340 550 380" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <path d="M 490 410 Q 400 420 310 410" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <path d="M 240 385 Q 200 340 185 290" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <path d="M 205 225 Q 270 170 365 145" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
+                <path d="M 440 160 Q 540 185 600 230" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
+                <path d="M 635 295 Q 610 340 560 370" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
+                <path d="M 495 400 Q 400 415 305 400" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
+                <path d="M 225 375 Q 195 340 185 300" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
+                <path d="M 210 220 Q 280 170 365 150" fill="none" stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="4 3" />
               </g>
 
               <text x="400" y="490" textAnchor="middle" fill="hsl(45,80%,55%)" fontSize="12" fontWeight="600" opacity={animate ? 1 : 0} className="transition-opacity duration-500" style={{ transitionDelay: "1800ms" }}>
