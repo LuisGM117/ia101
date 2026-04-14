@@ -52,11 +52,11 @@ export function LearnPadresFundadores() {
 
               {/* Conference building */}
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="250" y="100" width="300" height="100" rx="8" fill="hsl(45,30%,10%)" stroke="hsl(45,60%,30%)" strokeWidth="2" />
-                <polygon points="250,100 400,55 550,100" fill="hsl(45,30%,12%)" stroke="hsl(45,60%,30%)" strokeWidth="2" />
+                <rect x="250" y="115" width="300" height="90" rx="8" fill="hsl(45,30%,10%)" stroke="hsl(45,60%,30%)" strokeWidth="2" />
+                <polygon points="250,115 400,80 550,115" fill="hsl(45,30%,12%)" stroke="hsl(45,60%,30%)" strokeWidth="2" />
                 <rect x="370" y="150" width="60" height="50" rx="4" fill="hsl(45,50%,20%)" />
                 <text x="400" y="180" textAnchor="middle" fontSize="20">🏛️</text>
-                <text x="400" y="85" textAnchor="middle" fill="hsl(45,80%,65%)" fontSize="11" fontWeight="600">DARTMOUTH</text>
+                <text x="400" y="100" textAnchor="middle" fill="hsl(45,80%,65%)" fontSize="11" fontWeight="600">DARTMOUTH</text>
               </g>
 
               {/* The proposal text */}

@@ -249,8 +249,9 @@ export function LearnFilosofiaIA() {
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
                 <rect x="55" y="95" width="320" height="310" rx="16" fill="hsl(150,20%,6%)" stroke="url(#phil-green)" strokeWidth="2" />
                 <rect x="55" y="95" width="320" height="40" rx="16" fill="hsl(150,30%,10%)" />
-                <text x="215" y="121" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="16" fontWeight="700">
-                  💪 {en ? "Strong AI" : "IA Fuerte"}
+                <text x="75" y="121" fill="hsl(150,60%,55%)" fontSize="16">💪</text>
+                <text x="100" y="121" fill="hsl(150,60%,55%)" fontSize="16" fontWeight="700">
+                  {en ? "Strong AI" : "IA Fuerte"}
                 </text>
                 <text x="215" y="160" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="13" fontStyle="italic">
                   {en ? '"Machines CAN truly think"' : '"Las máquinas SÍ pueden pensar"'}
@@ -271,8 +272,9 @@ export function LearnFilosofiaIA() {
                 ))}
 
                 <rect x="85" y="310" width="260" height="40" rx="10" fill="hsl(150,30%,10%)" stroke="hsl(150,40%,25%)" strokeWidth="1" />
-                <text x="215" y="335" textAnchor="middle" fill="hsl(150,50%,60%)" fontSize="11" fontWeight="600">
-                  {en ? "🎯 Goal: AGI / Superintelligence" : "🎯 Meta: AGI / Superinteligencia"}
+                <text x="100" y="335" fill="hsl(150,50%,60%)" fontSize="11">🎯</text>
+                <text x="120" y="335" fill="hsl(150,50%,60%)" fontSize="11" fontWeight="600">
+                  {en ? "Goal: AGI / Superintelligence" : "Meta: AGI / Superinteligencia"}
                 </text>
 
                 <text x="215" y="385" textAnchor="middle" fill="hsl(150,40%,45%)" fontSize="11">
@@ -287,8 +289,9 @@ export function LearnFilosofiaIA() {
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "400ms" }}>
                 <rect x="425" y="95" width="320" height="310" rx="16" fill="hsl(0,20%,6%)" stroke="url(#phil-red)" strokeWidth="2" />
                 <rect x="425" y="95" width="320" height="40" rx="16" fill="hsl(0,30%,10%)" />
-                <text x="585" y="121" textAnchor="middle" fill="hsl(0,60%,55%)" fontSize="16" fontWeight="700">
-                  🔧 {en ? "Weak AI" : "IA Débil"}
+                <text x="445" y="121" fill="hsl(0,60%,55%)" fontSize="16">🔧</text>
+                <text x="470" y="121" fill="hsl(0,60%,55%)" fontSize="16" fontWeight="700">
+                  {en ? "Weak AI" : "IA Débil"}
                 </text>
                 <text x="585" y="160" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="13" fontStyle="italic">
                   {en ? '"It only simulates intelligence"' : '"Solo simula inteligencia"'}
@@ -309,8 +312,9 @@ export function LearnFilosofiaIA() {
                 ))}
 
                 <rect x="455" y="310" width="260" height="40" rx="10" fill="hsl(0,30%,10%)" stroke="hsl(0,40%,25%)" strokeWidth="1" />
-                <text x="585" y="335" textAnchor="middle" fill="hsl(0,50%,55%)" fontSize="11" fontWeight="600">
-                  {en ? "🎯 Goal: Practical tools" : "🎯 Meta: Herramientas prácticas"}
+                <text x="470" y="335" fill="hsl(0,50%,55%)" fontSize="11">🎯</text>
+                <text x="490" y="335" fill="hsl(0,50%,55%)" fontSize="11" fontWeight="600">
+                  {en ? "Goal: Practical tools" : "Meta: Herramientas prácticas"}
                 </text>
 
                 <text x="585" y="385" textAnchor="middle" fill="hsl(0,40%,45%)" fontSize="11">
@@ -319,8 +323,8 @@ export function LearnFilosofiaIA() {
               </g>
 
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "800ms" }}>
-                <rect x="200" y="430" width="400" height="35" rx="17" fill="hsl(280,40%,8%)" stroke="hsl(280,40%,25%)" strokeWidth="1" />
-                <text x="400" y="452" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="12">
+                <rect x="120" y="430" width="560" height="35" rx="17" fill="hsl(280,40%,8%)" stroke="hsl(280,40%,25%)" strokeWidth="1" />
+                <text x="400" y="452" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">
                   {en ? "Most current AI research operates under the Weak AI paradigm" : "La mayoría de la investigación actual en IA opera bajo el paradigma de IA Débil"}
                 </text>
               </g>
@@ -340,22 +344,22 @@ export function LearnFilosofiaIA() {
               {(en ? [
                 { icon: "🧮", name: "Alan Turing (1950)", idea: "\"Behavior defines intelligence\" → Turing Test", color: "hsl(200,60%,35%)" },
                 { icon: "🏠", name: "John Searle (1980)", idea: "\"Syntax without semantics\" → Chinese Room", color: "hsl(40,70%,40%)" },
-                { icon: "📐", name: "Hubert Dreyfus (1972)", idea: "\"Embodied cognition is essential\" → AI cannot replicate it", color: "hsl(0,50%,40%)" },
+                { icon: "📐", name: "Hubert Dreyfus (1972)", idea: "\"Embodied cognition is essential\" → AI can't replicate it", color: "hsl(0,50%,40%)" },
                 { icon: "📚", name: "Daniel Dennett (1991)", idea: "\"Consciousness is functional\" → machines could have it", color: "hsl(150,50%,35%)" },
-                { icon: "🧠", name: "David Chalmers (1996)", idea: "\"The hard problem of consciousness\" → subjective experience", color: "hsl(270,50%,45%)" },
+                { icon: "🧠", name: "David Chalmers (1996)", idea: "\"Hard problem of consciousness\" → subjective experience", color: "hsl(270,50%,45%)" },
               ] : [
-                { icon: "🧮", name: "Alan Turing (1950)", idea: "\"El comportamiento define la inteligencia\" → Test de Turing", color: "hsl(200,60%,35%)" },
+                { icon: "🧮", name: "Alan Turing (1950)", idea: "\"Comportamiento define inteligencia\" → Test de Turing", color: "hsl(200,60%,35%)" },
                 { icon: "🏠", name: "John Searle (1980)", idea: "\"Sintaxis sin semántica\" → Habitación China", color: "hsl(40,70%,40%)" },
-                { icon: "📐", name: "Hubert Dreyfus (1972)", idea: "\"La cognición corporeizada es esencial\" → La IA no puede replicarla", color: "hsl(0,50%,40%)" },
-                { icon: "📚", name: "Daniel Dennett (1991)", idea: "\"La conciencia es funcional\" → las máquinas podrían tenerla", color: "hsl(150,50%,35%)" },
-                { icon: "🧠", name: "David Chalmers (1996)", idea: "\"El problema difícil de la conciencia\" → experiencia subjetiva", color: "hsl(270,50%,45%)" },
+                { icon: "📐", name: "Hubert Dreyfus (1972)", idea: "\"Cognición corporeizada esencial\" → IA no puede replicarla", color: "hsl(0,50%,40%)" },
+                { icon: "📚", name: "Daniel Dennett (1991)", idea: "\"La conciencia es funcional\" → máquinas podrían tenerla", color: "hsl(150,50%,35%)" },
+                { icon: "🧠", name: "David Chalmers (1996)", idea: "\"Problema difícil de la conciencia\" → experiencia subjetiva", color: "hsl(270,50%,45%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 250}ms` }}>
-                  <rect x="80" y={100 + i * 80} width="640" height="65" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <circle cx="125" cy={132 + i * 80} r="20" fill={item.color} opacity="0.15" />
-                  <text x="125" y={138 + i * 80} textAnchor="middle" fontSize="22">{item.icon}</text>
-                  <text x="165" y={123 + i * 80} fill="hsl(0,0%,90%)" fontSize="14" fontWeight="700">{item.name}</text>
-                  <text x="165" y={148 + i * 80} fill="hsl(0,0%,55%)" fontSize="11.5">{item.idea}</text>
+                  <rect x="80" y={95 + i * 78} width="640" height="65" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
+                  <circle cx="125" cy={127 + i * 78} r="20" fill={item.color} opacity="0.15" />
+                  <text x="125" y={133 + i * 78} textAnchor="middle" fontSize="22">{item.icon}</text>
+                  <text x="165" y={118 + i * 78} fill="hsl(0,0%,90%)" fontSize="14" fontWeight="700">{item.name}</text>
+                  <text x="165" y={143 + i * 78} fill="hsl(0,0%,55%)" fontSize="11">{item.idea}</text>
                 </g>
               ))}
             </g>

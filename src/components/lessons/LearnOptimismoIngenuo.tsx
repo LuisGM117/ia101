@@ -104,22 +104,22 @@ export function LearnOptimismoIngenuo() {
               </text>
 
               {(en ? [
-                { year: "1957", who: "Herbert Simon", quote: '"AI will beat humans at chess within 10 years"', real: "Took 40 years (Deep Blue, 1997)", color: "hsl(200,60%,40%)" },
-                { year: "1965", who: "Herbert Simon", quote: '"Machines will do any human work within 20 years"', real: "Still not achieved in 2024", color: "hsl(280,50%,40%)" },
-                { year: "1967", who: "Marvin Minsky", quote: '"In a generation, AI will be substantially solved"', real: "Multiple AI winters followed", color: "hsl(0,50%,42%)" },
-                { year: "1970", who: "Marvin Minsky", quote: '"In 3-8 years: a machine with general intelligence"', real: "AGI still doesn't exist", color: "hsl(45,70%,42%)" },
+                { year: "1957", who: "H. Simon", quote: '"AI will beat humans at chess in 10 years"', real: "Took 40 years (Deep Blue, 1997)", color: "hsl(200,60%,40%)" },
+                { year: "1965", who: "H. Simon", quote: '"Machines will do any human work in 20 years"', real: "Still not achieved in 2024", color: "hsl(280,50%,40%)" },
+                { year: "1967", who: "Minsky", quote: '"In a generation, AI will be solved"', real: "Multiple AI winters followed", color: "hsl(0,50%,42%)" },
+                { year: "1970", who: "Minsky", quote: '"In 3-8 years: general intelligence"', real: "AGI still doesn't exist", color: "hsl(45,70%,42%)" },
               ] : [
-                { year: "1957", who: "Herbert Simon", quote: '"La IA vencerá a humanos en ajedrez en 10 años"', real: "Tomó 40 años (Deep Blue, 1997)", color: "hsl(200,60%,40%)" },
-                { year: "1965", who: "Herbert Simon", quote: '"Máquinas harán cualquier trabajo humano en 20 años"', real: "Aún no se ha logrado en 2024", color: "hsl(280,50%,40%)" },
-                { year: "1967", who: "Marvin Minsky", quote: '"En una generación, la IA estará resuelta"', real: "Siguieron múltiples inviernos de IA", color: "hsl(0,50%,42%)" },
-                { year: "1970", who: "Marvin Minsky", quote: '"En 3-8 años: máquina con inteligencia general"', real: "La AGI aún no existe", color: "hsl(45,70%,42%)" },
+                { year: "1957", who: "H. Simon", quote: '"La IA vencerá en ajedrez en 10 años"', real: "Tomó 40 años (Deep Blue, 1997)", color: "hsl(200,60%,40%)" },
+                { year: "1965", who: "H. Simon", quote: '"Máquinas harán cualquier trabajo en 20 años"', real: "Aún no se ha logrado en 2024", color: "hsl(280,50%,40%)" },
+                { year: "1967", who: "Minsky", quote: '"En una generación, la IA estará resuelta"', real: "Siguieron múltiples inviernos de IA", color: "hsl(0,50%,42%)" },
+                { year: "1970", who: "Minsky", quote: '"En 3-8 años: inteligencia general"', real: "La AGI aún no existe", color: "hsl(45,70%,42%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${i * 300}ms` }}>
-                  <rect x="80" y={95 + i * 100} width="640" height="82" rx="14" fill="hsl(0,0%,7%)" stroke={item.color} strokeWidth="1.5" />
-                  <text x="110" y={122 + i * 100} fill={item.color} fontSize="13" fontWeight="700">{item.year}</text>
+                  <rect x="90" y={95 + i * 100} width="620" height="82" rx="14" fill="hsl(0,0%,7%)" stroke={item.color} strokeWidth="1.5" />
+                  <text x="115" y={122 + i * 100} fill={item.color} fontSize="13" fontWeight="700">{item.year}</text>
                   <text x="170" y={122 + i * 100} fill="hsl(0,0%,75%)" fontSize="11" fontWeight="600">{item.who}:</text>
-                  <text x="110" y={143 + i * 100} fill="hsl(150,50%,55%)" fontSize="10" fontStyle="italic">{item.quote}</text>
-                  <text x="110" y={163 + i * 100} fill="hsl(0,50%,55%)" fontSize="10">❌ {item.real}</text>
+                  <text x="115" y={143 + i * 100} fill="hsl(150,50%,55%)" fontSize="10" fontStyle="italic">{item.quote}</text>
+                  <text x="115" y={163 + i * 100} fill="hsl(0,50%,55%)" fontSize="10">❌ {item.real}</text>
                 </g>
               ))}
             </g>
@@ -219,23 +219,23 @@ export function LearnOptimismoIngenuo() {
 
               {/* Cycle visualization */}
               {(en ? [
-                { x: 400, y: 140, icon: "📢", label: "Hype", desc: "Bold predictions attract attention", color: "hsl(150,60%,40%)" },
-                { x: 620, y: 250, icon: "💰", label: "Funding", desc: "Governments and companies invest heavily", color: "hsl(45,80%,45%)" },
-                { x: 530, y: 400, icon: "😞", label: "Disappointment", desc: "Results fall short of promises", color: "hsl(0,55%,45%)" },
-                { x: 270, y: 400, icon: "❄️", label: "AI Winter", desc: "Funding dries up, research stalls", color: "hsl(200,60%,45%)" },
-                { x: 180, y: 250, icon: "🔄", label: "Revival", desc: "New breakthroughs reignite hope", color: "hsl(280,50%,45%)" },
+                { x: 400, y: 145, icon: "📢", label: "Hype", desc: "Bold predictions attract attention", color: "hsl(150,60%,40%)" },
+                { x: 620, y: 255, icon: "💰", label: "Funding", desc: "Companies invest heavily", color: "hsl(45,80%,45%)" },
+                { x: 540, y: 390, icon: "😞", label: "Disappoint", desc: "Results fall short", color: "hsl(0,55%,45%)" },
+                { x: 260, y: 390, icon: "❄️", label: "AI Winter", desc: "Funding dries up", color: "hsl(200,60%,45%)" },
+                { x: 180, y: 255, icon: "🔄", label: "Revival", desc: "New breakthroughs", color: "hsl(280,50%,45%)" },
               ] : [
-                { x: 400, y: 140, icon: "📢", label: "Hype", desc: "Predicciones audaces atraen atención", color: "hsl(150,60%,40%)" },
-                { x: 620, y: 250, icon: "💰", label: "Financiamiento", desc: "Gobiernos y empresas invierten fuerte", color: "hsl(45,80%,45%)" },
-                { x: 530, y: 400, icon: "😞", label: "Decepción", desc: "Los resultados no cumplen las promesas", color: "hsl(0,55%,45%)" },
-                { x: 270, y: 400, icon: "❄️", label: "Invierno IA", desc: "Se secan los fondos, se frena la investigación", color: "hsl(200,60%,45%)" },
-                { x: 180, y: 250, icon: "🔄", label: "Renacimiento", desc: "Nuevos avances reavivan la esperanza", color: "hsl(280,50%,45%)" },
+                { x: 400, y: 145, icon: "📢", label: "Hype", desc: "Predicciones audaces", color: "hsl(150,60%,40%)" },
+                { x: 620, y: 255, icon: "💰", label: "Fondos", desc: "Empresas invierten fuerte", color: "hsl(45,80%,45%)" },
+                { x: 540, y: 390, icon: "😞", label: "Decepción", desc: "Resultados insuficientes", color: "hsl(0,55%,45%)" },
+                { x: 260, y: 390, icon: "❄️", label: "Invierno", desc: "Se secan los fondos", color: "hsl(200,60%,45%)" },
+                { x: 180, y: 255, icon: "🔄", label: "Renacer", desc: "Nuevos avances", color: "hsl(280,50%,45%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 300}ms` }}>
-                  <circle cx={item.x} cy={item.y} r="35" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="2" />
+                  <circle cx={item.x} cy={item.y} r="45" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="2" />
                   <text x={item.x} y={item.y - 5} textAnchor="middle" fontSize="22">{item.icon}</text>
-                  <text x={item.x} y={item.y + 15} textAnchor="middle" fill={item.color} fontSize="9" fontWeight="700">{item.label}</text>
-                  <text x={item.x} y={item.y + 50} textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="9.5">{item.desc}</text>
+                  <text x={item.x} y={item.y + 15} textAnchor="middle" fill={item.color} fontSize="10" fontWeight="700">{item.label}</text>
+                  <text x={item.x} y={item.y + 58} textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="9">{item.desc}</text>
                 </g>
               ))}
 
