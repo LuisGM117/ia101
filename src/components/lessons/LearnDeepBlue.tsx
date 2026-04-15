@@ -88,8 +88,8 @@ export function LearnDeepBlue() {
                 <text key={i} x="590" y={240 + i * 18} textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-500" style={{ transitionDelay: `${(i+2)*150}ms` }}>{line}</text>
               ))}
 
-              <rect x="200" y="370" width="400" height="50" rx="16" fill="hsl(0,0%,7%)" stroke="hsl(0,50%,25%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1000ms" }} />
-              <text x="400" y="400" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="14" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1000ms" }}>{en ? "6 games. The whole world watching. History at stake." : "6 partidas. El mundo entero mirando. La historia en juego."}</text>
+              <rect x="150" y="370" width="500" height="50" rx="16" fill="hsl(0,0%,7%)" stroke="hsl(0,50%,25%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1000ms" }} />
+              <text x="400" y="400" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1000ms" }}>{en ? "6 games. The whole world watching. History at stake." : "6 partidas. El mundo entero mirando. La historia en juego."}</text>
             </g>
           )}
 

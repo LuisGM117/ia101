@@ -72,9 +72,9 @@ export function LearnSobrepromesa() {
                 </g>
               ))}
 
-              <rect x="150" y="370" width="500" height="70" rx="16" fill="hsl(0,0%,8%)" stroke="hsl(0,50%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1000ms" }} />
-              <text x="400" y="395" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="14" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1000ms" }}>{en ? "After Dartmouth (1956), optimism was at its peak." : "Tras Dartmouth (1956), el optimismo estaba en su punto máximo."}</text>
-              <text x="400" y="418" textAnchor="middle" fill="hsl(0,60%,55%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1200ms" }}>{en ? "But reality had other plans..." : "Pero la realidad tenía otros planes..."}</text>
+              <rect x="120" y="350" width="560" height="80" rx="16" fill="hsl(0,0%,8%)" stroke="hsl(0,50%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1000ms" }} />
+              <text x="400" y="383" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1000ms" }}>{en ? "After Dartmouth (1956), optimism was at its peak." : "Tras Dartmouth (1956), el optimismo estaba en su máximo."}</text>
+              <text x="400" y="410" textAnchor="middle" fill="hsl(0,60%,55%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1200ms" }}>{en ? "But reality had other plans..." : "Pero la realidad tenía otros planes..."}</text>
             </g>
           )}
 
@@ -244,15 +244,15 @@ export function LearnSobrepromesa() {
               {(en ? [
                 '"AGI is right around the corner"',
                 "Billions invested on hype",
-                "Impressive but limited results",
-                "Will investors pull out too?",
+                "Impressive but limited",
+                "Will investors pull out?",
               ] : [
-                '"La AGI está a la vuelta de la esquina"',
+                '"AGI a la vuelta de la esquina"',
                 "Billones invertidos por hype",
-                "Resultados impresionantes pero limitados",
-                "¿Los inversores se retirarán también?",
+                "Resultados impresionantes",
+                "¿Inversores se retirarán?",
               ]).map((text, i) => (
-                <text key={i} x="460" y={165 + i * 45} fill="hsl(0,0%,65%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+2)*200}ms` }}>• {text}</text>
+                <text key={i} x="445" y={165 + i * 45} fill="hsl(0,0%,65%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+2)*200}ms` }}>• {text}</text>
               ))}
 
               <text x="400" y="430" textAnchor="middle" fill="hsl(45,70%,55%)" fontSize="14" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>⚠️ {en ? "History doesn't repeat, but it rhymes" : "La historia no se repite, pero rima"}</text>
