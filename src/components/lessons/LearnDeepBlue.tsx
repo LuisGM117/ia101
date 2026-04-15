@@ -241,9 +241,9 @@ export function LearnDeepBlue() {
                 <text key={i} x="450" y={165 + i * 30} fill="hsl(45,60%,55%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-500" style={{ transitionDelay: `${(i+2)*150}ms` }}>{line}</text>
               ))}
 
-              <rect x="150" y="380" width="500" height="65" rx="16" fill="hsl(0,0%,7%)" stroke="hsl(280,40%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1200ms" }} />
-              <text x="400" y="405" textAnchor="middle" fill="hsl(280,50%,60%)" fontSize="14" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1200ms" }}>{en ? "Deep Blue was ANI: Artificial Narrow Intelligence" : "Deep Blue era ANI: Inteligencia Artificial Estrecha"}</text>
-              <text x="400" y="425" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? "Superhuman at ONE task, useless at everything else" : "Sobrehumano en UNA tarea, inútil en todo lo demás"}</text>
+              <rect x="100" y="375" width="600" height="70" rx="16" fill="hsl(0,0%,7%)" stroke="hsl(280,40%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1200ms" }} />
+              <text x="400" y="400" textAnchor="middle" fill="hsl(280,50%,60%)" fontSize="13" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1200ms" }}>{en ? "Deep Blue was ANI: Artificial Narrow Intelligence" : "Deep Blue era ANI: Inteligencia Artificial Estrecha"}</text>
+              <text x="400" y="422" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? "Superhuman at ONE task, useless at everything else" : "Sobrehumano en UNA tarea, inútil en todo lo demás"}</text>
             </g>
           )}
 
