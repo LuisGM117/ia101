@@ -36,23 +36,23 @@ export function LearnBigData() {
 
               {/* 5 V's */}
               {(en ? [
-                { x: 120, label: "Volume", sub: "Petabytes of data", icon: "📦", angle: 0 },
-                { x: 280, label: "Velocity", sub: "Streaming, real-time", icon: "⚡", angle: 1 },
-                { x: 400, label: "Variety", sub: "Text, images, video", icon: "🎨", angle: 2 },
-                { x: 520, label: "Veracity", sub: "Accuracy & trust", icon: "✅", angle: 3 },
-                { x: 680, label: "Value", sub: "Actionable insights", icon: "💎", angle: 4 },
+                { x: 140, label: "Volume", sub: "Petabytes", icon: "📦" },
+                { x: 280, label: "Velocity", sub: "Real-time", icon: "⚡" },
+                { x: 400, label: "Variety", sub: "Text/img/video", icon: "🎨" },
+                { x: 520, label: "Veracity", sub: "Trust", icon: "✅" },
+                { x: 660, label: "Value", sub: "Insights", icon: "💎" },
               ] : [
-                { x: 120, label: "Volumen", sub: "Petabytes de datos", icon: "📦", angle: 0 },
-                { x: 280, label: "Velocidad", sub: "Streaming, tiempo real", icon: "⚡", angle: 1 },
-                { x: 400, label: "Variedad", sub: "Texto, imagen, video", icon: "🎨", angle: 2 },
-                { x: 520, label: "Veracidad", sub: "Precisión y confianza", icon: "✅", angle: 3 },
-                { x: 680, label: "Valor", sub: "Insights accionables", icon: "💎", angle: 4 },
+                { x: 140, label: "Volumen", sub: "Petabytes", icon: "📦" },
+                { x: 280, label: "Velocidad", sub: "Tiempo real", icon: "⚡" },
+                { x: 400, label: "Variedad", sub: "Texto/img/video", icon: "🎨" },
+                { x: 520, label: "Veracidad", sub: "Confianza", icon: "✅" },
+                { x: 660, label: "Valor", sub: "Insights", icon: "💎" },
               ]).map((v, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+1)*250}ms` }}>
                   <rect x={v.x-55} y="195" width="110" height="100" rx="14" fill="hsl(30,15%,10%)" stroke="hsl(30,90%,30%)" strokeWidth="1.5" />
                   <text x={v.x} y="235" textAnchor="middle" fontSize="26">{v.icon}</text>
                   <text x={v.x} y="260" textAnchor="middle" fill="hsl(30,90%,65%)" fontSize="13" fontWeight="700">{v.label}</text>
-                  <text x={v.x} y="278" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">{v.sub}</text>
+                  <text x={v.x} y="278" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="9">{v.sub}</text>
                 </g>
               ))}
 
