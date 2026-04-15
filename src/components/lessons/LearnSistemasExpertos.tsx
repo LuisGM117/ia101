@@ -229,13 +229,13 @@ export function LearnSistemasExpertos() {
                 { icon: "🏦", title: "Banca", desc: "Detección de fraude y calificación crediticia", modern: "Enfoque híbrido: reglas + ML", color: "hsl(45,70%,55%)" },
                 { icon: "🤖", title: "IA Moderna", desc: "Los LLMs a veces actúan como sistemas expertos", modern: "¿ChatGPT = experto flexible?", color: "hsl(280,50%,55%)" },
               ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*300}ms` }}>
+              <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*300}ms` }}>
                   <rect x="100" y={100 + i * 90} width="600" height="78" rx="16" fill="hsl(0,0%,7%)" stroke={item.color} strokeWidth="1.2" />
-                  <text x="140" y={145 + i * 90} fontSize="28">{item.icon}</text>
-                  <text x="180" y={130 + i * 90} fill={item.color} fontSize="14" fontWeight="bold">{item.title}</text>
-                  <text x="180" y={150 + i * 90} fill="hsl(0,0%,55%)" fontSize="11">{item.desc}</text>
-                  <rect x="470" y={122 + i * 90} width="210" height="24" rx="12" fill={item.color} fillOpacity="0.12" />
-                  <text x="575" y={139 + i * 90} textAnchor="middle" fill={item.color} fontSize="10" fontWeight="600">{item.modern}</text>
+                  <text x="140" y={140 + i * 90} fontSize="24">{item.icon}</text>
+                  <text x="175" y={128 + i * 90} fill={item.color} fontSize="13" fontWeight="bold">{item.title}</text>
+                  <text x="175" y={148 + i * 90} fill="hsl(0,0%,55%)" fontSize="10">{item.desc}</text>
+                  <rect x="475" y={158 + i * 90} width="200" height="18" rx="9" fill={item.color} fillOpacity="0.12" />
+                  <text x="575" y={171 + i * 90} textAnchor="middle" fill={item.color} fontSize="9" fontWeight="600">{item.modern}</text>
                 </g>
               ))}
             </g>
