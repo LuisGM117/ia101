@@ -319,7 +319,7 @@ export function LearnNoSupervisado() {
                 <text x="215" y="165" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="12">
                   {en ? "Few labels + lots of unlabeled data" : "Pocas etiquetas + muchos datos sin etiquetar"}
                 </text>
-                <text x="215" y="210" textAnchor="middle" fontSize="36">🏷️ 🏷️ ❓ ❓ ❓ ❓ ❓</text>
+                <text x="215" y="215" textAnchor="middle" fontSize="22">🏷️ 🏷️ ❓ ❓ ❓ ❓ ❓</text>
                 {(en ? [
                   "• Label 1% of data manually",
                   "• Use unsupervised to propagate",
@@ -343,7 +343,7 @@ export function LearnNoSupervisado() {
                 <text x="585" y="165" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="12">
                   {en ? "Data creates its own labels!" : "¡Los datos crean sus propias etiquetas!"}
                 </text>
-                <text x="585" y="210" textAnchor="middle" fontSize="36">📝 → 🧠 → 📝</text>
+                <text x="585" y="215" textAnchor="middle" fontSize="26">📝 → 🧠 → 📝</text>
                 {(en ? [
                   '• "Predict the next word" (GPT)',
                   '• "Fill in the blank" (BERT)',

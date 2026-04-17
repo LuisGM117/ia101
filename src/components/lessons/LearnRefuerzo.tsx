@@ -80,8 +80,8 @@ export function LearnRefuerzo() {
               {/* Reward + State arrow (bottom) */}
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1000ms" }}>
                 <path d="M 530 290 Q 400 380 270 290" fill="none" stroke="hsl(150,60%,45%)" strokeWidth="2.5" markerEnd="url(#rl-arr)" />
-                <rect x="310" y="340" width="180" height="28" rx="14" fill="hsl(150,40%,10%)" stroke="hsl(150,50%,30%)" strokeWidth="1" />
-                <text x="400" y="359" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="12" fontWeight="600">🏆 {en ? "Reward + New State" : "Recompensa + Nuevo Estado"}</text>
+                <rect x="270" y="340" width="260" height="28" rx="14" fill="hsl(150,40%,10%)" stroke="hsl(150,50%,30%)" strokeWidth="1" />
+                <text x="400" y="359" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="11" fontWeight="600">🏆 {en ? "Reward + New State" : "Recompensa + Nuevo Estado"}</text>
               </g>
 
               {/* Loop indicator */}
@@ -130,7 +130,7 @@ export function LearnRefuerzo() {
               ))}
 
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1300ms" }}>
-                <rect x="200" y="435" width="400" height="40" rx="20" fill="hsl(150,30%,8%)" stroke="hsl(150,50%,25%)" strokeWidth="1" />
+                <rect x="120" y="435" width="560" height="40" rx="20" fill="hsl(150,30%,8%)" stroke="hsl(150,50%,25%)" strokeWidth="1" />
                 <text x="400" y="460" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="12" fontWeight="600">
                   {en ? "Over time, the dog learns to maximize treats! 🦴" : "Con el tiempo, ¡el perro aprende a maximizar premios! 🦴"}
                 </text>
@@ -239,7 +239,7 @@ export function LearnRefuerzo() {
 
               {/* Balance */}
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "900ms" }}>
-                <rect x="200" y="405" width="400" height="60" rx="16" fill="hsl(40,30%,7%)" stroke="hsl(40,60%,30%)" strokeWidth="1.5" />
+                <rect x="100" y="405" width="600" height="60" rx="16" fill="hsl(40,30%,7%)" stroke="hsl(40,60%,30%)" strokeWidth="1.5" />
                 <text x="400" y="430" textAnchor="middle" fill="hsl(40,70%,60%)" fontSize="13" fontWeight="600">
                   ⚖️ {en ? "The best agents balance both!" : "¡Los mejores agentes equilibran ambos!"}
                 </text>
