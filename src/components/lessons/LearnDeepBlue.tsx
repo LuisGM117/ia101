@@ -183,7 +183,7 @@ export function LearnDeepBlue() {
               ] : [
                 { y: 165, icon: "⚡", title: "Velocidad", desc: "Evaluaba 200 millones de posiciones por segundo" },
                 { y: 225, icon: "🧮", title: "Algoritmo", desc: "Poda alfa-beta: descartar ramas malas temprano" },
-                { y: 285, icon: "📊", title: "Base de datos", desc: "700,000 partidas de grandes maestros para apertura y final" },
+                { y: 285, icon: "📊", title: "Base de datos", desc: "700,000 partidas de grandes maestros" },
                 { y: 345, icon: "⚙️", title: "Hardware", desc: "256 chips de ajedrez + supercomputadora RS/6000 SP" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${(i+1)*250}ms` }}>
