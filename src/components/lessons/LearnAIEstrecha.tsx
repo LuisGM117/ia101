@@ -45,8 +45,8 @@ export function LearnAIEstrecha() {
               <rect x="270" y="315" width="260" height="55" rx="14" fill="hsl(25,100%,12%)" stroke="hsl(25,100%,40%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "600ms" }} />
               <text x="400" y="348" textAnchor="middle" fill="hsl(0,0%,90%)" fontSize="18" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "600ms" }}>{en ? "ONE Single Task" : "UNA Sola Tarea"}</text>
 
-              <rect x="150" y="400" width="500" height="45" rx="10" fill="hsl(0,0%,8%)" stroke="hsl(25,50%,25%)" strokeWidth="0.8" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "900ms" }} />
-              <text x="400" y="428" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="14" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "900ms" }}>{en ? "A system designed to do one specific thing extremely well" : "Un sistema diseñado para hacer una cosa específica extremadamente bien"}</text>
+              <rect x="80" y="400" width="640" height="45" rx="10" fill="hsl(0,0%,8%)" stroke="hsl(25,50%,25%)" strokeWidth="0.8" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "900ms" }} />
+              <text x="400" y="428" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "900ms" }}>{en ? "A system designed to do one specific thing extremely well" : "Un sistema diseñado para hacer una cosa específica extremadamente bien"}</text>
             </g>
           )}
 
@@ -220,9 +220,9 @@ export function LearnAIEstrecha() {
               <text x="130" y="110" fill="hsl(0,0%,40%)" fontSize="10">{en ? "Simple" : "Simple"}</text>
               <text x="660" y="110" fill="hsl(25,100%,55%)" fontSize="10" textAnchor="end">{en ? "Complex" : "Complejo"}</text>
 
-              <rect x="150" y="310" width="500" height="80" rx="14" fill="hsl(25,15%,8%)" stroke="hsl(25,80%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
+              <rect x="80" y="310" width="640" height="80" rx="14" fill="hsl(25,15%,8%)" stroke="hsl(25,80%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
               <text x="400" y="340" textAnchor="middle" fill="hsl(25,100%,65%)" fontSize="14" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? "Key insight:" : "Punto clave:"}</text>
-              <text x="400" y="365" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? "GPT-4 is incredibly capable, but it's still ANI — just very advanced ANI" : "GPT-4 es increíblemente capaz, pero sigue siendo ANI — solo ANI muy avanzada"}</text>
+              <text x="400" y="365" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? "GPT-4 is incredibly capable, but it's still ANI — just very advanced ANI" : "GPT-4 es increíblemente capaz, pero sigue siendo ANI — solo ANI muy avanzada"}</text>
             </g>
           )}
 

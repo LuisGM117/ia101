@@ -148,16 +148,16 @@ export function LearnSupervisado() {
 
               {/* After training */}
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1500ms" }}>
-                <rect x="180" y="330" width="440" height="100" rx="16" fill="hsl(150,20%,6%)" stroke="hsl(150,50%,25%)" strokeWidth="1.5" />
+                <rect x="120" y="330" width="560" height="100" rx="16" fill="hsl(150,20%,6%)" stroke="hsl(150,50%,25%)" strokeWidth="1.5" />
                 <text x="400" y="365" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="15" fontWeight="700">
                   {en ? "After training:" : "Después del entrenamiento:"}
                 </text>
-                <text x="280" y="400" textAnchor="middle" fontSize="22">🐱</text>
-                <text x="330" y="400" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="13">→</text>
-                <text x="380" y="400" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="13" fontWeight="600">{en ? '"Cat!" ✅' : '"¡Gato!" ✅'}</text>
-                <text x="520" y="400" textAnchor="middle" fontSize="22">🐶</text>
-                <text x="555" y="400" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="13">→</text>
-                <text x="600" y="400" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="13" fontWeight="600">{en ? '"Dog!" ✅' : '"¡Perro!" ✅'}</text>
+                <text x="240" y="400" textAnchor="middle" fontSize="22">🐱</text>
+                <text x="290" y="400" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="13">→</text>
+                <text x="355" y="400" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="13" fontWeight="600">{en ? '"Cat!" ✅' : '"¡Gato!" ✅'}</text>
+                <text x="500" y="400" textAnchor="middle" fontSize="22">🐶</text>
+                <text x="540" y="400" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="13">→</text>
+                <text x="610" y="400" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="13" fontWeight="600">{en ? '"Dog!" ✅' : '"¡Perro!" ✅'}</text>
               </g>
 
               <text x="400" y="475" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="12">

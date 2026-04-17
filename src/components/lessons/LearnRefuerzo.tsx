@@ -80,8 +80,8 @@ export function LearnRefuerzo() {
               {/* Reward + State arrow (bottom) */}
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1000ms" }}>
                 <path d="M 530 290 Q 400 380 270 290" fill="none" stroke="hsl(150,60%,45%)" strokeWidth="2.5" markerEnd="url(#rl-arr)" />
-                <rect x="310" y="340" width="180" height="28" rx="14" fill="hsl(150,40%,10%)" stroke="hsl(150,50%,30%)" strokeWidth="1" />
-                <text x="400" y="359" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="12" fontWeight="600">🏆 {en ? "Reward + New State" : "Recompensa + Nuevo Estado"}</text>
+                <rect x="270" y="340" width="260" height="28" rx="14" fill="hsl(150,40%,10%)" stroke="hsl(150,50%,30%)" strokeWidth="1" />
+                <text x="400" y="359" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="11" fontWeight="600">🏆 {en ? "Reward + New State" : "Recompensa + Nuevo Estado"}</text>
               </g>
 
               {/* Loop indicator */}
@@ -130,7 +130,7 @@ export function LearnRefuerzo() {
               ))}
 
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1300ms" }}>
-                <rect x="200" y="435" width="400" height="40" rx="20" fill="hsl(150,30%,8%)" stroke="hsl(150,50%,25%)" strokeWidth="1" />
+                <rect x="120" y="435" width="560" height="40" rx="20" fill="hsl(150,30%,8%)" stroke="hsl(150,50%,25%)" strokeWidth="1" />
                 <text x="400" y="460" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="12" fontWeight="600">
                   {en ? "Over time, the dog learns to maximize treats! 🦴" : "Con el tiempo, ¡el perro aprende a maximizar premios! 🦴"}
                 </text>
@@ -239,7 +239,7 @@ export function LearnRefuerzo() {
 
               {/* Balance */}
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "900ms" }}>
-                <rect x="200" y="405" width="400" height="60" rx="16" fill="hsl(40,30%,7%)" stroke="hsl(40,60%,30%)" strokeWidth="1.5" />
+                <rect x="100" y="405" width="600" height="60" rx="16" fill="hsl(40,30%,7%)" stroke="hsl(40,60%,30%)" strokeWidth="1.5" />
                 <text x="400" y="430" textAnchor="middle" fill="hsl(40,70%,60%)" fontSize="13" fontWeight="600">
                   ⚖️ {en ? "The best agents balance both!" : "¡Los mejores agentes equilibran ambos!"}
                 </text>
@@ -258,25 +258,25 @@ export function LearnRefuerzo() {
               </text>
 
               {(en ? [
-                { icon: "🎮", title: "AlphaGo (2016)", desc: "Defeated world champion Lee Sedol at Go — a game with more positions than atoms in the universe", stat: "DeepMind", color: "hsl(200,60%,40%)" },
-                { icon: "🕹️", title: "Atari Games (2013)", desc: "DQN learned to play 49 Atari games from raw pixels at superhuman level", stat: "DeepMind", color: "hsl(280,50%,40%)" },
-                { icon: "🤖", title: "Robotics", desc: "Robots learn to walk, grasp objects, and navigate without explicit programming", stat: "OpenAI, Boston Dynamics", color: "hsl(150,50%,35%)" },
-                { icon: "🚗", title: "Self-Driving Cars", desc: "Learn optimal driving policies through simulated environments", stat: "Waymo, Tesla", color: "hsl(40,70%,40%)" },
-                { icon: "💬", title: "ChatGPT (RLHF)", desc: "Uses Reinforcement Learning from Human Feedback to align responses", stat: "OpenAI", color: "hsl(25,80%,45%)" },
+                { icon: "🎮", title: "AlphaGo (2016)", desc: "Beat world champion Lee Sedol at Go", stat: "DeepMind", color: "hsl(200,60%,40%)" },
+                { icon: "🕹️", title: "Atari Games (2013)", desc: "DQN learned 49 Atari games from raw pixels", stat: "DeepMind", color: "hsl(280,50%,40%)" },
+                { icon: "🤖", title: "Robotics", desc: "Robots learn to walk and grasp without programming", stat: "OpenAI", color: "hsl(150,50%,35%)" },
+                { icon: "🚗", title: "Self-Driving Cars", desc: "Learn driving policies via simulation", stat: "Waymo, Tesla", color: "hsl(40,70%,40%)" },
+                { icon: "💬", title: "ChatGPT (RLHF)", desc: "Uses RL with Human Feedback to align responses", stat: "OpenAI", color: "hsl(25,80%,45%)" },
               ] : [
-                { icon: "🎮", title: "AlphaGo (2016)", desc: "Venció al campeón mundial Lee Sedol en Go — un juego con más posiciones que átomos en el universo", stat: "DeepMind", color: "hsl(200,60%,40%)" },
-                { icon: "🕹️", title: "Juegos de Atari (2013)", desc: "DQN aprendió a jugar 49 juegos de Atari desde píxeles crudos a nivel sobrehumano", stat: "DeepMind", color: "hsl(280,50%,40%)" },
-                { icon: "🤖", title: "Robótica", desc: "Robots aprenden a caminar, agarrar objetos y navegar sin programación explícita", stat: "OpenAI, Boston Dynamics", color: "hsl(150,50%,35%)" },
-                { icon: "🚗", title: "Autos Autónomos", desc: "Aprenden políticas óptimas de conducción en entornos simulados", stat: "Waymo, Tesla", color: "hsl(40,70%,40%)" },
-                { icon: "💬", title: "ChatGPT (RLHF)", desc: "Usa Aprendizaje por Refuerzo con Feedback Humano para alinear respuestas", stat: "OpenAI", color: "hsl(25,80%,45%)" },
+                { icon: "🎮", title: "AlphaGo (2016)", desc: "Venció al campeón mundial Lee Sedol en Go", stat: "DeepMind", color: "hsl(200,60%,40%)" },
+                { icon: "🕹️", title: "Juegos de Atari (2013)", desc: "DQN aprendió 49 juegos de Atari desde píxeles", stat: "DeepMind", color: "hsl(280,50%,40%)" },
+                { icon: "🤖", title: "Robótica", desc: "Robots aprenden a caminar sin programación", stat: "OpenAI", color: "hsl(150,50%,35%)" },
+                { icon: "🚗", title: "Autos Autónomos", desc: "Aprenden políticas de conducción en simulación", stat: "Waymo, Tesla", color: "hsl(40,70%,40%)" },
+                { icon: "💬", title: "ChatGPT (RLHF)", desc: "Usa RL con Feedback Humano para alinear respuestas", stat: "OpenAI", color: "hsl(25,80%,45%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 220}ms` }}>
                   <rect x="80" y={80 + i * 82} width="640" height="68" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
                   <circle cx="125" cy={114 + i * 82} r="22" fill={item.color} opacity="0.12" />
                   <text x="125" y={120 + i * 82} textAnchor="middle" fontSize="22">{item.icon}</text>
-                  <text x="170" y={104 + i * 82} fill="hsl(0,0%,90%)" fontSize="13" fontWeight="700">{item.title}</text>
-                  <text x="170" y={124 + i * 82} fill="hsl(0,0%,55%)" fontSize="10.5">{item.desc}</text>
-                  <text x="680" y={116 + i * 82} textAnchor="end" fill={item.color} fontSize="10" fontWeight="600">{item.stat}</text>
+                  <text x="170" y={108 + i * 82} fill="hsl(0,0%,90%)" fontSize="13" fontWeight="700">{item.title}</text>
+                  <text x="170" y={128 + i * 82} fill="hsl(0,0%,55%)" fontSize="10.5">{item.desc}</text>
+                  <text x="170" y={143 + i * 82} fill={item.color} fontSize="10" fontWeight="600">{item.stat}</text>
                 </g>
               ))}
             </g>
