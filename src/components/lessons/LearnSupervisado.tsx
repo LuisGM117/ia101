@@ -134,7 +134,6 @@ export function LearnSupervisado() {
                   <text x={item.x} y="152" textAnchor="middle" fontSize="24">{item.icon}</text>
                   <text x={item.x} y="185" textAnchor="middle" fill="hsl(0,0%,90%)" fontSize="11" fontWeight="600">{item.title}</text>
                   <text x={item.x} y="205" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">{item.sub}</text>
-                  {i < 3 && <line x1={item.x + 67} y1="165" x2={item.x + 103} y2="165" stroke={item.color} strokeWidth="1.5" markerEnd="url(#sl-arr)" />}
                 </g>
               ))}
 
