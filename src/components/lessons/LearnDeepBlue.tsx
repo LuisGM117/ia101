@@ -194,8 +194,8 @@ export function LearnDeepBlue() {
                 </g>
               ))}
 
-              <rect x="200" y="420" width="400" height="45" rx="14" fill="hsl(210,40%,8%)" stroke="hsl(210,50%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
-              <text x="400" y="448" textAnchor="middle" fill="hsl(210,70%,60%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? 'It didn\'t "think" — it calculated faster than any human' : 'No "pensaba" — calculaba más rápido que cualquier humano'}</text>
+              <rect x="120" y="420" width="560" height="45" rx="14" fill="hsl(210,40%,8%)" stroke="hsl(210,50%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
+              <text x="400" y="448" textAnchor="middle" fill="hsl(210,70%,60%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? 'It didn\'t "think" — it calculated faster than any human' : 'No "pensaba" — calculaba más rápido que cualquier humano'}</text>
             </g>
           )}
 

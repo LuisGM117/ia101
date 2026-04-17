@@ -129,11 +129,11 @@ export function LearnAlexNet() {
 
               {/* Three pillars */}
               {(en ? [
-                { x: 180, icon: "🎮", title: "GPUs", items: ["NVIDIA GTX 580","3GB VRAM each","60x faster than CPU","Parallel matrix ops"] },
+                { x: 180, icon: "🎮", title: "GPUs", items: ["NVIDIA GTX 580","3GB VRAM each","60x faster than CPU","Parallel matrix"] },
                 { x: 400, icon: "📸", title: "Big Data", items: ["ImageNet: 1.2M images","1,000 categories","Hand-labeled","Data augmentation 2048x"] },
                 { x: 620, icon: "🧠", title: "Deep Network", items: ["8 layers (5 conv + 3 FC)","60M parameters","650K neurons","ReLU + Dropout"] },
               ] : [
-                { x: 180, icon: "🎮", title: "GPUs", items: ["NVIDIA GTX 580","3GB VRAM c/u","60x más rápido que CPU","Ops. matriciales paralelas"] },
+                { x: 180, icon: "🎮", title: "GPUs", items: ["NVIDIA GTX 580","3GB VRAM c/u","60x más rápido (vs CPU)","Ops. matriciales"] },
                 { x: 400, icon: "📸", title: "Big Data", items: ["ImageNet: 1.2M imágenes","1,000 categorías","Etiquetadas a mano","Data augmentation 2048x"] },
                 { x: 620, icon: "🧠", title: "Red Profunda", items: ["8 capas (5 conv + 3 FC)","60M parámetros","650K neuronas","ReLU + Dropout"] },
               ]).map((pillar, i) => (
@@ -142,7 +142,7 @@ export function LearnAlexNet() {
                   <text x={pillar.x} y="140" textAnchor="middle" fontSize="32">{pillar.icon}</text>
                   <text x={pillar.x} y="170" textAnchor="middle" fill="hsl(150,60%,60%)" fontSize="16" fontWeight="bold">{pillar.title}</text>
                   {pillar.items.map((item, j) => (
-                    <text key={j} x={pillar.x} y={200+j*25} textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12">{item}</text>
+                    <text key={j} x={pillar.x} y={200+j*25} textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="11">{item}</text>
                   ))}
                 </g>
               ))}
