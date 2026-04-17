@@ -183,7 +183,7 @@ export function LearnDeepBlue() {
               ] : [
                 { y: 165, icon: "⚡", title: "Velocidad", desc: "Evaluaba 200 millones de posiciones por segundo" },
                 { y: 225, icon: "🧮", title: "Algoritmo", desc: "Poda alfa-beta: descartar ramas malas temprano" },
-                { y: 285, icon: "📊", title: "Base de datos", desc: "700,000 partidas de grandes maestros para apertura y final" },
+                { y: 285, icon: "📊", title: "Base de datos", desc: "700,000 partidas de grandes maestros" },
                 { y: 345, icon: "⚙️", title: "Hardware", desc: "256 chips de ajedrez + supercomputadora RS/6000 SP" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${(i+1)*250}ms` }}>
@@ -194,8 +194,8 @@ export function LearnDeepBlue() {
                 </g>
               ))}
 
-              <rect x="200" y="420" width="400" height="45" rx="14" fill="hsl(210,40%,8%)" stroke="hsl(210,50%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
-              <text x="400" y="448" textAnchor="middle" fill="hsl(210,70%,60%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? 'It didn\'t "think" — it calculated faster than any human' : 'No "pensaba" — calculaba más rápido que cualquier humano'}</text>
+              <rect x="120" y="420" width="560" height="45" rx="14" fill="hsl(210,40%,8%)" stroke="hsl(210,50%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
+              <text x="400" y="448" textAnchor="middle" fill="hsl(210,70%,60%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? 'It didn\'t "think" — it calculated faster than any human' : 'No "pensaba" — calculaba más rápido que cualquier humano'}</text>
             </g>
           )}
 
