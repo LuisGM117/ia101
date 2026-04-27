@@ -90,7 +90,7 @@ export function LearnNLP() {
                 { x: 310, y: 155, icon: "🌐", title: "Traducción", desc: "ES → EN → FR..." },
                 { x: 490, y: 155, icon: "📝", title: "Resumen", desc: "Condensar textos" },
                 { x: 670, y: 155, icon: "❓", title: "Q&A", desc: "Responder preguntas" },
-                { x: 130, y: 310, icon: "🏷️", title: "NER", desc: "Encontrar nombres, lugares" },
+                { x: 130, y: 310, icon: "🏷️", title: "NER", desc: "Nombres y lugares" },
                 { x: 310, y: 310, icon: "💬", title: "Chatbots", desc: "Sistemas de diálogo" },
                 { x: 490, y: 310, icon: "✍️", title: "Generación", desc: "Escribir texto nuevo" },
                 { x: 670, y: 310, icon: "🔗", title: "Similitud", desc: "Comparar significados" },
