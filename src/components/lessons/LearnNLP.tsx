@@ -190,14 +190,14 @@ export function LearnNLP() {
               {/* Before vs After */}
               <rect x="60" y="100" width="320" height="140" rx="14" fill="hsl(0,15%,8%)" stroke="hsl(0,40%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-500" />
               <text x="220" y="125" textAnchor="middle" fill="hsl(0,50%,55%)" fontSize="14" fontWeight="bold">{en ? "Before: RNNs / LSTMs" : "Antes: RNNs / LSTMs"}</text>
-              <text x="220" y="150" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Process words one at a time (sequential)" : "Procesan palabras una a la vez (secuencial)"}</text>
-              <text x="220" y="170" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Slow, forget long-range context" : "Lentas, olvidan contexto de largo alcance"}</text>
+              <text x="220" y="150" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="10.5">{en ? "Process words one at a time (sequential)" : "Procesan palabras una a la vez (secuencial)"}</text>
+              <text x="220" y="170" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="10.5">{en ? "Slow, forget long-range context" : "Lentas, olvidan contexto largo"}</text>
               <text x="220" y="195" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="10">{en ? "w1 → w2 → w3 → w4 → w5  (serial)" : "p1 → p2 → p3 → p4 → p5  (serial)"}</text>
 
               <rect x="420" y="100" width="320" height="140" rx="14" fill="hsl(220,15%,8%)" stroke="hsl(220,50%,35%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" style={{ transitionDelay: "300ms" }} />
               <text x="580" y="125" textAnchor="middle" fill="hsl(220,70%,60%)" fontSize="14" fontWeight="bold">{en ? "After: Transformers" : "Después: Transformers"}</text>
-              <text x="580" y="150" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="11">{en ? "Process ALL words simultaneously (parallel)" : "Procesan TODAS las palabras simultáneamente (paralelo)"}</text>
-              <text x="580" y="170" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="11">{en ? "Fast, understand long-range context" : "Rápidas, comprenden contexto de largo alcance"}</text>
+              <text x="580" y="150" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="10.5">{en ? "Process ALL words at once (parallel)" : "Procesan TODAS a la vez (paralelo)"}</text>
+              <text x="580" y="170" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="10.5">{en ? "Fast, understand long-range context" : "Rápidas, captan contexto largo"}</text>
               <text x="580" y="195" textAnchor="middle" fill="hsl(220,60%,50%)" fontSize="10">{en ? "w1 ↔ w2 ↔ w3 ↔ w4 ↔ w5  (parallel)" : "p1 ↔ p2 ↔ p3 ↔ p4 ↔ p5  (paralelo)"}</text>
 
               {/* Key models timeline */}
