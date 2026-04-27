@@ -204,8 +204,8 @@ export function LearnNLP() {
               <text x="400" y="275" textAnchor="middle" fill="hsl(220,60%,55%)" fontSize="14" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "600ms" }}>{en ? "Models born from Transformers:" : "Modelos nacidos de los Transformers:"}</text>
 
               {[
-                { x: 130, year: "2018", model: "BERT", sub: en ? "Bidirectional understanding" : "Comprensión bidireccional", color: "hsl(220,60%,50%)" },
-                { x: 280, year: "2018", model: "GPT-1", sub: en ? "Generative pre-training" : "Pre-entrenamiento generativo", color: "hsl(220,55%,48%)" },
+                { x: 130, year: "2018", model: "BERT", sub: en ? "Bidirectional" : "Bidireccional", color: "hsl(220,60%,50%)" },
+                { x: 280, year: "2018", model: "GPT-1", sub: en ? "Generative pre-train" : "Pre-entrenamiento", color: "hsl(220,55%,48%)" },
                 { x: 430, year: "2020", model: "GPT-3", sub: "175B params", color: "hsl(220,65%,52%)" },
                 { x: 580, year: "2023", model: "GPT-4", sub: en ? "Multimodal" : "Multimodal", color: "hsl(150,55%,45%)" },
                 { x: 700, year: "2024", model: "Claude 3", sub: en ? "200K context" : "200K contexto", color: "hsl(150,60%,50%)" },
