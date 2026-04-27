@@ -285,7 +285,7 @@ export function LearnIAPredictiva() {
                 { y: 315, icon: "❌", text: "Doesn't create content — only classifies and predicts" },
                 { y: 360, icon: "🤝", text: "Complementary to Generative AI in modern systems" },
               ] : [
-                { y: 135, icon: "📊", text: "La IA Predictiva analiza datos pasados para anticipar el futuro" },
+                { y: 135, icon: "📊", text: "Analiza datos pasados para anticipar el futuro" },
                 { y: 180, icon: "🏷️", text: "Dos tipos: Clasificación (categorías) y Regresión (números)" },
                 { y: 225, icon: "💳", text: "Potencia detección de fraude, pronósticos, diagnósticos" },
                 { y: 270, icon: "🌳", text: "Algoritmos: Reg. Lineal, Árboles, XGBoost, Redes Neuronales" },
@@ -293,8 +293,8 @@ export function LearnIAPredictiva() {
                 { y: 360, icon: "🤝", text: "Complementaria a la IA Generativa en sistemas modernos" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
-                  <text x="140" y={item.y} fontSize="22">{item.icon}</text>
-                  <text x="180" y={item.y} fill="hsl(0,0%,85%)" fontSize="15">{item.text}</text>
+                  <text x="125" y={item.y} fontSize="22">{item.icon}</text>
+                  <text x="165" y={item.y} fill="hsl(0,0%,85%)" fontSize="13.5">{item.text}</text>
                 </g>
               ))}
 

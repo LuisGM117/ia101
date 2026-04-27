@@ -149,26 +149,26 @@ export function LearnVisionComputadora() {
               <line x1="100" y1="130" x2="700" y2="130" stroke="hsl(200,40%,20%)" strokeWidth="2" />
 
               {(en ? [
-                { x: 130, year: "1966", event: "Summer Vision Project (MIT)", desc: "Thought CV would take 1 summer", color: "hsl(0,0%,40%)" },
-                { x: 230, year: "1999", event: "SIFT Features", desc: "Hand-crafted feature detection", color: "hsl(0,0%,45%)" },
-                { x: 330, year: "2009", event: "ImageNet Created", desc: "14M labeled images, 1000 classes", color: "hsl(200,40%,45%)" },
-                { x: 430, year: "2012", event: "AlexNet", desc: "CNN crushes ImageNet (15.3%)", color: "hsl(200,60%,50%)" },
-                { x: 530, year: "2015", event: "ResNet", desc: "Surpasses human accuracy", color: "hsl(150,50%,45%)" },
-                { x: 630, year: "2020+", event: "Vision Transformers", desc: "ViT, CLIP, DALL-E, SAM", color: "hsl(150,60%,50%)" },
+                { x: 130, year: "1966", event: "Summer Vision (MIT)", desc: "Thought: 1 summer", color: "hsl(0,0%,40%)" },
+                { x: 230, year: "1999", event: "SIFT Features", desc: "Hand-crafted features", color: "hsl(0,0%,45%)" },
+                { x: 330, year: "2009", event: "ImageNet", desc: "14M images, 1000 cls", color: "hsl(200,40%,45%)" },
+                { x: 430, year: "2012", event: "AlexNet", desc: "CNN wins (15.3%)", color: "hsl(200,60%,50%)" },
+                { x: 530, year: "2015", event: "ResNet", desc: "Beats humans", color: "hsl(150,50%,45%)" },
+                { x: 630, year: "2020+", event: "Vision Transf.", desc: "ViT, CLIP, SAM", color: "hsl(150,60%,50%)" },
               ] : [
-                { x: 130, year: "1966", event: "Summer Vision Project (MIT)", desc: "Pensaron que tomaría 1 verano", color: "hsl(0,0%,40%)" },
-                { x: 230, year: "1999", event: "Features SIFT", desc: "Detección manual de features", color: "hsl(0,0%,45%)" },
-                { x: 330, year: "2009", event: "ImageNet Creado", desc: "14M imágenes etiquetadas", color: "hsl(200,40%,45%)" },
-                { x: 430, year: "2012", event: "AlexNet", desc: "CNN aplasta ImageNet (15.3%)", color: "hsl(200,60%,50%)" },
-                { x: 530, year: "2015", event: "ResNet", desc: "Supera precisión humana", color: "hsl(150,50%,45%)" },
-                { x: 630, year: "2020+", event: "Vision Transformers", desc: "ViT, CLIP, DALL-E, SAM", color: "hsl(150,60%,50%)" },
+                { x: 130, year: "1966", event: "Summer Vision MIT", desc: "Pensaron: 1 verano", color: "hsl(0,0%,40%)" },
+                { x: 230, year: "1999", event: "SIFT Features", desc: "Detección manual", color: "hsl(0,0%,45%)" },
+                { x: 330, year: "2009", event: "ImageNet", desc: "14M imágenes", color: "hsl(200,40%,45%)" },
+                { x: 430, year: "2012", event: "AlexNet", desc: "CNN gana (15.3%)", color: "hsl(200,60%,50%)" },
+                { x: 530, year: "2015", event: "ResNet", desc: "Supera humanos", color: "hsl(150,50%,45%)" },
+                { x: 630, year: "2020+", event: "Vision Transf.", desc: "ViT, CLIP, SAM", color: "hsl(150,60%,50%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*220}ms` }}>
                   <circle cx={item.x} cy="130" r="6" fill={item.color} filter={i>=3?"url(#glowCyan)":""} />
                   <line x1={item.x} y1="140" x2={item.x} y2={170+i%2*30} stroke="hsl(0,0%,20%)" strokeWidth="1" strokeDasharray="3 3" />
-                  <rect x={item.x-55} y={175+i%2*30} width="110" height="80" rx="10" fill="hsl(0,0%,9%)" stroke={item.color} strokeWidth="0.8" />
-                  <text x={item.x} y={195+i%2*30} textAnchor="middle" fill={item.color} fontSize="12" fontWeight="bold">{item.year}</text>
-                  <text x={item.x} y={215+i%2*30} textAnchor="middle" fill="hsl(0,0%,75%)" fontSize="9" fontWeight="600">{item.event}</text>
+                  <rect x={item.x-48} y={175+i%2*30} width="96" height="80" rx="10" fill="hsl(0,0%,9%)" stroke={item.color} strokeWidth="0.8" />
+                  <text x={item.x} y={195+i%2*30} textAnchor="middle" fill={item.color} fontSize="11" fontWeight="bold">{item.year}</text>
+                  <text x={item.x} y={215+i%2*30} textAnchor="middle" fill="hsl(0,0%,75%)" fontSize="8.5" fontWeight="600">{item.event}</text>
                   <text x={item.x} y={235+i%2*30} textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="8">{item.desc}</text>
                 </g>
               ))}

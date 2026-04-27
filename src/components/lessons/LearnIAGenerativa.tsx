@@ -294,14 +294,14 @@ export function LearnIAGenerativa() {
               ] : [
                 { y: 135, icon: "✨", text: "GenAI crea contenido nuevo que nunca existió antes" },
                 { y: 180, icon: "📝", text: "Genera texto, imágenes, audio, video, código y 3D" },
-                { y: 225, icon: "🔤", text: "Los modelos de texto funcionan prediciendo el siguiente token" },
-                { y: 270, icon: "🎨", text: "Los modelos de imagen usan difusión (ruido → imagen)" },
+                { y: 225, icon: "🔤", text: "Modelos de texto: predicen el siguiente token" },
+                { y: 270, icon: "🎨", text: "Modelos de imagen usan difusión (ruido → imagen)" },
                 { y: 315, icon: "🌡️", text: "La temperatura controla creatividad vs precisión" },
-                { y: 360, icon: "💡", text: "ChatGPT, DALL-E, Midjourney, Sora, Claude — todos son GenAI" },
+                { y: 360, icon: "💡", text: "ChatGPT, DALL-E, Midjourney, Sora, Claude — todos GenAI" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
-                  <text x="140" y={item.y} fontSize="22">{item.icon}</text>
-                  <text x="180" y={item.y} fill="hsl(0,0%,85%)" fontSize="15">{item.text}</text>
+                  <text x="125" y={item.y} fontSize="22">{item.icon}</text>
+                  <text x="165" y={item.y} fill="hsl(0,0%,85%)" fontSize="13.5">{item.text}</text>
                 </g>
               ))}
 

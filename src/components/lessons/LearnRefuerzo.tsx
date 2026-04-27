@@ -120,12 +120,11 @@ export function LearnRefuerzo() {
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 300}ms` }}>
                   <rect x="80" y={100 + i * 80} width="640" height="65" rx="14" fill={item.bg} stroke={item.color} strokeWidth="1.5" />
-                  <text x="125" y={140 + i * 80} textAnchor="middle" fontSize="26">{item.icon}</text>
-                  <text x="310" y={137 + i * 80} textAnchor="middle" fill="hsl(0,0%,80%)" fontSize="14">{item.action}</text>
-                  <text x="540" y="137" textAnchor="middle" fill="hsl(0,0%,80%)" fontSize="14">{item.result}</text>
-                  <text x="540" y={137 + i * 80} textAnchor="middle" fill="hsl(0,0%,80%)" fontSize="14">{item.result}</text>
-                  <rect x="650" y={117 + i * 80} width="45" height="28" rx="14" fill={item.color} opacity="0.2" />
-                  <text x="672" y={136 + i * 80} textAnchor="middle" fill={item.color} fontSize="13" fontWeight="700">{item.reward}</text>
+                  <text x="115" y={140 + i * 80} textAnchor="middle" fontSize="24">{item.icon}</text>
+                  <text x="155" y={137 + i * 80} fill="hsl(0,0%,80%)" fontSize="13">{item.action}</text>
+                  <text x="475" y={137 + i * 80} fill="hsl(0,0%,80%)" fontSize="13">{item.result}</text>
+                  <rect x="650" y={117 + i * 80} width="55" height="28" rx="14" fill={item.color} opacity="0.2" />
+                  <text x="677" y={136 + i * 80} textAnchor="middle" fill={item.color} fontSize="13" fontWeight="700">{item.reward}</text>
                 </g>
               ))}
 
