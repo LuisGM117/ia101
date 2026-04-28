@@ -113,13 +113,13 @@ export function LearnLLMs() {
               <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? 'Why "Foundation"?' : '¿Por qué "Fundacionales"?'}</text>
               
               {/* Building pyramid */}
-              <polygon points="400,110 250,320 550,320" fill="none" stroke="hsl(220,80%,25%)" strokeWidth="1.5" strokeDasharray="6 4" opacity={animate?1:0} className="transition-opacity duration-500"/>
+              <polygon points="400,90 170,335 630,335" fill="none" stroke="hsl(220,80%,25%)" strokeWidth="1.5" strokeDasharray="6 4" opacity={animate?1:0} className="transition-opacity duration-500"/>
               
               {[
-                { y: 280, x: 400, w: 260, label: en?"Pre-training (internet)":"Pre-entrenamiento (internet)", icon: "📚", color: "hsl(220,80%,15%)", border: "hsl(220,80%,35%)" },
-                { y: 230, x: 400, w: 200, label: en?"Fine-tuning (SFT)":"Fine-tuning (SFT)", icon: "🎓", color: "hsl(250,60%,15%)", border: "hsl(250,60%,40%)" },
-                { y: 180, x: 400, w: 150, label: en?"RLHF alignment":"Alineación RLHF", icon: "👥", color: "hsl(280,50%,15%)", border: "hsl(280,50%,40%)" },
-                { y: 130, x: 400, w: 110, label: en?"Applications":"Aplicaciones", icon: "🚀", color: "hsl(310,50%,15%)", border: "hsl(310,50%,40%)" },
+                { y: 290, x: 400, w: 340, label: en?"Pre-training (internet)":"Pre-entrenamiento (internet)", icon: "📚", color: "hsl(220,80%,15%)", border: "hsl(220,80%,35%)" },
+                { y: 235, x: 400, w: 250, label: en?"Fine-tuning (SFT)":"Fine-tuning (SFT)", icon: "🎓", color: "hsl(250,60%,15%)", border: "hsl(250,60%,40%)" },
+                { y: 180, x: 400, w: 180, label: en?"RLHF alignment":"Alineación RLHF", icon: "👥", color: "hsl(280,50%,15%)", border: "hsl(280,50%,40%)" },
+                { y: 125, x: 400, w: 130, label: en?"Applications":"Aplicaciones", icon: "🚀", color: "hsl(310,50%,15%)", border: "hsl(310,50%,40%)" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <rect x={item.x-item.w/2} y={item.y} width={item.w} height="38" rx="8" fill={item.color} stroke={item.border} strokeWidth="1.5"/>

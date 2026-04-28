@@ -54,10 +54,10 @@ export function LearnEspacioLatente() {
                 {cx:430,cy:360,label:"🏢",name:en?"building":"edificio",cluster:"place"},
               ].map((dot,i)=>(
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${200+i*150}ms`}}>
-                  <circle cx={dot.cx} cy={dot.cy} r="5" fill="hsl(290,70%,55%)" filter="url(#glowPurple)">
-                    <animate attributeName="r" values="4;6;4" dur={`${2+i*0.3}s`} repeatCount="indefinite" />
+                  <circle cx={dot.cx} cy={dot.cy} r="4" fill="hsl(290,70%,55%)" filter="url(#glowPurple)">
+                    <animate attributeName="r" values="3;5;3" dur={`${2+i*0.3}s`} repeatCount="indefinite" />
                   </circle>
-                  <text x={dot.cx+12} y={dot.cy+4} fill="hsl(0,0%,70%)" fontSize="11">{dot.label} {dot.name}</text>
+                  <text x={dot.cx+9} y={dot.cy+3} fill="hsl(0,0%,70%)" fontSize="9.5">{dot.label} {dot.name}</text>
                 </g>
               ))}
 
@@ -208,7 +208,7 @@ export function LearnEspacioLatente() {
                 <circle cx="400" cy="200" r="8" fill="hsl(50,70%,50%)" filter="url(#glowPurple)">
                   <animate attributeName="cx" values="340;460;340" dur="4s" repeatCount="indefinite" />
                 </circle>
-                <text x="400" y="180" textAnchor="middle" fill="hsl(50,70%,60%)" fontSize="11" fontWeight="600">{en?"😐 Neutral (interpolation)":"😐 Neutral (interpolación)"}</text>
+                <text x="400" y="155" textAnchor="middle" fill="hsl(50,70%,60%)" fontSize="11" fontWeight="600">{en?"😐 Neutral (interpolation)":"😐 Neutral (interpolación)"}</text>
               </g>
 
               {/* Arithmetic */}

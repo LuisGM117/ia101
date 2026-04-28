@@ -76,10 +76,10 @@ export function LearnSimilitudCoseno() {
 
               {/* Labels */}
               <g opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1500ms"}}>
-                <rect x="200" y="430" width="180" height="35" rx="8" fill="hsl(120,60%,8%)" stroke="hsl(120,60%,25%)" strokeWidth="1" />
-                <text x="290" y="452" textAnchor="middle" fill="hsl(120,60%,55%)" fontSize="12">{en?"Small angle = Similar":"Ángulo pequeño = Similares"}</text>
-                <rect x="420" y="430" width="200" height="35" rx="8" fill="hsl(0,50%,8%)" stroke="hsl(0,50%,25%)" strokeWidth="1" />
-                <text x="520" y="452" textAnchor="middle" fill="hsl(0,50%,55%)" fontSize="12">{en?"Large angle = Different":"Ángulo grande = Diferentes"}</text>
+                <rect x="160" y="430" width="220" height="35" rx="8" fill="hsl(120,60%,8%)" stroke="hsl(120,60%,25%)" strokeWidth="1" />
+                <text x="270" y="452" textAnchor="middle" fill="hsl(120,60%,55%)" fontSize="11.5">{en?"Small angle = Similar":"Ángulo pequeño = Similares"}</text>
+                <rect x="400" y="430" width="240" height="35" rx="8" fill="hsl(0,50%,8%)" stroke="hsl(0,50%,25%)" strokeWidth="1" />
+                <text x="520" y="452" textAnchor="middle" fill="hsl(0,50%,55%)" fontSize="11.5">{en?"Large angle = Different":"Ángulo grande = Diferentes"}</text>
               </g>
             </g>
           )}
