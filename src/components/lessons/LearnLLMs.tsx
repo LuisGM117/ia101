@@ -151,11 +151,11 @@ export function LearnLLMs() {
                 { angle: 210, icon: "🔬", es: "Papers", en: "Papers" },
               ].map((item, i) => {
                 const rad = (item.angle * Math.PI) / 180;
-                const x = 400 + Math.cos(rad) * 170;
-                const y = 240 + Math.sin(rad) * 140;
+                const x = 400 + Math.cos(rad) * 175;
+                const y = 240 + Math.sin(rad) * 155;
                 return (
                   <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150}ms` }}>
-                    <line x1={400+Math.cos(rad)*112} y1={240+Math.sin(rad)*112} x2={x} y2={y} stroke="hsl(220,80%,20%)" strokeWidth="1" strokeDasharray="3 3"/>
+                    <line x1={400+Math.cos(rad)*112} y1={240+Math.sin(rad)*112} x2={x-Math.cos(rad)*18} y2={y-Math.sin(rad)*18} stroke="hsl(220,80%,30%)" strokeWidth="1" strokeDasharray="3 3"/>
                     <text x={x} y={y-8} textAnchor="middle" fontSize="20">{item.icon}</text>
                     <text x={x} y={y+12} textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="11">{en ? item.en : item.es}</text>
                   </g>
