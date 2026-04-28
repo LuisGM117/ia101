@@ -71,16 +71,16 @@ export function LearnBDVectorial() {
                 {/* Vector space mockup */}
                 <circle cx="590" cy="230" r="90" fill="hsl(170,70%,3%)" stroke="hsl(170,70%,15%)" strokeWidth="1" strokeDasharray="3 3" />
                 {[
-                  {cx:555,cy:195,l:en?"cat":"gato",e:"🐱"},
-                  {cx:570,cy:215,l:en?"feline":"felino",e:"🐈"},
-                  {cx:545,cy:230,l:en?"kitten":"gatito",e:"🐾"},
-                  {cx:640,cy:270,l:en?"car":"auto",e:"🚗"},
+                  {cx:560,cy:200,l:en?"cat":"gato",e:"🐱"},
+                  {cx:575,cy:220,l:en?"feline":"felino",e:"🐈"},
+                  {cx:550,cy:235,l:en?"kitten":"gatito",e:"🐾"},
+                  {cx:600,cy:275,l:en?"car":"auto",e:"🚗"},
                 ].map((pt,i)=>(
                   <g key={i}>
                     <circle cx={pt.cx} cy={pt.cy} r="4" fill="hsl(170,70%,50%)" filter="url(#glowTeal)">
                       <animate attributeName="r" values="3;5;3" dur={`${2+i*0.3}s`} repeatCount="indefinite" />
                     </circle>
-                    <text x={pt.cx+10} y={pt.cy+4} fill="hsl(0,0%,60%)" fontSize="10">{pt.e} {pt.l}</text>
+                    <text x={pt.cx+9} y={pt.cy+3} fill="hsl(0,0%,60%)" fontSize="9">{pt.e} {pt.l}</text>
                   </g>
                 ))}
                 <text x="590" y="345" textAnchor="middle" fill="hsl(120,50%,55%)" fontSize="12">✅ {en?'Finds "feline", "kitten", "kitty"':'Encuentra "felino", "gatito", "minino"'}</text>
@@ -96,7 +96,7 @@ export function LearnBDVectorial() {
 
               {/* Pipeline */}
               {[
-                {x:80,y:110,icon:"📝",title:en?"Text":"Texto",desc:en?'"How to train a dog?"':'"¿Cómo entrenar un perro?"'},
+                {x:80,y:110,icon:"📝",title:en?"Text":"Texto",desc:en?'"Train a dog?"':'"¿Entrenar perro?"'},
                 {x:260,y:110,icon:"🧠",title:en?"Embedding Model":"Modelo Embedding",desc:en?"Converts to numbers":"Convierte a números"},
                 {x:440,y:110,icon:"📊",title:en?"Vector":"Vector",desc:"[0.23, -0.87, ...]"},
                 {x:620,y:110,icon:"💾",title:en?"Store":"Almacenar",desc:en?"Indexed in DB":"Indexado en BD"},
