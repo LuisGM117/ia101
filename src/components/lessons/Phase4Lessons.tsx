@@ -410,7 +410,7 @@ export function LearnRLHF() {
 
       {step === 3 && (
         <g>
-          <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Reward Model" : "El Modelo de Recompensa"}</text>
+          <text x="400" y="80" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Reward Model" : "El Modelo de Recompensa"}</text>
           {/* Pipeline */}
           {[
             { x: 150, icon: "📝", label: en ? "Response" : "Respuesta" },
@@ -418,13 +418,13 @@ export function LearnRLHF() {
             { x: 650, icon: "🏆", label: en ? "Score: 0.87" : "Score: 0.87" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 300}ms` }}>
-              <rect x={item.x - 70} y={110} width="140" height="70" rx="14" fill="hsl(300,60%,6%)" stroke="hsl(300,60%,30%)" strokeWidth="1.5" />
-              <text x={item.x} y={142} textAnchor="middle" fontSize="22">{item.icon}</text>
-              <text x={item.x} y={168} textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="12">{item.label}</text>
-              {i < 2 && <line x1={item.x + 72} y1={145} x2={item.x + 178} y2={145} stroke="hsl(300,60%,30%)" strokeWidth="1.5" />}
+              <rect x={item.x - 70} y={140} width="140" height="70" rx="14" fill="hsl(300,60%,6%)" stroke="hsl(300,60%,30%)" strokeWidth="1.5" />
+              <text x={item.x} y={172} textAnchor="middle" fontSize="22">{item.icon}</text>
+              <text x={item.x} y={198} textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="12">{item.label}</text>
+              {i < 2 && <line x1={item.x + 72} y1={175} x2={item.x + 178} y2={175} stroke="hsl(300,60%,30%)" strokeWidth="1.5" />}
             </g>
           ))}
-          <Items animate={animate} en={en} y0={240} dy={50} items={[
+          <Items animate={animate} en={en} y0={270} dy={50} items={[
             { icon: "🧠", es: "Es un modelo separado entrenado con preferencias humanas", en: "A separate model trained with human preferences" },
             { icon: "📊", es: "Asigna un score numérico a cada respuesta", en: "Assigns a numeric score to each response" },
             { icon: "🎯", es: "El modelo principal intenta maximizar ese score", en: "The main model tries to maximize that score" },
@@ -633,10 +633,10 @@ export function LearnSystemPrompt() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "What is a System Prompt?" : "¿Qué es un System Prompt?"}</text>
           <rect x="100" y="100" width="600" height="120" rx="14" fill="hsl(45,90%,5%)" stroke="hsl(45,90%,30%)" strokeWidth="1.5" opacity={animate ? 1 : 0} className="transition-opacity duration-500" />
-          <text x="130" y="130" fill={c} fontSize="12" fontWeight="600">📋 SYSTEM</text>
-          <text x="130" y="155" fill="hsl(0,0%,65%)" fontSize="13" fontStyle="italic">{en ? '"You are a helpful AI assistant. Be concise.' : '"Eres un asistente de IA útil. Sé conciso.'}</text>
-          <text x="130" y="175" fill="hsl(0,0%,65%)" fontSize="13" fontStyle="italic">{en ? 'Do not provide medical diagnoses."' : 'No des diagnósticos médicos."'}</text>
-          <text x="130" y="200" fill="hsl(0,0%,40%)" fontSize="10">🙈 {en ? "User normally does NOT see this" : "El usuario normalmente NO ve esto"}</text>
+          <text x="400" y="130" textAnchor="middle" fill={c} fontSize="12" fontWeight="600">📋 SYSTEM</text>
+          <text x="400" y="158" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="13" fontStyle="italic">{en ? '"You are a helpful AI assistant. Be concise.' : '"Eres un asistente de IA útil. Sé conciso.'}</text>
+          <text x="400" y="180" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="13" fontStyle="italic">{en ? 'Do not provide medical diagnoses."' : 'No des diagnósticos médicos."'}</text>
+          <text x="400" y="205" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="10">🙈 {en ? "User normally does NOT see this" : "El usuario normalmente NO ve esto"}</text>
           <Items animate={animate} en={en} y0={265} dy={48} items={[
             { icon: "🎭", es: "Define personalidad, reglas, limitaciones", en: "Defines personality, rules, limitations" },
             { icon: "⚙️", es: "Se ejecuta antes de cualquier mensaje del usuario", en: "Runs before any user message" },
@@ -1118,10 +1118,10 @@ export function LearnGuardrails() {
             { name: "Llama Guard", company: "Meta", es: "Modelo open source para clasificar seguridad", en: "Open source model for safety classification" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 200}ms` }}>
-              <rect x="80" y={95 + i * 68} width="640" height="52" rx="12" fill="hsl(0,0%,10%)" stroke="hsl(0,0%,18%)" strokeWidth="1" />
-              <text x="120" y={125 + i * 68} fill="hsl(0,0%,85%)" fontSize="14" fontWeight="600">{item.name}</text>
-              <text x="380" y={125 + i * 68} fill="hsl(0,0%,45%)" fontSize="11">{item.company}</text>
-              <text x="500" y={125 + i * 68} fill="hsl(0,0%,60%)" fontSize="12">{en ? item.en : item.es}</text>
+              <rect x="60" y={95 + i * 68} width="680" height="52" rx="12" fill="hsl(0,0%,10%)" stroke="hsl(0,0%,18%)" strokeWidth="1" />
+              <text x="80" y={120 + i * 68} fill="hsl(0,0%,85%)" fontSize="13" fontWeight="600">{item.name}</text>
+              <text x="80" y={138 + i * 68} fill="hsl(0,0%,45%)" fontSize="10">{item.company}</text>
+              <text x="270" y={128 + i * 68} fill="hsl(0,0%,60%)" fontSize="12">{en ? item.en : item.es}</text>
             </g>
           ))}
         </g>
@@ -1149,15 +1149,20 @@ export function LearnGuardrails() {
             { layer: "3", label: en ? "RLHF Alignment" : "Alineación RLHF", es: "El modelo mismo rechaza requests", en: "The model itself rejects requests", color: "hsl(15,70%,45%)" },
             { layer: "4", label: en ? "Output Guardrails" : "Guardrails de Output", es: "Revisar la respuesta antes de mostrar", en: "Review response before showing", color: "hsl(0,70%,45%)" },
             { layer: "5", label: en ? "Monitoring" : "Monitoreo", es: "Logs y alertas en tiempo real", en: "Real-time logs and alerts", color: "hsl(0,80%,40%)" },
-          ].map((item, i) => (
+          ].map((item, i) => {
+            const rectX = 80 + i * 10;
+            const rectW = 640 - i * 20;
+            const cx = rectX + rectW / 2;
+            return (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 220}ms` }}>
-              <rect x={80 + i * 10} y={95 + i * 68} width={640 - i * 20} height="52" rx="12" fill="hsl(0,0%,10%)" stroke={item.color} strokeWidth="1.5" />
-              <circle cx={120 + i * 10} cy={121 + i * 68} r="14" fill={item.color} opacity="0.2" stroke={item.color} strokeWidth="1" />
-              <text x={120 + i * 10} y={126 + i * 68} textAnchor="middle" fill={item.color} fontSize="12" fontWeight="bold">{item.layer}</text>
-              <text x={155 + i * 10} y={116 + i * 68} fill="hsl(0,0%,80%)" fontSize="13" fontWeight="600">{item.label}</text>
-              <text x={155 + i * 10} y={135 + i * 68} fill="hsl(0,0%,55%)" fontSize="11">{en ? item.en : item.es}</text>
+              <rect x={rectX} y={95 + i * 68} width={rectW} height="52" rx="12" fill="hsl(0,0%,10%)" stroke={item.color} strokeWidth="1.5" />
+              <circle cx={rectX + 25} cy={121 + i * 68} r="14" fill={item.color} opacity="0.2" stroke={item.color} strokeWidth="1" />
+              <text x={rectX + 25} y={126 + i * 68} textAnchor="middle" fill={item.color} fontSize="12" fontWeight="bold">{item.layer}</text>
+              <text x={cx} y={116 + i * 68} textAnchor="middle" fill="hsl(0,0%,80%)" fontSize="13" fontWeight="600">{item.label}</text>
+              <text x={cx} y={135 + i * 68} textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? item.en : item.es}</text>
             </g>
-          ))}
+            );
+          })}
         </g>
       )}
 

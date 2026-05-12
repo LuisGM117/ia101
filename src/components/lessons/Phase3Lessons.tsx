@@ -1169,7 +1169,7 @@ export function LearnCoT() {
               <text x="400" y="355" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="12" fontWeight="bold">✓ {en?"Answer":"Respuesta"}</text>
               <line x1="400" y1="276" x2="400" y2="310" stroke={c} strokeWidth="2" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1000ms" }}/>
 
-              <text x="400" y="400" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="14">{en ? "Evaluates and prunes bad paths automatically" : "Evalúa y poda caminos malos automáticamente"}</text>
+              <text x="400" y="425" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="14">{en ? "Evaluates and prunes bad paths automatically" : "Evalúa y poda caminos malos automáticamente"}</text>
             </g>
           )}
 
