@@ -410,7 +410,7 @@ export function LearnRLHF() {
 
       {step === 3 && (
         <g>
-          <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Reward Model" : "El Modelo de Recompensa"}</text>
+          <text x="400" y="80" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Reward Model" : "El Modelo de Recompensa"}</text>
           {/* Pipeline */}
           {[
             { x: 150, icon: "📝", label: en ? "Response" : "Respuesta" },
@@ -418,13 +418,13 @@ export function LearnRLHF() {
             { x: 650, icon: "🏆", label: en ? "Score: 0.87" : "Score: 0.87" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 300}ms` }}>
-              <rect x={item.x - 70} y={110} width="140" height="70" rx="14" fill="hsl(300,60%,6%)" stroke="hsl(300,60%,30%)" strokeWidth="1.5" />
-              <text x={item.x} y={142} textAnchor="middle" fontSize="22">{item.icon}</text>
-              <text x={item.x} y={168} textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="12">{item.label}</text>
-              {i < 2 && <line x1={item.x + 72} y1={145} x2={item.x + 178} y2={145} stroke="hsl(300,60%,30%)" strokeWidth="1.5" />}
+              <rect x={item.x - 70} y={140} width="140" height="70" rx="14" fill="hsl(300,60%,6%)" stroke="hsl(300,60%,30%)" strokeWidth="1.5" />
+              <text x={item.x} y={172} textAnchor="middle" fontSize="22">{item.icon}</text>
+              <text x={item.x} y={198} textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="12">{item.label}</text>
+              {i < 2 && <line x1={item.x + 72} y1={175} x2={item.x + 178} y2={175} stroke="hsl(300,60%,30%)" strokeWidth="1.5" />}
             </g>
           ))}
-          <Items animate={animate} en={en} y0={240} dy={50} items={[
+          <Items animate={animate} en={en} y0={270} dy={50} items={[
             { icon: "🧠", es: "Es un modelo separado entrenado con preferencias humanas", en: "A separate model trained with human preferences" },
             { icon: "📊", es: "Asigna un score numérico a cada respuesta", en: "Assigns a numeric score to each response" },
             { icon: "🎯", es: "El modelo principal intenta maximizar ese score", en: "The main model tries to maximize that score" },
