@@ -61,7 +61,7 @@ export function LearnSLMs() {
             <g>
               <text x="400" y="50" textAnchor="middle" fill="hsl(160,70%,50%)" fontSize="22" fontWeight="bold">{en ? "Size Comparison" : "Comparación de Tamaño"}</text>
               {[
-                { label: "GPT-4", params: "1,800B", w: 500, color: "hsl(220,80%,35%)", text: "hsl(220,80%,65%)" },
+                { label: "GPT-4", params: "1,800B", w: 440, color: "hsl(220,80%,35%)", text: "hsl(220,80%,65%)" },
                 { label: "Llama 3.1", params: "405B", w: 200, color: "hsl(30,70%,30%)", text: "hsl(30,70%,60%)" },
                 { label: "Mistral 7B", params: "7B", w: 30, color: "hsl(160,70%,30%)", text: "hsl(160,70%,55%)" },
                 { label: "Phi-3", params: "3.8B", w: 18, color: "hsl(160,70%,35%)", text: "hsl(160,70%,60%)" },
@@ -109,9 +109,9 @@ export function LearnSLMs() {
               
               {/* Pipeline */}
               {[
-                { x: 120, icon: "📱", label: en?"Your device":"Tu dispositivo", sub: en?"Phone/Laptop":"Celular/Laptop" },
-                { x: 320, icon: "📦", label: en?"Ollama / LM Studio":"Ollama / LM Studio", sub: en?"Runtime":"Motor" },
-                { x: 520, icon: "🧠", label: en?"SLM Model":"Modelo SLM", sub: "GGUF / ONNX" },
+                { x: 200, icon: "📱", label: en?"Your device":"Tu dispositivo", sub: en?"Phone/Laptop":"Celular/Laptop" },
+                { x: 400, icon: "📦", label: en?"Ollama / LM Studio":"Ollama / LM Studio", sub: en?"Runtime":"Motor" },
+                { x: 600, icon: "🧠", label: en?"SLM Model":"Modelo SLM", sub: "GGUF / ONNX" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <rect x={item.x-70} y={130} width="140" height="80" rx="14" fill="hsl(160,70%,5%)" stroke="hsl(160,70%,30%)" strokeWidth="1.5"/>
@@ -131,8 +131,8 @@ export function LearnSLMs() {
                 { icon: "📶", es: "Cero internet necesario", en: "Zero internet needed" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150+500}ms` }}>
-                  <text x="180" y={310+i*32} fontSize="16">{item.icon}</text>
-                  <text x="210" y={310+i*32} fill="hsl(0,0%,70%)" fontSize="13">{en ? item.en : item.es}</text>
+                  <text x="270" y={310+i*32} fontSize="16">{item.icon}</text>
+                  <text x="300" y={310+i*32} fill="hsl(0,0%,70%)" fontSize="13">{en ? item.en : item.es}</text>
                 </g>
               ))}
             </g>

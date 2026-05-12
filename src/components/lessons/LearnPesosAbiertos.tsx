@@ -158,16 +158,16 @@ export function LearnPesosAbiertos() {
               <text x="400" y="50" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="22" fontWeight="bold">{en ? "The Trend Toward Openness" : "La Tendencia Hacia la Apertura"}</text>
               
               {[
-                { year: "2020", event: en?"GPT-3: closed API only":"GPT-3: solo API cerrada", x_dot: 150, color: "hsl(0,60%,40%)" },
-                { year: "2023", event: en?"Llama 2: open weights revolution":"Llama 2: revolución pesos abiertos", x_dot: 350, color: "hsl(45,80%,45%)" },
-                { year: "2024", event: en?"Llama 3, Mistral, Qwen: open ecosystem":"Llama 3, Mistral, Qwen: ecosistema abierto", x_dot: 500, color: "hsl(80,60%,45%)" },
-                { year: "2025", event: en?"OLMo, DBRX: pushing true open source":"OLMo, DBRX: empujando open source real", x_dot: 620, color: "hsl(140,60%,45%)" },
+                { year: "2020", event: en?"GPT-3: closed API only":"GPT-3: solo API cerrada", color: "hsl(0,60%,40%)" },
+                { year: "2023", event: en?"Llama 2: open weights revolution":"Llama 2: revolución pesos abiertos", color: "hsl(45,80%,45%)" },
+                { year: "2024", event: en?"Llama 3, Mistral, Qwen: open ecosystem":"Llama 3, Mistral, Qwen: ecosistema abierto", color: "hsl(80,60%,45%)" },
+                { year: "2025", event: en?"OLMo, DBRX: pushing true open source":"OLMo, DBRX: empujando open source real", color: "hsl(140,60%,45%)" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*300}ms` }}>
-                  <text x="100" y={135+i*80} fill={item.color} fontSize="16" fontWeight="700">{item.year}</text>
-                  <text x="180" y={135+i*80} fill="hsl(0,0%,75%)" fontSize="14">{item.event}</text>
-                  <circle cx={item.x_dot} cy={150+i*80} r="5" fill={item.color}/>
-                  {i < 3 && <line x1={item.x_dot} y1={155+i*80} x2={[350,500,620][i]} y2={150+(i+1)*80-5} stroke="hsl(0,0%,20%)" strokeWidth="1" strokeDasharray="3 3"/>}
+                  <circle cx={120} cy={140+i*70} r="6" fill={item.color}/>
+                  {i < 3 && <line x1={120} y1={146+i*70} x2={120} y2={134+(i+1)*70} stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="3 3"/>}
+                  <text x="150" y={135+i*70} fill={item.color} fontSize="16" fontWeight="700">{item.year}</text>
+                  <text x="150" y={155+i*70} fill="hsl(0,0%,75%)" fontSize="13">{item.event}</text>
                 </g>
               ))}
               
