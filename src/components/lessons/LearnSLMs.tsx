@@ -61,7 +61,7 @@ export function LearnSLMs() {
             <g>
               <text x="400" y="50" textAnchor="middle" fill="hsl(160,70%,50%)" fontSize="22" fontWeight="bold">{en ? "Size Comparison" : "Comparación de Tamaño"}</text>
               {[
-                { label: "GPT-4", params: "1,800B", w: 500, color: "hsl(220,80%,35%)", text: "hsl(220,80%,65%)" },
+                { label: "GPT-4", params: "1,800B", w: 440, color: "hsl(220,80%,35%)", text: "hsl(220,80%,65%)" },
                 { label: "Llama 3.1", params: "405B", w: 200, color: "hsl(30,70%,30%)", text: "hsl(30,70%,60%)" },
                 { label: "Mistral 7B", params: "7B", w: 30, color: "hsl(160,70%,30%)", text: "hsl(160,70%,55%)" },
                 { label: "Phi-3", params: "3.8B", w: 18, color: "hsl(160,70%,35%)", text: "hsl(160,70%,60%)" },
