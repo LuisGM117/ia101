@@ -109,9 +109,9 @@ export function LearnSLMs() {
               
               {/* Pipeline */}
               {[
-                { x: 120, icon: "📱", label: en?"Your device":"Tu dispositivo", sub: en?"Phone/Laptop":"Celular/Laptop" },
-                { x: 320, icon: "📦", label: en?"Ollama / LM Studio":"Ollama / LM Studio", sub: en?"Runtime":"Motor" },
-                { x: 520, icon: "🧠", label: en?"SLM Model":"Modelo SLM", sub: "GGUF / ONNX" },
+                { x: 200, icon: "📱", label: en?"Your device":"Tu dispositivo", sub: en?"Phone/Laptop":"Celular/Laptop" },
+                { x: 400, icon: "📦", label: en?"Ollama / LM Studio":"Ollama / LM Studio", sub: en?"Runtime":"Motor" },
+                { x: 600, icon: "🧠", label: en?"SLM Model":"Modelo SLM", sub: "GGUF / ONNX" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <rect x={item.x-70} y={130} width="140" height="80" rx="14" fill="hsl(160,70%,5%)" stroke="hsl(160,70%,30%)" strokeWidth="1.5"/>
