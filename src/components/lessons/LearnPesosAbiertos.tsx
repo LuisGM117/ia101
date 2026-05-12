@@ -157,6 +157,8 @@ export function LearnPesosAbiertos() {
             <g>
               <text x="400" y="50" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="22" fontWeight="bold">{en ? "The Trend Toward Openness" : "La Tendencia Hacia la Apertura"}</text>
               
+              {/* Vertical axis */}
+              <line x1="120" y1="120" x2="120" y2="380" stroke="hsl(0,0%,25%)" strokeWidth="2" opacity={animate?1:0} className="transition-opacity duration-500"/>
               {[
                 { year: "2020", event: en?"GPT-3: closed API only":"GPT-3: solo API cerrada", color: "hsl(0,60%,40%)" },
                 { year: "2023", event: en?"Llama 2: open weights revolution":"Llama 2: revolución pesos abiertos", color: "hsl(45,80%,45%)" },
@@ -164,10 +166,10 @@ export function LearnPesosAbiertos() {
                 { year: "2025", event: en?"OLMo, DBRX: pushing true open source":"OLMo, DBRX: empujando open source real", color: "hsl(140,60%,45%)" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*300}ms` }}>
-                  <circle cx={120} cy={140+i*70} r="6" fill={item.color}/>
-                  {i < 3 && <line x1={120} y1={146+i*70} x2={120} y2={134+(i+1)*70} stroke="hsl(0,0%,25%)" strokeWidth="1.5" strokeDasharray="3 3"/>}
-                  <text x="150" y={135+i*70} fill={item.color} fontSize="16" fontWeight="700">{item.year}</text>
-                  <text x="150" y={155+i*70} fill="hsl(0,0%,75%)" fontSize="13">{item.event}</text>
+                  <circle cx={120} cy={140+i*70} r="9" fill={item.color} stroke="hsl(0,0%,7%)" strokeWidth="2"/>
+                  <rect x={150} y={120+i*70} width={580} height={50} rx="10" fill="hsl(0,0%,10%)" stroke={item.color} strokeWidth="1.2"/>
+                  <text x="170" y={143+i*70} fill={item.color} fontSize="16" fontWeight="700">{item.year}</text>
+                  <text x="240" y={152+i*70} fill="hsl(0,0%,80%)" fontSize="13">{item.event}</text>
                 </g>
               ))}
               
