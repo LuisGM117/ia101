@@ -1149,25 +1149,25 @@ export function LearnCoT() {
               <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Explore multiple reasoning paths" : "Explorar múltiples caminos de razonamiento"}</text>
               
               {/* Tree visualization */}
-              <circle cx="400" cy="130" r="20" fill="hsl(170,60%,10%)" stroke={c} strokeWidth="2" opacity={animate?1:0} className="transition-opacity duration-500"/>
-              <text x="400" y="135" textAnchor="middle" fill={c} fontSize="11" fontWeight="bold">{en?"Problem":"Problema"}</text>
+              <circle cx="400" cy="135" r="38" fill="hsl(170,60%,10%)" stroke={c} strokeWidth="2" opacity={animate?1:0} className="transition-opacity duration-500"/>
+              <text x="400" y="140" textAnchor="middle" fill={c} fontSize="12" fontWeight="bold">{en?"Problem":"Problema"}</text>
               
               {[
-                { x: 200, y: 220, label: en?"Path A":"Camino A", good: false },
-                { x: 400, y: 220, label: en?"Path B":"Camino B", good: true },
-                { x: 600, y: 220, label: en?"Path C":"Camino C", good: false },
+                { x: 180, y: 240, label: en?"Path A":"Camino A", good: false },
+                { x: 400, y: 240, label: en?"Path B":"Camino B", good: true },
+                { x: 620, y: 240, label: en?"Path C":"Camino C", good: false },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+1)*300}ms` }}>
-                  <line x1="400" y1="150" x2={item.x} y2={item.y-20} stroke={item.good ? c : "hsl(0,0%,25%)"} strokeWidth={item.good ? 2 : 1}/>
-                  <circle cx={item.x} cy={item.y} r="18" fill={item.good ? "hsl(170,60%,10%)" : "hsl(0,0%,12%)"} stroke={item.good ? c : "hsl(0,0%,25%)"} strokeWidth="1.5"/>
-                  <text x={item.x} y={item.y+5} textAnchor="middle" fill={item.good ? c : "hsl(0,0%,40%)"} fontSize="10" fontWeight="600">{item.label}</text>
-                  {!item.good && <text x={item.x} y={item.y+30} textAnchor="middle" fill="hsl(0,50%,50%)" fontSize="10">✗</text>}
+                  <line x1="400" y1="173" x2={item.x} y2={item.y-36} stroke={item.good ? c : "hsl(0,0%,25%)"} strokeWidth={item.good ? 2 : 1}/>
+                  <circle cx={item.x} cy={item.y} r="36" fill={item.good ? "hsl(170,60%,10%)" : "hsl(0,0%,12%)"} stroke={item.good ? c : "hsl(0,0%,25%)"} strokeWidth="1.5"/>
+                  <text x={item.x} y={item.y+5} textAnchor="middle" fill={item.good ? c : "hsl(0,0%,40%)"} fontSize="12" fontWeight="600">{item.label}</text>
+                  {!item.good && <text x={item.x} y={item.y+58} textAnchor="middle" fill="hsl(0,50%,50%)" fontSize="14">✗</text>}
                 </g>
               ))}
               
-              <circle cx="400" cy="320" r="20" fill="hsl(140,60%,10%)" stroke="hsl(140,60%,45%)" strokeWidth="2" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}/>
-              <text x="400" y="325" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="10" fontWeight="bold">✓ {en?"Answer":"Respuesta"}</text>
-              <line x1="400" y1="238" x2="400" y2="300" stroke={c} strokeWidth="2" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1000ms" }}/>
+              <circle cx="400" cy="350" r="40" fill="hsl(140,60%,10%)" stroke="hsl(140,60%,45%)" strokeWidth="2" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}/>
+              <text x="400" y="355" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="12" fontWeight="bold">✓ {en?"Answer":"Respuesta"}</text>
+              <line x1="400" y1="276" x2="400" y2="310" stroke={c} strokeWidth="2" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1000ms" }}/>
 
               <text x="400" y="400" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="14">{en ? "Evaluates and prunes bad paths automatically" : "Evalúa y poda caminos malos automáticamente"}</text>
             </g>
