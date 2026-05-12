@@ -267,7 +267,7 @@ export function LearnKVCache() {
                   {Array.from({length: msg}).map((_, j) => (
                     <rect key={j} x={130+j*100} y={160+i*120} width={80} height="16" rx="4" fill={j < msg-1 ? "hsl(0,0%,15%)" : "hsl(140,60%,20%)"} stroke={j < msg-1 ? "hsl(0,0%,25%)" : "hsl(140,60%,40%)"} strokeWidth="0.8"/>
                   ))}
-                  {i > 0 && <text x="680" y={150+i*120} fill="hsl(140,60%,50%)" fontSize="11" fontWeight="bold">CACHED ✓</text>}
+                  {i > 0 && <text x="688" y={125+i*120} textAnchor="end" fill="hsl(140,60%,50%)" fontSize="11" fontWeight="bold">CACHED ✓</text>}
                 </g>
               ))}
               <text x="400" y="465" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="14" fontWeight="600">{en ? "Constant speed regardless of history length!" : "¡Velocidad constante sin importar el historial!"}</text>
