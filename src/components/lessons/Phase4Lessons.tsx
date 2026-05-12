@@ -1118,10 +1118,10 @@ export function LearnGuardrails() {
             { name: "Llama Guard", company: "Meta", es: "Modelo open source para clasificar seguridad", en: "Open source model for safety classification" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 200}ms` }}>
-              <rect x="80" y={95 + i * 68} width="640" height="52" rx="12" fill="hsl(0,0%,10%)" stroke="hsl(0,0%,18%)" strokeWidth="1" />
-              <text x="120" y={125 + i * 68} fill="hsl(0,0%,85%)" fontSize="14" fontWeight="600">{item.name}</text>
-              <text x="380" y={125 + i * 68} fill="hsl(0,0%,45%)" fontSize="11">{item.company}</text>
-              <text x="500" y={125 + i * 68} fill="hsl(0,0%,60%)" fontSize="12">{en ? item.en : item.es}</text>
+              <rect x="60" y={95 + i * 68} width="680" height="52" rx="12" fill="hsl(0,0%,10%)" stroke="hsl(0,0%,18%)" strokeWidth="1" />
+              <text x="80" y={120 + i * 68} fill="hsl(0,0%,85%)" fontSize="13" fontWeight="600">{item.name}</text>
+              <text x="80" y={138 + i * 68} fill="hsl(0,0%,45%)" fontSize="10">{item.company}</text>
+              <text x="270" y={128 + i * 68} fill="hsl(0,0%,60%)" fontSize="12">{en ? item.en : item.es}</text>
             </g>
           ))}
         </g>
