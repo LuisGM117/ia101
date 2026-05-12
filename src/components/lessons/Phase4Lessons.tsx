@@ -633,10 +633,10 @@ export function LearnSystemPrompt() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "What is a System Prompt?" : "¿Qué es un System Prompt?"}</text>
           <rect x="100" y="100" width="600" height="120" rx="14" fill="hsl(45,90%,5%)" stroke="hsl(45,90%,30%)" strokeWidth="1.5" opacity={animate ? 1 : 0} className="transition-opacity duration-500" />
-          <text x="130" y="130" fill={c} fontSize="12" fontWeight="600">📋 SYSTEM</text>
-          <text x="130" y="155" fill="hsl(0,0%,65%)" fontSize="13" fontStyle="italic">{en ? '"You are a helpful AI assistant. Be concise.' : '"Eres un asistente de IA útil. Sé conciso.'}</text>
-          <text x="130" y="175" fill="hsl(0,0%,65%)" fontSize="13" fontStyle="italic">{en ? 'Do not provide medical diagnoses."' : 'No des diagnósticos médicos."'}</text>
-          <text x="130" y="200" fill="hsl(0,0%,40%)" fontSize="10">🙈 {en ? "User normally does NOT see this" : "El usuario normalmente NO ve esto"}</text>
+          <text x="400" y="130" textAnchor="middle" fill={c} fontSize="12" fontWeight="600">📋 SYSTEM</text>
+          <text x="400" y="158" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="13" fontStyle="italic">{en ? '"You are a helpful AI assistant. Be concise.' : '"Eres un asistente de IA útil. Sé conciso.'}</text>
+          <text x="400" y="180" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="13" fontStyle="italic">{en ? 'Do not provide medical diagnoses."' : 'No des diagnósticos médicos."'}</text>
+          <text x="400" y="205" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="10">🙈 {en ? "User normally does NOT see this" : "El usuario normalmente NO ve esto"}</text>
           <Items animate={animate} en={en} y0={265} dy={48} items={[
             { icon: "🎭", es: "Define personalidad, reglas, limitaciones", en: "Defines personality, rules, limitations" },
             { icon: "⚙️", es: "Se ejecuta antes de cualquier mensaje del usuario", en: "Runs before any user message" },
