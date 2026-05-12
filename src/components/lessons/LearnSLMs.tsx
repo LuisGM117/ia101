@@ -131,8 +131,8 @@ export function LearnSLMs() {
                 { icon: "📶", es: "Cero internet necesario", en: "Zero internet needed" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150+500}ms` }}>
-                  <text x="180" y={310+i*32} fontSize="16">{item.icon}</text>
-                  <text x="210" y={310+i*32} fill="hsl(0,0%,70%)" fontSize="13">{en ? item.en : item.es}</text>
+                  <text x="270" y={310+i*32} fontSize="16">{item.icon}</text>
+                  <text x="300" y={310+i*32} fill="hsl(0,0%,70%)" fontSize="13">{en ? item.en : item.es}</text>
                 </g>
               ))}
             </g>
