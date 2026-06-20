@@ -97,16 +97,17 @@ export function LearnSemanticChunking() {
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Types of Chunking" : "Tipos de Chunking"}</text>
           {/* Comparison bars */}
           {[
-            {label: en?"Fixed size":"Tamaño fijo", w:200, q: en?"Every 500 chars":"Cada 500 caracteres", grade:"C"},
-            {label: en?"By paragraphs":"Por párrafos", w:350, q: en?"Respect line breaks":"Respetar saltos de línea", grade:"B"},
-            {label: en?"By sections":"Por secciones", w:480, q: en?"Use headings":"Usar títulos y subtítulos", grade:"B+"},
-            {label: en?"Semantic":"Semántico", w:580, q: en?"Detect topic changes":"Detectar cambios de tema", grade:"A"},
+            {label: en?"Fixed size":"Tamaño fijo", w:160, q: en?"Every 500 chars":"Cada 500 caracteres", grade:"C"},
+            {label: en?"By paragraphs":"Por párrafos", w:250, q: en?"Respect line breaks":"Respetar saltos de línea", grade:"B"},
+            {label: en?"By sections":"Por secciones", w:340, q: en?"Use headings":"Usar títulos/subtítulos", grade:"B+"},
+            {label: en?"Semantic":"Semántico", w:420, q: en?"Detect topic changes":"Detectar cambios de tema", grade:"A"},
           ].map((t, i) => (
             <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*200}ms` }}>
+              <circle cx="105" cy={115+i*80} r="18" fill={i===3?"hsl(120,60%,12%)":"hsl(0,0%,12%)"} stroke={i===3?"hsl(120,60%,45%)":"hsl(0,0%,30%)"} strokeWidth="1.5"/>
+              <text x="105" y={120+i*80} textAnchor="middle" fill={i===3?"hsl(120,60%,65%)":"hsl(0,0%,60%)"} fontSize="13" fontWeight="bold">{t.grade}</text>
               <rect x="140" y={100+i*80} width={t.w} height="30" rx="6" fill={i===3?"hsl(0,70%,15%)":"hsl(0,0%,12%)"} stroke={i===3?"hsl(0,70%,40%)":"hsl(0,0%,25%)"} strokeWidth="1.5"/>
               <text x="150" y={120+i*80} fill={i===3?"hsl(0,70%,70%)":"hsl(0,0%,70%)"} fontSize="13" fontWeight="600">{t.label}</text>
-              <text x={155+t.w} y={120+i*80} fill="hsl(0,0%,50%)" fontSize="12">{t.q}</text>
-              <text x="700" y={120+i*80} textAnchor="middle" fill={i===3?"hsl(120,60%,60%)":"hsl(0,0%,50%)"} fontSize="16" fontWeight="bold">{t.grade}</text>
+              <text x={150+t.w} y={120+i*80} fill="hsl(0,0%,52%)" fontSize="11">{t.q}</text>
             </g>
           ))}
           <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"900ms"}}>{en ? "Semantic is best but most expensive" : "Semántico es el mejor pero más costoso"}</text>
