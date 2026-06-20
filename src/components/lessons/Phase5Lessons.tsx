@@ -33,7 +33,7 @@ function Summary({ items, animate, en, c }: { items: I[]; animate: boolean; en: 
   return (
     <g>
       <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Summary" : "Resumen"}</text>
-      <rect x="100" y="80" width="600" height="340" rx="20" fill="hsl(0,0%,9%)" stroke={c.replace(/55%|50%/, "25%")} strokeWidth="1.5" opacity={animate ? 1 : 0} className="transition-opacity duration-500" />
+      <rect x="90" y="80" width="620" height="340" rx="20" fill="hsl(0,0%,9%)" stroke={c.replace(/55%|50%/, "25%")} strokeWidth="1.5" opacity={animate ? 1 : 0} className="transition-opacity duration-500" />
       {items.map((item, i) => (
         <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 150}ms` }}>
           <text x="155" y={130 + i * 48} fontSize="22">{item.icon}</text>
@@ -736,7 +736,7 @@ export function LearnNavegacionWeb() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "What is Deep Research?" : "¿Qué es Deep Research?"}</text>
           {/* Recursive loop visual */}
-          <circle cx="400" cy="200" r="80" fill="none" stroke="hsl(280,60%,30%)" strokeWidth="2" strokeDasharray="8,5" opacity={animate?1:0} className="transition-opacity duration-500"/>
+          <circle cx="400" cy="200" r="100" fill="none" stroke="hsl(280,60%,30%)" strokeWidth="2" strokeDasharray="8,5" opacity={animate?1:0} className="transition-opacity duration-500"/>
           <text x="400" y="195" textAnchor="middle" fill="hsl(280,60%,65%)" fontSize="14" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-500">🔄 {en?"Recursive":"Recursivo"}</text>
           <text x="400" y="215" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-500">{en?"Search → Read → New search":"Buscar → Leer → Nueva búsqueda"}</text>
           {[
@@ -1009,14 +1009,14 @@ export function LearnAGI() {
             <text key={i} x="100" y={155+i*30} fill="hsl(0,0%,60%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${(i+1)*200}ms`}}>🎯 {en?item.en:item.es}</text>
           ))}
 
-          <rect x="420" y="90" width="320" height="200" rx="14" fill="hsl(200,20%,8%)" stroke="hsl(200,70%,35%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" style={{transitionDelay:"400ms"}}/>
+          <rect x="410" y="90" width="340" height="200" rx="14" fill="hsl(200,20%,8%)" stroke="hsl(200,70%,35%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" style={{transitionDelay:"400ms"}}/>
           <text x="580" y="120" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="16" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"500ms"}}>AGI ({en?"the goal":"la meta"})</text>
           {[
             {es:"Competente en TODAS las tareas",en:"Competent in ALL tasks"},
             {es:"Aprende como un humano",en:"Learns like a human"},
             {es:"Razonamiento, creatividad, sentido común",en:"Reasoning, creativity, common sense"},
           ].map((item,i) => (
-            <text key={i} x="460" y={155+i*30} fill="hsl(200,70%,60%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${(i+3)*200}ms`}}>🌐 {en?item.en:item.es}</text>
+            <text key={i} x="450" y={155+i*30} fill="hsl(200,70%,60%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${(i+3)*200}ms`}}>🌐 {en?item.en:item.es}</text>
           ))}
 
           <text x="400" y="370" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1200ms"}}>{en ? "ANI = narrow specialist. AGI = universal generalist." : "ANI = especialista estrecho. AGI = generalista universal."}</text>
@@ -1103,7 +1103,7 @@ export function LearnASI() {
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "What is ASI?" : "¿Qué es ASI?"}</text>
           {/* Scale visual */}
           {[
-            {y:110,label:"ANI",desc:en?"Expert in one task":"Experta en una tarea",w:150,color:"hsl(40,60%,50%)"},
+            {y:110,label:"ANI",desc:en?"Expert in one task":"Experta en una tarea",w:180,color:"hsl(40,60%,50%)"},
             {y:180,label:"AGI",desc:en?"Equal to all humans":"Igual a todos los humanos",w:350,color:"hsl(200,70%,50%)"},
             {y:250,label:"ASI",desc:en?"Surpasses ALL human minds combined":"Supera TODAS las mentes humanas juntas",w:600,color:"hsl(280,70%,55%)"},
           ].map((bar,i) => (
