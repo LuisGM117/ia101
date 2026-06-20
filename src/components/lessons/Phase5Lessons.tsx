@@ -97,16 +97,17 @@ export function LearnSemanticChunking() {
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Types of Chunking" : "Tipos de Chunking"}</text>
           {/* Comparison bars */}
           {[
-            {label: en?"Fixed size":"Tamaño fijo", w:200, q: en?"Every 500 chars":"Cada 500 caracteres", grade:"C"},
-            {label: en?"By paragraphs":"Por párrafos", w:350, q: en?"Respect line breaks":"Respetar saltos de línea", grade:"B"},
-            {label: en?"By sections":"Por secciones", w:480, q: en?"Use headings":"Usar títulos y subtítulos", grade:"B+"},
-            {label: en?"Semantic":"Semántico", w:580, q: en?"Detect topic changes":"Detectar cambios de tema", grade:"A"},
+            {label: en?"Fixed size":"Tamaño fijo", w:160, q: en?"Every 500 chars":"Cada 500 caracteres", grade:"C"},
+            {label: en?"By paragraphs":"Por párrafos", w:250, q: en?"Respect line breaks":"Respetar saltos de línea", grade:"B"},
+            {label: en?"By sections":"Por secciones", w:340, q: en?"Use headings":"Usar títulos/subtítulos", grade:"B+"},
+            {label: en?"Semantic":"Semántico", w:420, q: en?"Detect topic changes":"Detectar cambios de tema", grade:"A"},
           ].map((t, i) => (
             <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*200}ms` }}>
+              <circle cx="105" cy={115+i*80} r="18" fill={i===3?"hsl(120,60%,12%)":"hsl(0,0%,12%)"} stroke={i===3?"hsl(120,60%,45%)":"hsl(0,0%,30%)"} strokeWidth="1.5"/>
+              <text x="105" y={120+i*80} textAnchor="middle" fill={i===3?"hsl(120,60%,65%)":"hsl(0,0%,60%)"} fontSize="13" fontWeight="bold">{t.grade}</text>
               <rect x="140" y={100+i*80} width={t.w} height="30" rx="6" fill={i===3?"hsl(0,70%,15%)":"hsl(0,0%,12%)"} stroke={i===3?"hsl(0,70%,40%)":"hsl(0,0%,25%)"} strokeWidth="1.5"/>
               <text x="150" y={120+i*80} fill={i===3?"hsl(0,70%,70%)":"hsl(0,0%,70%)"} fontSize="13" fontWeight="600">{t.label}</text>
-              <text x={155+t.w} y={120+i*80} fill="hsl(0,0%,50%)" fontSize="12">{t.q}</text>
-              <text x="700" y={120+i*80} textAnchor="middle" fill={i===3?"hsl(120,60%,60%)":"hsl(0,0%,50%)"} fontSize="16" fontWeight="bold">{t.grade}</text>
+              <text x={150+t.w} y={120+i*80} fill="hsl(0,0%,52%)" fontSize="11">{t.q}</text>
             </g>
           ))}
           <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"900ms"}}>{en ? "Semantic is best but most expensive" : "Semántico es el mejor pero más costoso"}</text>
@@ -186,21 +187,42 @@ export function LearnSemanticChunking() {
       {step === 5 && (
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "RAG Pipeline Complete" : "Pipeline RAG Completo"}</text>
-          {/* Full RAG pipeline */}
-          {[
-            {x:60,y:100, icon:"❓", label: en?"User question":"Pregunta usuario"},
-            {x:60,y:200, icon:"🔍", label: en?"Search chunks":"Buscar chunks"},
-            {x:300,y:200, icon:"📄", label: en?"Top 5 chunks":"Top 5 chunks"},
-            {x:540,y:200, icon:"🧠", label: en?"LLM + context":"LLM + contexto"},
-            {x:540,y:320, icon:"💬", label: en?"Grounded answer":"Respuesta anclada"},
-          ].map((item,i) => (
-            <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*200}ms`}}>
-              <rect x={item.x} y={item.y} width={180} height="60" rx="12" fill="hsl(0,70%,8%)" stroke="hsl(0,70%,35%)" strokeWidth="1.5"/>
-              <text x={item.x+30} y={item.y+35} fontSize="18">{item.icon}</text>
-              <text x={item.x+55} y={item.y+35} fill="hsl(0,0%,70%)" fontSize="12">{item.label}</text>
-            </g>
-          ))}
-          <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1200ms"}}>{en ? "Chunking is the foundation of the entire RAG pipeline" : "El chunking es la base de todo el pipeline RAG"}</text>
+          {/* Full RAG pipeline - cleaner flow with arrows */}
+          {(() => {
+            const nodes = [
+              {x:80,  y:110, icon:"❓", label: en?"User question":"Pregunta usuario"},
+              {x:300, y:110, icon:"🔍", label: en?"Search chunks":"Buscar chunks"},
+              {x:520, y:110, icon:"📄", label: en?"Top 5 chunks":"Top 5 chunks"},
+              {x:520, y:240, icon:"🧠", label: en?"LLM + context":"LLM + contexto"},
+              {x:300, y:240, icon:"💬", label: en?"Grounded answer":"Respuesta anclada"},
+            ];
+            const arrows = [
+              {x1:260, y1:140, x2:300, y2:140},
+              {x1:480, y1:140, x2:520, y2:140},
+              {x1:590, y1:170, x2:590, y2:240},
+              {x1:520, y1:270, x2:480, y2:270},
+            ];
+            return (
+              <>
+                <defs>
+                  <marker id="rag-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="hsl(0,70%,50%)"/>
+                  </marker>
+                </defs>
+                {arrows.map((a,i) => (
+                  <line key={i} x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2} stroke="hsl(0,70%,40%)" strokeWidth="2" markerEnd="url(#rag-arrow)" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${(i+1)*200}ms`}}/>
+                ))}
+                {nodes.map((item,i) => (
+                  <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*200}ms`}}>
+                    <rect x={item.x} y={item.y} width={180} height={60} rx="12" fill="hsl(0,70%,8%)" stroke="hsl(0,70%,40%)" strokeWidth="1.5"/>
+                    <text x={item.x+30} y={item.y+38} fontSize="22" textAnchor="middle">{item.icon}</text>
+                    <text x={item.x+60} y={item.y+38} fill="hsl(0,0%,78%)" fontSize="12.5" fontWeight="600">{item.label}</text>
+                  </g>
+                ))}
+              </>
+            );
+          })()}
+          <text x="400" y="360" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1200ms"}}>{en ? "Chunking is the foundation of the entire RAG pipeline" : "El chunking es la base de todo el pipeline RAG"}</text>
         </g>
       )}
       {step === 6 && <Summary items={[
@@ -298,10 +320,10 @@ export function LearnGrounding() {
             {label: en?"RAG + Grounding":"RAG + Grounding", pct:5, color:"hsl(120,60%,50%)"},
           ].map((bar,i) => (
             <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*300}ms`}}>
-              <text x="130" y={155+i*100} fill="hsl(0,0%,70%)" fontSize="13" textAnchor="end">{bar.label}</text>
-              <rect x="140" y={135+i*100} width={bar.pct*8} height="30" rx="6" fill={bar.color}/>
-              <text x={155+bar.pct*8} y={155+i*100} fill="hsl(0,0%,60%)" fontSize="13">{bar.pct}%</text>
-              <text x="660" y={155+i*100} fill="hsl(0,0%,50%)" fontSize="12">{en?"hallucination":"alucinación"}</text>
+              <text x="220" y={155+i*100} fill="hsl(0,0%,72%)" fontSize="13" textAnchor="end">{bar.label}</text>
+              <rect x="230" y={135+i*100} width={bar.pct*5} height="30" rx="6" fill={bar.color}/>
+              <text x={245+bar.pct*5} y={155+i*100} fill="hsl(0,0%,65%)" fontSize="13" fontWeight="600">{bar.pct}%</text>
+              <text x={310+bar.pct*5} y={155+i*100} fill="hsl(0,0%,50%)" fontSize="12">{en?"hallucination":"alucinación"}</text>
             </g>
           ))}
           <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1000ms"}}>{en ? "Grounding can reduce hallucinations by ~90%" : "Grounding puede reducir alucinaciones ~90%"}</text>
