@@ -187,21 +187,42 @@ export function LearnSemanticChunking() {
       {step === 5 && (
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "RAG Pipeline Complete" : "Pipeline RAG Completo"}</text>
-          {/* Full RAG pipeline */}
-          {[
-            {x:60,y:100, icon:"❓", label: en?"User question":"Pregunta usuario"},
-            {x:60,y:200, icon:"🔍", label: en?"Search chunks":"Buscar chunks"},
-            {x:300,y:200, icon:"📄", label: en?"Top 5 chunks":"Top 5 chunks"},
-            {x:540,y:200, icon:"🧠", label: en?"LLM + context":"LLM + contexto"},
-            {x:540,y:320, icon:"💬", label: en?"Grounded answer":"Respuesta anclada"},
-          ].map((item,i) => (
-            <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*200}ms`}}>
-              <rect x={item.x} y={item.y} width={180} height="60" rx="12" fill="hsl(0,70%,8%)" stroke="hsl(0,70%,35%)" strokeWidth="1.5"/>
-              <text x={item.x+30} y={item.y+35} fontSize="18">{item.icon}</text>
-              <text x={item.x+55} y={item.y+35} fill="hsl(0,0%,70%)" fontSize="12">{item.label}</text>
-            </g>
-          ))}
-          <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1200ms"}}>{en ? "Chunking is the foundation of the entire RAG pipeline" : "El chunking es la base de todo el pipeline RAG"}</text>
+          {/* Full RAG pipeline - cleaner flow with arrows */}
+          {(() => {
+            const nodes = [
+              {x:80,  y:110, icon:"❓", label: en?"User question":"Pregunta usuario"},
+              {x:300, y:110, icon:"🔍", label: en?"Search chunks":"Buscar chunks"},
+              {x:520, y:110, icon:"📄", label: en?"Top 5 chunks":"Top 5 chunks"},
+              {x:520, y:240, icon:"🧠", label: en?"LLM + context":"LLM + contexto"},
+              {x:300, y:240, icon:"💬", label: en?"Grounded answer":"Respuesta anclada"},
+            ];
+            const arrows = [
+              {x1:260, y1:140, x2:300, y2:140},
+              {x1:480, y1:140, x2:520, y2:140},
+              {x1:590, y1:170, x2:590, y2:240},
+              {x1:520, y1:270, x2:480, y2:270},
+            ];
+            return (
+              <>
+                <defs>
+                  <marker id="rag-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="hsl(0,70%,50%)"/>
+                  </marker>
+                </defs>
+                {arrows.map((a,i) => (
+                  <line key={i} x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2} stroke="hsl(0,70%,40%)" strokeWidth="2" markerEnd="url(#rag-arrow)" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${(i+1)*200}ms`}}/>
+                ))}
+                {nodes.map((item,i) => (
+                  <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*200}ms`}}>
+                    <rect x={item.x} y={item.y} width={180} height={60} rx="12" fill="hsl(0,70%,8%)" stroke="hsl(0,70%,40%)" strokeWidth="1.5"/>
+                    <text x={item.x+30} y={item.y+38} fontSize="22" textAnchor="middle">{item.icon}</text>
+                    <text x={item.x+60} y={item.y+38} fill="hsl(0,0%,78%)" fontSize="12.5" fontWeight="600">{item.label}</text>
+                  </g>
+                ))}
+              </>
+            );
+          })()}
+          <text x="400" y="360" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1200ms"}}>{en ? "Chunking is the foundation of the entire RAG pipeline" : "El chunking es la base de todo el pipeline RAG"}</text>
         </g>
       )}
       {step === 6 && <Summary items={[
