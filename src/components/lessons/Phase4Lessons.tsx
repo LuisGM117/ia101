@@ -1214,10 +1214,10 @@ export function LearnJailbreak() {
             { name: en ? "Base64 Encoding" : "Codificación Base64", icon: "🔢", es: "Codificar instrucciones en base64", en: "Encode instructions in base64" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 180}ms` }}>
-              <rect x="80" y={90 + i * 58} width="640" height="44" rx="10" fill="hsl(0,0%,10%)" stroke="hsl(330,70%,18%)" strokeWidth="1" />
-              <text x="115" y={118 + i * 58} fontSize="16">{item.icon}</text>
-              <text x="145" y={112 + i * 58} fill={c} fontSize="13" fontWeight="700">{item.name}</text>
-              <text x="145" y={130 + i * 58} fill="hsl(0,0%,60%)" fontSize="11">{en ? item.en : item.es}</text>
+              <rect x="70" y={88 + i * 64} width="660" height="54" rx="12" fill="hsl(0,0%,10%)" stroke="hsl(330,70%,22%)" strokeWidth="1.2" />
+              <text x="110" y={120 + i * 64} fontSize="18">{item.icon}</text>
+              <text x="145" y={113 + i * 64} fill={c} fontSize="14" fontWeight="700">{item.name}</text>
+              <text x="145" y={132 + i * 64} fill="hsl(0,0%,62%)" fontSize="11.5">{en ? item.en : item.es}</text>
             </g>
           ))}
         </g>
