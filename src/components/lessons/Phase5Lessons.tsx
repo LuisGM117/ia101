@@ -320,10 +320,10 @@ export function LearnGrounding() {
             {label: en?"RAG + Grounding":"RAG + Grounding", pct:5, color:"hsl(120,60%,50%)"},
           ].map((bar,i) => (
             <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*300}ms`}}>
-              <text x="130" y={155+i*100} fill="hsl(0,0%,70%)" fontSize="13" textAnchor="end">{bar.label}</text>
-              <rect x="140" y={135+i*100} width={bar.pct*8} height="30" rx="6" fill={bar.color}/>
-              <text x={155+bar.pct*8} y={155+i*100} fill="hsl(0,0%,60%)" fontSize="13">{bar.pct}%</text>
-              <text x="660" y={155+i*100} fill="hsl(0,0%,50%)" fontSize="12">{en?"hallucination":"alucinación"}</text>
+              <text x="220" y={155+i*100} fill="hsl(0,0%,72%)" fontSize="13" textAnchor="end">{bar.label}</text>
+              <rect x="230" y={135+i*100} width={bar.pct*5} height="30" rx="6" fill={bar.color}/>
+              <text x={245+bar.pct*5} y={155+i*100} fill="hsl(0,0%,65%)" fontSize="13" fontWeight="600">{bar.pct}%</text>
+              <text x={310+bar.pct*5} y={155+i*100} fill="hsl(0,0%,50%)" fontSize="12">{en?"hallucination":"alucinación"}</text>
             </g>
           ))}
           <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1000ms"}}>{en ? "Grounding can reduce hallucinations by ~90%" : "Grounding puede reducir alucinaciones ~90%"}</text>
