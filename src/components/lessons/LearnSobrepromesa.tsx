@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnSobrepromesa() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const timer = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(timer); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnSobrepromesa() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Overpromising" : "Sobrepromesa"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "When expectations far exceeded reality" : "Cuando las expectativas superaron con creces la realidad"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="sp-bg" x1="0" y1="0" x2="0" y2="1">
@@ -160,13 +161,13 @@ export function LearnSobrepromesa() {
               {(en ? [
                 { x: 200, y: 170, name: "Herbert Simon", year: "1957", lines: ['"In 10 years a computer will', 'be world chess champion"'], icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
                 { x: 600, y: 170, name: "Marvin Minsky", year: "1967", lines: ['"In one generation,', 'AI will be solved"'], icon: "🧠", color: "hsl(280,50%,55%)" },
-                { x: 200, y: 340, name: "John McCarthy", year: "1958", lines: ['"A few months to create', 'thinking programs"'], icon: "💻", color: "hsl(45,70%,50%)" },
-                { x: 600, y: 340, name: "DARPA", year: "1970s", lines: ['"Auto translation will', 'replace interpreters"'], icon: "🏛️", color: "hsl(0,60%,50%)" },
+                { x: 200, y: 340, name: "Simon & Newell", year: "1958", lines: ['"Within 10 years a computer will', 'be the world chess champion"'], icon: "💻", color: "hsl(45,70%,50%)" },
+                { x: 600, y: 340, name: "Georgetown-IBM", year: "1954", lines: ['"Machine translation solved', 'in three to five years"'], icon: "🏛️", color: "hsl(0,60%,50%)" },
               ] : [
                 { x: 200, y: 170, name: "Herbert Simon", year: "1957", lines: ['"En 10 años una computadora', 'será campeona de ajedrez"'], icon: "🧑‍🔬", color: "hsl(200,60%,50%)" },
                 { x: 600, y: 170, name: "Marvin Minsky", year: "1967", lines: ['"En una generación,', 'la IA estará resuelta"'], icon: "🧠", color: "hsl(280,50%,55%)" },
-                { x: 200, y: 340, name: "John McCarthy", year: "1958", lines: ['"Unos meses para crear', 'programas pensantes"'], icon: "💻", color: "hsl(45,70%,50%)" },
-                { x: 600, y: 340, name: "DARPA", year: "1970s", lines: ['"La traducción automática', 'reemplazará intérpretes"'], icon: "🏛️", color: "hsl(0,60%,50%)" },
+                { x: 200, y: 340, name: "Simon & Newell", year: "1958", lines: ['"En 10 años una computadora será', 'campeona mundial de ajedrez"'], icon: "💻", color: "hsl(45,70%,50%)" },
+                { x: 600, y: 340, name: "Georgetown-IBM", year: "1954", lines: ['"Traducción automática resuelta', 'en tres a cinco años"'], icon: "🏛️", color: "hsl(0,60%,50%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*300}ms` }}>
                   <rect x={item.x - 130} y={item.y - 50} width="260" height="120" rx="16" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
@@ -290,11 +291,7 @@ export function LearnSobrepromesa() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

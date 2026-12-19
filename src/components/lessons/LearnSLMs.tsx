@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnSLMs() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnSLMs() {
         <h2 className="text-3xl font-bold text-foreground">SLMs (Small Language Models)</h2>
         <p className="text-muted-foreground text-lg">{en ? "Small efficient models that run without internet" : "Modelos pequeños y eficientes que funcionan sin internet"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowGreen"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -35,7 +36,7 @@ export function LearnSLMs() {
                 { icon: "🏢", es: "Servidores en la nube", en: "Cloud servers" },
                 { icon: "💰", es: "$20+/mes por usuario", en: "$20+/month per user" },
                 { icon: "🌐", es: "Requiere internet", en: "Requires internet" },
-                { icon: "🧠", es: "1,800B+ parámetros", en: "1,800B+ parameters" },
+                { icon: "🧠", es: "Cientos de B de parámetros", en: "Hundreds of B parameters" },
                 { icon: "⚡", es: "Alta latencia", en: "High latency" },
               ].map((item, i) => (
                 <text key={i} x="110" y={165+i*35} fill="hsl(0,0%,60%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*100}ms` }}>{item.icon} {en ? item.en : item.es}</text>
@@ -61,7 +62,7 @@ export function LearnSLMs() {
             <g>
               <text x="400" y="50" textAnchor="middle" fill="hsl(160,70%,50%)" fontSize="22" fontWeight="bold">{en ? "Size Comparison" : "Comparación de Tamaño"}</text>
               {[
-                { label: "GPT-4", params: "1,800B", w: 440, color: "hsl(220,80%,35%)", text: "hsl(220,80%,65%)" },
+                { label: en ? "GPT-4 (est.)" : "GPT-4 (estim.)", params: "~1,800B", w: 440, color: "hsl(220,80%,35%)", text: "hsl(220,80%,65%)" },
                 { label: "Llama 3.1", params: "405B", w: 200, color: "hsl(30,70%,30%)", text: "hsl(30,70%,60%)" },
                 { label: "Mistral 7B", params: "7B", w: 30, color: "hsl(160,70%,30%)", text: "hsl(160,70%,55%)" },
                 { label: "Phi-3", params: "3.8B", w: 18, color: "hsl(160,70%,35%)", text: "hsl(160,70%,60%)" },
@@ -85,7 +86,7 @@ export function LearnSLMs() {
               {[
                 { icon: "🟣", name: "Phi-3 (Microsoft)", size: "3.8B", es: "Corre en laptops", en: "Runs on laptops", color: "hsl(270,60%,40%)" },
                 { icon: "🟠", name: "Llama 3.2 (Meta)", size: "1-3B", es: "Diseñado para móviles", en: "Built for mobile", color: "hsl(30,80%,45%)" },
-                { icon: "🔵", name: "Gemma 2 (Google)", size: "2-9B", es: "Open source", en: "Open source", color: "hsl(210,70%,45%)" },
+                { icon: "🔵", name: "Gemma 2 (Google)", size: "2-9B", es: "Pesos abiertos", en: "Open weights", color: "hsl(210,70%,45%)" },
                 { icon: "⚫", name: "Mistral 7B", size: "7B", es: "Mejor ratio calidad/tamaño", en: "Best quality/size ratio", color: "hsl(0,0%,45%)" },
                 { icon: "🟡", name: "Qwen 2.5 (Alibaba)", size: "0.5-7B", es: "Líder en benchmarks", en: "Benchmark leader", color: "hsl(50,80%,45%)" },
               ].map((item, i) => (
@@ -167,10 +168,10 @@ export function LearnSLMs() {
               <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Compress models to run on small devices" : "Comprimir modelos para correr en dispositivos pequeños"}</text>
 
               {[
-                { label: "FP32 (Original)", size: "28 GB", w: 500, color: "hsl(0,60%,35%)", quality: "100%" },
-                { label: "FP16 (Half)", size: "14 GB", w: 250, color: "hsl(40,70%,40%)", quality: "~99%" },
-                { label: "INT8 (8-bit)", size: "7 GB", w: 125, color: "hsl(100,60%,35%)", quality: "~97%" },
-                { label: "INT4 (4-bit)", size: "3.5 GB", w: 63, color: "hsl(160,70%,40%)", quality: "~93%" },
+                { label: "FP32 (Original)", size: "28 GB", w: 500, color: "hsl(0,60%,35%)", quality: en ? "Baseline" : "Referencia" },
+                { label: "FP16 (Half)", size: "14 GB", w: 250, color: "hsl(40,70%,40%)", quality: en ? "≈ same" : "≈ igual" },
+                { label: "INT8 (8-bit)", size: "7 GB", w: 125, color: "hsl(100,60%,35%)", quality: en ? "Almost same" : "Casi igual" },
+                { label: "INT4 (4-bit)", size: "3.5 GB", w: 63, color: "hsl(160,70%,40%)", quality: en ? "Small loss" : "Pérdida leve" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <text x="100" y={140+i*70} fill="hsl(0,0%,75%)" fontSize="13" fontWeight="500">{item.label}</text>
@@ -179,7 +180,7 @@ export function LearnSLMs() {
                   <text x="720" y={143+i*70} textAnchor="end" fill="hsl(0,0%,50%)" fontSize="11">{en ? "Quality" : "Calidad"}: {item.quality}</text>
                 </g>
               ))}
-              <text x="400" y="430" textAnchor="middle" fill="hsl(160,70%,50%)" fontSize="14" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000">{en ? "4-bit = 8x smaller with ~93% quality retained" : "4-bit = 8x más pequeño con ~93% de calidad"}</text>
+              <text x="400" y="430" textAnchor="middle" fill="hsl(160,70%,50%)" fontSize="14" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000">{en ? "4-bit = 8x smaller than FP32 (4x vs FP16) with little quality loss" : "4-bit = 8x más pequeño que FP32 (4x vs FP16) con poca pérdida"}</text>
             </g>
           )}
 
@@ -190,9 +191,9 @@ export function LearnSLMs() {
               <rect x="100" y="80" width="600" height="340" rx="20" fill="hsl(0,0%,9%)" stroke="hsl(160,70%,25%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500"/>
               {[
                 { icon: "📱", es: "Funcionan en celular o laptop sin internet", en: "Run on phone or laptop without internet" },
-                { icon: "🧠", es: "1-13B parámetros (vs 1,800B de GPT-4)", en: "1-13B params (vs 1,800B of GPT-4)" },
+                { icon: "🧠", es: "1-13B parámetros (vs cientos de B en LLMs)", en: "1-13B params (vs hundreds of B in LLMs)" },
                 { icon: "🔒", es: "Datos privados: nunca salen del dispositivo", en: "Private data: never leaves your device" },
-                { icon: "📦", es: "Cuantización los comprime hasta 8x", en: "Quantization compresses them up to 8x" },
+                { icon: "📦", es: "Cuantización: 4x más pequeños (4-bit vs FP16)", en: "Quantization: 4x smaller (4-bit vs FP16)" },
                 { icon: "⚡", es: "Rápidos, gratis y cada vez más capaces", en: "Fast, free, and increasingly capable" },
                 { icon: "🔮", es: "El futuro: IA potente en cada dispositivo", en: "The future: powerful AI on every device" },
               ].map((item, i) => (
@@ -206,11 +207,7 @@ export function LearnSLMs() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

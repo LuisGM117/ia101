@@ -1,74 +1,86 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback } from "react";
 import type { Phase } from "@/data/roadmapData";
+import { readJSON, readStorage, writeStorage } from "@/lib/storage";
 
 const STORAGE_KEY = "ai-roadmap-progress";
 const LAST_PHASE_KEY = "ai-roadmap-last-phase";
 const LAST_SUBPHASE_KEY = "ai-roadmap-last-subphase";
 
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((v) => typeof v === "string");
+
+export interface Progress {
+  completed: number;
+  total: number;
+  percentage: number;
+}
+
+const toProgress = (completed: number, total: number): Progress => ({
+  completed,
+  total,
+  percentage: total > 0 ? Math.round((completed / total) * 100) : 0,
+});
+
 export function useProgress() {
-  const [completedItems, setCompletedItems] = useState<Set<string>>(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? new Set(JSON.parse(stored)) : new Set();
-  });
+  const [completedItems, setCompletedItems] = useState<Set<string>>(
+    () => new Set(readJSON(STORAGE_KEY, isStringArray, []))
+  );
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedItems]));
+    writeStorage(STORAGE_KEY, JSON.stringify([...completedItems]));
   }, [completedItems]);
 
-  const toggleItem = (id: string) => {
+  const toggleItem = useCallback((id: string) => {
     setCompletedItems((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-        const parts = id.split("-");
-        const phaseNumber = parseInt(parts[0]);
-        if (!isNaN(phaseNumber)) {
-          localStorage.setItem(LAST_PHASE_KEY, String(phaseNumber));
-          localStorage.setItem(LAST_SUBPHASE_KEY, `${parts[0]}-${parts[1]}`);
-        }
-      }
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
-  };
+  }, []);
 
   const isCompleted = useCallback((id: string) => completedItems.has(id), [completedItems]);
 
-  // Count total checkable items in a phase (all concepts across all subPhases)
-  const getPhaseProgress = useCallback((phase: Phase) => {
-    let completed = 0;
-    let total = 0;
-    phase.subPhases.forEach((sub, si) => {
-      sub.concepts.forEach((_, ci) => {
-        total++;
-        if (completedItems.has(`${phase.phaseNumber}-${si}-${ci}`)) {
-          completed++;
+  const getPhaseProgress = useCallback(
+    (phase: Phase): Progress => {
+      let completed = 0;
+      let total = 0;
+      for (const sub of phase.subPhases) {
+        for (const concept of sub.concepts) {
+          total++;
+          if (completedItems.has(concept.id)) completed++;
         }
-      });
-    });
-    return { completed, total };
-  }, [completedItems]);
+      }
+      return toProgress(completed, total);
+    },
+    [completedItems]
+  );
 
-  const totalProgress = useCallback((phases: Phase[]) => {
-    let completed = 0;
-    let total = 0;
-    phases.forEach((phase) => {
-      const p = getPhaseProgress(phase);
-      completed += p.completed;
-      total += p.total;
-    });
-    return { completed, total, percentage: total > 0 ? Math.round((completed / total) * 100) : 0 };
-  }, [getPhaseProgress]);
+  const totalProgress = useCallback(
+    (phases: Phase[]): Progress => {
+      let completed = 0;
+      let total = 0;
+      for (const phase of phases) {
+        const p = getPhaseProgress(phase);
+        completed += p.completed;
+        total += p.total;
+      }
+      return toProgress(completed, total);
+    },
+    [getPhaseProgress]
+  );
 
-  const getLastCompletedPhase = (): number | null => {
-    const stored = localStorage.getItem(LAST_PHASE_KEY);
-    return stored ? parseInt(stored) : null;
-  };
+  return { toggleItem, isCompleted, getPhaseProgress, totalProgress };
+}
 
-  const getLastCompletedSubPhase = (): string | null => {
-    return localStorage.getItem(LAST_SUBPHASE_KEY);
-  };
+/** Where the user last made progress, so the roadmap can reopen there. */
+export function getLastPosition(): { phaseNumber: number | null; subPhaseKey: string | null } {
+  const rawPhase = readStorage(LAST_PHASE_KEY);
+  const phaseNumber = rawPhase !== null && /^\d+$/.test(rawPhase) ? Number(rawPhase) : null;
+  return { phaseNumber, subPhaseKey: readStorage(LAST_SUBPHASE_KEY) };
+}
 
-  return { toggleItem, isCompleted, getPhaseProgress, totalProgress, getLastCompletedPhase, getLastCompletedSubPhase };
+export function setLastPosition(phaseNumber: number, subPhaseKey: string): void {
+  writeStorage(LAST_PHASE_KEY, String(phaseNumber));
+  writeStorage(LAST_SUBPHASE_KEY, subPhaseKey);
 }

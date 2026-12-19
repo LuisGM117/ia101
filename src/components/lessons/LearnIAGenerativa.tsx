@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnIAGenerativa() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const t = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(t); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnIAGenerativa() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Generative AI (GenAI)" : "IA Generativa (GenAI)"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "Creating entirely new content that never existed before" : "Crear contenido completamente nuevo que nunca existió"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowViolet"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -140,7 +141,7 @@ export function LearnIAGenerativa() {
               {/* Temperature explanation */}
               <rect x="450" y="220" width="270" height="120" rx="12" fill="hsl(280,15%,8%)" stroke="hsl(280,40%,25%)" strokeWidth="0.8" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }} />
               <text x="585" y="248" textAnchor="middle" fill="hsl(280,60%,60%)" fontSize="13" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>🌡️ {en ? "Temperature" : "Temperatura"}</text>
-              <text x="585" y="270" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "Low (0.1): always picks top word" : "Baja (0.1): siempre elige la top"}</text>
+              <text x="585" y="270" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "Low (0.1): almost always the top word" : "Baja (0.1): casi siempre la más probable"}</text>
               <text x="585" y="290" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "High (1.0): more random/creative" : "Alta (1.0): más aleatoria/creativa"}</text>
               <text x="585" y="318" textAnchor="middle" fill="hsl(280,50%,55%)" fontSize="10" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "Controls creativity vs accuracy" : "Controla creatividad vs precisión"}</text>
 
@@ -310,11 +311,7 @@ export function LearnIAGenerativa() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

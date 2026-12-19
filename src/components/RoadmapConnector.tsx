@@ -1,9 +1,6 @@
-import { cn } from "@/lib/utils";
-
 interface RoadmapConnectorProps {
   isCompleted: boolean;
   isNextActive: boolean;
-  phaseNumber: number;
   direction: "left-to-right" | "right-to-left";
 }
 

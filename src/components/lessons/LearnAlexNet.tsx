@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnAlexNet() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const t = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(t); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnAlexNet() {
         <h2 className="text-3xl font-bold text-foreground">AlexNet (2012)</h2>
         <p className="text-muted-foreground text-lg">{en ? "The model that ignited the Deep Learning revolution" : "El modelo que encendió la revolución del Deep Learning"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowGreen"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -99,13 +100,13 @@ export function LearnAlexNet() {
               <text x="400" y="50" textAnchor="middle" fill="hsl(150,60%,50%)" fontSize="22" fontWeight="bold" filter="url(#glowGreen)">{en ? "Key Innovations" : "Innovaciones Clave"}</text>
 
               {(en ? [
-                { y: 110, icon: "⚡", title: "ReLU Activation", desc: "6x faster training than sigmoid — solved vanishing gradient", color: "hsl(50,80%,50%)" },
+                { y: 110, icon: "⚡", title: "ReLU Activation", desc: "6x faster training than tanh — eased vanishing gradients", color: "hsl(50,80%,50%)" },
                 { y: 175, icon: "🎮", title: "GPU Training (2× GTX 580)", desc: "Parallelized across 2 GPUs — trained in 5-6 days", color: "hsl(150,60%,50%)" },
                 { y: 240, icon: "🎭", title: "Dropout (50%)", desc: "Randomly disables neurons — prevents overfitting", color: "hsl(200,70%,50%)" },
                 { y: 305, icon: "🔄", title: "Data Augmentation", desc: "Flip, crop, color-shift images — 2048x more training data", color: "hsl(280,60%,55%)" },
                 { y: 370, icon: "📐", title: "Local Response Normalization", desc: "Normalizes neuron outputs — improves generalization", color: "hsl(30,80%,50%)" },
               ] : [
-                { y: 110, icon: "⚡", title: "Activación ReLU", desc: "6x más rápido que sigmoid — resolvió gradiente desvanecido", color: "hsl(50,80%,50%)" },
+                { y: 110, icon: "⚡", title: "Activación ReLU", desc: "6x más rápido que tanh — mitigó el gradiente desvanecido", color: "hsl(50,80%,50%)" },
                 { y: 175, icon: "🎮", title: "Entrenamiento GPU (2× GTX 580)", desc: "Paralelizado en 2 GPUs — entrenó en 5-6 días", color: "hsl(150,60%,50%)" },
                 { y: 240, icon: "🎭", title: "Dropout (50%)", desc: "Desactiva neuronas aleatoriamente — previene sobreajuste", color: "hsl(200,70%,50%)" },
                 { y: 305, icon: "🔄", title: "Data Augmentation", desc: "Voltear, recortar, cambiar color — 2048x más datos", color: "hsl(280,60%,55%)" },
@@ -129,11 +130,11 @@ export function LearnAlexNet() {
 
               {/* Three pillars */}
               {(en ? [
-                { x: 180, icon: "🎮", title: "GPUs", items: ["NVIDIA GTX 580","3GB VRAM each","60x faster than CPU","Parallel matrix"] },
+                { x: 180, icon: "🎮", title: "GPUs", items: ["NVIDIA GTX 580","3GB VRAM each","Far faster than CPU","Parallel matrix"] },
                 { x: 400, icon: "📸", title: "Big Data", items: ["ImageNet: 1.2M images","1,000 categories","Hand-labeled","Data augmentation 2048x"] },
                 { x: 620, icon: "🧠", title: "Deep Network", items: ["8 layers (5 conv + 3 FC)","60M parameters","650K neurons","ReLU + Dropout"] },
               ] : [
-                { x: 180, icon: "🎮", title: "GPUs", items: ["NVIDIA GTX 580","3GB VRAM c/u","60x más rápido (vs CPU)","Ops. matriciales"] },
+                { x: 180, icon: "🎮", title: "GPUs", items: ["NVIDIA GTX 580","3GB VRAM c/u","Mucho más rápido (vs CPU)","Ops. matriciales"] },
                 { x: 400, icon: "📸", title: "Big Data", items: ["ImageNet: 1.2M imágenes","1,000 categorías","Etiquetadas a mano","Data augmentation 2048x"] },
                 { x: 620, icon: "🧠", title: "Red Profunda", items: ["8 capas (5 conv + 3 FC)","60M parámetros","650K neuronas","ReLU + Dropout"] },
               ]).map((pillar, i) => (
@@ -169,7 +170,7 @@ export function LearnAlexNet() {
                 { y: 310, year: "2018", text: "BERT revolutionizes NLP with pre-training", highlight: false },
                 { y: 355, year: "2020", text: "GPT-3 proves scaling works (175B params)", highlight: true },
                 { y: 400, year: "2022", text: "ChatGPT: AI reaches the general public", highlight: true },
-                { y: 435, year: "2024", text: "Multimodal AI: GPT-4V, Gemini, Sora", highlight: false },
+                { y: 435, year: "2024", text: "Multimodal AI: GPT-4o, Gemini 1.5, Sora", highlight: false },
               ] : [
                 { y: 130, year: "2012", text: "AlexNet gana ImageNet → comienza la era del Deep Learning", highlight: true },
                 { y: 175, year: "2014", text: "GoogLeNet (6.7%) y VGGNet empujan arquitecturas más profundas", highlight: false },
@@ -178,7 +179,7 @@ export function LearnAlexNet() {
                 { y: 310, year: "2018", text: "BERT revoluciona el NLP con pre-entrenamiento", highlight: false },
                 { y: 355, year: "2020", text: "GPT-3 demuestra que escalar funciona (175B params)", highlight: true },
                 { y: 400, year: "2022", text: "ChatGPT: la IA llega al público general", highlight: true },
-                { y: 435, year: "2024", text: "IA multimodal: GPT-4V, Gemini, Sora", highlight: false },
+                { y: 435, year: "2024", text: "IA multimodal: GPT-4o, Gemini 1.5, Sora", highlight: false },
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*170}ms` }}>
                   <circle cx="130" cy={item.y} r={item.highlight ? 6 : 4} fill={item.highlight ? "hsl(150,60%,50%)" : "hsl(0,0%,40%)"} filter={item.highlight ? "url(#glowGreen)" : ""} />
@@ -210,7 +211,7 @@ export function LearnAlexNet() {
               ] : [
                 { y: 160, before: "Features hechas a mano (SIFT, HOG)", after: "Features aprendidas automáticamente" },
                 { y: 205, before: "SVMs, Random Forests", after: "Redes Neuronales Profundas" },
-                { y: 250, before: "Datasets pequeños (miles)", after: "Millones/billones de ejemplos" },
+                { y: 250, before: "Datasets pequeños (miles)", after: "Millones de ejemplos" },
                 { y: 295, before: "Entrenamiento CPU (semanas)", after: "Entrenamiento GPU (días/horas)" },
                 { y: 340, before: "Mejoras marginales cada año", after: "Avances exponenciales" },
                 { y: 385, before: "Escepticismo (invierno IA)", after: "Billones invertidos en IA" },
@@ -233,15 +234,15 @@ export function LearnAlexNet() {
               {(en ? [
                 { y: 135, icon: "🏆", text: "AlexNet crushed ImageNet 2012 (15.3% vs 26.2%)" },
                 { y: 180, icon: "🧠", text: "8-layer CNN with 60M parameters" },
-                { y: 225, icon: "⚡", text: "Introduced ReLU, Dropout, Data Augmentation" },
-                { y: 270, icon: "🎮", text: "First successful use of GPUs for deep learning" },
+                { y: 225, icon: "⚡", text: "Popularized ReLU, Dropout, Data Augmentation" },
+                { y: 270, icon: "🎮", text: "Proved GPUs were the key to deep learning" },
                 { y: 315, icon: "🔥", text: "Launched the modern AI era (2012–today)" },
                 { y: 360, icon: "💡", text: "Without AlexNet, no ChatGPT, no DALL-E, no Sora" },
               ] : [
                 { y: 135, icon: "🏆", text: "AlexNet aplastó ImageNet 2012 (15.3% vs 26.2%)" },
                 { y: 180, icon: "🧠", text: "CNN de 8 capas con 60M de parámetros" },
-                { y: 225, icon: "⚡", text: "Introdujo ReLU, Dropout, Data Augmentation" },
-                { y: 270, icon: "🎮", text: "Primer uso exitoso de GPUs para deep learning" },
+                { y: 225, icon: "⚡", text: "Popularizó ReLU, Dropout, Data Augmentation" },
+                { y: 270, icon: "🎮", text: "Demostró que las GPUs eran clave para deep learning" },
                 { y: 315, icon: "🔥", text: "Lanzó la era moderna de la IA (2012-hoy)" },
                 { y: 360, icon: "💡", text: "Sin AlexNet, no existirían ChatGPT, DALL-E ni Sora" },
               ]).map((item, i) => (
@@ -256,11 +257,7 @@ export function LearnAlexNet() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

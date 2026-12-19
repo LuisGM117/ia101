@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnLLMs() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnLLMs() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Foundation Models (LLMs)" : "Modelos Fundacionales (LLMs)"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "Giant general-purpose models" : "Modelos gigantes de propósito general"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowBlue"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -36,7 +37,7 @@ export function LearnLLMs() {
                 <animate attributeName="r" values="68;73;68" dur="4s" repeatCount="indefinite"/>
               </circle>
               <text x="400" y="222" textAnchor="middle" fill="hsl(220,80%,75%)" fontSize="18" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700">LLM</text>
-              <text x="400" y="245" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700">{en ? "Trillions of parameters" : "Billones de parámetros"}</text>
+              <text x="400" y="245" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700">{en ? "Billions of parameters" : "Miles de millones de parámetros"}</text>
               
               {[
                 { angle: -90, es: "Chat", en: "Chat" },
@@ -68,9 +69,9 @@ export function LearnLLMs() {
               {[
                 { y: 100, label: "GPT-2 (2019)", params: "1.5B", w: 30, color: "hsl(220,60%,35%)" },
                 { y: 155, label: "GPT-3 (2020)", params: "175B", w: 120, color: "hsl(220,70%,40%)" },
-                { y: 210, label: "Llama 3 (2024)", params: "405B", w: 220, color: "hsl(220,75%,45%)" },
-                { y: 265, label: "DeepSeek R1", params: "671B", w: 320, color: "hsl(220,80%,48%)" },
-                { y: 320, label: "GPT-4 (2023)", params: "~1.8T", w: 480, color: "hsl(260,70%,50%)" },
+                { y: 210, label: "Llama 3.1 (2024)", params: "405B", w: 220, color: "hsl(220,75%,45%)" },
+                { y: 265, label: "DeepSeek R1 (2025)", params: "671B", w: 320, color: "hsl(220,80%,48%)" },
+                { y: 320, label: en ? "GPT-4 (2023, est.)" : "GPT-4 (2023, estim.)", params: "~1.8T?", w: 480, color: "hsl(260,70%,50%)" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
                   <text x="100" y={item.y+15} fill="hsl(0,0%,75%)" fontSize="13" fontWeight="500">{item.label}</text>
@@ -88,9 +89,9 @@ export function LearnLLMs() {
             <g>
               <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? "The Major LLMs" : "Los Principales LLMs"}</text>
               {[
-                { y: 100, icon: "🟢", name: "GPT-4 (OpenAI)", params: "~1.8T", note: en?"Most well-known":"El más conocido", color: "hsl(140,60%,50%)" },
-                { y: 160, icon: "🟣", name: "Claude (Anthropic)", params: "~200B+", note: en?"Safety focus":"Énfasis en seguridad", color: "hsl(270,60%,55%)" },
-                { y: 220, icon: "🔵", name: "Gemini (Google)", params: "~1T+", note: en?"Native multimodal":"Multimodal nativo", color: "hsl(210,70%,55%)" },
+                { y: 100, icon: "🟢", name: "GPT-4 (OpenAI)", params: "~1.8T?", note: en?"Most well-known":"El más conocido", color: "hsl(140,60%,50%)" },
+                { y: 160, icon: "🟣", name: "Claude (Anthropic)", params: "?", note: en?"Safety focus":"Énfasis en seguridad", color: "hsl(270,60%,55%)" },
+                { y: 220, icon: "🔵", name: "Gemini (Google)", params: "?", note: en?"Native multimodal":"Multimodal nativo", color: "hsl(210,70%,55%)" },
                 { y: 280, icon: "🟠", name: "Llama 3.1 (Meta)", params: "405B", note: en?"Open weights":"Pesos abiertos", color: "hsl(30,80%,55%)" },
                 { y: 340, icon: "⚫", name: "DeepSeek R1", params: "671B", note: en?"MoE + reasoning":"MoE + razonamiento", color: "hsl(0,0%,60%)" },
               ].map((item, i) => (
@@ -103,7 +104,7 @@ export function LearnLLMs() {
                   <text x="530" y={item.y+5} fill="hsl(0,0%,50%)" fontSize="12">{item.note}</text>
                 </g>
               ))}
-              <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13">{en ? "Each optimized for different strengths" : "Cada uno optimizado para diferentes fortalezas"}</text>
+              <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13">{en ? "? = size not published (GPT-4's ~1.8T comes from leaks)" : "? = tamaño no publicado (los ~1.8T de GPT-4 vienen de filtraciones)"}</text>
             </g>
           )}
 
@@ -199,7 +200,7 @@ export function LearnLLMs() {
               <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? "Summary" : "Resumen"}</text>
               <rect x="100" y="80" width="600" height="340" rx="20" fill="hsl(0,0%,9%)" stroke="hsl(220,80%,25%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500"/>
               {[
-                { icon: "🧠", es: "Modelos con billones de parámetros", en: "Models with trillions of parameters" },
+                { icon: "🧠", es: "Modelos con miles de millones de parámetros", en: "Models with billions of parameters" },
                 { icon: "🌍", es: "Entrenados con internet → conocimiento general", en: "Trained on internet → general knowledge" },
                 { icon: "🔧", es: "Un modelo, muchas tareas (texto, código, análisis)", en: "One model, many tasks (text, code, analysis)" },
                 { icon: "🏗️", es: "Base de las aplicaciones de IA actuales", en: "Foundation of current AI applications" },
@@ -216,11 +217,7 @@ export function LearnLLMs() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

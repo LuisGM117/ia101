@@ -1,20 +1,17 @@
 /* Phase 5 Lessons - Sistemas Complejos */
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 function useLesson(maxSteps: number) {
   const [step, setStep] = useState(0);
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
   const nav = (
-    <div className="flex items-center justify-center gap-6">
-      <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-      <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-      <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-    </div>
+    <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
   );
   return { step, animate, en, nav };
 }
@@ -45,14 +42,14 @@ function Summary({ items, animate, en, c }: { items: I[]; animate: boolean; en: 
   );
 }
 
-function Shell({ title, subtitle, en, children, nav }: { title: string; subtitle: string; en: boolean; children: React.ReactNode; nav: React.ReactNode }) {
+function Shell({ title, subtitle, children, nav }: { title: string; subtitle: string; en?: boolean; children: React.ReactNode; nav: React.ReactNode }) {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
         <h2 className="text-3xl font-bold text-foreground">{title}</h2>
         <p className="text-muted-foreground text-lg">{subtitle}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
           {children}
@@ -249,8 +246,8 @@ export function LearnGrounding() {
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "What is Grounding?" : "¿Qué es Grounding?"}</text>
           <Items items={[
             {icon:"⚓",es:"Anclar la respuesta de la IA a documentos reales",en:"Anchor AI response to real documents"},
-            {icon:"📎",es:"La IA debe citar el párrafo exacto de la fuente",en:"AI must cite the exact paragraph from the source"},
-            {icon:"🎯",es:"Reduce alucinaciones drásticamente",en:"Reduces hallucinations drastically"},
+            {icon:"📎",es:"La IA debe citar el fragmento de la fuente que usó",en:"AI must cite the source passage it used"},
+            {icon:"🎯",es:"Reduce las alucinaciones (no las elimina)",en:"Reduces hallucinations (doesn't eliminate them)"},
             {icon:"📄",es:"Ejemplo: 'Según el documento X, página 5...'",en:"Example: 'According to document X, page 5...'"},
             {icon:"✅",es:"Verificable: puedes revisar la fuente original",en:"Verifiable: you can check the original source"},
           ]} animate={animate} en={en}/>
@@ -294,7 +291,7 @@ export function LearnGrounding() {
 
           <Items items={[
             {icon:"🏢",es:"Crítico en medicina, legal, finanzas",en:"Critical in medicine, legal, finance"},
-            {icon:"💡",es:"Perplexity AI es un ejemplo perfecto",en:"Perplexity AI is a perfect example"},
+            {icon:"💡",es:"Perplexity AI es un ejemplo conocido",en:"Perplexity AI is a well-known example"},
           ]} animate={animate} en={en} y0={330} dy={50}/>
         </g>
       )}
@@ -326,7 +323,7 @@ export function LearnGrounding() {
               <text x={310+bar.pct*5} y={155+i*100} fill="hsl(0,0%,50%)" fontSize="12">{en?"hallucination":"alucinación"}</text>
             </g>
           ))}
-          <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1000ms"}}>{en ? "Grounding can reduce hallucinations by ~90%" : "Grounding puede reducir alucinaciones ~90%"}</text>
+          <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1000ms"}}>{en ? "Illustrative figures: real rates vary by task and model" : "Cifras ilustrativas: las tasas reales varían según tarea y modelo"}</text>
         </g>
       )}
       {step === 5 && (
@@ -344,7 +341,7 @@ export function LearnGrounding() {
       {step === 6 && <Summary items={[
         {icon:"⚓",es:"Anclar respuestas a documentos verificables",en:"Anchor responses to verifiable documents"},
         {icon:"📎",es:"La IA cita fuentes exactas",en:"AI cites exact sources"},
-        {icon:"🎯",es:"Reduce alucinaciones dramáticamente (~90%)",en:"Reduces hallucinations dramatically (~90%)"},
+        {icon:"🎯",es:"Reduce mucho las alucinaciones, sin eliminarlas",en:"Greatly reduces hallucinations, without eliminating them"},
         {icon:"🏢",es:"Esencial en contextos profesionales",en:"Essential in professional contexts"},
         {icon:"🔮",es:"Perplexity, Vertex AI, Copilot lo implementan",en:"Perplexity, Vertex AI, Copilot implement it"},
       ]} animate={animate} en={en} c={c}/>}
@@ -415,7 +412,7 @@ export function LearnToolCalling() {
               <text x="630" y={128+i*85} textAnchor="middle" fill="hsl(25,80%,60%)" fontSize="11" fontFamily="monospace">{item.tool}</text>
             </g>
           ))}
-          <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1100ms"}}>{en ? "ChatGPT Plugins, Claude MCP, Gemini Functions" : "ChatGPT Plugins, Claude MCP, Gemini Functions"}</text>
+          <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"1100ms"}}>{en ? "OpenAI Function Calling, Claude Tool Use + MCP, Gemini Function Calling" : "OpenAI Function Calling, Claude Tool Use + MCP, Gemini Function Calling"}</text>
         </g>
       )}
       {step === 3 && (
@@ -448,7 +445,7 @@ export function LearnToolCalling() {
             {icon:"🔄",es:"Se ejecutan en paralelo para mayor velocidad",en:"Execute in parallel for speed"},
             {icon:"📋",es:"Resultados se combinan en la respuesta final",en:"Results combine in the final response"},
             {icon:"🧠",es:"El modelo decide cuántas herramientas necesita",en:"Model decides how many tools it needs"},
-            {icon:"💡",es:"GPT-4, Claude 3, Gemini soportan calls paralelas",en:"GPT-4, Claude 3, Gemini support parallel calls"},
+            {icon:"💡",es:"Las APIs de OpenAI, Anthropic y Google lo soportan",en:"OpenAI, Anthropic and Google APIs support it"},
           ]} animate={animate} en={en}/>
         </g>
       )}
@@ -492,9 +489,9 @@ export function LearnAgenteRouter() {
           <text x="400" y="130" textAnchor="middle" fill="hsl(25,80%,70%)" fontSize="14" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-500">🔀 Router</text>
           <text x="400" y="155" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-500">{en?"Fast, cheap model":"Modelo rápido y barato"}</text>
           {[
-            {x:100,y:250,label:en?"Simple":"Simple",model:"GPT-3.5",color:"hsl(120,50%,50%)"},
-            {x:320,y:270,label:en?"Medium":"Media",model:"Claude Haiku",color:"hsl(40,60%,50%)"},
-            {x:540,y:250,label:en?"Complex":"Compleja",model:"GPT-4",color:"hsl(0,60%,50%)"},
+            {x:100,y:250,label:en?"Simple":"Simple",model:en?"Small model":"Modelo pequeño",color:"hsl(120,50%,50%)"},
+            {x:320,y:270,label:en?"Medium":"Media",model:en?"Mid-size model":"Modelo mediano",color:"hsl(40,60%,50%)"},
+            {x:540,y:250,label:en?"Complex":"Compleja",model:en?"Large model":"Modelo grande",color:"hsl(0,60%,50%)"},
           ].map((item,i) => (
             <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${(i+1)*300}ms`}}>
               <line x1="400" y1="170" x2={item.x+80} y2={item.y} stroke="hsl(25,80%,25%)" strokeWidth="1.5" strokeDasharray="5,4"/>
@@ -513,14 +510,14 @@ export function LearnAgenteRouter() {
           <rect x="60" y="90" width="320" height="160" rx="14" fill="hsl(120,20%,8%)" stroke="hsl(120,50%,30%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500"/>
           <text x="220" y="120" textAnchor="middle" fill="hsl(120,60%,60%)" fontSize="14" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-500">{en?"Simple question":"Pregunta simple"}</text>
           <text x="220" y="150" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"300ms"}}>{en?'"What is 2+2?"':'"¿Cuánto es 2+2?"'}</text>
-          <text x="220" y="180" textAnchor="middle" fill="hsl(120,50%,50%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"500ms"}}>→ GPT-3.5 ({en?"fast, cheap":"rápido, barato"})</text>
-          <text x="220" y="210" textAnchor="middle" fill="hsl(120,50%,40%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"600ms"}}>$0.0001 | 200ms</text>
+          <text x="220" y="180" textAnchor="middle" fill="hsl(120,50%,50%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"500ms"}}>→ {en?"Small model (fast, cheap)":"Modelo pequeño (rápido, barato)"}</text>
+          <text x="220" y="210" textAnchor="middle" fill="hsl(120,50%,40%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"600ms"}}>{en?"Fraction of a cent | <1s":"Fracción de centavo | <1s"}</text>
 
           <rect x="420" y="90" width="320" height="160" rx="14" fill="hsl(0,20%,8%)" stroke="hsl(0,50%,30%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" style={{transitionDelay:"400ms"}}/>
           <text x="580" y="120" textAnchor="middle" fill="hsl(0,60%,60%)" fontSize="14" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"500ms"}}>{en?"Complex question":"Pregunta compleja"}</text>
           <text x="580" y="150" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"700ms"}}>{en?'"Write a complex legal analysis"':'"Escribe un análisis legal complejo"'}</text>
-          <text x="580" y="180" textAnchor="middle" fill="hsl(0,50%,50%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"800ms"}}>→ GPT-4 ({en?"powerful":"potente"})</text>
-          <text x="580" y="210" textAnchor="middle" fill="hsl(0,50%,40%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"900ms"}}>$0.03 | 5s</text>
+          <text x="580" y="180" textAnchor="middle" fill="hsl(0,50%,50%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"800ms"}}>→ {en?"Large model (powerful)":"Modelo grande (potente)"}</text>
+          <text x="580" y="210" textAnchor="middle" fill="hsl(0,50%,40%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"900ms"}}>{en?"Cents | seconds":"Centavos | segundos"}</text>
 
           <Items items={[
             {icon:"💰",es:"Hasta 80% de ahorro en costos",en:"Up to 80% cost savings"},
@@ -534,9 +531,9 @@ export function LearnAgenteRouter() {
           <Items items={[
             {icon:"📝",es:"El router analiza: complejidad, dominio, urgencia",en:"Router analyzes: complexity, domain, urgency"},
             {icon:"🏷️",es:"Clasifica: simple, medio, complejo, especializado",en:"Classifies: simple, medium, complex, specialized"},
-            {icon:"🧠",es:"Usa un modelo pequeño (GPT-3.5, Haiku) como clasificador",en:"Uses a small model (GPT-3.5, Haiku) as classifier"},
-            {icon:"⚡",es:"Clasificación toma ~100ms, negligible vs respuesta",en:"Classification takes ~100ms, negligible vs response"},
-            {icon:"🎯",es:"Precisión típica de routing: 90-95%",en:"Typical routing accuracy: 90-95%"},
+            {icon:"🧠",es:"Usa un modelo pequeño y barato como clasificador",en:"Uses a small, cheap model as classifier"},
+            {icon:"⚡",es:"Clasificar es rápido comparado con la respuesta",en:"Classifying is fast compared to the answer"},
+            {icon:"🎯",es:"Clave: medir qué tan bien acierta el router",en:"Key: measure how often the router gets it right"},
             {icon:"🔄",es:"Fallback: si falla, envía al modelo más capaz",en:"Fallback: if fails, sends to most capable model"},
           ]} animate={animate} en={en}/>
         </g>
@@ -545,7 +542,7 @@ export function LearnAgenteRouter() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Cost Comparison" : "Comparativa de Costos"}</text>
           {[
-            {label: en?"All to GPT-4":"Todo a GPT-4", cost:"$100", w:500, color:"hsl(0,60%,50%)"},
+            {label: en?"No router":"Sin router", cost:"$100", w:500, color:"hsl(0,60%,50%)"},
             {label: en?"With Router":"Con Router", cost:"$20", w:100, color:"hsl(120,60%,50%)"},
           ].map((bar,i) => (
             <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*400}ms`}}>
@@ -554,7 +551,7 @@ export function LearnAgenteRouter() {
               <text x={155+bar.w} y={178+i*120} fill="hsl(0,0%,60%)" fontSize="16" fontWeight="bold">{bar.cost}/{en?"month":"mes"}</text>
             </g>
           ))}
-          <text x="400" y="420" textAnchor="middle" fill="hsl(120,50%,50%)" fontSize="18" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"900ms"}}>💰 80% {en?"savings":"ahorro"}</text>
+          <text x="400" y="420" textAnchor="middle" fill="hsl(120,50%,50%)" fontSize="18" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"900ms"}}>💰 80% {en?"savings (illustrative example)":"ahorro (ejemplo ilustrativo)"}</text>
         </g>
       )}
       {step === 4 && (
@@ -566,7 +563,7 @@ export function LearnAgenteRouter() {
             {icon:"3️⃣",es:"Nivel 3: ¿Qué idioma? → modelo especializado",en:"Level 3: What language? → specialized model"},
             {icon:"🌳",es:"Árbol de decisión: cada nivel refina la selección",en:"Decision tree: each level refines the selection"},
             {icon:"📈",es:"Escalable: añadir nuevos especialistas es trivial",en:"Scalable: adding new specialists is trivial"},
-            {icon:"🏢",es:"Producción: OpenAI Router, Martian, Not Diamond",en:"Production: OpenAI Router, Martian, Not Diamond"},
+            {icon:"🏢",es:"Producción: OpenRouter, Martian, Not Diamond",en:"Production: OpenRouter, Martian, Not Diamond"},
           ]} animate={animate} en={en}/>
         </g>
       )}
@@ -574,7 +571,7 @@ export function LearnAgenteRouter() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Real Implementations" : "Implementaciones Reales"}</text>
           <Items items={[
-            {icon:"🤖",es:"ChatGPT: ruta entre GPT-4o, o1, o3-mini automáticamente",en:"ChatGPT: routes between GPT-4o, o1, o3-mini automatically"},
+            {icon:"🤖",es:"ChatGPT (GPT-5, 2025): un router decide si razonar",en:"ChatGPT (GPT-5, 2025): a router decides whether to reason"},
             {icon:"☁️",es:"AWS Bedrock: routing inteligente entre modelos",en:"AWS Bedrock: intelligent routing between models"},
             {icon:"🔀",es:"Martian: optimiza costo/calidad en tiempo real",en:"Martian: optimizes cost/quality in real-time"},
             {icon:"💎",es:"Not Diamond: ML para elegir el mejor modelo por query",en:"Not Diamond: ML to choose best model per query"},
@@ -781,11 +778,11 @@ export function LearnNavegacionWeb() {
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Chat vs Deep Research" : "Chat vs Deep Research"}</text>
           {/* Comparison table */}
           {[
-            {dim:en?"Speed":"Velocidad", chat:"2 sec", deep:"2-10 min"},
+            {dim:en?"Speed":"Velocidad", chat:en?"Seconds":"Segundos", deep:"5-30 min"},
             {dim:en?"Sources":"Fuentes", chat:en?"Internal knowledge":"Conocimiento interno", deep:en?"Dozens of web pages":"Decenas de páginas web"},
-            {dim:en?"Length":"Extensión", chat:"~500 words", deep:"5,000+ words"},
+            {dim:en?"Length":"Extensión", chat:en?"~500 words":"~500 palabras", deep:en?"5,000+ words":"5,000+ palabras"},
             {dim:en?"Citations":"Citas", chat:"❌", deep:"✅ "+( en?"with URLs":"con URLs")},
-            {dim:en?"Cost":"Costo", chat:"$0.01", deep:"$0.50-2.00"},
+            {dim:en?"Cost":"Costo", chat:en?"Low":"Bajo", deep:en?"Much higher":"Mucho mayor"},
           ].map((row,i) => (
             <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*200}ms`}}>
               <text x="140" y={130+i*65} fill="hsl(280,60%,65%)" fontSize="13" fontWeight="600">{row.dim}</text>
@@ -834,7 +831,7 @@ export function LearnNavegacionWeb() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Limitations" : "Limitaciones"}</text>
           <Items items={[
-            {icon:"⏱️",es:"Lento: 2-10 minutos por investigación",en:"Slow: 2-10 minutes per research"},
+            {icon:"⏱️",es:"Lento: de minutos a media hora por investigación",en:"Slow: minutes to half an hour per research"},
             {icon:"💰",es:"Costoso: muchas llamadas API + tokens",en:"Expensive: many API calls + tokens"},
             {icon:"🔒",es:"Paywalls: no puede leer contenido de pago",en:"Paywalls: can't read paid content"},
             {icon:"📅",es:"Sesgo temporal: favorece resultados recientes",en:"Temporal bias: favors recent results"},
@@ -892,7 +889,7 @@ export function LearnMultimodalidad() {
             {year:"2020",model:"GPT-3",caps:en?"Text only":"Solo texto",color:"hsl(0,0%,40%)"},
             {year:"2023",model:"GPT-4V",caps:en?"Text + Images":"Texto + Imágenes",color:"hsl(200,60%,50%)"},
             {year:"2024",model:"Gemini 1.5",caps:en?"Text + Image + Audio + Video":"Texto + Imagen + Audio + Video",color:"hsl(280,60%,55%)"},
-            {year:"2025",model:"GPT-4o",caps:en?"Everything in real-time":"Todo en tiempo real",color:"hsl(120,60%,50%)"},
+            {year:"2024",model:"GPT-4o",caps:en?"Voice, text and image in real time":"Voz, texto e imagen en tiempo real",color:"hsl(120,60%,50%)"},
           ].map((item,i) => (
             <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*300}ms`}}>
               <circle cx="180" cy={130+i*80} r="20" fill="hsl(0,0%,10%)" stroke={item.color} strokeWidth="2"/>
@@ -918,7 +915,7 @@ export function LearnMultimodalidad() {
           <text x="580" y="120" textAnchor="middle" fill="hsl(120,50%,60%)" fontSize="15" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"400ms"}}>✅ {en?"Native":"Nativo"}</text>
           <text x="580" y="150" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"600ms"}}>{en?"Audio → Model → Response":"Audio → Modelo → Respuesta"}</text>
           <text x="580" y="175" textAnchor="middle" fill="hsl(120,50%,50%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"700ms"}}>{en?"Captures tone, sarcasm, emotion":"Capta tono, sarcasmo, emoción"}</text>
-          <text x="580" y="200" textAnchor="middle" fill="hsl(120,50%,50%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"800ms"}}>{en?"Zero latency":"Cero latencia"}</text>
+          <text x="580" y="200" textAnchor="middle" fill="hsl(120,50%,50%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:"800ms"}}>{en?"Low latency":"Baja latencia"}</text>
 
           <Items items={[
             {icon:"🧠",es:"Nativo = procesa la señal directamente",en:"Native = processes the signal directly"},
@@ -967,9 +964,9 @@ export function LearnMultimodalidad() {
       {step === 6 && <Summary items={[
         {icon:"🌐",es:"Un modelo que entiende texto, imagen, audio y video",en:"One model understanding text, image, audio and video"},
         {icon:"🧠",es:"Procesa directamente las señales (no conversión)",en:"Processes signals directly (no conversion)"},
-        {icon:"⚡",es:"Cero latencia entre modalidades",en:"Zero latency between modalities"},
+        {icon:"⚡",es:"Menor latencia: no encadena modelos separados",en:"Lower latency: no chain of separate models"},
         {icon:"🔮",es:"La tendencia: todo en un solo modelo Omni",en:"The trend: everything in a single Omni model"},
-        {icon:"📈",es:"GPT-4o, Gemini 2.0 lideran esta evolución",en:"GPT-4o, Gemini 2.0 lead this evolution"},
+        {icon:"📈",es:"GPT-4o y Gemini (2024) marcaron este camino",en:"GPT-4o and Gemini (2024) paved this path"},
       ]} animate={animate} en={en} c={c}/>}
     </Shell>
   );
@@ -1026,7 +1023,7 @@ export function LearnAGI() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Are We Close?" : "¿Estamos cerca?"}</text>
           <Items items={[
-            {icon:"✅",es:"GPT-4 pasa exámenes de medicina, derecho, programación",en:"GPT-4 passes medical, law, programming exams"},
+            {icon:"✅",es:"GPT-4 (2023) aprobó exámenes de medicina y derecho",en:"GPT-4 (2023) passed medical and law exams"},
             {icon:"❌",es:"Falla en tareas que un niño de 5 años resuelve",en:"Fails at tasks a 5-year-old can solve"},
             {icon:"🧩",es:"Sentido común: el mayor obstáculo",en:"Common sense: the biggest obstacle"},
             {icon:"📈",es:"Scaling laws sugieren: más datos/compute = más capacidad",en:"Scaling laws suggest: more data/compute = more capability"},
@@ -1082,7 +1079,7 @@ export function LearnAGI() {
       {step === 6 && <Summary items={[
         {icon:"🧠",es:"IA que iguala al humano en todas las tareas cognitivas",en:"AI matching humans in all cognitive tasks"},
         {icon:"❌",es:"No existe todavía — predicciones: 2030-2050",en:"Doesn't exist yet — predictions: 2030-2050"},
-        {icon:"📈",es:"Los LLMs actuales son pasos hacia AGI",en:"Current LLMs are steps toward AGI"},
+        {icon:"📈",es:"Muchos ven a los LLMs como un paso hacia AGI (debatido)",en:"Many see LLMs as a step toward AGI (debated)"},
         {icon:"⚠️",es:"Enorme debate: escalar vs algo nuevo",en:"Huge debate: scaling vs something new"},
         {icon:"🔒",es:"Seguridad y alineación son prioridad #1",en:"Safety and alignment are priority #1"},
       ]} animate={animate} en={en} c={c}/>}
@@ -1138,7 +1135,7 @@ export function LearnASI() {
           <Items items={[
             {icon:"😰",es:"Riesgo existencial: ¿la humanidad sobrevive a ASI?",en:"Existential risk: does humanity survive ASI?"},
             {icon:"🔒",es:"Problema de alineación: ¿cómo controlar algo superior?",en:"Alignment problem: how to control something superior?"},
-            {icon:"📏",es:"'Problema del clipper': optimizar mal el objetivo",en:"'Paperclip problem': badly optimizing the goal"},
+            {icon:"📏",es:"'Maximizador de clips': optimizar mal el objetivo",en:"'Paperclip maximizer': badly optimizing the goal"},
             {icon:"🏢",es:"OpenAI, Anthropic: fundadas para navegar este riesgo",en:"OpenAI, Anthropic: founded to navigate this risk"},
             {icon:"⚖️",es:"Debate: ¿acelerar o pausar el desarrollo?",en:"Debate: accelerate or pause development?"},
           ]} animate={animate} en={en}/>
@@ -1146,7 +1143,7 @@ export function LearnASI() {
       )}
       {step === 3 && (
         <g>
-          <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Paperclip Problem" : "El Problema del Clipper"}</text>
+          <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Paperclip Maximizer" : "El Maximizador de Clips"}</text>
           <Items items={[
             {icon:"📎",es:"Imagina una IA con el objetivo: 'maximizar clips'",en:"Imagine AI with the goal: 'maximize paperclips'"},
             {icon:"🏭",es:"Convierte toda la materia del planeta en clips",en:"Converts all matter on the planet into clips"},

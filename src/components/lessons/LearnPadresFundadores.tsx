@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnPadresFundadores() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
 
   useEffect(() => {
@@ -14,7 +15,6 @@ export function LearnPadresFundadores() {
     return () => clearTimeout(t1);
   }, [step]);
 
-  const accent = "hsl(45,90%,55%)";
 
   return (
     <div className="space-y-8">
@@ -22,7 +22,7 @@ export function LearnPadresFundadores() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Founding Fathers of AI" : "Padres Fundadores de la IA"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "The minds behind the 1956 Dartmouth Conference" : "Las mentes detrás de la Conferencia de Dartmouth de 1956"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 520" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="pf-bg" x1="0" y1="0" x2="0" y2="1">
@@ -91,7 +91,7 @@ export function LearnPadresFundadores() {
               ))}
 
               <text x="400" y="480" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="12" opacity={animate ? 1 : 0} className="transition-opacity duration-500" style={{ transitionDelay: "1800ms" }}>
-                {en ? 'This is where the term "Artificial Intelligence" was first used' : 'Aquí se usó por primera vez el término "Inteligencia Artificial"'}
+                {en ? 'The term "Artificial Intelligence" (coined in the 1955 proposal) took hold here' : 'Aquí se consolidó el término "Inteligencia Artificial" (acuñado en la propuesta de 1955)'}
               </text>
             </g>
           )}
@@ -140,7 +140,7 @@ export function LearnPadresFundadores() {
                 Marvin Minsky (1927–2016)
               </text>
               <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? '"The Father of Neural Networks"' : '"El Padre de las Redes Neuronales"'}
+                {en ? '"Co-founder of the MIT AI Lab"' : '"Cofundador del laboratorio de IA del MIT"'}
               </text>
 
               <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
@@ -195,7 +195,7 @@ export function LearnPadresFundadores() {
                 { icon: "📐", title: "Teoría de la Información (1948)", desc: "Definió cómo medir y transmitir información matemáticamente", color: "hsl(200,60%,40%)" },
                 { icon: "🔢", title: 'Inventó el "Bit"', desc: "La unidad fundamental de información digital (0 o 1)", color: "hsl(45,80%,40%)" },
                 { icon: "⚡", title: "Lógica Booleana en Circuitos", desc: "Demostró que circuitos pueden hacer operaciones lógicas (1937)", color: "hsl(150,50%,40%)" },
-                { icon: "🤖", title: "Construyó Theseus (1950)", desc: 'Ratón que resolvía laberintos — primera "máquina de aprendizaje"', color: "hsl(280,50%,40%)" },
+                { icon: "🤖", title: "Construyó Theseus (1950)", desc: 'Ratón que resolvía laberintos — una de las primeras "máquinas que aprenden"', color: "hsl(280,50%,40%)" },
               ]).map((item, i) => (
                 <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${500 + i * 250}ms` }}>
                   <rect x="130" y={230 + i * 65} width="540" height="52" rx="12" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
@@ -218,13 +218,13 @@ export function LearnPadresFundadores() {
               </text>
 
               {(en ? [
-                { icon: "🎯", name: "Nathaniel Rochester", desc: "IBM engineer, designed IBM 701 — first general-purpose computer", color: "hsl(200,55%,40%)" },
+                { icon: "🎯", name: "Nathaniel Rochester", desc: "IBM engineer, designed the IBM 701 — IBM's first scientific computer", color: "hsl(200,55%,40%)" },
                 { icon: "📝", name: "Allen Newell", desc: "Co-created Logic Theorist — first AI program (1956)", color: "hsl(150,50%,38%)" },
                 { icon: "🏗️", name: "Herbert Simon", desc: "Nobel laureate, pioneered bounded rationality & AI problem-solving", color: "hsl(45,70%,42%)" },
                 { icon: "🔀", name: "Arthur Samuel", desc: 'Coined "machine learning" — checkers program that improved itself', color: "hsl(280,50%,42%)" },
                 { icon: "📊", name: "Ray Solomonoff", desc: "Founded algorithmic probability — mathematical basis for induction", color: "hsl(0,50%,42%)" },
               ] : [
-                { icon: "🎯", name: "Nathaniel Rochester", desc: "Ingeniero de IBM, diseñó IBM 701 — primera PC de propósito general", color: "hsl(200,55%,40%)" },
+                { icon: "🎯", name: "Nathaniel Rochester", desc: "Ingeniero de IBM, diseñó la IBM 701 — 1ª computadora científica de IBM", color: "hsl(200,55%,40%)" },
                 { icon: "📝", name: "Allen Newell", desc: "Co-creó Logic Theorist — primer programa de IA (1956)", color: "hsl(150,50%,38%)" },
                 { icon: "🏗️", name: "Herbert Simon", desc: "Premio Nobel, pionero en racionalidad limitada y resolución de problemas", color: "hsl(45,70%,42%)" },
                 { icon: "🔀", name: "Arthur Samuel", desc: 'Acuñó "machine learning" — programa de damas que mejoraba solo', color: "hsl(280,50%,42%)" },
@@ -322,11 +322,7 @@ export function LearnPadresFundadores() {
 
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

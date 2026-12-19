@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { SubPhase } from "@/data/roadmapData";
+import { hasLesson } from "@/components/lessons/registry";
+import { subPhaseKey } from "@/data/roadmap";
 
 interface SubPhaseCardProps {
   subPhase: SubPhase;
@@ -15,8 +17,6 @@ interface SubPhaseCardProps {
   defaultExpanded?: boolean;
 }
 
-// Lessons available for specific concept IDs
-const availableLessons = new Set(["0-0-0", "0-0-1", "0-1-0", "0-1-1", "0-2-0", "0-2-1", "0-3-0", "0-3-1", "0-4-0", "0-4-1", "1-0-0", "1-0-1", "1-1-0", "1-1-1", "1-1-2", "1-2-0", "1-2-1", "1-3-0", "1-3-1", "2-0-0", "2-0-1", "2-1-0", "2-1-1", "2-2-0", "2-2-1", "2-2-2", "2-2-3", "3-0-0", "3-0-1", "3-1-0", "3-1-1", "3-2-0", "3-2-1", "3-2-2", "4-0-0", "4-0-1", "4-0-2", "4-0-3", "4-1-0", "4-1-1", "4-1-2", "4-2-0", "4-2-1", "5-0-0", "5-0-1", "5-1-0", "5-1-1", "5-1-2", "5-2-0", "5-2-1", "5-3-0", "5-3-1"]);
 
 export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, defaultExpanded = false }: SubPhaseCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -50,20 +50,18 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
     toggleItem(itemId);
   };
 
-  const completedCount = subPhase.concepts.filter((_, ci) =>
-    isCompleted(`${phaseNumber}-${subIndex}-${ci}`)
-  ).length;
+  const completedCount = subPhase.concepts.filter((c) => isCompleted(c.id)).length;
   const allDone = completedCount === subPhase.concepts.length;
   const progressPercent = subPhase.concepts.length > 0 ? Math.round((completedCount / subPhase.concepts.length) * 100) : 0;
 
   return (
     <div
-      data-subphase={`${phaseNumber}-${subIndex}`}
+      data-subphase={subPhaseKey(phaseNumber, subIndex)}
       data-expanded={expanded ? "true" : "false"}
       className={cn(
       "rounded-xl border overflow-hidden group/card",
       "backdrop-blur-md bg-card/60",
-      "transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+      "transition-all duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
       "hover:shadow-[0_0_20px_hsl(var(--primary)/0.12)]",
       allDone
         ? "border-primary/30 bg-primary/5"
@@ -129,7 +127,7 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
 
       {/* Concepts list */}
       <div className={cn(
-        "grid transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+        "grid transition-all duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
         expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       )}>
         <div className="overflow-hidden">
@@ -141,12 +139,12 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
               <div className="flex-1 h-px bg-border/40" />
             </div>
             <div className="space-y-1.5">
-            {subPhase.concepts.map((concept, ci) => {
-              const itemId = `${phaseNumber}-${subIndex}-${ci}`;
+            {subPhase.concepts.map((concept) => {
+              const itemId = concept.id;
               const checked = isCompleted(itemId);
-              const hasLesson = availableLessons.has(itemId);
+              const lessonAvailable = hasLesson(itemId);
               return (
-                <div key={ci} className="flex items-center gap-2">
+                <div key={itemId} className="flex items-center gap-2">
                   <label
                     htmlFor={itemId}
                     className={cn(
@@ -184,16 +182,17 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
                       )}
                     </div>
                   </label>
-                  {hasLesson && (
+                  {lessonAvailable && (
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         navigate(`/learn/${itemId}`);
                       }}
+                      aria-label={`${t("btn.learn")}: ${concept.title}`}
                       className={cn(
                         "shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 border",
                         checked
-                          ? "bg-green-500/15 text-green-500 border-green-500/30 line-through"
+                          ? "bg-green-500/15 text-green-500 border-green-500/30"
                           : "bg-primary/15 text-primary border-primary/30 hover:bg-primary/25 hover:scale-105"
                       )}
                     >

@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnNoSupervisado() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
 
   useEffect(() => {
@@ -14,7 +15,6 @@ export function LearnNoSupervisado() {
     return () => clearTimeout(t1);
   }, [step]);
 
-  const accentColor = "hsl(200,70%,50%)";
 
   return (
     <div className="space-y-8">
@@ -22,7 +22,7 @@ export function LearnNoSupervisado() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Unsupervised Learning" : "Aprendizaje No Supervisado"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "The machine finds hidden patterns on its own" : "La máquina encuentra patrones ocultos por sí sola"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 520" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="ul-bg" x1="0" y1="0" x2="0" y2="1">
@@ -409,11 +409,7 @@ export function LearnNoSupervisado() {
 
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

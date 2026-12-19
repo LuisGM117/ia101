@@ -1,20 +1,18 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnJuegoImitacion() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const [pulse, setPulse] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
 
   useEffect(() => {
     setAnimate(false);
-    setPulse(false);
     const t1 = setTimeout(() => setAnimate(true), 200);
-    const t2 = setTimeout(() => setPulse(true), 800);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    return () => clearTimeout(t1);
   }, [step]);
 
   const messageBubble = (x: number, y: number, w: number, text: string, color: string, delay: number, align: "left" | "right" = "left") => (
@@ -38,7 +36,7 @@ export function LearnJuegoImitacion() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "The Imitation Game" : "El Juego de la Imitación"}</h2>
         <p className="text-muted-foreground text-lg">{en ? 'The origin of the question "Can machines think?"' : 'El origen de la pregunta "¿pueden las máquinas pensar?"'}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 520" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
@@ -432,11 +430,11 @@ export function LearnJuegoImitacion() {
 
               {/* Modern models */}
               {(en ? [
-                { x: 180, icon: "🌐", name: "GPT-4", label: "Passes easily" },
+                { x: 180, icon: "🌐", name: "GPT-4", label: "Often judged human" },
                 { x: 370, icon: "🔬", name: "Claude", label: "Nuanced answers" },
                 { x: 560, icon: "♊", name: "Gemini", label: "Multimodal" },
               ] : [
-                { x: 180, icon: "🌐", name: "GPT-4", label: "Lo pasa fácil" },
+                { x: 180, icon: "🌐", name: "GPT-4", label: "A menudo parece humano" },
                 { x: 370, icon: "🔬", name: "Claude", label: "Respuestas matizadas" },
                 { x: 560, icon: "♊", name: "Gemini", label: "Multimodal" },
               ]).map((m, i) => (
@@ -469,15 +467,7 @@ export function LearnJuegoImitacion() {
           </g>
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">
-          {Array.from({ length: maxSteps }).map((_, i) => (
-            <button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />
-          ))}
-        </div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

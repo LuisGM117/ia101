@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnSistemasExpertos() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const timer = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(timer); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnSistemasExpertos() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Expert Systems" : "Sistemas Expertos"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "Programs that captured human expertise in rules" : "Programas que capturaban la experiencia humana en reglas"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="se-bg" x1="0" y1="0" x2="0" y2="1">
@@ -101,7 +102,7 @@ export function LearnSistemasExpertos() {
           {step === 2 && (
             <g>
               <text x="400" y="50" textAnchor="middle" fill="url(#se-gold)" fontSize="24" fontWeight="bold" filter="url(#se-glow-sm)">{en ? "The Golden Age (1980-1987)" : "La Edad Dorada (1980-1987)"}</text>
-              <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13">{en ? "Expert Systems became a billion-dollar industry" : "Los Sistemas Expertos se convirtieron en una industria billonaria"}</text>
+              <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13">{en ? "Expert Systems became a billion-dollar industry" : "Los Sistemas Expertos se volvieron una industria de miles de millones"}</text>
 
               {(en ? [
                 { icon: "🏭", name: "XCON (DEC)", desc: "Configured computer orders", impact: "Saved $40M/year", color: "hsl(180,60%,50%)" },
@@ -124,7 +125,7 @@ export function LearnSistemasExpertos() {
                 </g>
               ))}
 
-              <text x="400" y="450" textAnchor="middle" fill="hsl(45,80%,60%)" fontSize="15" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>💰 {en ? "$1 billion market by 1988" : "Mercado de $1 billón para 1988"}</text>
+              <text x="400" y="450" textAnchor="middle" fill="hsl(45,80%,60%)" fontSize="15" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>💰 {en ? "Billions of dollars by 1988" : "Miles de millones de dólares para 1988"}</text>
             </g>
           )}
 
@@ -249,14 +250,14 @@ export function LearnSistemasExpertos() {
               {(en ? [
                 { icon: "📋", text: "IF→THEN rules written by human experts", color: "hsl(180,60%,55%)" },
                 { icon: "🏥", text: "MYCIN (1976): diagnosed infections better than junior doctors", color: "hsl(0,55%,55%)" },
-                { icon: "💰", text: "$1 billion industry in the 1980s", color: "hsl(45,70%,55%)" },
+                { icon: "💰", text: "Billion-dollar industry in the 1980s", color: "hsl(45,70%,55%)" },
                 { icon: "💥", text: "Collapsed: too rigid, too expensive, couldn't learn", color: "hsl(0,60%,55%)" },
                 { icon: "❄️", text: "Their fall triggered the Second AI Winter", color: "hsl(200,60%,55%)" },
                 { icon: "💡", text: "Key lesson: hand-coded rules don't scale", color: "hsl(120,40%,55%)" },
               ] : [
                 { icon: "📋", text: "Reglas SI→ENTONCES escritas por expertos humanos", color: "hsl(180,60%,55%)" },
                 { icon: "🏥", text: "MYCIN (1976): diagnosticaba mejor que médicos juniors", color: "hsl(0,55%,55%)" },
-                { icon: "💰", text: "Industria de $1 billón en los años 80", color: "hsl(45,70%,55%)" },
+                { icon: "💰", text: "Industria de miles de millones en los años 80", color: "hsl(45,70%,55%)" },
                 { icon: "💥", text: "Colapsaron: muy rígidos, muy caros, no aprendían", color: "hsl(0,60%,55%)" },
                 { icon: "❄️", text: "Su caída desencadenó el Segundo Invierno de IA", color: "hsl(200,60%,55%)" },
                 { icon: "💡", text: "Lección clave: las reglas manuales no escalan", color: "hsl(120,40%,55%)" },
@@ -272,11 +273,7 @@ export function LearnSistemasExpertos() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

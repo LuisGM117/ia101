@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ArrowUp, ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
 
 interface ScrollToggleButtonProps {
   activePhaseNumber: number | null;
@@ -8,11 +9,10 @@ interface ScrollToggleButtonProps {
 
 export function ScrollToggleButton({ activePhaseNumber }: ScrollToggleButtonProps) {
   const [isAtTop, setIsAtTop] = useState(true);
+  const { t } = useLanguage();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsAtTop(window.scrollY < 300);
-    };
+    const handleScroll = () => setIsAtTop(window.scrollY < 300);
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
@@ -20,35 +20,29 @@ export function ScrollToggleButton({ activePhaseNumber }: ScrollToggleButtonProp
 
   const handleClick = () => {
     if (isAtTop && activePhaseNumber !== null) {
-      const el = document.getElementById(`phase-${activePhaseNumber}`);
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById(`phase-${activePhaseNumber}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   // Don't show if at top and nowhere to go
-  const showButton = !isAtTop || activePhaseNumber !== null;
-  if (!showButton) return null;
+  if (isAtTop && activePhaseNumber === null) return null;
 
   return (
     <button
       onClick={handleClick}
       className={cn(
-        "fixed bottom-6 right-6 z-[9999] w-12 h-12 rounded-full",
+        "fixed bottom-6 right-6 z-[9990] w-12 h-12 rounded-full",
         "flex items-center justify-center",
         "bg-primary text-primary-foreground shadow-lg",
         "hover:scale-110 active:scale-95",
-        "transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+        "transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
         "hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)]"
       )}
-      aria-label={isAtTop ? "Scroll to active phase" : "Scroll to top"}
+      aria-label={isAtTop ? t("scroll.toPhase") : t("scroll.toTop")}
     >
-      {isAtTop ? (
-        <ArrowDown className="w-5 h-5" />
-      ) : (
-        <ArrowUp className="w-5 h-5" />
-      )}
+      {isAtTop ? <ArrowDown className="w-5 h-5" /> : <ArrowUp className="w-5 h-5" />}
     </button>
   );
 }

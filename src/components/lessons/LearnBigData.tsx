@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnBigData() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const t = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(t); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnBigData() {
         <h2 className="text-3xl font-bold text-foreground">Big Data</h2>
         <p className="text-muted-foreground text-lg">{en ? "The fuel of modern AI" : "El combustible de la IA moderna"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowOrange"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -156,7 +157,7 @@ export function LearnBigData() {
               ))}
 
               <rect x="200" y="435" width="400" height="40" rx="10" fill="hsl(30,20%,8%)" stroke="hsl(30,90%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1600ms" }} />
-              <text x="400" y="460" textAnchor="middle" fill="hsl(30,90%,65%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1600ms" }}>{en ? "GPT-4 trained on ~13 trillion tokens" : "GPT-4 entrenó con ~13 billones de tokens"}</text>
+              <text x="400" y="460" textAnchor="middle" fill="hsl(30,90%,65%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1600ms" }}>{en ? "GPT-4: ~13 trillion tokens (leaked, unofficial)" : "GPT-4: ~13 billones de tokens (filtración, no oficial)"}</text>
             </g>
           )}
 
@@ -223,7 +224,7 @@ export function LearnBigData() {
                 { model: "GPT-2 (2019)", data: "WebText (Reddit links)", tokens: "~10B", barW: 30 },
                 { model: "GPT-3 (2020)", data: "Common Crawl + books", tokens: "~300B", barW: 90 },
                 { model: "LLaMA (2023)", data: "Web + code + Wikipedia", tokens: "~1.4T", barW: 190 },
-                { model: "GPT-4 (2023)", data: en ? "Internet-scale (unknown)" : "Escala internet (desconocido)", tokens: "~13T", barW: 350 },
+                { model: "GPT-4 (2023)", data: en ? "Internet-scale (unknown)" : "Escala internet (desconocido)", tokens: "~13T?", barW: 350 },
                 { model: "LLaMA 3 (2024)", data: en ? "15T tokens from web" : "15T tokens de la web", tokens: "~15T", barW: 400 },
               ].map((row, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
@@ -270,11 +271,7 @@ export function LearnBigData() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { SubPhaseCard } from "@/components/SubPhaseCard";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { SubPhase } from "@/data/roadmapData";
+import { subPhaseKey } from "@/data/roadmap";
 
 interface RoadmapPhaseProps {
   phaseNumber: number;
@@ -14,7 +15,7 @@ interface RoadmapPhaseProps {
   subPhases: SubPhase[];
   isExpanded: boolean;
   onToggle: () => void;
-  accentClass: string;
+  accentClass?: string;
   isCompleted: (id: string) => boolean;
   toggleItem: (id: string) => void;
   lastSubPhase: string | null;
@@ -28,7 +29,6 @@ export function RoadmapPhase({
   subPhases,
   isExpanded,
   onToggle,
-  accentClass,
   progress,
   isCompleted,
   toggleItem,
@@ -60,25 +60,24 @@ export function RoadmapPhase({
       initialRender.current = false;
       return;
     }
-    if (isExpanded && ref.current) {
-      // Wait for expand animation to settle before scrolling
-      setTimeout(() => {
-        const el = ref.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        // Only scroll if the phase header is significantly off-screen
-        if (rect.top < -50 || rect.top > window.innerHeight * 0.6) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 600);
-    }
+    if (!isExpanded) return;
+    // Wait for expand animation to settle before scrolling
+    const timer = setTimeout(() => {
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      // Only scroll if the phase header is significantly off-screen
+      if (rect.top < -50 || rect.top > window.innerHeight * 0.6) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 600);
+    return () => clearTimeout(timer);
   }, [isExpanded]);
 
-  const inViewRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const el = inViewRef.current;
+    const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) { setIsVisible(true); observer.disconnect(); } },
@@ -90,7 +89,7 @@ export function RoadmapPhase({
 
   return (
     <div
-      ref={(node) => { (ref as any).current = node; (inViewRef as any).current = node; }}
+      ref={ref}
       id={`phase-${phaseNumber}`}
       className={cn(
         "relative transition-all duration-700 ease-out",
@@ -102,7 +101,7 @@ export function RoadmapPhase({
         className={cn(
           "relative rounded-2xl border overflow-hidden group/phase",
           "backdrop-blur-md bg-card/70",
-          "transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+          "transition-all duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
           "hover:shadow-[0_0_30px_hsl(var(--primary)/0.1)]",
           allCompleted
             ? "border-primary/50 bg-gradient-to-br from-card/80 via-card/70 to-primary/5"
@@ -179,7 +178,7 @@ export function RoadmapPhase({
         )}
 
         {/* Header */}
-        <button onClick={onToggle} className="w-full p-5 md:p-6 flex items-center gap-4 md:gap-5 text-left relative">
+        <button onClick={onToggle} aria-expanded={isExpanded} className="w-full p-5 md:p-6 flex items-center gap-4 md:gap-5 text-left relative">
           {/* Phase number + icon */}
           <div className="relative">
             <div
@@ -288,7 +287,7 @@ export function RoadmapPhase({
 
         {/* Content */}
         <div className={cn(
-          "grid transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+          "grid transition-all duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
           isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         )}>
           <div className="overflow-hidden">
@@ -310,7 +309,7 @@ export function RoadmapPhase({
                     subIndex={si}
                     isCompleted={isCompleted}
                     toggleItem={toggleItem}
-                    defaultExpanded={lastSubPhase === `${phaseNumber}-${si}`}
+                    defaultExpanded={lastSubPhase === subPhaseKey(phaseNumber, si)}
                   />
                 ))}
               </div>

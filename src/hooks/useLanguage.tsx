@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { readStorage, writeStorage } from "@/lib/storage";
 
 type Language = "es" | "en";
 
@@ -39,6 +40,23 @@ const translations: Record<string, Record<Language, string>> = {
 
   // Learn page
   "learn.notFound": { es: "Lección no encontrada", en: "Lesson not found" },
+  "learn.loading": { es: "Cargando lección…", en: "Loading lesson…" },
+  "learn.scrollHint": { es: "Desliza el diagrama hacia los lados para verlo completo →", en: "Swipe the diagram sideways to see all of it →" },
+
+  // Toggles
+  "toggle.theme": { es: "Cambiar tema claro/oscuro", en: "Toggle light/dark theme" },
+  "toggle.lang": { es: "Switch to English", en: "Cambiar a español" },
+
+  // Scroll button
+  "scroll.toPhase": { es: "Ir a la fase activa", en: "Scroll to active phase" },
+  "scroll.toTop": { es: "Volver arriba", en: "Scroll to top" },
+
+  // Not found
+  "notFound.message": { es: "Ups, esta página no existe", en: "Oops! Page not found" },
+  "notFound.home": { es: "Volver al inicio", en: "Return to Home" },
+
+  // Meta
+  "meta.title": { es: "Roadmap de Inteligencia Artificial", en: "Artificial Intelligence Roadmap" },
 
   // Footer
   "footer.tagline": { es: "Creado para entender la IA de forma simple y visual", en: "Built to understand AI in a simple and visual way" },
@@ -51,25 +69,21 @@ const LanguageContext = createContext<LanguageContextType>({
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Language>(() => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("lang") as Language) || "es";
-    }
-    return "es";
-  });
+  const [lang, setLang] = useState<Language>(() => (readStorage("lang") === "en" ? "en" : "es"));
 
-  const toggleLang = () => {
-    setLang((l) => {
-      const next = l === "es" ? "en" : "es";
-      localStorage.setItem("lang", next);
-      return next;
-    });
-  };
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    writeStorage("lang", lang);
+  }, [lang]);
 
-  const t = (key: string) => translations[key]?.[lang] ?? key;
+  const toggleLang = useCallback(() => setLang((l) => (l === "es" ? "en" : "es")), []);
+
+  const t = useCallback((key: string) => translations[key]?.[lang] ?? key, [lang]);
+
+  const value = useMemo(() => ({ lang, toggleLang, t }), [lang, toggleLang, t]);
 
   return (
-    <LanguageContext.Provider value={{ lang, toggleLang, t }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

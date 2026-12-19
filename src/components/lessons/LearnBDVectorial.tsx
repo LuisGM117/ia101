@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnBDVectorial() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnBDVectorial() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Vector Database" : "Base de Datos Vectorial"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "Store and search by meaning, not keywords" : "Almacenar y buscar por significado, no por palabras"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowTeal" x="-50%" y="-50%" width="200%" height="200%">
@@ -206,7 +207,7 @@ export function LearnBDVectorial() {
                 {name:"ChromaDB",icon:"🎨",type:en?"Open Source":"Open Source",feat:en?"Simple, Python-first, local dev":"Simple, Python-first, dev local",color:"hsl(40,70%,55%)"},
                 {name:"pgvector",icon:"🐘",type:en?"PostgreSQL Extension":"Extensión PostgreSQL",feat:en?"Use your existing Postgres!":"¡Usa tu Postgres existente!",color:"hsl(220,60%,55%)"},
                 {name:"Qdrant",icon:"🔷",type:en?"Open Source + Cloud":"Open Source + Cloud",feat:en?"Rust-based, very fast":"Basado en Rust, muy rápido",color:"hsl(260,60%,55%)"},
-                {name:"Milvus",icon:"🐋",type:en?"Open Source":"Open Source",feat:en?"Billion-scale, GPU support":"Escala billones, soporte GPU",color:"hsl(300,50%,55%)"},
+                {name:"Milvus",icon:"🐋",type:en?"Open Source":"Open Source",feat:en?"Billion-scale, GPU support":"Miles de millones de vectores, GPU",color:"hsl(300,50%,55%)"},
               ].map((db,i)=>(
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${i*180}ms`}}>
                   <rect x="80" y={90+i*62} width="640" height="52" rx="10" fill="hsl(0,0%,10%)" stroke={db.color} strokeWidth="1" opacity="0.8" />
@@ -269,11 +270,7 @@ export function LearnBDVectorial() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

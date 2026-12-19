@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnPesosAbiertos() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnPesosAbiertos() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Open Weights vs Open Source" : "Pesos Abiertos vs Código Abierto"}</h2>
         <p className="text-muted-foreground text-lg">{en ? 'Are "free" models really Open Source?' : '¿Son realmente "Open Source" los modelos libres?'}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowEmerald"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -114,8 +115,8 @@ export function LearnPesosAbiertos() {
             <g>
               <text x="400" y="50" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="22" fontWeight="bold">{en ? "Common Licenses" : "Licencias Comunes"}</text>
               {[
-                { name: "Llama 3", license: "Llama Community License", perm: en?"✅ Free if <700M users":"✅ Gratis si <700M usuarios", restrict: en?"❌ Can't train competitors":"❌ No entrenar competidores", color: "hsl(30,80%,45%)" },
-                { name: "Mistral", license: "Apache 2.0", perm: en?"✅ Fully permissive":"✅ Totalmente permisiva", restrict: en?"✅ Commercial use OK":"✅ Uso comercial OK", color: "hsl(200,60%,45%)" },
+                { name: "Llama 3.1", license: "Llama Community License", perm: en?"✅ Free if <700M users":"✅ Gratis si <700M usuarios", restrict: en?"❌ Usage policy + attribution":"❌ Política de uso + atribución", color: "hsl(30,80%,45%)" },
+                { name: "Mistral 7B", license: "Apache 2.0", perm: en?"✅ Fully permissive":"✅ Totalmente permisiva", restrict: en?"✅ Commercial use OK":"✅ Uso comercial OK", color: "hsl(200,60%,45%)" },
                 { name: "Gemma", license: "Gemma Terms", perm: en?"✅ Free for most uses":"✅ Gratis para la mayoría", restrict: en?"❌ Google reserves rights":"❌ Google reserva derechos", color: "hsl(210,70%,45%)" },
                 { name: "GPT-4", license: en?"Proprietary":"Propietaria", perm: en?"❌ API only":"❌ Solo vía API", restrict: en?"❌ Can't download model":"❌ No descargar modelo", color: "hsl(0,60%,45%)" },
               ].map((item, i) => (
@@ -163,7 +164,7 @@ export function LearnPesosAbiertos() {
                 { year: "2020", event: en?"GPT-3: closed API only":"GPT-3: solo API cerrada", color: "hsl(0,60%,40%)" },
                 { year: "2023", event: en?"Llama 2: open weights revolution":"Llama 2: revolución pesos abiertos", color: "hsl(45,80%,45%)" },
                 { year: "2024", event: en?"Llama 3, Mistral, Qwen: open ecosystem":"Llama 3, Mistral, Qwen: ecosistema abierto", color: "hsl(80,60%,45%)" },
-                { year: "2025", event: en?"OLMo, DBRX: pushing true open source":"OLMo, DBRX: empujando open source real", color: "hsl(140,60%,45%)" },
+                { year: "2024", event: en?"OLMo (AI2): weights, data and code":"OLMo (AI2): pesos, datos y código", color: "hsl(140,60%,45%)" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*300}ms` }}>
                   <circle cx={120} cy={140+i*70} r="9" fill={item.color} stroke="hsl(0,0%,7%)" strokeWidth="2"/>
@@ -200,11 +201,7 @@ export function LearnPesosAbiertos() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

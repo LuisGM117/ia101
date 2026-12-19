@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnCortesFondos() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const timer = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(timer); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnCortesFondos() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Funding Cuts" : "Cortes de Fondos"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "The AI Winters that nearly killed the field" : "Los inviernos de la IA que casi matan el campo"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="cf-bg" x1="0" y1="0" x2="0" y2="1">
@@ -82,7 +83,7 @@ export function LearnCortesFondos() {
               ]).map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <text x={item.x} y="195" textAnchor="middle" fill={item.color} fontSize="12" fontWeight="bold">{item.label}</text>
-                  <text x={item.x} y="212" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">{(item as any).icon ? `${(item as any).icon} ` : ""}{item.sub}</text>
+                  <text x={item.x} y="212" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">{"icon" in item && item.icon ? `${item.icon} ` : ""}{item.sub}</text>
                 </g>
               ))}
 
@@ -122,37 +123,37 @@ export function LearnCortesFondos() {
               ]).map((line, i) => (
                 <text key={i} x="120" y={185 + i * 18} fill="hsl(0,0%,65%)" fontSize="12" fontStyle="italic" opacity={animate?1:0} className="transition-opacity duration-500" style={{ transitionDelay: `${(i+1)*150}ms` }}>{line}</text>
               ))}
-              <text x="230" y="275" textAnchor="middle" fill="hsl(0,55%,55%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "800ms" }}>→ {en ? "All NLP funding CUT" : "TODO fondo de NLP CORTADO"}</text>
+              <text x="230" y="275" textAnchor="middle" fill="hsl(0,55%,55%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "800ms" }}>→ {en ? "Machine translation funding slashed" : "Fondos de traducción automática recortados"}</text>
 
               {/* Lighthill Report */}
               <rect x="420" y="100" width="300" height="200" rx="16" fill="hsl(0,0%,7%)" stroke="hsl(200,50%,30%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: "400ms" }} />
               <text x="570" y="130" textAnchor="middle" fill="hsl(200,60%,60%)" fontSize="15" fontWeight="bold">{en ? "📄 Lighthill Report (1973)" : "📄 Informe Lighthill (1973)"}</text>
               <text x="570" y="155" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Sir James Lighthill, UK Government" : "Sir James Lighthill, Gobierno del Reino Unido"}</text>
               {(en ? [
-                '"AI has not achieved',
-                'any of its grand',
-                'objectives. It has',
-                'no hope of doing so."',
+                '"In no part of the field',
+                'have the discoveries',
+                'produced the major impact',
+                'that was then promised."',
               ] : [
-                '"La IA no ha logrado',
-                'ninguno de sus grandes',
-                'objetivos. No tiene',
-                'esperanza de hacerlo."',
+                '"En ninguna parte del campo',
+                'los descubrimientos han',
+                'producido el gran impacto',
+                'que se prometió."',
               ]).map((line, i) => (
                 <text key={i} x="460" y={185 + i * 18} fill="hsl(0,0%,65%)" fontSize="12" fontStyle="italic" opacity={animate?1:0} className="transition-opacity duration-500" style={{ transitionDelay: `${(i+3)*150}ms` }}>{line}</text>
               ))}
-              <text x="570" y="275" textAnchor="middle" fill="hsl(0,55%,55%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}>→ {en ? "UK cuts ALL AI funding" : "UK corta TODA la financiación"}</text>
+              <text x="570" y="275" textAnchor="middle" fill="hsl(0,55%,55%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}>→ {en ? "UK slashes AI funding" : "UK recorta casi toda la IA"}</text>
 
               {/* Impact */}
               <rect x="150" y="340" width="500" height="100" rx="16" fill="hsl(0,40%,7%)" stroke="hsl(0,40%,25%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
               {(en ? [
-                "🇺🇸 DARPA cut AI budget from $300M → $30M",
-                "🇬🇧 UK eliminated virtually all AI research programs",
-                '🏫 Universities stopped offering AI courses',
+                "🇺🇸 DARPA cut funding and demanded concrete applications",
+                "🇬🇧 UK dismantled most of its AI research programs",
+                "🏫 Many researchers avoided calling their work 'AI'",
               ] : [
-                "🇺🇸 DARPA redujo presupuesto de $300M → $30M",
-                "🇬🇧 UK eliminó todos los programas de investigación en IA",
-                '🏫 Universidades dejaron de ofrecer cursos de IA',
+                "🇺🇸 DARPA recortó fondos y exigió aplicaciones concretas",
+                "🇬🇧 UK desmanteló la mayoría de sus programas de IA",
+                "🏫 Muchos investigadores evitaron llamar 'IA' a su trabajo",
               ]).map((text, i) => (
                 <text key={i} x="180" y={370 + i * 22} fill="hsl(0,0%,65%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${1600+i*200}ms` }}>{text}</text>
               ))}
@@ -166,12 +167,12 @@ export function LearnCortesFondos() {
 
               {/* Rising bar chart */}
               {[
-                { x: 140, h: 60, year: "1980", val: "$50M" },
-                { x: 240, h: 120, year: "1982", val: "$200M" },
-                { x: 340, h: 180, year: "1984", val: "$500M" },
-                { x: 440, h: 220, year: "1985", val: "$1B" },
-                { x: 540, h: 80, year: "1987", val: "$100M" },
-                { x: 640, h: 30, year: "1990", val: "~$0" },
+                { x: 140, h: 60, year: "1980", val: "$" },
+                { x: 240, h: 120, year: "1982", val: "$$" },
+                { x: 340, h: 180, year: "1984", val: "$$$" },
+                { x: 440, h: 220, year: "1986", val: "$$$$" },
+                { x: 540, h: 80, year: "1988", val: "💥" },
+                { x: 640, h: 30, year: "1990", val: "❄️" },
               ].map((bar, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-all duration-700" style={{ transitionDelay: `${i*200}ms` }}>
                   <rect x={bar.x - 30} y={350 - bar.h} width="60" height={bar.h} rx="6" fill={i < 4 ? "hsl(30,70%,40%)" : "hsl(200,50%,30%)"} opacity={0.8} />
@@ -181,7 +182,7 @@ export function LearnCortesFondos() {
               ))}
 
               <line x1="100" y1="350" x2="700" y2="350" stroke="hsl(0,0%,25%)" strokeWidth="1.5" />
-              <text x="400" y="400" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}>{en ? "Expert Systems market: from $0 to $1B... back to $0" : "Mercado de Sistemas Expertos: de $0 a $1B... de vuelta a $0"}</text>
+              <text x="400" y="400" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}>{en ? "Illustrative: from a few millions to billions... and then the crash" : "Ilustrativo: de unos pocos millones a miles de millones... y el desplome"}</text>
 
               <rect x="150" y="420" width="500" height="45" rx="12" fill="hsl(200,30%,8%)" stroke="hsl(200,40%,25%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1500ms" }} />
               <text x="400" y="448" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1500ms" }}>{en ? "Same pattern: overpromise → disappointment → winter" : "Mismo patrón: sobrepromesa → decepción → invierno"}</text>
@@ -289,7 +290,7 @@ export function LearnCortesFondos() {
               <text x="400" y="345" textAnchor="middle" fill="hsl(120,50%,60%)" fontSize="16" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1600ms" }}>{en ? "= The AI Renaissance 🔥" : "= El Renacimiento de la IA 🔥"}</text>
               <text x="400" y="370" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1800ms" }}>{en ? "This time, the technology WAS ready to deliver" : "Esta vez, la tecnología SÍ estaba lista para cumplir"}</text>
 
-              <text x="400" y="440" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "Google, Facebook, Amazon invested billions" : "Google, Facebook, Amazon invirtieron billones"}</text>
+              <text x="400" y="440" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "Google, Facebook, Amazon invested billions" : "Google, Facebook, Amazon invirtieron miles de millones"}</text>
               <text x="400" y="465" textAnchor="middle" fill="hsl(120,40%,50%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2200ms" }}>{en ? "And this time they got real results" : "Y esta vez obtuvieron resultados reales"}</text>
             </g>
           )}
@@ -302,14 +303,14 @@ export function LearnCortesFondos() {
               {(en ? [
                 { icon: "❄️", text: "Two AI winters: 1974-80 and 1987-93", color: "hsl(200,60%,60%)" },
                 { icon: "📄", text: "Critical reports (ALPAC, Lighthill) triggered massive cuts", color: "hsl(45,70%,55%)" },
-                { icon: "💸", text: "Governments and companies pulled billions in funding", color: "hsl(0,55%,55%)" },
+                { icon: "💸", text: "Governments and companies slashed funding", color: "hsl(0,55%,55%)" },
                 { icon: "👨‍🔬", text: "The word 'AI' became toxic — researchers avoided it", color: "hsl(280,50%,55%)" },
                 { icon: "⚡", text: "GPUs + Big Data + Deep Learning ended the cycle", color: "hsl(120,50%,55%)" },
                 { icon: "💡", text: "Key lesson: without real results, the funding always leaves", color: "hsl(30,70%,55%)" },
               ] : [
                 { icon: "❄️", text: "Dos inviernos de IA: 1974-80 y 1987-93", color: "hsl(200,60%,60%)" },
                 { icon: "📄", text: "Informes críticos (ALPAC, Lighthill) desencadenaron cortes masivos", color: "hsl(45,70%,55%)" },
-                { icon: "💸", text: "Gobiernos y empresas retiraron billones en financiación", color: "hsl(0,55%,55%)" },
+                { icon: "💸", text: "Gobiernos y empresas recortaron fuertemente la financiación", color: "hsl(0,55%,55%)" },
                 { icon: "👨‍🔬", text: "La palabra 'IA' se volvió tóxica — investigadores la evitaban", color: "hsl(280,50%,55%)" },
                 { icon: "⚡", text: "GPUs + Big Data + Deep Learning terminaron el ciclo", color: "hsl(120,50%,55%)" },
                 { icon: "💡", text: "Lección clave: sin resultados reales, la financiación siempre se va", color: "hsl(30,70%,55%)" },
@@ -325,11 +326,7 @@ export function LearnCortesFondos() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

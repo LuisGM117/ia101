@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnSimilitudCoseno() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnSimilitudCoseno() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Cosine Similarity" : "Similitud del Coseno"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "How AI measures if two things mean the same" : "Cómo la IA mide si dos cosas significan lo mismo"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowGold" x="-50%" y="-50%" width="200%" height="200%">
@@ -162,9 +163,9 @@ export function LearnSimilitudCoseno() {
                 <text x="215" y="120" textAnchor="middle" fill="hsl(0,50%,55%)" fontSize="15" fontWeight="bold">{en?"Euclidean Distance":"Distancia Euclidiana"}</text>
                 {/* Vectors of different length */}
                 <line x1="100" y1="300" x2="200" y2="200" stroke="hsl(120,60%,50%)" strokeWidth="2.5" />
-                <text x="210" y="195" fill="hsl(120,60%,50%)" fontSize="11">A (short)</text>
+                <text x="210" y="195" fill="hsl(120,60%,50%)" fontSize="11">{en ? "A (short)" : "A (corto)"}</text>
                 <line x1="100" y1="300" x2="320" y2="140" stroke="hsl(200,60%,50%)" strokeWidth="2.5" />
-                <text x="325" y="138" fill="hsl(200,60%,50%)" fontSize="11">B (long)</text>
+                <text x="325" y="138" fill="hsl(200,60%,50%)" fontSize="11">{en ? "B (long)" : "B (largo)"}</text>
                 <line x1="200" y1="200" x2="320" y2="140" stroke="hsl(0,50%,50%)" strokeWidth="1.5" strokeDasharray="4 3" />
                 <text x="270" y="185" fill="hsl(0,50%,55%)" fontSize="12">{en?"Far!":"¡Lejos!"}</text>
                 <text x="215" y="325" textAnchor="middle" fill="hsl(0,50%,45%)" fontSize="11">{en?"❌ Same direction but 'far apart'":"❌ Misma dirección pero 'lejos'"}</text>
@@ -276,11 +277,7 @@ export function LearnSimilitudCoseno() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

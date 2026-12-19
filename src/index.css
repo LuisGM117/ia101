@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -193,18 +192,26 @@ All colors MUST be HSL.
 
   html {
     scroll-behavior: smooth;
-    cursor: none;
   }
 
   body {
     @apply bg-background text-foreground;
-    cursor: none;
     overflow-x: hidden;
   }
 
-  /* Hide cursor on all elements */
-  *, *::before, *::after {
+  /* The native cursor is hidden only after CustomCursor has mounted on a mouse device
+     (it adds .has-custom-cursor to <html>), so if JS fails the normal cursor stays. */
+  .has-custom-cursor,
+  .has-custom-cursor *,
+  .has-custom-cursor *::before,
+  .has-custom-cursor *::after {
     cursor: none !important;
+  }
+
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
   }
 
   /* Premium smooth scrollbar */
@@ -278,4 +285,36 @@ All colors MUST be HSL.
   0%, 100% { transform: scale(1) rotate(0deg); }
   25% { transform: scale(1.15) rotate(-5deg); }
   75% { transform: scale(1.15) rotate(5deg); }
+}
+
+/* Lesson diagrams are drawn on an 800px-wide canvas. On narrow screens we keep them
+   at a readable minimum width and let the user scroll sideways instead of shrinking
+   the text to an unreadable size. */
+.lesson-canvas {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.lesson-canvas > svg {
+  min-width: 680px;
+  margin-inline: auto;
+}
+
+/* Respect the OS "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }

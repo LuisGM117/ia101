@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnDeepBlue() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const timer = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(timer); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnDeepBlue() {
         <h2 className="text-3xl font-bold text-foreground">Deep Blue vs. Kasparov</h2>
         <p className="text-muted-foreground text-lg">{en ? "When a machine defeated the greatest chess player in history" : "Cuando una máquina venció al mejor ajedrecista de la historia"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="db-bg" x1="0" y1="0" x2="0" y2="1">
@@ -132,15 +133,15 @@ export function LearnDeepBlue() {
               <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13">{en ? "The move that changed everything" : "La jugada que lo cambió todo"}</text>
 
               <rect x="100" y="100" width="600" height="130" rx="16" fill="hsl(0,0%,7%)" stroke="hsl(210,60%,30%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-700" />
-              <text x="400" y="130" textAnchor="middle" fill="hsl(210,70%,60%)" fontSize="15" fontWeight="bold">{en ? "Move 36: Deep Blue made a mysterious sacrifice" : "Jugada 36: Deep Blue hizo un sacrificio misterioso"}</text>
+              <text x="400" y="130" textAnchor="middle" fill="hsl(210,70%,60%)" fontSize="15" fontWeight="bold">{en ? "Move 36: Deep Blue played like a human" : "Jugada 36: Deep Blue jugó como un humano"}</text>
               {(en ? [
-                "Deep Blue sacrificed a piece with no apparent reason.",
-                "Kasparov thought the machine showed 'deep intelligence'.",
-                "Later revealed: it might have been a software bug!",
+                "It declined to grab material and chose a quiet positional move.",
+                "Kasparov didn't believe a machine could play like that.",
+                "(The famous 'bug' was in game 1, move 44 — not this one.)",
               ] : [
-                "Deep Blue sacrificó una pieza sin razón aparente.",
-                "Kasparov pensó que la máquina mostraba 'inteligencia profunda'.",
-                "Luego se reveló: ¡pudo haber sido un bug del software!",
+                "Rechazó ganar material y eligió una jugada posicional tranquila.",
+                "Kasparov no creyó que una máquina pudiera jugar así.",
+                "(El famoso 'bug' fue en la partida 1, jugada 44 — no en esta.)",
               ]).map((line, i) => (
                 <text key={i} x="400" y={158 + i * 22} textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-500" style={{ transitionDelay: `${(i+1)*300}ms` }}>{line}</text>
               ))}
@@ -149,11 +150,11 @@ export function LearnDeepBlue() {
               <text x="400" y="275" textAnchor="middle" fill="hsl(0,60%,55%)" fontSize="16" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1000ms" }}>{en ? "The Psychological Impact" : "El Impacto Psicológico"}</text>
 
               {(en ? [
-                { icon: "😰", text: "Kasparov became paranoid about the machine", color: "hsl(0,55%,55%)" },
+                { icon: "😰", text: "Kasparov was shaken and lost his composure", color: "hsl(0,55%,55%)" },
                 { icon: "🤔", text: "He accused IBM of cheating (human help)", color: "hsl(45,70%,55%)" },
-                { icon: "😤", text: "He demanded a rematch — IBM refused", color: "hsl(0,60%,55%)" },
+                { icon: "😤", text: "He demanded a rematch — IBM refused and retired DB", color: "hsl(0,60%,55%)" },
               ] : [
-                { icon: "😰", text: "Kasparov se volvió paranoico sobre la máquina", color: "hsl(0,55%,55%)" },
+                { icon: "😰", text: "Kasparov quedó afectado y perdió la concentración", color: "hsl(0,55%,55%)" },
                 { icon: "🤔", text: "Acusó a IBM de trampa (ayuda humana)", color: "hsl(45,70%,55%)" },
                 { icon: "😤", text: "Exigió revancha — IBM rechazó y desmanteló DB", color: "hsl(0,60%,55%)" },
               ]).map((item, i) => (
@@ -310,11 +311,7 @@ export function LearnDeepBlue() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

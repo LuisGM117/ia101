@@ -1,0 +1,72 @@
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
+
+// Single source of truth for which concepts have an interactive lesson.
+// Keys are the stable concept ids from src/data/roadmapData.ts.
+// Lessons are loaded on demand, so the roadmap page doesn't download all of them.
+
+type Lesson = LazyExoticComponent<ComponentType>;
+
+function fromModule<M extends Record<string, unknown>>(loader: () => Promise<M>, exportName: keyof M & string): Lesson {
+  return lazy(() => loader().then((m) => ({ default: m[exportName] as ComponentType })));
+}
+
+const phase3 = () => import("./Phase3Lessons");
+const phase4 = () => import("./Phase4Lessons");
+const phase5 = () => import("./Phase5Lessons");
+
+export const lessonComponents: Record<string, Lesson> = {
+  "0-0-0": fromModule(() => import("./LearnJuegoImitacion"), "LearnJuegoImitacion"),
+  "0-0-1": fromModule(() => import("./LearnFilosofiaIA"), "LearnFilosofiaIA"),
+  "0-1-0": fromModule(() => import("./LearnPadresFundadores"), "LearnPadresFundadores"),
+  "0-1-1": fromModule(() => import("./LearnOptimismoIngenuo"), "LearnOptimismoIngenuo"),
+  "0-2-0": fromModule(() => import("./LearnSobrepromesa"), "LearnSobrepromesa"),
+  "0-2-1": fromModule(() => import("./LearnCortesFondos"), "LearnCortesFondos"),
+  "0-3-0": fromModule(() => import("./LearnSistemasExpertos"), "LearnSistemasExpertos"),
+  "0-3-1": fromModule(() => import("./LearnDeepBlue"), "LearnDeepBlue"),
+  "0-4-0": fromModule(() => import("./LearnBigData"), "LearnBigData"),
+  "0-4-1": fromModule(() => import("./LearnAlexNet"), "LearnAlexNet"),
+  "1-0-0": fromModule(() => import("./LearnAIEstrecha"), "LearnAIEstrecha"),
+  "1-0-1": fromModule(() => import("./LearnIASimbolica"), "LearnIASimbolica"),
+  "1-1-0": fromModule(() => import("./LearnSupervisado"), "LearnSupervisado"),
+  "1-1-1": fromModule(() => import("./LearnNoSupervisado"), "LearnNoSupervisado"),
+  "1-1-2": fromModule(() => import("./LearnRefuerzo"), "LearnRefuerzo"),
+  "1-2-0": fromModule(() => import("./LearnVisionComputadora"), "LearnVisionComputadora"),
+  "1-2-1": fromModule(() => import("./LearnNLP"), "LearnNLP"),
+  "1-3-0": fromModule(() => import("./LearnIAPredictiva"), "LearnIAPredictiva"),
+  "1-3-1": fromModule(() => import("./LearnIAGenerativa"), "LearnIAGenerativa"),
+  "2-0-0": fromModule(() => import("./LearnNodosPesos"), "LearnNodosPesos"),
+  "2-0-1": fromModule(() => import("./LearnEspacioLatente"), "LearnEspacioLatente"),
+  "2-1-0": fromModule(() => import("./LearnBDVectorial"), "LearnBDVectorial"),
+  "2-1-1": fromModule(() => import("./LearnSimilitudCoseno"), "LearnSimilitudCoseno"),
+  "2-2-0": fromModule(() => import("./LearnLLMs"), "LearnLLMs"),
+  "2-2-1": fromModule(() => import("./LearnSLMs"), "LearnSLMs"),
+  "2-2-2": fromModule(() => import("./LearnMoE"), "LearnMoE"),
+  "2-2-3": fromModule(() => import("./LearnPesosAbiertos"), "LearnPesosAbiertos"),
+  "3-0-0": fromModule(phase3, "LearnTokenizacion"),
+  "3-0-1": fromModule(phase3, "LearnKVCache"),
+  "3-1-0": fromModule(phase3, "LearnSelfAttention"),
+  "3-1-1": fromModule(phase3, "LearnVentanaContexto"),
+  "3-2-0": fromModule(phase3, "LearnSystem1"),
+  "3-2-1": fromModule(phase3, "LearnSystem2"),
+  "3-2-2": fromModule(phase3, "LearnCoT"),
+  "4-0-0": fromModule(phase4, "LearnPreEntrenamiento"),
+  "4-0-1": fromModule(phase4, "LearnFineTuning"),
+  "4-0-2": fromModule(phase4, "LearnRLHF"),
+  "4-0-3": fromModule(phase4, "LearnRLAIF"),
+  "4-1-0": fromModule(phase4, "LearnSystemPrompt"),
+  "4-1-1": fromModule(phase4, "LearnTemperatura"),
+  "4-1-2": fromModule(phase4, "LearnTopPK"),
+  "4-2-0": fromModule(phase4, "LearnGuardrails"),
+  "4-2-1": fromModule(phase4, "LearnJailbreak"),
+  "5-0-0": fromModule(phase5, "LearnSemanticChunking"),
+  "5-0-1": fromModule(phase5, "LearnGrounding"),
+  "5-1-0": fromModule(phase5, "LearnToolCalling"),
+  "5-1-1": fromModule(phase5, "LearnAgenteRouter"),
+  "5-1-2": fromModule(phase5, "LearnOrquestacion"),
+  "5-2-0": fromModule(phase5, "LearnNavegacionWeb"),
+  "5-2-1": fromModule(phase5, "LearnMultimodalidad"),
+  "5-3-0": fromModule(phase5, "LearnAGI"),
+  "5-3-1": fromModule(phase5, "LearnASI"),
+};
+
+export const hasLesson = (id: string): boolean => Object.prototype.hasOwnProperty.call(lessonComponents, id);

@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnEspacioLatente() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const t = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(t); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
@@ -16,7 +17,7 @@ export function LearnEspacioLatente() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Latent Space" : "Espacio Latente"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "The 'mental world' where AI stores concepts" : "El 'mundo mental' donde la IA guarda los conceptos"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowPurple" x="-50%" y="-50%" width="200%" height="200%">
@@ -114,7 +115,7 @@ export function LearnEspacioLatente() {
               {[
                 {model:"Word2Vec",dims:"300",color:"hsl(200,60%,50%)"},
                 {model:"BERT",dims:"768",color:"hsl(260,60%,50%)"},
-                {model:"GPT-4",dims:"12,288",color:"hsl(290,70%,55%)"},
+                {model:"GPT-3",dims:"12,288",color:"hsl(290,70%,55%)"},
                 {model:"DALL-E 3",dims:"~1,024",color:"hsl(330,60%,50%)"},
               ].map((m,i)=>(
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{transitionDelay:`${1200+i*200}ms`}}>
@@ -309,11 +310,7 @@ export function LearnEspacioLatente() {
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

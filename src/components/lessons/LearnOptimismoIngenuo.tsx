@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 export function LearnOptimismoIngenuo() {
   const [step, setStep] = useState(0);
   const maxSteps = 7;
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
 
   useEffect(() => {
@@ -14,7 +15,6 @@ export function LearnOptimismoIngenuo() {
     return () => clearTimeout(t1);
   }, [step]);
 
-  const accent = "hsl(45,90%,55%)";
 
   return (
     <div className="space-y-8">
@@ -22,7 +22,7 @@ export function LearnOptimismoIngenuo() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Naïve Optimism" : "Optimismo Ingenuo"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "They believed they could solve AI in one summer" : "Creían que en un verano resolverían la IA"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 520" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="oi-bg" x1="0" y1="0" x2="0" y2="1">
@@ -105,12 +105,12 @@ export function LearnOptimismoIngenuo() {
 
               {(en ? [
                 { year: "1957", who: "H. Simon", quote: '"AI will beat humans at chess in 10 years"', real: "Took 40 years (Deep Blue, 1997)", color: "hsl(200,60%,40%)" },
-                { year: "1965", who: "H. Simon", quote: '"Machines will do any human work in 20 years"', real: "Still not achieved in 2024", color: "hsl(280,50%,40%)" },
+                { year: "1965", who: "H. Simon", quote: '"Machines will do any human work in 20 years"', real: "Still not achieved", color: "hsl(280,50%,40%)" },
                 { year: "1967", who: "Minsky", quote: '"In a generation, AI will be solved"', real: "Multiple AI winters followed", color: "hsl(0,50%,42%)" },
                 { year: "1970", who: "Minsky", quote: '"In 3-8 years: general intelligence"', real: "AGI still doesn't exist", color: "hsl(45,70%,42%)" },
               ] : [
                 { year: "1957", who: "H. Simon", quote: '"La IA vencerá en ajedrez en 10 años"', real: "Tomó 40 años (Deep Blue, 1997)", color: "hsl(200,60%,40%)" },
-                { year: "1965", who: "H. Simon", quote: '"Máquinas harán cualquier trabajo en 20 años"', real: "Aún no se ha logrado en 2024", color: "hsl(280,50%,40%)" },
+                { year: "1965", who: "H. Simon", quote: '"Máquinas harán cualquier trabajo en 20 años"', real: "Aún no se ha logrado", color: "hsl(280,50%,40%)" },
                 { year: "1967", who: "Minsky", quote: '"En una generación, la IA estará resuelta"', real: "Siguieron múltiples inviernos de IA", color: "hsl(0,50%,42%)" },
                 { year: "1970", who: "Minsky", quote: '"En 3-8 años: inteligencia general"', real: "La AGI aún no existe", color: "hsl(45,70%,42%)" },
               ]).map((item, i) => (
@@ -362,11 +362,7 @@ export function LearnOptimismoIngenuo() {
 
         </svg>
       </div>
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-        <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-        <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-      </div>
+      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
     </div>
   );
 }

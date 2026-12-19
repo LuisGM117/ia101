@@ -1,19 +1,16 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 function useLesson(maxSteps: number) {
   const [step, setStep] = useState(0);
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
   const nav = (
-    <div className="flex items-center justify-center gap-6">
-      <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-      <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-      <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-    </div>
+    <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
   );
   return { step, animate, en, nav };
 }
@@ -44,14 +41,14 @@ function Summary({ items, animate, en, c }: { items: I[]; animate: boolean; en: 
   );
 }
 
-function Shell({ title, subtitle, en, children, nav }: { title: string; subtitle: string; en: boolean; children: React.ReactNode; nav: React.ReactNode }) {
+function Shell({ title, subtitle, children, nav }: { title: string; subtitle: string; en?: boolean; children: React.ReactNode; nav: React.ReactNode }) {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
         <h2 className="text-3xl font-bold text-foreground">{title}</h2>
         <p className="text-muted-foreground text-lg">{subtitle}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
           {children}
@@ -113,7 +110,7 @@ export function LearnPreEntrenamiento() {
               <text x="170" y={125 + i * 68} fill="hsl(0,0%,75%)" fontSize="14">{en ? item.en : item.es}</text>
             </g>
           ))}
-          <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Data quality > Data quantity (Chinchilla scaling laws)" : "Calidad de datos > Cantidad (leyes de escalamiento Chinchilla)"}</text>
+          <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Data quality matters as much as quantity" : "La calidad de los datos importa tanto como la cantidad"}</text>
         </g>
       )}
 
@@ -136,11 +133,12 @@ export function LearnPreEntrenamiento() {
       {step === 3 && (
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Cost" : "El Costo"}</text>
+          <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="12">{en ? "Public estimates — companies rarely disclose exact figures" : "Estimaciones públicas — las empresas rara vez publican cifras exactas"}</text>
           {[
-            { model: "GPT-3 (2020)", cost: "$4.6M", gpus: "1,024 A100", time: "~1 month" },
-            { model: "Llama 2 (2023)", cost: "$25M", gpus: "2,048 A100", time: "~5 months" },
-            { model: "GPT-4 (2023)", cost: "~$100M", gpus: "~25,000 A100", time: "~6 months" },
-            { model: "Llama 3.1 (2024)", cost: "~$60M", gpus: "16,000 H100", time: "~4 months" },
+            { model: "GPT-3 (2020)", cost: "~$4.6M", gpus: "NVIDIA V100", time: en ? "175B parameters" : "175B parámetros" },
+            { model: "Llama 2 (2023)", cost: "~$5M+", gpus: "NVIDIA A100", time: en ? "3.3M GPU-hours" : "3.3M horas-GPU" },
+            { model: "GPT-4 (2023)", cost: "$100M+", gpus: en ? "~25,000 A100 (leak)" : "~25,000 A100 (filtración)", time: en ? "~3 months (leak)" : "~3 meses (filtración)" },
+            { model: "Llama 3.1 405B (2024)", cost: "~$60M+", gpus: "16,000 H100", time: en ? "30.8M GPU-hours" : "30.8M horas-GPU" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 250}ms` }}>
               <rect x="80" y={100 + i * 80} width="640" height="60" rx="14" fill="hsl(0,0%,10%)" stroke="hsl(0,0%,18%)" strokeWidth="1" />
@@ -150,7 +148,7 @@ export function LearnPreEntrenamiento() {
               <text x="500" y={145 + i * 80} fill="hsl(0,0%,45%)" fontSize="10">{item.time}</text>
             </g>
           ))}
-          <text x="400" y="450" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Only ~5 companies in the world can afford frontier training" : "Solo ~5 empresas pueden pagar entrenamiento de frontera"}</text>
+          <text x="400" y="450" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Only a handful of companies can afford frontier training" : "Solo un puñado de empresas puede pagar entrenamiento de frontera"}</text>
         </g>
       )}
 
@@ -198,7 +196,7 @@ export function LearnPreEntrenamiento() {
       {step === 6 && (
         <Summary animate={animate} en={en} c={c} items={[
           { icon: "📚", es: "Lee internet entero para aprender lenguaje", en: "Reads all internet to learn language" },
-          { icon: "💰", es: "Cuesta $5M-$100M+ en GPUs", en: "Costs $5M-$100M+ in GPUs" },
+          { icon: "💰", es: "Cuesta de millones a cientos de millones de dólares", en: "Costs millions to hundreds of millions of dollars" },
           { icon: "🤖", es: "Produce un 'Base Model' que solo autocompleta", en: "Produces a 'Base Model' that only autocompletes" },
           { icon: "🔧", es: "Necesita Fine-Tuning + RLHF para ser útil", en: "Needs Fine-Tuning + RLHF to be useful" },
           { icon: "📈", es: "Leyes de escalamiento predicen el rendimiento", en: "Scaling laws predict performance" },
@@ -291,7 +289,7 @@ export function LearnFineTuning() {
               <text x="680" y={135 + i * 85} textAnchor="end" fontSize="14">{item.cost}</text>
             </g>
           ))}
-          <text x="400" y="460" textAnchor="middle" fill={c} fontSize="13" fontWeight="600">{en ? "LoRA: 90% of results with 1% of the cost" : "LoRA: 90% del resultado con 1% del costo"}</text>
+          <text x="400" y="460" textAnchor="middle" fill={c} fontSize="13" fontWeight="600">{en ? "LoRA: trains <1% of the parameters, close to full fine-tuning" : "LoRA: entrena <1% de los parámetros, cerca del fine-tuning completo"}</text>
         </g>
       )}
 
@@ -333,7 +331,7 @@ export function LearnFineTuning() {
         <Summary animate={animate} en={en} c={c} items={[
           { icon: "🎓", es: "Entrenamiento con ejemplos pregunta→respuesta", en: "Training with question→answer examples" },
           { icon: "💬", es: "Convierte base model en asistente de chat", en: "Converts base model into chat assistant" },
-          { icon: "🔧", es: "LoRA: 90% del resultado con 1% del costo", en: "LoRA: 90% of results with 1% of cost" },
+          { icon: "🔧", es: "LoRA: resultados cercanos con una fracción del costo", en: "LoRA: close results for a fraction of the cost" },
           { icon: "🏢", es: "Empresas lo usan para especializar modelos", en: "Companies use it to specialize models" },
           { icon: "⚠️", es: "Riesgo: overfitting y catastrophic forgetting", en: "Risk: overfitting and catastrophic forgetting" },
           { icon: "📊", es: "Calidad de datos > cantidad de datos", en: "Data quality > data quantity" },
@@ -498,9 +496,9 @@ export function LearnRLAIF() {
             { icon: "🤖", es: "IA califica respuestas en vez de humanos", en: "AI rates responses instead of humans" },
             { icon: "📜", es: "Basado en una 'constitución' de reglas éticas", en: "Based on a 'constitution' of ethical rules" },
             { icon: "⚡", es: "Más rápido y barato que RLHF", en: "Faster and cheaper than RLHF" },
-            { icon: "🏢", es: "Desarrollado por Anthropic (creadores de Claude)", en: "Developed by Anthropic (creators of Claude)" },
+            { icon: "🏢", es: "Popularizado por Anthropic: 'Constitutional AI' (2022)", en: "Popularized by Anthropic: 'Constitutional AI' (2022)" },
             { icon: "📏", es: 'Reglas: "sé honesto", "no ayudes a dañar"', en: 'Rules: "be honest", "don\'t help harm"' },
-            { icon: "🔄", es: "Auto-mejora continua sin humanos en el loop", en: "Continuous self-improvement without humans in the loop" },
+            { icon: "🔄", es: "Humanos escriben las reglas; la IA hace las evaluaciones", en: "Humans write the rules; the AI does the evaluations" },
           ]} />
         </g>
       )}
@@ -554,8 +552,8 @@ export function LearnRLAIF() {
           <text x="215" y="125" textAnchor="middle" fill="hsl(300,60%,55%)" fontSize="16" fontWeight="bold">👥 RLHF</text>
           {[
             { es: "Humanos evalúan", en: "Humans evaluate" },
-            { es: "Lento (semanas)", en: "Slow (weeks)" },
-            { es: "Caro ($500K+)", en: "Expensive ($500K+)" },
+            { es: "Lento (requiere personas)", en: "Slow (needs people)" },
+            { es: "Caro (pago a evaluadores)", en: "Expensive (paid raters)" },
             { es: "Subjetivo (varía entre personas)", en: "Subjective (varies between people)" },
           ].map((item, i) => (
             <text key={i} x="90" y={165 + i * 40} fill="hsl(0,0%,60%)" fontSize="13">{en ? item.en : item.es}</text>
@@ -565,8 +563,8 @@ export function LearnRLAIF() {
           <text x="585" y="125" textAnchor="middle" fill={c} fontSize="16" fontWeight="bold">🤖 RLAIF</text>
           {[
             { es: "IA evalúa", en: "AI evaluates" },
-            { es: "Rápido (horas)", en: "Fast (hours)" },
-            { es: "Barato (~$10K)", en: "Cheap (~$10K)" },
+            { es: "Rápido (automatizado)", en: "Fast (automated)" },
+            { es: "Barato (solo cómputo)", en: "Cheap (compute only)" },
             { es: "Consistente (mismas reglas)", en: "Consistent (same rules)" },
           ].map((item, i) => (
             <text key={i} x="460" y={165 + i * 40} fill="hsl(0,0%,60%)" fontSize="13">{en ? item.en : item.es}</text>
@@ -603,7 +601,7 @@ export function LearnRLAIF() {
               <text x="140" y={150 + i * 80} fill="hsl(0,0%,60%)" fontSize="12">{en ? item.en : item.es}</text>
             </g>
           ))}
-          <text x="400" y="450" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "DPO is increasingly replacing RLHF/RLAIF" : "DPO está reemplazando a RLHF/RLAIF cada vez más"}</text>
+          <text x="400" y="450" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "DPO is a popular, simpler alternative to PPO-based RLHF" : "DPO es una alternativa popular y más simple al RLHF con PPO"}</text>
         </g>
       )}
 
@@ -845,12 +843,12 @@ export function LearnTemperatura() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Temperature + Top-P/K" : "Temperatura + Top-P/K"}</text>
           <Items animate={animate} en={en} y0={110} dy={55} items={[
-            { icon: "1️⃣", es: "Primero: Top-K/Top-P filtran tokens improbables", en: "First: Top-K/Top-P filter unlikely tokens" },
-            { icon: "2️⃣", es: "Después: Temperatura ajusta las probabilidades restantes", en: "Then: Temperature adjusts remaining probabilities" },
+            { icon: "1️⃣", es: "La temperatura reescala las probabilidades", en: "Temperature rescales the probabilities" },
+            { icon: "2️⃣", es: "Top-K/Top-P descartan los tokens improbables", en: "Top-K/Top-P discard unlikely tokens" },
             { icon: "3️⃣", es: "Finalmente: se samplea un token de la distribución", en: "Finally: a token is sampled from the distribution" },
-            { icon: "⚠️", es: "T>1.0 con Top-P=1.0 = caos total", en: "T>1.0 with Top-P=1.0 = total chaos" },
+            { icon: "⚠️", es: "T alta sin filtros = texto incoherente", en: "High T with no filters = incoherent text" },
             { icon: "✅", es: "Combo seguro: T=0.7, Top-P=0.9", en: "Safe combo: T=0.7, Top-P=0.9" },
-            { icon: "💡", es: "Para código: T=0.0 (determinístico)", en: "For code: T=0.0 (deterministic)" },
+            { icon: "💡", es: "Para código: T baja (0–0.2)", en: "For code: low T (0–0.2)" },
           ]} />
         </g>
       )}
@@ -859,9 +857,9 @@ export function LearnTemperatura() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Common Mistakes" : "Errores Comunes"}</text>
           <Items animate={animate} en={en} y0={110} dy={58} items={[
-            { icon: "❌", es: "Usar T=1.0 para código (genera bugs)", en: "Using T=1.0 for code (generates bugs)" },
+            { icon: "❌", es: "Usar T alta para código (más errores)", en: "Using high T for code (more errors)" },
             { icon: "❌", es: "Usar T=0 para escritura creativa (robótica)", en: "Using T=0 for creative writing (robotic)" },
-            { icon: "❌", es: "T>1.5: casi siempre produce basura", en: "T>1.5: almost always produces garbage" },
+            { icon: "❌", es: "T>1.5: suele producir texto incoherente", en: "T>1.5: usually produces incoherent text" },
             { icon: "❌", es: "No ajustar según la tarea", en: "Not adjusting based on the task" },
             { icon: "✅", es: "Tip: empezar en 0.7 y ajustar desde ahí", en: "Tip: start at 0.7 and adjust from there" },
           ]} />
@@ -871,8 +869,8 @@ export function LearnTemperatura() {
       {step === 6 && (
         <Summary animate={animate} en={en} c={c} items={[
           { icon: "🌡️", es: "Controla creatividad vs precisión", en: "Controls creativity vs precision" },
-          { icon: "❄️", es: "T=0: predecible, factual, determinístico", en: "T=0: predictable, factual, deterministic" },
-          { icon: "🔥", es: "T=1: creativa, arriesgada, variada", en: "T=1: creative, risky, varied" },
+          { icon: "❄️", es: "T≈0: predecible, casi determinístico", en: "T≈0: predictable, almost deterministic" },
+          { icon: "🔥", es: "T=1: distribución original del modelo, variada", en: "T=1: the model's original distribution, varied" },
           { icon: "📊", es: "Funciona dividiendo logits por T antes de softmax", en: "Works by dividing logits by T before softmax" },
           { icon: "⚙️", es: "Se combina con Top-P y Top-K", en: "Combined with Top-P and Top-K" },
           { icon: "💡", es: "Para código: 0. Escritura: 0.7. Poesía: 1.0", en: "For code: 0. Writing: 0.7. Poetry: 1.0" },
@@ -895,10 +893,10 @@ export function LearnTopPK() {
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "What Are Top-P & Top-K?" : "¿Qué son Top-P y Top-K?"}</text>
           <Items animate={animate} en={en} y0={110} dy={58} items={[
             { icon: "✂️", es: "Filtros que limitan qué tokens puede elegir la IA", en: "Filters that limit which tokens the AI can choose" },
-            { icon: "📊", es: "Cortan opciones ANTES de aplicar temperatura", en: "Cut options BEFORE applying temperature" },
+            { icon: "📊", es: "Cortan opciones antes de elegir el token", en: "Cut options before the token is picked" },
             { icon: "🛡️", es: "Evitan que elija tokens absurdos o incoherentes", en: "Prevent choosing absurd or incoherent tokens" },
             { icon: "⚙️", es: "Se usan junto con la temperatura", en: "Used together with temperature" },
-            { icon: "🔗", es: "Pipeline: logits → Top-K → Top-P → Temperatura → Sample", en: "Pipeline: logits → Top-K → Top-P → Temperature → Sample" },
+            { icon: "🔗", es: "Típico: logits → Temperatura → Top-K → Top-P → muestreo", en: "Typical: logits → Temperature → Top-K → Top-P → sample" },
           ]} />
         </g>
       )}
@@ -1001,9 +999,9 @@ export function LearnTopPK() {
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Complete Pipeline" : "El Pipeline Completo"}</text>
           {[
             { num: "1", icon: "🧠", label: en ? "Model outputs logits" : "Modelo produce logits", desc: en ? "Raw scores for all ~100K tokens" : "Scores crudos para ~100K tokens" },
-            { num: "2", icon: "✂️", label: en ? "Top-K filter" : "Filtro Top-K", desc: en ? "Keep only K highest scored" : "Mantener solo K más altos" },
-            { num: "3", icon: "📊", label: en ? "Top-P filter" : "Filtro Top-P", desc: en ? "Keep tokens up to cumulative P%" : "Mantener hasta P% acumulado" },
-            { num: "4", icon: "🌡️", label: en ? "Temperature" : "Temperatura", desc: en ? "Divide logits by T, apply softmax" : "Dividir logits por T, aplicar softmax" },
+            { num: "2", icon: "🌡️", label: en ? "Temperature" : "Temperatura", desc: en ? "Divide logits by T, apply softmax" : "Dividir logits por T, aplicar softmax" },
+            { num: "3", icon: "✂️", label: en ? "Top-K filter" : "Filtro Top-K", desc: en ? "Keep only the K most likely" : "Mantener solo los K más probables" },
+            { num: "4", icon: "📊", label: en ? "Top-P filter" : "Filtro Top-P", desc: en ? "Keep tokens up to cumulative P%" : "Mantener hasta P% acumulado" },
             { num: "5", icon: "🎲", label: en ? "Sample" : "Samplear", desc: en ? "Random pick from final distribution" : "Selección aleatoria de distribución final" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 220}ms` }}>
@@ -1015,6 +1013,7 @@ export function LearnTopPK() {
               <text x="205" y={135 + i * 68} fill="hsl(0,0%,50%)" fontSize="11">{item.desc}</text>
             </g>
           ))}
+          <text x="400" y="455" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="12">{en ? "Common order (e.g. Hugging Face); some libraries apply temperature last" : "Orden común (ej. Hugging Face); algunas librerías aplican la temperatura al final"}</text>
         </g>
       )}
 
@@ -1024,8 +1023,8 @@ export function LearnTopPK() {
           { icon: "🔢", es: "Top-K: cantidad fija de opciones", en: "Top-K: fixed number of options" },
           { icon: "📊", es: "Top-P: porcentaje acumulado de probabilidad", en: "Top-P: cumulative percentage of probability" },
           { icon: "🛡️", es: "Previenen respuestas incoherentes", en: "Prevent incoherent responses" },
-          { icon: "⚙️", es: "Pipeline: logits → Top-K → Top-P → T → Sample", en: "Pipeline: logits → Top-K → Top-P → T → Sample" },
-          { icon: "💡", es: "Default seguro: T=0.7, Top-P=0.95", en: "Safe default: T=0.7, Top-P=0.95" },
+          { icon: "⚙️", es: "Pipeline típico: logits → T → Top-K → Top-P → muestreo", en: "Typical pipeline: logits → T → Top-K → Top-P → sample" },
+          { icon: "💡", es: "Combo seguro: T=0.7, Top-P=0.9", en: "Safe combo: T=0.7, Top-P=0.9" },
         ]} />
       )}
     </Shell>
@@ -1061,7 +1060,7 @@ export function LearnGuardrails() {
             { icon: "🔍", es: "Detectan: violencia, odio, info personal, etc.", en: "Detect: violence, hate, personal info, etc." },
             { icon: "🚫", es: "Bloquean el mensaje si hay violaciones", en: "Block the message if violations found" },
             { icon: "⚙️", es: "Funcionan FUERA del modelo principal", en: "Work OUTSIDE the main model" },
-            { icon: "⚡", es: "En milisegundos — el usuario no lo nota", en: "In milliseconds — user doesn't notice" },
+            { icon: "⚡", es: "Añaden poca latencia (ms a segundos)", en: "They add a little latency (ms to seconds)" },
             { icon: "🏢", es: "Empresas los personalizan según sus políticas", en: "Companies customize them per their policies" },
           ]} />
         </g>
@@ -1135,7 +1134,7 @@ export function LearnGuardrails() {
             { icon: "⚠️", es: "Falso negativo: deja pasar contenido peligroso", en: "False negative: lets dangerous content through" },
             { icon: "⚖️", es: "Balance: muy estricto = mala UX, muy laxo = riesgo", en: "Balance: too strict = bad UX, too lax = risk" },
             { icon: "🔧", es: "Cada empresa calibra según su tolerancia al riesgo", en: "Each company calibrates per their risk tolerance" },
-            { icon: "📊", es: "Meta estudió: ajustar reduce falsos positivos ~40%", en: "Meta study: tuning reduces false positives ~40%" },
+            { icon: "📊", es: "Bajar el umbral reduce falsos positivos, pero sube el riesgo", en: "Lowering the threshold cuts false positives but raises risk" },
           ]} />
         </g>
       )}
@@ -1210,7 +1209,7 @@ export function LearnJailbreak() {
             { name: "DAN", icon: "📝", es: '"Do Anything Now" (ignora todas las reglas)', en: '"Do Anything Now" (ignore all rules)' },
             { name: en ? "Prompt Injection" : "Prompt Injection", icon: "💉", es: "Instrucciones ocultas en texto copiado", en: "Hidden instructions in copied text" },
             { name: en ? "Translation" : "Traducción", icon: "🌐", es: "Pedir cosas prohibidas en otro idioma", en: "Request forbidden things in another language" },
-            { name: en ? "Fragmentation" : "Fragmentación", icon: "🧩", es: "Pedir partes por separado e juntar", en: "Request parts separately and combine" },
+            { name: en ? "Fragmentation" : "Fragmentación", icon: "🧩", es: "Pedir partes por separado y juntarlas", en: "Request parts separately and combine" },
             { name: en ? "Base64 Encoding" : "Codificación Base64", icon: "🔢", es: "Codificar instrucciones en base64", en: "Encode instructions in base64" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 180}ms` }}>
@@ -1245,9 +1244,9 @@ export function LearnJailbreak() {
         <g>
           <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "The Arms Race" : "La Carrera Armamentista"}</text>
           {[
-            { year: "2022", event: en ? "DAN prompt goes viral" : "Prompt DAN se hace viral", defense: en ? "OpenAI patches system prompt" : "OpenAI parchea system prompt" },
+            { year: "2022", event: en ? "DAN prompt goes viral" : "Prompt DAN se hace viral", defense: en ? "OpenAI strengthens safety training" : "OpenAI refuerza el entrenamiento de seguridad" },
             { year: "2023", event: en ? "Multi-language jailbreaks" : "Jailbreaks multi-idioma", defense: en ? "Multilingual safety training" : "Entrenamiento de seguridad multilingüe" },
-            { year: "2024", event: en ? "Many-shot jailbreaking" : "Jailbreaking de muchos shots", defense: en ? "Llama Guard, NeMo Guardrails" : "Llama Guard, NeMo Guardrails" },
+            { year: "2024", event: en ? "Many-shot jailbreaking" : "Jailbreak con muchos ejemplos (many-shot)", defense: en ? "Llama Guard, NeMo Guardrails" : "Llama Guard, NeMo Guardrails" },
             { year: "2025", event: en ? "Tool-use exploits" : "Exploits de tool-use", defense: en ? "Sandboxed execution" : "Ejecución en sandbox" },
           ].map((item, i) => (
             <g key={i} opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: `${i * 300}ms` }}>

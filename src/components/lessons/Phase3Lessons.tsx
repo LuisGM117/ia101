@@ -1,20 +1,17 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { LessonNav } from "./LessonNav";
 
 /* ─── shared hook ─── */
 function useLesson(maxSteps: number) {
   const [step, setStep] = useState(0);
   const [animate, setAnimate] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const en = lang === "en";
   useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
   useEffect(() => { setAnimate(false); }, [step]);
   const nav = (
-    <div className="flex items-center justify-center gap-6">
-      <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.previous")}</button>
-      <div className="flex gap-2">{Array.from({ length: maxSteps }).map((_, i) => (<button key={i} onClick={() => setStep(i)} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === step ? "bg-primary scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"}`} />))}</div>
-      <button onClick={() => setStep(Math.min(maxSteps - 1, step + 1))} disabled={step === maxSteps - 1} className="px-4 py-2 rounded-lg bg-secondary/60 text-foreground text-sm font-medium disabled:opacity-30 hover:bg-secondary transition-colors">{t("btn.next")}</button>
-    </div>
+    <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
   );
   return { step, animate, en, nav };
 }
@@ -31,7 +28,7 @@ export function LearnTokenizacion() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Tokenization" : "Tokenización"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "Breaking words into processable fragments" : "Romper palabras en fragmentos procesables"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowPink"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -133,8 +130,8 @@ export function LearnTokenizacion() {
               <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Tokenizers Compared" : "Tokenizadores Comparados"}</text>
               {[
                 { name: "GPT-4 (cl100k)", vocab: "100K", method: "BPE", company: "OpenAI" },
-                { name: "Claude (custom)", vocab: "~100K", method: "BPE", company: "Anthropic" },
-                { name: "Llama 3 (SentencePiece)", vocab: "128K", method: "BPE+Unigram", company: "Meta" },
+                { name: "Claude", vocab: en ? "Undisclosed" : "No publicado", method: "BPE", company: "Anthropic" },
+                { name: "Llama 3 (tiktoken)", vocab: "128K", method: "BPE", company: "Meta" },
                 { name: "Gemini (SentencePiece)", vocab: "256K", method: "BPE+Unigram", company: "Google" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
@@ -154,7 +151,7 @@ export function LearnTokenizacion() {
               <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Why Tokens = Money" : "Por qué Tokens = Dinero"}</text>
               {[
                 { icon: "💰", es: "APIs cobran por token (input + output)", en: "APIs charge per token (input + output)" },
-                { icon: "📊", es: "GPT-4: ~$30/millón tokens input", en: "GPT-4: ~$30/million input tokens" },
+                { icon: "📊", es: "Se cobra por millón de tokens (GPT-4 en 2023: $30)", en: "Billed per million tokens (GPT-4 in 2023: $30)" },
                 { icon: "📝", es: "Un libro promedio = ~100K tokens", en: "An average book = ~100K tokens" },
                 { icon: "🌍", es: "Texto en español cuesta ~1.5x más que inglés", en: "Spanish text costs ~1.5x more than English" },
                 { icon: "💡", es: "Tip: prompts concisos ahorran dinero", en: "Tip: concise prompts save money" },
@@ -205,9 +202,9 @@ export function LearnKVCache() {
     <div className="space-y-8">
       <div className="text-center space-y-2">
         <h2 className="text-3xl font-bold text-foreground">K-V Cache</h2>
-        <p className="text-muted-foreground text-lg">{en ? "The AI's RAM during your chat" : "La memoria RAM de la IA durante tu chat"}</p>
+        <p className="text-muted-foreground text-lg">{en ? "The model's working memory while it writes" : "La memoria de trabajo del modelo mientras escribe"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs><filter id="glowMag"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
@@ -226,10 +223,10 @@ export function LearnKVCache() {
               <text x="510" y="172" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="11">{en ? '"The actual content"' : '"El contenido real"'}</text>
 
               {[
-                { icon: "💾", es: "Memoria temporal durante la conversación", en: "Temporary memory during conversation" },
-                { icon: "⚡", es: "Evita recalcular todo en cada mensaje", en: "Avoids recalculating everything each message" },
-                { icon: "🧠", es: "Sin cache, cada respuesta tomaría minutos", en: "Without cache, each reply would take minutes" },
-                { icon: "📈", es: "Crece con cada mensaje del chat", en: "Grows with each chat message" },
+                { icon: "💾", es: "Memoria temporal mientras genera la respuesta", en: "Temporary memory while generating the answer" },
+                { icon: "⚡", es: "Evita recalcular K y V de los tokens anteriores", en: "Avoids recomputing K and V for previous tokens" },
+                { icon: "🧠", es: "Sin cache, cada token nuevo repetiría todo el trabajo", en: "Without it, every new token would redo all the work" },
+                { icon: "📈", es: "Crece con cada token del contexto", en: "Grows with every token in the context" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+2)*200}ms` }}>
                   <text x="160" y={240+i*50} fontSize="18">{item.icon}</text>
@@ -245,14 +242,14 @@ export function LearnKVCache() {
               {[1,2,3].map((msg, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*400}ms` }}>
                   <rect x="100" y={95+i*120} width="600" height="95" rx="12" fill="hsl(0,0%,10%)" stroke="hsl(0,40%,25%)" strokeWidth="1"/>
-                  <text x="130" y={125+i*120} fill="hsl(0,0%,70%)" fontSize="13" fontWeight="600">{en ? `Message ${msg}` : `Mensaje ${msg}`}</text>
-                  <text x="130" y={150+i*120} fill="hsl(0,0%,50%)" fontSize="12">{en ? "Must recalculate ALL previous messages" : "Debe recalcular TODOS los mensajes anteriores"}</text>
+                  <text x="130" y={125+i*120} fill="hsl(0,0%,70%)" fontSize="13" fontWeight="600">{en ? `New token ${msg}` : `Token nuevo ${msg}`}</text>
+                  <text x="130" y={150+i*120} fill="hsl(0,0%,50%)" fontSize="12">{en ? "Must recompute K and V for ALL previous tokens" : "Debe recalcular K y V de TODOS los tokens anteriores"}</text>
                   {Array.from({length: msg}).map((_, j) => (
                     <rect key={j} x={130+j*100} y={160+i*120} width={80} height="16" rx="4" fill="hsl(0,50%,20%)" stroke="hsl(0,50%,35%)" strokeWidth="0.8"/>
                   ))}
                 </g>
               ))}
-              <text x="400" y="465" textAnchor="middle" fill="hsl(0,50%,55%)" fontSize="14" fontWeight="600">{en ? "Exponentially slower with each message!" : "¡Exponencialmente más lento con cada mensaje!"}</text>
+              <text x="400" y="465" textAnchor="middle" fill="hsl(0,50%,55%)" fontSize="14" fontWeight="600">{en ? "Total work grows with the square of the length!" : "¡El trabajo total crece con el cuadrado de la longitud!"}</text>
             </g>
           )}
 
@@ -262,15 +259,15 @@ export function LearnKVCache() {
               {[1,2,3].map((msg, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*400}ms` }}>
                   <rect x="100" y={95+i*120} width="600" height="95" rx="12" fill="hsl(0,0%,10%)" stroke="hsl(140,60%,25%)" strokeWidth="1"/>
-                  <text x="130" y={125+i*120} fill="hsl(0,0%,70%)" fontSize="13" fontWeight="600">{en ? `Message ${msg}` : `Mensaje ${msg}`}</text>
-                  <text x="130" y={150+i*120} fill="hsl(0,0%,50%)" fontSize="12">{en ? "Reuse cache → only compute new part" : "Reutiliza cache → solo calcula lo nuevo"}</text>
+                  <text x="130" y={125+i*120} fill="hsl(0,0%,70%)" fontSize="13" fontWeight="600">{en ? `New token ${msg}` : `Token nuevo ${msg}`}</text>
+                  <text x="130" y={150+i*120} fill="hsl(0,0%,50%)" fontSize="12">{en ? "Reuse cache → only compute K and V for the new token" : "Reutiliza cache → solo calcula K y V del token nuevo"}</text>
                   {Array.from({length: msg}).map((_, j) => (
                     <rect key={j} x={130+j*100} y={160+i*120} width={80} height="16" rx="4" fill={j < msg-1 ? "hsl(0,0%,15%)" : "hsl(140,60%,20%)"} stroke={j < msg-1 ? "hsl(0,0%,25%)" : "hsl(140,60%,40%)"} strokeWidth="0.8"/>
                   ))}
-                  {i > 0 && <text x="688" y={125+i*120} textAnchor="end" fill="hsl(140,60%,50%)" fontSize="11" fontWeight="bold">CACHED ✓</text>}
+                  {i > 0 && <text x="688" y={125+i*120} textAnchor="end" fill="hsl(140,60%,50%)" fontSize="11" fontWeight="bold">{en ? "CACHED ✓" : "EN CACHE ✓"}</text>}
                 </g>
               ))}
-              <text x="400" y="465" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="14" fontWeight="600">{en ? "Constant speed regardless of history length!" : "¡Velocidad constante sin importar el historial!"}</text>
+              <text x="400" y="465" textAnchor="middle" fill="hsl(140,60%,50%)" fontSize="14" fontWeight="600">{en ? "Much faster (though attention still grows with the context)" : "Mucho más rápido (aunque la atención sigue creciendo con el contexto)"}</text>
             </g>
           )}
 
@@ -278,10 +275,10 @@ export function LearnKVCache() {
             <g>
               <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Cache Memory Cost" : "Costo de Memoria del Cache"}</text>
               {[
-                { model: "GPT-4 (128K)", cache: "~50 GB", color: "hsl(0,60%,45%)" },
-                { model: "Claude 3 (200K)", cache: "~80 GB", color: "hsl(30,70%,45%)" },
-                { model: "Llama 3 (128K)", cache: "~32 GB", color: "hsl(160,60%,40%)" },
-                { model: "Gemini 1.5 (2M)", cache: "~500 GB", color: "hsl(270,60%,45%)" },
+                { model: "Llama 3.1 8B (128K)", cache: "~16 GB", color: "hsl(160,60%,40%)" },
+                { model: "Llama 3.1 70B (128K)", cache: "~40 GB", color: "hsl(30,70%,45%)" },
+                { model: "Llama 3.1 405B (128K)", cache: "~63 GB", color: "hsl(0,60%,45%)" },
+                { model: en ? "405B @ 1M (hypothetical)" : "405B a 1M (hipotético)", cache: "~500 GB", color: "hsl(270,60%,45%)" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <rect x="100" y={100+i*80} width="600" height="60" rx="12" fill="hsl(0,0%,10%)" stroke={item.color} strokeWidth="1.2"/>
@@ -295,7 +292,7 @@ export function LearnKVCache() {
 
           {step === 4 && (
             <g>
-              <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Catastrophic Forgetting" : "Olvido Catastrófico"}</text>
+              <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "When the Window Fills Up" : "Cuando se Llena la Ventana"}</text>
               {/* Visual: memory bar filling up */}
               <rect x="150" y="100" width="500" height="40" rx="8" fill="hsl(0,0%,12%)" stroke="hsl(0,0%,25%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-500"/>
               <rect x="150" y="100" width={animate ? 480 : 0} height="40" rx="8" fill="hsl(0,60%,25%)" className="transition-all duration-2000"/>
@@ -303,8 +300,8 @@ export function LearnKVCache() {
               <text x="660" y="125" fill="hsl(0,60%,55%)" fontSize="12" fontWeight="bold">💥</text>
 
               {[
-                { icon: "🧨", es: "Si se llena, el modelo empieza a olvidar", en: "When full, the model starts forgetting" },
-                { icon: "📉", es: "Pierde contexto del inicio de la conversación", en: "Loses context from conversation start" },
+                { icon: "🙈", es: "Lo que no cabe en la ventana, el modelo no lo ve", en: "Whatever doesn't fit in the window, the model can't see" },
+                { icon: "📉", es: "Las apps suelen recortar los mensajes más viejos", en: "Apps usually drop the oldest messages" },
                 { icon: "🔄", es: "Por eso los chats tienen límite de longitud", en: "That's why chats have length limits" },
                 { icon: "✂️", es: "Solución: resumir o truncar mensajes viejos", en: "Solution: summarize or truncate old messages" },
                 { icon: "🪟", es: "Esto define la 'Ventana de Contexto'", en: "This defines the 'Context Window'" },
@@ -322,7 +319,7 @@ export function LearnKVCache() {
               <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Optimization Techniques" : "Técnicas de Optimización"}</text>
               {[
                 { icon: "📄", label: en?"Prompt Caching":"Prompt Caching", es: "Reutilizar cache entre requests similares", en: "Reuse cache across similar requests" },
-                { icon: "🔑", label: en?"MQA/GQA":"MQA/GQA", es: "Compartir Keys entre cabezas de atención", en: "Share Keys across attention heads" },
+                { icon: "🔑", label: en?"MQA/GQA":"MQA/GQA", es: "Compartir Keys y Values entre cabezas de atención", en: "Share Keys and Values across attention heads" },
                 { icon: "📦", label: en?"Paged Attention":"Paged Attention", es: "Gestionar memoria como un sistema operativo", en: "Manage memory like an operating system" },
                 { icon: "✂️", label: en?"Sliding Window":"Ventana Deslizante", es: "Solo cachear los últimos N tokens", en: "Only cache the last N tokens" },
                 { icon: "🗜️", label: en?"Quantized KV":"KV Cuantizado", es: "Comprimir cache con menor precisión", en: "Compress cache with lower precision" },
@@ -344,10 +341,10 @@ export function LearnKVCache() {
               {[
                 { icon: "💾", es: "Cache de Keys y Values para no recalcular", en: "Cache of Keys and Values to avoid recalculation" },
                 { icon: "⚡", es: "Hace las respuestas mucho más rápidas", en: "Makes responses much faster" },
-                { icon: "📏", es: "Crece con cada mensaje → más memoria GPU", en: "Grows with each message → more GPU memory" },
-                { icon: "🧨", es: "Si se llena → olvido catastrófico", en: "When full → catastrophic forgetting" },
+                { icon: "📏", es: "Crece con cada token → más memoria GPU", en: "Grows with each token → more GPU memory" },
+                { icon: "✂️", es: "Al llenarse la ventana → hay que recortar", en: "When the window fills up → context gets cut" },
                 { icon: "🔧", es: "Técnicas: MQA, Paged Attention, Sliding Window", en: "Techniques: MQA, Paged Attention, Sliding Window" },
-                { icon: "💰", es: "El costo #1 de servir LLMs en producción", en: "The #1 cost of serving LLMs in production" },
+                { icon: "💰", es: "Gran parte de la memoria al servir LLMs", en: "A big share of memory when serving LLMs" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150}ms` }}>
                   <text x="155" y={130+i*48} fontSize="22">{item.icon}</text>
@@ -376,7 +373,7 @@ export function LearnSelfAttention() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Self-Attention Mechanism" : "Mecanismo de Auto-Atención"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "How AI understands the context of each word" : "Cómo la IA entiende el contexto de cada palabra"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <defs><filter id="glowViolet"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
@@ -448,7 +445,7 @@ export function LearnSelfAttention() {
                 </g>
               )))}
               <text x="400" y="410" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13">{en ? "Higher score = more attention between words" : "Mayor score = más atención entre palabras"}</text>
-              <text x="400" y="440" textAnchor="middle" fill={c} fontSize="13" fontWeight="600">{en ? "Diagonal is high: each word attends to itself" : "Diagonal alta: cada palabra se atiende a sí misma"}</text>
+              <text x="400" y="440" textAnchor="middle" fill={c} fontSize="13" fontWeight="600">{en ? "Each row: how much attention that word pays to the others" : "Cada fila: cuánta atención presta esa palabra a las demás"}</text>
             </g>
           )}
 
@@ -470,7 +467,7 @@ export function LearnSelfAttention() {
                   <text x="185" y={150+i*80} fill="hsl(0,0%,50%)" fontSize="11">{en ? "Parallel computation" : "Cálculo en paralelo"}</text>
                 </g>
               ))}
-              <text x="400" y="440" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13">{en ? "GPT-4 has ~120 attention heads" : "GPT-4 tiene ~120 cabezas de atención"}</text>
+              <text x="400" y="440" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13">{en ? "GPT-3 has 96 attention heads per layer" : "GPT-3 tiene 96 cabezas de atención por capa"}</text>
             </g>
           )}
 
@@ -554,7 +551,7 @@ export function LearnVentanaContexto() {
         <h2 className="text-3xl font-bold text-foreground">{en ? "Context Window" : "Ventana de Contexto"}</h2>
         <p className="text-muted-foreground text-lg">{en ? "The limit of how much the AI can remember" : "El límite de cuánto puede recordar la IA"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
@@ -572,8 +569,8 @@ export function LearnVentanaContexto() {
                 { icon: "🪟", es: "Cantidad máxima de tokens procesables", en: "Maximum number of processable tokens" },
                 { icon: "📏", es: "La 'memoria de trabajo' de la IA", en: "The AI's 'working memory'" },
                 { icon: "📖", es: "Incluye TODO: prompt + historial + respuesta", en: "Includes ALL: prompt + history + response" },
-                { icon: "🧨", es: "Si se excede → olvido catastrófico", en: "If exceeded → catastrophic forgetting" },
-                { icon: "📉", es: "El modelo ignora partes del texto", en: "The model ignores parts of the text" },
+                { icon: "✂️", es: "Si se excede → se recorta o se rechaza", en: "If exceeded → it gets cut or rejected" },
+                { icon: "🙈", es: "Lo que queda fuera, el modelo no lo ve", en: "Whatever is left out, the model can't see" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+2)*200}ms` }}>
                   <text x="140" y={210+i*48} fontSize="18">{item.icon}</text>
@@ -588,10 +585,10 @@ export function LearnVentanaContexto() {
               <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Window Sizes" : "Tamaños de Ventana"}</text>
               {[
                 { model: "GPT-3.5", tokens: "4K", words: "~3,000", w: 20, color: "hsl(200,60%,35%)" },
-                { model: "GPT-4", tokens: "128K", words: "~96,000", w: 100, color: "hsl(200,65%,40%)" },
+                { model: "GPT-4 Turbo", tokens: "128K", words: "~96,000", w: 100, color: "hsl(200,65%,40%)" },
                 { model: "Claude 3.5", tokens: "200K", words: "~150,000", w: 160, color: "hsl(200,70%,45%)" },
                 { model: "Llama 3.1", tokens: "128K", words: "~96,000", w: 100, color: "hsl(200,65%,40%)" },
-                { model: "Gemini 1.5", tokens: "2M", words: "~1.5M", w: 500, color: "hsl(200,80%,55%)" },
+                { model: "Gemini 1.5 Pro", tokens: "2M", words: "~1.5M", w: 500, color: "hsl(200,80%,55%)" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*200}ms` }}>
                   <text x="100" y={125+i*68} fill="hsl(0,0%,75%)" fontSize="14" fontWeight="500">{item.model}</text>
@@ -695,7 +692,7 @@ export function LearnVentanaContexto() {
               <rect x="100" y="80" width="600" height="340" rx="20" fill="hsl(0,0%,9%)" stroke="hsl(200,70%,25%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500"/>
               {[
                 { icon: "🪟", es: "Límite de tokens procesables a la vez", en: "Token processing limit at once" },
-                { icon: "📏", es: "Desde 4K (GPT-3.5) hasta 2M (Gemini)", en: "From 4K (GPT-3.5) to 2M (Gemini)" },
+                { icon: "📏", es: "De 4K (GPT-3.5, 2022) a 2M (Gemini 1.5 Pro, 2024)", en: "From 4K (GPT-3.5, 2022) to 2M (Gemini 1.5 Pro, 2024)" },
                 { icon: "⚠️", es: "Lost in the Middle: atención en U", en: "Lost in the Middle: U-shaped attention" },
                 { icon: "💡", es: "Info clave al inicio o final del prompt", en: "Key info at start or end of prompt" },
                 { icon: "💰", es: "Más grande = más lento y caro", en: "Bigger = slower and more expensive" },
@@ -728,7 +725,7 @@ export function LearnSystem1() {
         <h2 className="text-3xl font-bold text-foreground">System 1 ({en ? "Fast Thinking" : "Pensamiento Rápido"})</h2>
         <p className="text-muted-foreground text-lg">{en ? "Models that respond by statistical intuition" : "Modelos que responden por intuición estadística"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
@@ -742,7 +739,7 @@ export function LearnSystem1() {
               {[
                 { icon: "🎯", es: "Predice el siguiente token más probable", en: "Predicts the most likely next token" },
                 { icon: "🧠", es: "Como la intuición: rápido pero impreciso", en: "Like intuition: fast but imprecise" },
-                { icon: "💬", es: "GPT-4, Claude 3 Sonnet, Gemini Flash", en: "GPT-4, Claude 3 Sonnet, Gemini Flash" },
+                { icon: "💬", es: "Ej.: GPT-4o o Claude 3.5 Sonnet (sin razonamiento)", en: "E.g. GPT-4o or Claude 3.5 Sonnet (no reasoning)" },
                 { icon: "📊", es: "Basado en patrones estadísticos aprendidos", en: "Based on learned statistical patterns" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+2)*200}ms` }}>
@@ -906,7 +903,7 @@ export function LearnSystem2() {
         <h2 className="text-3xl font-bold text-foreground">System 2 ({en ? "Slow Thinking" : "Pensamiento Lento"})</h2>
         <p className="text-muted-foreground text-lg">{en ? "Models that pause to think before responding" : "Modelos que pausan para pensar antes de responder"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
@@ -957,8 +954,8 @@ export function LearnSystem2() {
               <rect x="50" y="90" width="330" height="300" rx="16" fill="hsl(45,90%,4%)" stroke="hsl(45,90%,30%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500"/>
               <text x="215" y="125" textAnchor="middle" fill="hsl(45,90%,55%)" fontSize="17" fontWeight="bold">⚡ System 1</text>
               {[
-                { es: "Rápido (~1 seg)", en: "Fast (~1 sec)" },
-                { es: "Barato ($0.01/query)", en: "Cheap ($0.01/query)" },
+                { es: "Rápido (segundos)", en: "Fast (seconds)" },
+                { es: "Barato (pocos tokens)", en: "Cheap (few tokens)" },
                 { es: "Intuitivo", en: "Intuitive" },
                 { es: "Ideal: escritura, chat", en: "Ideal: writing, chat" },
               ].map((item, i) => (
@@ -968,8 +965,8 @@ export function LearnSystem2() {
               <rect x="420" y="90" width="330" height="300" rx="16" fill="hsl(260,60%,4%)" stroke="hsl(260,60%,35%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-700"/>
               <text x="585" y="125" textAnchor="middle" fill={c} fontSize="17" fontWeight="bold">🧠 System 2</text>
               {[
-                { es: "Lento (~30 seg)", en: "Slow (~30 sec)" },
-                { es: "Caro ($0.50+/query)", en: "Expensive ($0.50+/query)" },
+                { es: "Lento (segundos a minutos)", en: "Slow (seconds to minutes)" },
+                { es: "Caro (muchos tokens extra)", en: "Expensive (many extra tokens)" },
                 { es: "Razonado", en: "Reasoned" },
                 { es: "Ideal: math, código", en: "Ideal: math, code" },
               ].map((item, i) => (
@@ -986,8 +983,8 @@ export function LearnSystem2() {
                 { name: "o1 (OpenAI)", date: "Sep 2024", es: "Primer reasoning model comercial", en: "First commercial reasoning model", color: "hsl(140,60%,45%)" },
                 { name: "o3 (OpenAI)", date: "2025", es: "Sucesor mejorado de o1", en: "Improved successor to o1", color: "hsl(140,60%,50%)" },
                 { name: "DeepSeek R1", date: "Jan 2025", es: "Open weights, MoE + reasoning", en: "Open weights, MoE + reasoning", color: "hsl(0,0%,55%)" },
-                { name: "Claude 3.5 + thinking", date: "2024", es: "Modo thinking opcional", en: "Optional thinking mode", color: "hsl(270,60%,50%)" },
-                { name: "Gemini 2.0 Flash Thinking", date: "2025", es: "Razonamiento rápido de Google", en: "Google's fast reasoning", color: "hsl(210,70%,50%)" },
+                { name: "Claude 3.7 Sonnet", date: "Feb 2025", es: "Pensamiento extendido opcional", en: "Optional extended thinking", color: "hsl(270,60%,50%)" },
+                { name: "Gemini 2.0 Flash Thinking", date: "Dec 2024", es: "Razonamiento rápido de Google", en: "Google's fast reasoning", color: "hsl(210,70%,50%)" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
                   <rect x="80" y={90+i*68} width="640" height="52" rx="12" fill="hsl(0,0%,10%)" stroke="hsl(0,0%,18%)" strokeWidth="1"/>
@@ -1009,7 +1006,7 @@ export function LearnSystem2() {
               <text x="130" y="225" fill="hsl(140,60%,50%)" fontSize="13">🤖 "10,541 ✅"</text>
 
               {[
-                { icon: "💭", es: "El modelo usa 10-100x más tokens internamente", en: "The model uses 10-100x more tokens internally" },
+                { icon: "💭", es: "Puede usar muchas veces más tokens internamente", en: "It can use many times more tokens internally" },
                 { icon: "💰", es: "Esos tokens ocultos TAMBIÉN cuestan dinero", en: "Those hidden tokens ALSO cost money" },
                 { icon: "⏱️", es: "Por eso tarda más: está 'pensando'", en: "That's why it takes longer: it's 'thinking'" },
                 { icon: "📈", es: "Más pensamiento = mejor respuesta (generalmente)", en: "More thinking = better answer (usually)" },
@@ -1081,7 +1078,7 @@ export function LearnCoT() {
         <h2 className="text-3xl font-bold text-foreground">Chain of Thought (CoT)</h2>
         <p className="text-muted-foreground text-lg">{en ? "Reasoning step by step" : "Razonar paso a paso"}</p>
       </div>
-      <div className="flex justify-center">
+      <div className="lesson-canvas">
         <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
@@ -1176,11 +1173,12 @@ export function LearnCoT() {
           {step === 4 && (
             <g>
               <text x="400" y="50" textAnchor="middle" fill={c} fontSize="22" fontWeight="bold">{en ? "Impact on Performance" : "Impacto en Rendimiento"}</text>
+              <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="12">{en ? "PaLM 540B, Wei et al. (2022) — percentage points" : "PaLM 540B, Wei et al. (2022) — puntos porcentuales"}</text>
               {[
-                { task: en?"Arithmetic":"Aritmética", without: "~60%", with: "~95%", delta: "+35%" },
-                { task: en?"Logic puzzles":"Acertijos lógicos", without: "~40%", with: "~85%", delta: "+45%" },
-                { task: en?"Coding":"Programación", without: "~55%", with: "~80%", delta: "+25%" },
-                { task: en?"Word problems":"Problemas textuales", without: "~50%", with: "~90%", delta: "+40%" },
+                { task: en?"GSM8K (math)":"GSM8K (matemáticas)", without: "17.9%", with: "56.9%", delta: "+39" },
+                { task: en?"MAWPS (math)":"MAWPS (matemáticas)", without: "79.2%", with: "93.3%", delta: "+14" },
+                { task: "SVAMP", without: "69.4%", with: "79.0%", delta: "+10" },
+                { task: en?"StrategyQA (reasoning)":"StrategyQA (razonamiento)", without: "68.6%", with: "77.8%", delta: "+9" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
                   <rect x="80" y={100+i*82} width="640" height="65" rx="14" fill="hsl(0,0%,10%)" stroke="hsl(0,0%,18%)" strokeWidth="1"/>
@@ -1223,7 +1221,7 @@ export function LearnCoT() {
                 { icon: "📝", es: "El modelo escribe sus pasos lógicos", en: "The model writes its logical steps" },
                 { icon: "💬", es: 'Tip: "piensa paso a paso" en tu prompt', en: 'Tip: "think step by step" in your prompt' },
                 { icon: "🌳", es: "Tree of Thought: explorar múltiples caminos", en: "Tree of Thought: explore multiple paths" },
-                { icon: "📈", es: "+25-45% de precisión en razonamiento", en: "+25-45% accuracy in reasoning" },
+                { icon: "📈", es: "Hasta ~3x de aciertos en matemáticas (GSM8K)", en: "Up to ~3x accuracy on math (GSM8K)" },
                 { icon: "🧮", es: "Esencial para matemáticas, lógica y código", en: "Essential for math, logic, and code" },
               ].map((item, i) => (
                 <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150}ms` }}>
