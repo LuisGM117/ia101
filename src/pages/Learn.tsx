@@ -56,7 +56,7 @@ const Learn = () => {
       <div className="min-h-screen bg-background">
         {/* Header */}
         <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/40">
-          <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <div className="max-w-6xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-3">
             <button
               onClick={() => navigate("/")}
               className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors shrink-0"
@@ -90,7 +90,7 @@ const Learn = () => {
         </header>
 
         {/* Lesson content */}
-        <main className="max-w-5xl mx-auto px-4 py-8">
+        <main className="max-w-6xl mx-auto px-4 md:px-6 py-8">
           <p className="sm:hidden text-xs text-muted-foreground text-center mb-4">{t("learn.scrollHint")}</p>
           <Suspense
             fallback={

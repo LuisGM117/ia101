@@ -14,11 +14,11 @@ export function LearnAlexNet() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">AlexNet (2012)</h2>
-        <p className="text-muted-foreground text-lg">{en ? "The model that ignited the Deep Learning revolution" : "El modelo que encendió la revolución del Deep Learning"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">AlexNet (2012)</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "The model that ignited the Deep Learning revolution" : "El modelo que encendió la revolución del Deep Learning"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowGreen"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
             <linearGradient id="bgGradAN" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="hsl(150,30%,7%)" /><stop offset="100%" stopColor="hsl(0,0%,5%)" /></linearGradient>

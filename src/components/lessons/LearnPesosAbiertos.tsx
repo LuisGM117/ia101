@@ -14,11 +14,11 @@ export function LearnPesosAbiertos() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{en ? "Open Weights vs Open Source" : "Pesos Abiertos vs Código Abierto"}</h2>
-        <p className="text-muted-foreground text-lg">{en ? 'Are "free" models really Open Source?' : '¿Son realmente "Open Source" los modelos libres?'}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Open Weights vs Open Source" : "Pesos Abiertos vs Código Abierto"}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? 'Are "free" models really Open Source?' : '¿Son realmente "Open Source" los modelos libres?'}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowEmerald"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>

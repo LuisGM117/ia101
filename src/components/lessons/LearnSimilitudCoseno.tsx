@@ -14,11 +14,11 @@ export function LearnSimilitudCoseno() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{en ? "Cosine Similarity" : "Similitud del Coseno"}</h2>
-        <p className="text-muted-foreground text-lg">{en ? "How AI measures if two things mean the same" : "Cómo la IA mide si dos cosas significan lo mismo"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Cosine Similarity" : "Similitud del Coseno"}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "How AI measures if two things mean the same" : "Cómo la IA mide si dos cosas significan lo mismo"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowGold" x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="5" result="blur" />

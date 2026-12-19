@@ -14,11 +14,11 @@ export function LearnLLMs() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{en ? "Foundation Models (LLMs)" : "Modelos Fundacionales (LLMs)"}</h2>
-        <p className="text-muted-foreground text-lg">{en ? "Giant general-purpose models" : "Modelos gigantes de propósito general"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Foundation Models (LLMs)" : "Modelos Fundacionales (LLMs)"}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Giant general-purpose models" : "Modelos gigantes de propósito general"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowBlue"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             <linearGradient id="gradBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="hsl(220,80%,50%)"/><stop offset="100%" stopColor="hsl(260,70%,50%)"/></linearGradient>

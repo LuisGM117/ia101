@@ -46,11 +46,11 @@ function Shell({ title, subtitle, children, nav }: { title: string; subtitle: st
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{title}</h2>
-        <p className="text-muted-foreground text-lg">{subtitle}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{title}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{subtitle}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
           {children}
         </svg>

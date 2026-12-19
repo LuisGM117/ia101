@@ -25,11 +25,11 @@ export function LearnTokenizacion() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{en ? "Tokenization" : "Tokenización"}</h2>
-        <p className="text-muted-foreground text-lg">{en ? "Breaking words into processable fragments" : "Romper palabras en fragmentos procesables"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Tokenization" : "Tokenización"}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Breaking words into processable fragments" : "Romper palabras en fragmentos procesables"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowPink"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
@@ -201,11 +201,11 @@ export function LearnKVCache() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">K-V Cache</h2>
-        <p className="text-muted-foreground text-lg">{en ? "The model's working memory while it writes" : "La memoria de trabajo del modelo mientras escribe"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">K-V Cache</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "The model's working memory while it writes" : "La memoria de trabajo del modelo mientras escribe"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs><filter id="glowMag"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
@@ -370,11 +370,11 @@ export function LearnSelfAttention() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{en ? "Self-Attention Mechanism" : "Mecanismo de Auto-Atención"}</h2>
-        <p className="text-muted-foreground text-lg">{en ? "How AI understands the context of each word" : "Cómo la IA entiende el contexto de cada palabra"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Self-Attention Mechanism" : "Mecanismo de Auto-Atención"}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "How AI understands the context of each word" : "Cómo la IA entiende el contexto de cada palabra"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs><filter id="glowViolet"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
@@ -548,11 +548,11 @@ export function LearnVentanaContexto() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{en ? "Context Window" : "Ventana de Contexto"}</h2>
-        <p className="text-muted-foreground text-lg">{en ? "The limit of how much the AI can remember" : "El límite de cuánto puede recordar la IA"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Context Window" : "Ventana de Contexto"}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "The limit of how much the AI can remember" : "El límite de cuánto puede recordar la IA"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
           {step === 0 && (
@@ -722,11 +722,11 @@ export function LearnSystem1() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">System 1 ({en ? "Fast Thinking" : "Pensamiento Rápido"})</h2>
-        <p className="text-muted-foreground text-lg">{en ? "Models that respond by statistical intuition" : "Modelos que responden por intuición estadística"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">System 1 ({en ? "Fast Thinking" : "Pensamiento Rápido"})</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Models that respond by statistical intuition" : "Modelos que responden por intuición estadística"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
           {step === 0 && (
@@ -900,11 +900,11 @@ export function LearnSystem2() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">System 2 ({en ? "Slow Thinking" : "Pensamiento Lento"})</h2>
-        <p className="text-muted-foreground text-lg">{en ? "Models that pause to think before responding" : "Modelos que pausan para pensar antes de responder"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">System 2 ({en ? "Slow Thinking" : "Pensamiento Lento"})</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Models that pause to think before responding" : "Modelos que pausan para pensar antes de responder"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
           {step === 0 && (
@@ -1075,11 +1075,11 @@ export function LearnCoT() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">Chain of Thought (CoT)</h2>
-        <p className="text-muted-foreground text-lg">{en ? "Reasoning step by step" : "Razonar paso a paso"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">Chain of Thought (CoT)</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Reasoning step by step" : "Razonar paso a paso"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
 
           {step === 0 && (

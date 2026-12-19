@@ -19,11 +19,11 @@ export function LearnNoSupervisado() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{en ? "Unsupervised Learning" : "Aprendizaje No Supervisado"}</h2>
-        <p className="text-muted-foreground text-lg">{en ? "The machine finds hidden patterns on its own" : "La máquina encuentra patrones ocultos por sí sola"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Unsupervised Learning" : "Aprendizaje No Supervisado"}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "The machine finds hidden patterns on its own" : "La máquina encuentra patrones ocultos por sí sola"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 520" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 520" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="ul-bg" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="hsl(200,15%,8%)" />

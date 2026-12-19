@@ -131,23 +131,131 @@ function TypingTitle({ line1, line2 }: { line1: string; line2: string }) {
   );
 }
 
-function HeroProgress({ progress, pulse, label }: { progress: Progress; pulse: boolean; label: string }) {
+/** Animates a number towards `target` (counting up only; drops are instant). */
+function useCountUp(target: number, duration = 1100) {
+  const [value, setValue] = useState(target);
+  const valueRef = useRef(target);
+  useEffect(() => {
+    const from = valueRef.current;
+    if (from === target) return;
+    if (target < from || prefersReducedMotion()) {
+      valueRef.current = target;
+      setValue(target);
+      return;
+    }
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const next = Math.round(from + (target - from) * eased);
+      valueRef.current = next;
+      setValue(next);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [target, duration]);
+  return value;
+}
+
+const MILESTONES = [0, 25, 50, 75, 100];
+const SPARK_COLORS = ["hsl(25, 100%, 55%)", "hsl(35, 100%, 60%)", "hsl(45, 100%, 65%)", "hsl(15, 100%, 50%)"];
+
+interface ProgressBurst {
+  id: number;
+  delta: number;
+  crossed: number[];
+}
+
+function HeroProgress({
+  progress,
+  pulse,
+  label,
+  barRef,
+}: {
+  progress: Progress;
+  pulse: boolean;
+  label: string;
+  barRef: React.RefObject<HTMLDivElement>;
+}) {
+  const shownCompleted = useCountUp(progress.completed);
+  const shownPercentage = useCountUp(progress.percentage);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  // Detect each increase: how much it went up and which milestones it crossed.
+  const [burst, setBurst] = useState<ProgressBurst | null>(null);
+  const prevRef = useRef(progress);
+  useEffect(() => {
+    const prev = prevRef.current;
+    prevRef.current = progress;
+    if (progress.completed <= prev.completed) return;
+    setBurst({
+      id: Date.now(),
+      delta: progress.completed - prev.completed,
+      crossed: MILESTONES.filter((m) => m > 0 && prev.percentage < m && progress.percentage >= m),
+    });
+  }, [progress]);
+
+  // Sparks from the tip of the bar once it has grown; a bigger burst on milestones.
+  useEffect(() => {
+    if (!burst) return;
+    const sparks = setTimeout(() => {
+      const track = trackRef.current;
+      if (!track) return;
+      const r = track.getBoundingClientRect();
+      const origin = {
+        x: (r.left + (r.width * progress.percentage) / 100) / window.innerWidth,
+        y: (r.top + r.height / 2) / window.innerHeight,
+      };
+      const big = burst.crossed.length > 0;
+      confetti({
+        particleCount: big ? 160 : 70,
+        spread: big ? 140 : 75,
+        startVelocity: big ? 45 : 32,
+        scalar: big ? 1 : 0.75,
+        ticks: 140,
+        origin,
+        colors: SPARK_COLORS,
+        disableForReducedMotion: true,
+      });
+    }, 800);
+    const clear = setTimeout(() => setBurst(null), 2000);
+    return () => {
+      clearTimeout(sparks);
+      clearTimeout(clear);
+    };
+  }, [burst]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const celebrating = burst !== null;
+
   return (
-    <div className="max-w-2xl mx-auto mt-12 animate-scale-in opacity-0 [animation-delay:0.6s]">
+    <div ref={barRef} className="max-w-3xl mx-auto mt-12 animate-scale-in opacity-0 [animation-delay:0.6s]">
       {/* Inner wrapper: the entrance animation above owns `transform`, so the pulse scale lives here. */}
       <div className={cn("transition-transform duration-500", pulse && "scale-105")}>
         <div className="flex items-center justify-between mb-5">
           <span className="text-xl font-bold text-foreground">{label}</span>
-          <div className="flex items-center gap-3">
+          <div className="relative flex items-center gap-3">
             {progress.percentage === 100 && <Trophy className="w-7 h-7 text-primary animate-pulse" />}
             <span
               className={cn(
-                "text-2xl font-mono font-bold text-primary transition-all duration-700",
-                pulse && "scale-125 text-chart-2"
+                "text-2xl font-mono font-bold text-primary transition-all duration-700 tabular-nums",
+                pulse && "scale-125 text-chart-2 drop-shadow-[0_0_12px_hsl(var(--primary)/0.8)]"
               )}
             >
-              {progress.completed}/{progress.total}
+              {shownCompleted}/{progress.total}
             </span>
+            {/* Floating "+1" */}
+            {burst && (
+              <span
+                key={burst.id}
+                aria-hidden="true"
+                className="absolute -top-7 right-0 text-2xl font-black text-primary pointer-events-none drop-shadow-[0_0_10px_hsl(var(--primary)/0.9)]"
+                style={{ animation: "progressFloatUp 1.6s ease-out forwards" }}
+              >
+                +{burst.delta}
+              </span>
+            )}
           </div>
         </div>
 
@@ -162,25 +270,45 @@ function HeroProgress({ progress, pulse, label }: { progress: Progress; pulse: b
           {/* Glow effect behind */}
           <div
             className={cn(
-              "absolute inset-0 rounded-2xl blur-2xl transition-all duration-700 scale-y-150",
-              pulse ? "opacity-100" : "opacity-60"
+              "absolute inset-0 rounded-2xl blur-2xl transition-all duration-700",
+              pulse ? "opacity-100 scale-y-[2.2]" : "opacity-60 scale-y-150"
             )}
             style={{
-              background: `linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--chart-2)) ${progress.percentage}%, transparent ${progress.percentage}%)`,
+              background: `linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--chart-2)) ${shownPercentage}%, transparent ${shownPercentage}%)`,
             }}
           />
 
+          {/* Ripples expanding around the bar */}
+          {burst && (
+            <div key={burst.id} aria-hidden="true" className="absolute inset-0 pointer-events-none">
+              <div
+                className="absolute inset-0 rounded-2xl border-2 border-primary"
+                style={{ animation: "progressRipple 1s ease-out 0.2s both" }}
+              />
+              <div
+                className="absolute inset-0 rounded-2xl border-2 border-chart-2"
+                style={{ animation: "progressRipple 1s ease-out 0.55s both" }}
+              />
+            </div>
+          )}
+
           {/* Main progress bar */}
           <div
+            ref={trackRef}
             className={cn(
               "relative bg-secondary/60 rounded-2xl h-10 border-2 overflow-hidden backdrop-blur-sm shadow-lg transition-all duration-500",
-              pulse ? "border-primary/60 shadow-xl shadow-primary/30" : "border-primary/20"
+              pulse ? "border-primary shadow-2xl shadow-primary/50" : "border-primary/20"
             )}
           >
             <div
-              className="h-full rounded-2xl transition-all duration-700 ease-out relative overflow-hidden"
+              className="h-full rounded-2xl relative overflow-hidden"
               style={{
                 width: `${progress.percentage}%`,
+                // Grows with a springy overshoot while celebrating.
+                transition: celebrating
+                  ? "width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s"
+                  : "width 0.7s ease-out, box-shadow 0.5s",
+                boxShadow: pulse ? "0 0 24px hsl(var(--primary)), inset 0 0 12px rgba(255,255,255,0.35)" : "none",
                 background: "linear-gradient(90deg, hsl(var(--primary)), hsl(var(--chart-2)), hsl(var(--primary)))",
                 backgroundSize: "200% 100%",
                 animation: "gradientShift 3s ease infinite",
@@ -190,31 +318,48 @@ function HeroProgress({ progress, pulse, label }: { progress: Progress; pulse: b
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent"
                 style={{ animation: "shimmer 2s infinite" }}
               />
+              {/* Bright flash sweeping along the bar */}
+              {burst && (
+                <div
+                  key={burst.id}
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+                  style={{ animation: "progressFlash 0.9s ease-out 0.35s both" }}
+                />
+              )}
             </div>
           </div>
 
           <div className="absolute inset-0 flex items-center justify-center">
             <span
               className={cn(
-                "text-base font-black text-foreground drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] tracking-wide transition-all duration-700",
-                pulse && "text-lg"
+                "text-base font-black text-foreground drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] tracking-wide transition-all duration-700 tabular-nums",
+                pulse && "text-xl"
               )}
             >
-              {progress.percentage}%
+              {shownPercentage}%
             </span>
           </div>
         </div>
 
         {/* Milestone markers */}
         <div className="flex justify-between mt-2 px-1" aria-hidden="true">
-          {[0, 25, 50, 75, 100].map((milestone) => (
-            <div
-              key={milestone}
-              className={`text-xs font-mono transition-colors ${progress.percentage >= milestone ? "text-primary" : "text-muted-foreground"}`}
-            >
-              {milestone}%
-            </div>
-          ))}
+          {MILESTONES.map((milestone) => {
+            const justReached = burst?.crossed.includes(milestone);
+            return (
+              <div
+                key={milestone}
+                className={cn(
+                  "text-xs font-mono transition-colors",
+                  shownPercentage >= milestone ? "text-primary" : "text-muted-foreground",
+                  justReached && "font-bold text-chart-2"
+                )}
+                style={justReached ? { animation: "progressMilestone 1s ease-out 0.8s both" } : undefined}
+              >
+                {milestone}%
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -260,21 +405,17 @@ const Index = () => {
 
   const overallProgress = useMemo(() => totalProgress(phases), [totalProgress, phases]);
 
-  // Pulse the hero progress bar whenever progress goes up.
+  // While the completion animation runs, the hero bar keeps showing the old value
+  // (heldProgress) until the page has scrolled up to it, then it animates to the new one.
+  const [heldProgress, setHeldProgress] = useState<Progress | null>(null);
+  const displayedProgress = heldProgress ?? overallProgress;
   const [progressPulse, setProgressPulse] = useState(false);
-  const prevCompleted = useRef(overallProgress.completed);
-  useEffect(() => {
-    if (overallProgress.completed > prevCompleted.current) {
-      setProgressPulse(true);
-      schedule(() => setProgressPulse(false), 900);
-    }
-    prevCompleted.current = overallProgress.completed;
-  }, [overallProgress.completed, schedule]);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   // Celebrate reaching 100%.
-  const prevPercentage = useRef(overallProgress.percentage);
+  const prevPercentage = useRef(displayedProgress.percentage);
   useEffect(() => {
-    if (overallProgress.percentage === 100 && prevPercentage.current !== 100) {
+    if (displayedProgress.percentage === 100 && prevPercentage.current !== 100) {
       const end = Date.now() + 3000;
       const frame = () => {
         confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, disableForReducedMotion: true });
@@ -283,8 +424,8 @@ const Index = () => {
       };
       frame();
     }
-    prevPercentage.current = overallProgress.percentage;
-  }, [overallProgress.percentage]);
+    prevPercentage.current = displayedProgress.percentage;
+  }, [displayedProgress.percentage]);
 
   const fireSubPhaseConfetti = useCallback((key: string) => {
     const el = document.querySelector(`[data-subphase="${key}"]`);
@@ -307,8 +448,11 @@ const Index = () => {
       const found = findConcept(phases, id);
       if (!found) return;
       const wasCompleted = isCompleted(id);
-      toggleItem(id);
-      if (wasCompleted) return;
+      if (wasCompleted) {
+        // Unchecking: update right away, no animation.
+        toggleItem(id);
+        return;
+      }
 
       const { phase, subPhase, subIndex } = found;
       const key = subPhaseKey(phase.phaseNumber, subIndex);
@@ -319,14 +463,35 @@ const Index = () => {
       const subPhaseComplete = subPhase.concepts.every((c) => done(c.id));
       const phaseComplete = phase.subPhases.every((sp) => sp.concepts.every((c) => done(c.id)));
 
-      if (subPhaseComplete) schedule(() => fireSubPhaseConfetti(key), 350);
+      // Freeze the hero bar at the old value, then record the completion.
+      setHeldProgress(overallProgress);
+      toggleItem(id);
 
+      // 1. Scroll up to the progress bar under the brain.
+      schedule(() => progressBarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 400);
+
+      // 2. Once there, let the bar grow to the new value with a pulse.
+      schedule(() => {
+        setHeldProgress(null);
+        setProgressPulse(true);
+      }, 1400);
+
+      // 3. Go back to where the user was in the roadmap.
+      schedule(() => {
+        setProgressPulse(false);
+        const target =
+          document.querySelector(`[data-subphase="${key}"]`) ?? document.getElementById(`phase-${phase.phaseNumber}`);
+        target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 3200);
+
+      // 4. Celebrate a finished sub-phase, then open the next phase if this one is done.
+      if (subPhaseComplete) schedule(() => fireSubPhaseConfetti(key), 4200);
       if (phaseComplete) {
         const next = phases[phases.findIndex((p) => p.phaseNumber === phase.phaseNumber) + 1];
-        if (next) schedule(() => setExpandedPhase(next.phaseNumber), 1500);
+        if (next) schedule(() => setExpandedPhase(next.phaseNumber), 5200);
       }
     },
-    [phases, isCompleted, toggleItem, schedule, fireSubPhaseConfetti]
+    [phases, isCompleted, toggleItem, schedule, fireSubPhaseConfetti, overallProgress]
   );
 
   // Auto-complete the concept when returning from its lesson ("Mark as completed").
@@ -399,7 +564,7 @@ const Index = () => {
             <FloatingParticles count={25} />
 
             <div className="relative container mx-auto px-4 py-16 md:py-24">
-              <div className="text-center max-w-4xl mx-auto">
+              <div className="text-center max-w-5xl mx-auto">
                 <div
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-accent-foreground/20 mb-6 opacity-0"
                   style={{ animation: "fade-in 0.6s ease-out 0.1s forwards, spinPause 6s ease-in-out 1s infinite" }}
@@ -414,26 +579,36 @@ const Index = () => {
 
                 {/* Outer layer: parallax/fade on scroll. Inner layer: entrance animation.
                     They must be separate elements or the animation overrides the scroll styles. */}
-                <div data-parallax="0.2" data-parallax-fade className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mx-auto mb-8">
+                <div data-parallax="0.2" data-parallax-fade className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem] mx-auto mb-8">
                   <div className="w-full h-full animate-fade-in opacity-0 [animation-delay:0.4s]">
-                    <BrainVector className="w-full h-full drop-shadow-[0_0_40px_hsl(var(--primary)/0.6)]" />
+                    {/* Glows and swells while the progress bar celebrates. */}
+                    <div
+                      className={cn(
+                        "w-full h-full transition-all duration-700",
+                        progressPulse
+                          ? "scale-110 drop-shadow-[0_0_90px_hsl(var(--primary)/0.95)]"
+                          : "drop-shadow-[0_0_40px_hsl(var(--primary)/0.6)]"
+                      )}
+                    >
+                      <BrainVector className="w-full h-full" />
+                    </div>
                   </div>
                 </div>
 
-                <HeroProgress progress={overallProgress} pulse={progressPulse} label={t("hero.progress")} />
+                <HeroProgress progress={displayedProgress} pulse={progressPulse} label={t("hero.progress")} barRef={progressBarRef} />
               </div>
             </div>
           </header>
 
           {/* Roadmap Section */}
           <main className="container mx-auto px-4 py-16 md:py-24">
-            <div className="max-w-4xl mx-auto">
+            <div className="max-w-5xl mx-auto">
               <div className="mb-14 text-center">
                 <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary mb-3">
                   {t("roadmap.badge")}
                 </span>
                 <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-3">{t("roadmap.title")}</h2>
-                <p className="text-muted-foreground max-w-md mx-auto">{t("roadmap.subtitle")}</p>
+                <p className="text-muted-foreground md:text-lg max-w-xl mx-auto">{t("roadmap.subtitle")}</p>
               </div>
 
               <div className="relative">

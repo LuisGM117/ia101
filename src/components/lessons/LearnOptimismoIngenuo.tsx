@@ -19,11 +19,11 @@ export function LearnOptimismoIngenuo() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">{en ? "Naïve Optimism" : "Optimismo Ingenuo"}</h2>
-        <p className="text-muted-foreground text-lg">{en ? "They believed they could solve AI in one summer" : "Creían que en un verano resolverían la IA"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Naïve Optimism" : "Optimismo Ingenuo"}</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "They believed they could solve AI in one summer" : "Creían que en un verano resolverían la IA"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 520" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 520" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="oi-bg" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="hsl(45,15%,8%)" />

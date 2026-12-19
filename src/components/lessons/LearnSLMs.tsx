@@ -14,11 +14,11 @@ export function LearnSLMs() {
   return (
     <div className="space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold text-foreground">SLMs (Small Language Models)</h2>
-        <p className="text-muted-foreground text-lg">{en ? "Small efficient models that run without internet" : "Modelos pequeños y eficientes que funcionan sin internet"}</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">SLMs (Small Language Models)</h2>
+        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Small efficient models that run without internet" : "Modelos pequeños y eficientes que funcionan sin internet"}</p>
       </div>
       <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="glowGreen"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             <linearGradient id="gradGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="hsl(160,70%,45%)"/><stop offset="100%" stopColor="hsl(140,60%,40%)"/></linearGradient>
