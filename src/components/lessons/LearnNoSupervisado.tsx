@@ -1,415 +1,1473 @@
-import { useState, useEffect } from "react";
+import { m } from "motion/react";
+import {
+  AlertCircle,
+  BarChart3,
+  Brain,
+  Check,
+  CreditCard,
+  Dna,
+  HelpCircle,
+  ImageDown,
+  Lightbulb,
+  Minimize2,
+  Newspaper,
+  Puzzle,
+  ScatterChart,
+  Search,
+  ShoppingCart,
+  Tag,
+  Target,
+  type LucideIcon,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { LessonNav } from "./LessonNav";
+import {
+  Card,
+  CompleteCTA,
+  ConceptList,
+  DrawLine,
+  FadeText,
+  FlowDots,
+  IconBadge,
+  INK,
+  LessonDeck,
+  Pulse,
+  Reveal,
+  SlideTitle,
+  useDeck,
+} from "./kit";
+
+const RED = "hsl(0,70%,60%)";
+const BLUE = "hsl(200,70%,60%)";
+const GREEN = "hsl(130,50%,55%)";
+const ORANGE = "hsl(28,90%,60%)";
+const PURPLE = "hsl(280,55%,68%)";
+const GOLD = "hsl(42,80%,60%)";
 
 export function LearnNoSupervisado() {
-  const [step, setStep] = useState(0);
-  const maxSteps = 7;
-  const [animate, setAnimate] = useState(false);
   const { lang } = useLanguage();
   const en = lang === "en";
-
-  useEffect(() => {
-    setAnimate(false);
-    const t1 = setTimeout(() => setAnimate(true), 200);
-    return () => clearTimeout(t1);
-  }, [step]);
-
-
   return (
-    <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Unsupervised Learning" : "Aprendizaje No Supervisado"}</h2>
-        <p className="text-muted-foreground text-lg md:text-xl">{en ? "The machine finds hidden patterns on its own" : "La máquina encuentra patrones ocultos por sí sola"}</p>
-      </div>
-      <div className="lesson-canvas">
-        <svg viewBox="0 0 800 520" className="w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ul-bg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="hsl(200,15%,8%)" />
-              <stop offset="100%" stopColor="hsl(200,10%,4%)" />
-            </linearGradient>
-            <linearGradient id="ul-accent" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(200,70%,55%)" />
-              <stop offset="100%" stopColor="hsl(220,60%,50%)" />
-            </linearGradient>
-            <filter id="ul-glow">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
-          <rect width="800" height="520" rx="16" fill="url(#ul-bg)" />
+    <LessonDeck
+      title={en ? "Unsupervised Learning" : "Aprendizaje No Supervisado"}
+      subtitle={
+        en
+          ? "The machine finds hidden patterns on its own"
+          : "La máquina encuentra patrones ocultos por sí sola"
+      }
+      hue={200}
+      sat={70}
+      slides={[
+        CoreSlide,
+        VersusSlide,
+        TypesSlide,
+        AppsSlide,
+        WhenSlide,
+        HybridSlide,
+        SummarySlide,
+      ]}
+    />
+  );
+}
 
-          {/* Step 0: Core Idea — scattered dots that group */}
-          {step === 0 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
-                {en ? "The Core Idea" : "La Idea Central"}
+/** Small icon → icon → icon pipeline with flowing dots between steps. */
+function IconFlow({
+  icons,
+  cx,
+  y,
+  color,
+  delay,
+}: {
+  icons: LucideIcon[];
+  cx: number;
+  y: number;
+  color: string;
+  delay: number;
+}) {
+  const gap = 78;
+  const x0 = cx - gap;
+  return (
+    <g>
+      {icons.map((Icon, i) => (
+        <g key={i}>
+          <IconBadge
+            icon={Icon}
+            x={x0 + i * gap}
+            y={y}
+            size={40}
+            color={color}
+            delay={delay + i * 0.25}
+            ripple={false}
+          />
+          {i < icons.length - 1 && (
+            <FlowDots
+              path={`M${x0 + i * gap + 22},${y} L${x0 + (i + 1) * gap - 22},${y}`}
+              count={2}
+              dur={1}
+              r={3}
+              color={color}
+              delay={delay + 0.4}
+            />
+          )}
+          {i < icons.length - 1 && (
+            <DrawLine
+              x1={x0 + i * gap + 22}
+              y1={y}
+              x2={x0 + (i + 1) * gap - 22}
+              y2={y}
+              stroke={color}
+              strokeOpacity="0.4"
+              delay={delay + i * 0.25 + 0.1}
+              duration={0.3}
+            />
+          )}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/* ───────────── 0. The core idea: scattered grey dots organise themselves ───────────── */
+
+function CoreSlide() {
+  const { en } = useDeck();
+  const clusters = [
+    {
+      cx: 195,
+      cy: 205,
+      r: 60,
+      color: RED,
+      label: en ? "Cluster A" : "Grupo A",
+      pts: [
+        [180, 200],
+        [210, 170],
+        [195, 235],
+        [225, 205],
+        [165, 215],
+      ],
+    },
+    {
+      cx: 400,
+      cy: 305,
+      r: 60,
+      color: BLUE,
+      label: en ? "Cluster B" : "Grupo B",
+      pts: [
+        [400, 300],
+        [430, 275],
+        [375, 325],
+        [415, 340],
+        [385, 280],
+      ],
+    },
+    {
+      cx: 610,
+      cy: 200,
+      r: 55,
+      color: GREEN,
+      label: en ? "Cluster C" : "Grupo C",
+      pts: [
+        [610, 195],
+        [585, 225],
+        [635, 175],
+        [625, 220],
+        [595, 185],
+      ],
+    },
+  ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "No labels, no teacher — the machine discovers structure alone"
+            : "Sin etiquetas, sin profesor — la máquina descubre estructura sola"
+        }
+      >
+        {en ? "The Core Idea" : "La Idea Central"}
+      </SlideTitle>
+      {clusters.map((c, ci) =>
+        c.pts.map(([x, y], i) => {
+          const k = ci * 5 + i;
+          // Deterministic "random" starting spot
+          const sx = 130 + ((k * 137) % 540);
+          const sy = 120 + ((k * 89) % 250);
+          return (
+            <m.circle
+              key={k}
+              r="10"
+              initial={{ cx: sx, cy: sy, fill: "hsl(0,0%,35%)", opacity: 0 }}
+              animate={{ cx: x, cy: y, fill: c.color, opacity: 1 }}
+              transition={{
+                opacity: { duration: 0.3, delay: k * 0.04 },
+                cx: {
+                  type: "spring",
+                  stiffness: 60,
+                  damping: 12,
+                  delay: 1 + k * 0.05,
+                },
+                cy: {
+                  type: "spring",
+                  stiffness: 60,
+                  damping: 12,
+                  delay: 1 + k * 0.05,
+                },
+                fill: { duration: 0.6, delay: 2 + ci * 0.2 },
+              }}
+            />
+          );
+        }),
+      )}
+      {clusters.map((c, ci) => (
+        <g key={c.label}>
+          <m.circle
+            cx={c.cx}
+            cy={c.cy}
+            r={c.r}
+            fill="none"
+            stroke={c.color}
+            strokeWidth="1.8"
+            strokeDasharray="6 4"
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 0.7, scale: 1 }}
+            transition={{
+              type: "spring",
+              stiffness: 140,
+              damping: 12,
+              delay: 2.4 + ci * 0.2,
+            }}
+          />
+          <FadeText
+            x={c.cx}
+            y={c.cy + c.r + 22}
+            textAnchor="middle"
+            fill={c.color}
+            fontSize="13"
+            fontWeight="800"
+            delay={2.6 + ci * 0.2}
+          >
+            {c.label}
+          </FadeText>
+        </g>
+      ))}
+      <Card
+        x={120}
+        y={410}
+        w={560}
+        h={62}
+        r={14}
+        delay={3}
+        stroke={BLUE}
+        fill="hsl(200,40%,8%)"
+      >
+        <HelpCircle x={318} y={421} width={16} height={16} color={BLUE} />
+        <text
+          x="410"
+          y="434"
+          textAnchor="middle"
+          fill={BLUE}
+          fontSize="13.5"
+          fontWeight="800"
+        >
+          {en ? "No labels!" : "¡Sin etiquetas!"}
+        </text>
+        <text
+          x="400"
+          y="458"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="12.5"
+        >
+          {en
+            ? "The AI doesn't know what the groups ARE — just that they exist"
+            : "La IA no sabe QUÉ son los grupos — solo que existen"}
+        </text>
+      </Card>
+    </g>
+  );
+}
+
+/* ───────────── 1. Supervised vs Unsupervised ───────────── */
+
+function VersusSlide() {
+  const { en } = useDeck();
+  const sup = en
+    ? [
+        "Has labeled data",
+        '"This is a cat, this is a dog"',
+        "Predicts known categories",
+        "Needs human annotation",
+      ]
+    : [
+        "Tiene datos etiquetados",
+        '"Esto es un gato, esto es un perro"',
+        "Predice categorías conocidas",
+        "Necesita anotación humana",
+      ];
+  const uns = en
+    ? [
+        "No labels at all",
+        '"Find structure in this data"',
+        "Discovers unknown groups",
+        "No human annotation needed",
+      ]
+    : [
+        "Sin etiquetas de ningún tipo",
+        '"Encuentra estructura en estos datos"',
+        "Descubre grupos desconocidos",
+        "No necesita anotación humana",
+      ];
+  const column = (x: number, items: string[], color: string, d: number) =>
+    items.map((t, i) => (
+      <g key={t}>
+        <m.rect
+          x={x}
+          y={194 + i * 30}
+          width="7"
+          height="7"
+          fill={color}
+          transform={`rotate(45 ${x + 3.5} ${197.5 + i * 30})`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: d + i * 0.15 }}
+        />
+        <FadeText
+          x={x + 16}
+          y={202 + i * 30}
+          fill={INK.body}
+          fontSize="12"
+          delay={d + i * 0.15}
+        >
+          {t}
+        </FadeText>
+      </g>
+    ));
+  return (
+    <g>
+      <SlideTitle>
+        {en ? "Supervised vs. Unsupervised" : "Supervisado vs. No Supervisado"}
+      </SlideTitle>
+      <Card
+        x={40}
+        y={76}
+        w={345}
+        h={334}
+        r={16}
+        delay={0.1}
+        stroke={ORANGE}
+        fill="hsl(28,30%,7%)"
+      />
+      <Tag x={110} y={93} width={18} height={18} color={ORANGE} />
+      <text
+        x="222"
+        y="108"
+        textAnchor="middle"
+        fill={ORANGE}
+        fontSize="15.5"
+        fontWeight="900"
+      >
+        {en ? "Supervised" : "Supervisado"}
+      </text>
+      <IconFlow
+        icons={[Tag, Brain, Check]}
+        cx={212}
+        y={150}
+        color={ORANGE}
+        delay={0.4}
+      />
+      {column(66, sup, ORANGE, 1)}
+      <Card
+        x={70}
+        y={334}
+        w={285}
+        h={36}
+        r={10}
+        delay={1.6}
+        stroke="hsl(28,60%,30%)"
+        fill="hsl(28,40%,10%)"
+      >
+        <Target x={136} y={343} width={16} height={16} color={ORANGE} />
+        <text
+          x="222"
+          y="357"
+          textAnchor="middle"
+          fill={ORANGE}
+          fontSize="12.5"
+          fontWeight="700"
+        >
+          {en ? '"What is this?"' : '"¿Qué es esto?"'}
+        </text>
+      </Card>
+
+      <Card
+        x={415}
+        y={76}
+        w={345}
+        h={334}
+        r={16}
+        delay={0.2}
+        stroke={BLUE}
+        fill="hsl(200,30%,7%)"
+      />
+      <Search x={484} y={93} width={18} height={18} color={BLUE} />
+      <text
+        x="597"
+        y="108"
+        textAnchor="middle"
+        fill={BLUE}
+        fontSize="15.5"
+        fontWeight="900"
+      >
+        {en ? "Unsupervised" : "No Supervisado"}
+      </text>
+      <IconFlow
+        icons={[HelpCircle, Brain, Search]}
+        cx={587}
+        y={150}
+        color={BLUE}
+        delay={0.6}
+      />
+      {column(441, uns, BLUE, 1.2)}
+      <Card
+        x={445}
+        y={334}
+        w={285}
+        h={36}
+        r={10}
+        delay={1.8}
+        stroke="hsl(200,50%,28%)"
+        fill="hsl(200,30%,10%)"
+      >
+        <Search x={482} y={343} width={16} height={16} color={BLUE} />
+        <text
+          x="597"
+          y="357"
+          textAnchor="middle"
+          fill={BLUE}
+          fontSize="12.5"
+          fontWeight="700"
+        >
+          {en ? '"What groups exist here?"' : '"¿Qué grupos hay aquí?"'}
+        </text>
+      </Card>
+
+      <Card
+        x={150}
+        y={428}
+        w={500}
+        h={38}
+        r={19}
+        delay={2.2}
+        stroke={INK.stroke}
+      >
+        <text x="400" y="452" textAnchor="middle" fill={INK.body} fontSize="13">
+          {en
+            ? "One learns WITH answers, the other discovers WITHOUT them"
+            : "Uno aprende CON respuestas, el otro descubre SIN ellas"}
+        </text>
+      </Card>
+    </g>
+  );
+}
+
+/* ───────────── 2. Types: each with its own live mini-plot ───────────── */
+
+function TypesSlide() {
+  const { en, reduced } = useDeck();
+  const types = en
+    ? [
+        {
+          icon: ScatterChart,
+          title: "Clustering",
+          desc: "Group similar data points together",
+          example: "K-Means, DBSCAN, Hierarchical",
+          color: BLUE,
+        },
+        {
+          icon: Minimize2,
+          title: "Dimensionality Reduction",
+          desc: "Compress data while preserving meaning",
+          example: "PCA, t-SNE, UMAP",
+          color: GREEN,
+        },
+        {
+          icon: AlertCircle,
+          title: "Anomaly Detection",
+          desc: "Find data points that don't fit",
+          example: "Isolation Forest, Autoencoders",
+          color: RED,
+        },
+      ]
+    : [
+        {
+          icon: ScatterChart,
+          title: "Agrupamiento (Clustering)",
+          desc: "Agrupar puntos de datos similares",
+          example: "K-Means, DBSCAN, Jerárquico",
+          color: BLUE,
+        },
+        {
+          icon: Minimize2,
+          title: "Reducción de Dimensionalidad",
+          desc: "Comprimir datos preservando significado",
+          example: "PCA, t-SNE, UMAP",
+          color: GREEN,
+        },
+        {
+          icon: AlertCircle,
+          title: "Detección de Anomalías",
+          desc: "Encontrar datos que no encajan",
+          example: "Isolation Forest, Autoencoders",
+          color: RED,
+        },
+      ];
+  const loop = {
+    duration: 2.2,
+    repeat: Infinity,
+    repeatType: "reverse" as const,
+    ease: "easeInOut" as const,
+    repeatDelay: 0.8,
+  };
+  const plot = (i: number, cx: number, cy: number, d: number) => {
+    const pts = [0, 1, 2, 3, 4, 5, 6, 7];
+    if (i === 0)
+      return pts.map((k) => {
+        const g = k % 2;
+        const sx = cx - 34 + ((k * 23) % 68);
+        const sy = cy - 26 + ((k * 31) % 52);
+        const tx = cx + (g ? 22 : -22) + ((k % 3) - 1) * 6;
+        const ty = cy + ((k >> 1) - 1.5) * 8;
+        return (
+          <m.circle
+            key={k}
+            r="4.5"
+            fill={g ? BLUE : "hsl(200,40%,42%)"}
+            initial={{ cx: sx, cy: sy }}
+            animate={
+              reduced ? { cx: tx, cy: ty } : { cx: [sx, tx], cy: [sy, ty] }
+            }
+            transition={reduced ? undefined : { ...loop, delay: d }}
+          />
+        );
+      });
+    if (i === 1)
+      return (
+        <g>
+          <line
+            x1={cx - 40}
+            y1={cy}
+            x2={cx + 40}
+            y2={cy}
+            stroke={GREEN}
+            strokeOpacity="0.35"
+            strokeDasharray="3 3"
+          />
+          {pts.map((k) => {
+            const x = cx - 35 + k * 10;
+            const sy = cy - 24 + ((k * 37) % 48);
+            return (
+              <m.circle
+                key={k}
+                cx={x}
+                r="4"
+                fill={GREEN}
+                initial={{ cy: sy }}
+                animate={reduced ? { cy } : { cy: [sy, cy] }}
+                transition={reduced ? undefined : { ...loop, delay: d }}
+              />
+            );
+          })}
+        </g>
+      );
+    return (
+      <g>
+        {pts.slice(0, 7).map((k) => (
+          <circle
+            key={k}
+            cx={cx - 22 + ((k * 13) % 26)}
+            cy={cy - 8 + ((k * 7) % 22)}
+            r="4"
+            fill={INK.muted}
+          />
+        ))}
+        <Pulse scale={1.5} duration={1.2}>
+          <circle cx={cx + 30} cy={cy - 20} r="5" fill={RED} />
+        </Pulse>
+        {!reduced && (
+          <m.circle
+            cx={cx + 30}
+            cy={cy - 20}
+            r="5"
+            fill="none"
+            stroke={RED}
+            initial={{ opacity: 0.8, scale: 1 }}
+            animate={{ opacity: 0, scale: 3 }}
+            transition={{ duration: 1.4, repeat: Infinity, delay: d }}
+          />
+        )}
+      </g>
+    );
+  };
+  return (
+    <g>
+      <SlideTitle>
+        {en
+          ? "Types of Unsupervised Learning"
+          : "Tipos de Aprendizaje No Supervisado"}
+      </SlideTitle>
+      {types.map((t, i) => {
+        const y = 80 + i * 112;
+        const d = 0.2 + i * 0.35;
+        return (
+          <g key={t.title}>
+            <Card
+              x={40}
+              y={y}
+              w={720}
+              h={98}
+              r={16}
+              delay={d}
+              stroke={t.color}
+            />
+            <rect
+              x="60"
+              y={y + 12}
+              width="104"
+              height="74"
+              rx="12"
+              fill={INK.panelHi}
+            />
+            {plot(i, 112, y + 49, d + 0.4)}
+            <Reveal from="scale" delay={d + 0.1}>
+              <t.icon
+                x={186}
+                y={y + 16}
+                width={20}
+                height={20}
+                color={t.color}
+              />
+            </Reveal>
+            <FadeText
+              x="214"
+              y={y + 32}
+              fill={INK.text}
+              fontSize="15.5"
+              fontWeight="800"
+              delay={d + 0.15}
+            >
+              {t.title}
+            </FadeText>
+            <FadeText
+              x="186"
+              y={y + 56}
+              fill={INK.body}
+              fontSize="13"
+              delay={d + 0.2}
+            >
+              {t.desc}
+            </FadeText>
+            <FadeText
+              x="186"
+              y={y + 79}
+              fill={t.color}
+              fontSize="12.5"
+              fontWeight="600"
+              delay={d + 0.25}
+            >
+              {(en ? "Algorithms: " : "Algoritmos: ") + t.example}
+            </FadeText>
+          </g>
+        );
+      })}
+      <FadeText
+        x="400"
+        y="448"
+        textAnchor="middle"
+        fill={BLUE}
+        fontSize="14.5"
+        fontWeight="700"
+        delay={1.6}
+      >
+        {en
+          ? "Each type reveals different hidden structure in your data"
+          : "Cada tipo revela diferente estructura oculta en tus datos"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 3. Real-world applications ───────────── */
+
+function AppsSlide() {
+  const { en } = useDeck();
+  const apps: {
+    icon: LucideIcon;
+    title: string;
+    desc: string;
+    stat: string;
+    color: string;
+  }[] = en
+    ? [
+        {
+          icon: ShoppingCart,
+          title: "Customer Segmentation",
+          desc: "Group buyers by behavior without pre-defined categories",
+          stat: "Amazon, Netflix",
+          color: BLUE,
+        },
+        {
+          icon: CreditCard,
+          title: "Fraud Detection",
+          desc: "Spot unusual transactions that don't fit normal patterns",
+          stat: "Banks, PayPal",
+          color: RED,
+        },
+        {
+          icon: Dna,
+          title: "Genomics",
+          desc: "Discover groups of similar genes across species",
+          stat: "Cancer research",
+          color: GREEN,
+        },
+        {
+          icon: Newspaper,
+          title: "Topic Discovery",
+          desc: "Google News automatically groups related articles",
+          stat: "Millions of articles",
+          color: GOLD,
+        },
+        {
+          icon: ImageDown,
+          title: "Image Compression",
+          desc: "Reduce image size by finding redundant patterns",
+          stat: "JPEG, autoencoders",
+          color: PURPLE,
+        },
+      ]
+    : [
+        {
+          icon: ShoppingCart,
+          title: "Segmentación de Clientes",
+          desc: "Agrupar compradores por comportamiento sin categorías previas",
+          stat: "Amazon, Netflix",
+          color: BLUE,
+        },
+        {
+          icon: CreditCard,
+          title: "Detección de Fraude",
+          desc: "Detectar transacciones inusuales que no encajan en patrones normales",
+          stat: "Bancos, PayPal",
+          color: RED,
+        },
+        {
+          icon: Dna,
+          title: "Genómica",
+          desc: "Descubrir grupos de genes similares entre especies",
+          stat: "Investigación de cáncer",
+          color: GREEN,
+        },
+        {
+          icon: Newspaper,
+          title: "Descubrimiento de Temas",
+          desc: "Google News agrupa automáticamente artículos relacionados",
+          stat: "Millones de artículos",
+          color: GOLD,
+        },
+        {
+          icon: ImageDown,
+          title: "Compresión de Imágenes",
+          desc: "Reducir tamaño encontrando patrones redundantes",
+          stat: "JPEG, autoencoders",
+          color: PURPLE,
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle>
+        {en ? "Real-World Applications" : "Aplicaciones en el Mundo Real"}
+      </SlideTitle>
+      {apps.map((a, i) => {
+        const y = 76 + i * 76;
+        const d = 0.2 + i * 0.2;
+        const pillW = a.stat.length * 7.4 + 26;
+        return (
+          <g key={a.title}>
+            <Card
+              x={40}
+              y={y}
+              w={720}
+              h={64}
+              r={14}
+              delay={d}
+              stroke={a.color}
+            />
+            <IconBadge
+              icon={a.icon}
+              x={78}
+              y={y + 32}
+              size={38}
+              color={a.color}
+              delay={d + 0.1}
+            />
+            <FadeText
+              x="112"
+              y={y + 26}
+              fill={INK.text}
+              fontSize="14.5"
+              fontWeight="800"
+              delay={d + 0.15}
+            >
+              {a.title}
+            </FadeText>
+            <FadeText
+              x="112"
+              y={y + 48}
+              fill={INK.muted}
+              fontSize="12.5"
+              delay={d + 0.2}
+            >
+              {a.desc}
+            </FadeText>
+            <m.g
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{
+                type: "spring",
+                stiffness: 300,
+                damping: 14,
+                delay: d + 0.45,
+              }}
+            >
+              <rect
+                x={746 - pillW}
+                y={y + 9}
+                width={pillW}
+                height="24"
+                rx="12"
+                fill={INK.panelHi}
+                stroke={a.color}
+              />
+              <text
+                x={746 - pillW / 2}
+                y={y + 26}
+                textAnchor="middle"
+                fill={a.color}
+                fontSize="12.5"
+                fontWeight="800"
+              >
+                {a.stat}
               </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "No labels, no teacher — the machine discovers structure alone" : "Sin etiquetas, sin profesor — la máquina descubre estructura sola"}
-              </text>
+            </m.g>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
 
-              {/* Scattered dots that animate into groups */}
-              {[
-                { cx: 180, cy: 200, color: "hsl(0,70%,50%)", group: "A" },
-                { cx: 210, cy: 170, color: "hsl(0,70%,50%)", group: "A" },
-                { cx: 195, cy: 235, color: "hsl(0,70%,50%)", group: "A" },
-                { cx: 225, cy: 205, color: "hsl(0,70%,50%)", group: "A" },
-                { cx: 165, cy: 215, color: "hsl(0,70%,50%)", group: "A" },
-                { cx: 400, cy: 300, color: "hsl(200,70%,50%)", group: "B" },
-                { cx: 430, cy: 275, color: "hsl(200,70%,50%)", group: "B" },
-                { cx: 375, cy: 325, color: "hsl(200,70%,50%)", group: "B" },
-                { cx: 415, cy: 340, color: "hsl(200,70%,50%)", group: "B" },
-                { cx: 385, cy: 280, color: "hsl(200,70%,50%)", group: "B" },
-                { cx: 610, cy: 195, color: "hsl(120,50%,45%)", group: "C" },
-                { cx: 585, cy: 225, color: "hsl(120,50%,45%)", group: "C" },
-                { cx: 635, cy: 175, color: "hsl(120,50%,45%)", group: "C" },
-                { cx: 625, cy: 220, color: "hsl(120,50%,45%)", group: "C" },
-                { cx: 595, cy: 185, color: "hsl(120,50%,45%)", group: "C" },
-              ].map((dot, i) => (
-                <circle key={i} cx={dot.cx} cy={dot.cy} r="10" fill={animate ? dot.color : "hsl(0,0%,35%)"} className="transition-all duration-1000" style={{ transitionDelay: `${i * 60}ms` }} />
-              ))}
+/* ───────────── 4. When to use it: a decision tree ───────────── */
 
-              {/* Cluster circles */}
-              {animate && (
-                <>
-                  <circle cx="195" cy="205" r="60" fill="none" stroke="hsl(0,70%,50%)" strokeWidth="1.5" strokeDasharray="5 3" opacity="0.5" className="transition-opacity duration-1000" />
-                  <circle cx="400" cy="305" r="60" fill="none" stroke="hsl(200,70%,50%)" strokeWidth="1.5" strokeDasharray="5 3" opacity="0.5" className="transition-opacity duration-1000" />
-                  <circle cx="610" cy="200" r="55" fill="none" stroke="hsl(120,50%,45%)" strokeWidth="1.5" strokeDasharray="5 3" opacity="0.5" className="transition-opacity duration-1000" />
-                </>
+function WhenSlide() {
+  const { en } = useDeck();
+  const uses: { icon: LucideIcon; text: string; color: string }[] = en
+    ? [
+        {
+          icon: Search,
+          text: "Exploring new, unlabeled datasets",
+          color: BLUE,
+        },
+        {
+          icon: Puzzle,
+          text: "Finding hidden customer segments",
+          color: GREEN,
+        },
+        {
+          icon: AlertCircle,
+          text: "Detecting anomalies without examples of fraud",
+          color: RED,
+        },
+        {
+          icon: BarChart3,
+          text: "Preprocessing data before supervised learning",
+          color: GOLD,
+        },
+      ]
+    : [
+        {
+          icon: Search,
+          text: "Explorar datasets nuevos sin etiquetar",
+          color: BLUE,
+        },
+        {
+          icon: Puzzle,
+          text: "Encontrar segmentos ocultos de clientes",
+          color: GREEN,
+        },
+        {
+          icon: AlertCircle,
+          text: "Detectar anomalías sin ejemplos de fraude",
+          color: RED,
+        },
+        {
+          icon: BarChart3,
+          text: "Preprocesar datos antes de aprendizaje supervisado",
+          color: GOLD,
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "It's ideal when you don't know what you're looking for"
+            : "Es ideal cuando no sabes lo que estás buscando"
+        }
+      >
+        {en ? "When to Use Unsupervised?" : "¿Cuándo Usar No Supervisado?"}
+      </SlideTitle>
+      <Reveal from="scale" spring delay={0.2}>
+        <rect
+          x="280"
+          y="96"
+          width="240"
+          height="46"
+          rx="14"
+          fill="hsl(200,40%,10%)"
+          stroke={BLUE}
+          strokeWidth="2"
+        />
+        <text
+          x="400"
+          y="124"
+          textAnchor="middle"
+          fill={BLUE}
+          fontSize="14"
+          fontWeight="800"
+        >
+          {en ? "Do you have labels?" : "¿Tienes etiquetas?"}
+        </text>
+      </Reveal>
+      <DrawLine
+        x1={330}
+        y1={142}
+        x2={200}
+        y2={186}
+        stroke={GREEN}
+        strokeWidth="2"
+        delay={0.6}
+        duration={0.4}
+      />
+      <DrawLine
+        x1={470}
+        y1={142}
+        x2={600}
+        y2={186}
+        stroke={RED}
+        strokeWidth="2"
+        delay={0.6}
+        duration={0.4}
+      />
+      <FadeText
+        x="246"
+        y="166"
+        fill={GREEN}
+        fontSize="13"
+        fontWeight="800"
+        delay={0.8}
+      >
+        {en ? "Yes" : "Sí"}
+      </FadeText>
+      <FadeText
+        x="540"
+        y="166"
+        fill={RED}
+        fontSize="13"
+        fontWeight="800"
+        delay={0.8}
+      >
+        No
+      </FadeText>
+      <FlowDots
+        path="M400,142 L600,214"
+        count={1}
+        dur={1.6}
+        r={6}
+        color={BLUE}
+        delay={1.6}
+      />
+      <FlowDots
+        path="M400,142 L200,214"
+        count={1}
+        dur={1.6}
+        r={6}
+        color={ORANGE}
+        delay={2.4}
+      />
+
+      <Card
+        x={80}
+        y={188}
+        w={240}
+        h={66}
+        r={14}
+        delay={0.9}
+        stroke={ORANGE}
+        fill="hsl(28,30%,7%)"
+      >
+        <text
+          x="200"
+          y="215"
+          textAnchor="middle"
+          fill={ORANGE}
+          fontSize="14.5"
+          fontWeight="800"
+        >
+          {"→ " + (en ? "Supervised" : "Supervisado")}
+        </text>
+        <text
+          x="200"
+          y="238"
+          textAnchor="middle"
+          fill={INK.muted}
+          fontSize="12.5"
+        >
+          {en ? "Classification / Regression" : "Clasificación / Regresión"}
+        </text>
+      </Card>
+      <Card
+        x={480}
+        y={188}
+        w={240}
+        h={66}
+        r={14}
+        delay={1}
+        stroke={BLUE}
+        fill="hsl(200,30%,7%)"
+        glow
+      >
+        <text
+          x="600"
+          y="215"
+          textAnchor="middle"
+          fill={BLUE}
+          fontSize="14.5"
+          fontWeight="800"
+        >
+          {"→ " + (en ? "Unsupervised" : "No Supervisado")}
+        </text>
+        <text
+          x="600"
+          y="238"
+          textAnchor="middle"
+          fill={INK.muted}
+          fontSize="12.5"
+        >
+          {en ? "Clustering / Discovery" : "Agrupamiento / Descubrimiento"}
+        </text>
+      </Card>
+
+      <FadeText
+        x="400"
+        y="296"
+        textAnchor="middle"
+        fill={BLUE}
+        fontSize="15"
+        fontWeight="800"
+        delay={1.4}
+      >
+        {en
+          ? "Best scenarios for Unsupervised:"
+          : "Mejores escenarios para No Supervisado:"}
+      </FadeText>
+      <ConceptList
+        x={200}
+        y={330}
+        dy={34}
+        delay={1.6}
+        fontSize={13.5}
+        badge={28}
+        items={uses}
+      />
+    </g>
+  );
+}
+
+/* ───────────── 5. Hybrid approaches: labels spread, data labels itself ───────────── */
+
+function HybridSlide() {
+  const { en, reduced } = useDeck();
+  const semi = en
+    ? [
+        "Label 1% of data manually",
+        "Use unsupervised to propagate",
+        "90%+ accuracy with 10x less labels",
+      ]
+    : [
+        "Etiquetar 1% de datos manualmente",
+        "Usar no supervisado para propagar",
+        "90%+ precisión con 10x menos etiquetas",
+      ];
+  const self = en
+    ? [
+        '"Predict the next word" (GPT)',
+        '"Fill in the blank" (BERT)',
+        "Foundation of modern LLMs",
+      ]
+    : [
+        '"Predice la siguiente palabra" (GPT)',
+        '"Rellena el espacio" (BERT)',
+        "Base de los LLMs modernos",
+      ];
+  const words = en ? ["The", "cat", "sat"] : ["El", "gato", "duerme"];
+  const bullets = (items: string[], x: number, color: string, d: number) =>
+    items.map((t, i) => (
+      <g key={t}>
+        <m.circle
+          cx={x}
+          cy={276 + i * 30}
+          r="3"
+          fill={color}
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: d + i * 0.15 }}
+        />
+        <FadeText
+          x={x + 12}
+          y={280 + i * 30}
+          fill={INK.body}
+          fontSize="12"
+          delay={d + i * 0.15}
+        >
+          {t}
+        </FadeText>
+      </g>
+    ));
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Modern techniques that combine labeled and unlabeled data"
+            : "Técnicas modernas que combinan datos etiquetados y sin etiquetar"
+        }
+      >
+        {en
+          ? "Beyond Unsupervised: Hybrid Approaches"
+          : "Más Allá: Enfoques Híbridos"}
+      </SlideTitle>
+
+      {/* Semi-supervised: two labels spread to their neighbours */}
+      <Card
+        x={40}
+        y={94}
+        w={345}
+        h={300}
+        r={16}
+        delay={0.1}
+        stroke={GREEN}
+        fill="hsl(130,25%,7%)"
+      />
+      <text
+        x="212"
+        y="124"
+        textAnchor="middle"
+        fill={GREEN}
+        fontSize="15.5"
+        fontWeight="900"
+      >
+        {en ? "Semi-Supervised" : "Semi-Supervisado"}
+      </text>
+      <FadeText
+        x="212"
+        y="156"
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="12.5"
+        delay={0.3}
+      >
+        {en
+          ? "Few labels + lots of unlabeled data"
+          : "Pocos etiquetados + muchos sin etiquetar"}
+      </FadeText>
+      {[0, 1, 2, 3, 4, 5, 6].map((k) => {
+        const x = 92 + k * 40;
+        const labeled = k < 2;
+        const d = 0.6 + k * 0.05;
+        return (
+          <g key={k}>
+            <Reveal from="scale" spring delay={d}>
+              <circle
+                cx={x}
+                cy={208}
+                r="16"
+                fill={INK.panelHi}
+                stroke={labeled ? GREEN : INK.stroke}
+                strokeWidth="1.5"
+              />
+              {labeled ? (
+                <Tag x={x - 8} y={200} width={16} height={16} color={GREEN} />
+              ) : (
+                <HelpCircle
+                  x={x - 8}
+                  y={200}
+                  width={16}
+                  height={16}
+                  color={INK.muted}
+                />
               )}
+            </Reveal>
+            {!labeled && (
+              <m.g
+                initial={{ opacity: 0, scale: 0.4 }}
+                animate={
+                  reduced
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: [0, 0, 1, 1, 0], scale: [0.4, 0.4, 1, 1, 0.4] }
+                }
+                transition={
+                  reduced
+                    ? { delay: 1.4 }
+                    : {
+                        duration: 4,
+                        times: [0, 0.1 + k * 0.07, 0.2 + k * 0.07, 0.9, 1],
+                        repeat: Infinity,
+                        delay: 1.2,
+                      }
+                }
+              >
+                <circle
+                  cx={x}
+                  cy={208}
+                  r="16"
+                  fill="hsl(130,35%,14%)"
+                  stroke={GREEN}
+                  strokeWidth="1.5"
+                />
+                <Tag x={x - 8} y={200} width={16} height={16} color={GREEN} />
+              </m.g>
+            )}
+          </g>
+        );
+      })}
+      {bullets(semi, 70, GREEN, 1.2)}
 
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1000ms" }}>
-                <text x="195" y="285" textAnchor="middle" fill="hsl(0,70%,60%)" fontSize="12" fontWeight="600">{en ? "Cluster A" : "Grupo A"}</text>
-                <text x="400" y="385" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="12" fontWeight="600">{en ? "Cluster B" : "Grupo B"}</text>
-                <text x="610" y="275" textAnchor="middle" fill="hsl(120,50%,55%)" fontSize="12" fontWeight="600">{en ? "Cluster C" : "Grupo C"}</text>
-              </g>
-
-              {/* Key difference callout */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1300ms" }}>
-                <rect x="200" y="420" width="400" height="50" rx="14" fill="hsl(200,40%,8%)" stroke="hsl(200,60%,30%)" strokeWidth="1.5" />
-                <text x="400" y="440" textAnchor="middle" fill="hsl(200,70%,65%)" fontSize="12" fontWeight="600">
-                  {en ? "❓ No labels!" : "❓ ¡Sin etiquetas!"}
+      {/* Self-supervised: the data hides a word and learns to fill it */}
+      <Card
+        x={415}
+        y={94}
+        w={345}
+        h={300}
+        r={16}
+        delay={0.2}
+        stroke={PURPLE}
+        fill="hsl(280,25%,8%)"
+      />
+      <text
+        x="587"
+        y="124"
+        textAnchor="middle"
+        fill={PURPLE}
+        fontSize="15.5"
+        fontWeight="900"
+      >
+        {en ? "Self-Supervised" : "Auto-Supervisado"}
+      </text>
+      <FadeText
+        x="587"
+        y="156"
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="12.5"
+        delay={0.4}
+      >
+        {en
+          ? "Data creates its own labels!"
+          : "¡Los datos crean sus propias etiquetas!"}
+      </FadeText>
+      {words.map((w, i) => {
+        const x = 495 + i * 92;
+        const masked = i === 2;
+        return (
+          <g key={w}>
+            <Reveal from="scale" spring delay={0.7 + i * 0.15}>
+              <rect
+                x={x - 40}
+                y={192}
+                width="80"
+                height="32"
+                rx="8"
+                fill={masked ? "hsl(280,30%,14%)" : INK.panelHi}
+                stroke={masked ? PURPLE : INK.stroke}
+                strokeDasharray={masked ? "4 3" : undefined}
+              />
+              {!masked && (
+                <text
+                  x={x}
+                  y={213}
+                  textAnchor="middle"
+                  fill={INK.text}
+                  fontSize="13.5"
+                  fontWeight="700"
+                >
+                  {w}
                 </text>
-                <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">
-                  {en ? "The AI doesn't know what the groups ARE — just that they exist" : "La IA no sabe QUÉ son los grupos — solo que existen"}
-                </text>
-              </g>
-            </g>
-          )}
+              )}
+            </Reveal>
+            {masked && (
+              <m.text
+                x={x}
+                y={213}
+                textAnchor="middle"
+                fill={PURPLE}
+                fontSize="13.5"
+                fontWeight="800"
+                initial={{ opacity: 0 }}
+                animate={
+                  reduced ? { opacity: 1 } : { opacity: [0, 0, 1, 1, 0] }
+                }
+                transition={
+                  reduced
+                    ? { delay: 1.4 }
+                    : {
+                        duration: 3.2,
+                        times: [0, 0.35, 0.45, 0.9, 1],
+                        repeat: Infinity,
+                        delay: 1.2,
+                      }
+                }
+              >
+                {w}
+              </m.text>
+            )}
+          </g>
+        );
+      })}
+      <Reveal from="up" delay={1.1}>
+        <Brain x={575} y={232} width={22} height={22} color={PURPLE} />
+      </Reveal>
+      {bullets(self, 445, PURPLE, 1.4)}
 
-          {/* Step 1: Supervised vs Unsupervised Comparison */}
-          {step === 1 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
-                {en ? "Supervised vs. Unsupervised" : "Supervisado vs. No Supervisado"}
-              </text>
+      <Card x={130} y={414} w={540} h={44} r={16} delay={2} stroke={INK.stroke}>
+        <Lightbulb x={152} y={427} width={18} height={18} color={GOLD} />
+        <text
+          x="410"
+          y="441"
+          textAnchor="middle"
+          fill={BLUE}
+          fontSize="13"
+          fontWeight="700"
+        >
+          {en
+            ? "Self-supervised learning is how GPT & BERT were trained!"
+            : "¡El auto-supervisado es cómo se entrenaron GPT y BERT!"}
+        </text>
+      </Card>
+    </g>
+  );
+}
 
-              {/* Supervised side */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="55" y="85" width="320" height="330" rx="16" fill="hsl(25,20%,6%)" stroke="hsl(25,80%,35%)" strokeWidth="1.5" />
-                <rect x="55" y="85" width="320" height="38" rx="16" fill="hsl(25,30%,10%)" />
-                <text x="215" y="110" textAnchor="middle" fill="hsl(25,100%,55%)" fontSize="15" fontWeight="700">
-                  🏷️ {en ? "Supervised" : "Supervisado"}
-                </text>
+/* ───────────── 6. Summary ───────────── */
 
-                <text x="215" y="155" textAnchor="middle" fontSize="28">🏷️ → 🧠 → ✅</text>
-
-                {(en ? [
-                  "✦ Has labeled data",
-                  '✦ "This is a cat, this is a dog"',
-                  "✦ Predicts known categories",
-                  "✦ Needs human annotation",
-                ] : [
-                  "✦ Tiene datos etiquetados",
-                  '✦ "Esto es un gato, esto es un perro"',
-                  "✦ Predice categorías conocidas",
-                  "✦ Necesita anotación humana",
-                ]).map((txt, i) => (
-                  <text key={i} x="90" y={195 + i * 30} fill="hsl(0,0%,60%)" fontSize="12">{txt}</text>
-                ))}
-
-                <rect x="85" y="330" width="260" height="35" rx="10" fill="hsl(25,40%,10%)" stroke="hsl(25,60%,25%)" strokeWidth="1" />
-                <text x="215" y="352" textAnchor="middle" fill="hsl(25,80%,60%)" fontSize="11" fontWeight="600">
-                  {en ? '🎯 "What is this?"' : '🎯 "¿Qué es esto?"'}
-                </text>
-              </g>
-
-              {/* Unsupervised side */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "400ms" }}>
-                <rect x="425" y="85" width="320" height="330" rx="16" fill="hsl(200,20%,6%)" stroke="hsl(200,60%,35%)" strokeWidth="1.5" />
-                <rect x="425" y="85" width="320" height="38" rx="16" fill="hsl(200,30%,10%)" />
-                <text x="585" y="110" textAnchor="middle" fill="hsl(200,70%,55%)" fontSize="15" fontWeight="700">
-                  🔍 {en ? "Unsupervised" : "No Supervisado"}
-                </text>
-
-                <text x="585" y="155" textAnchor="middle" fontSize="28">❓ → 🧠 → 🔍</text>
-
-                {(en ? [
-                  "✦ No labels at all",
-                  '✦ "Find structure in this data"',
-                  "✦ Discovers unknown groups",
-                  "✦ No human annotation needed",
-                ] : [
-                  "✦ Sin etiquetas de ningún tipo",
-                  '✦ "Encuentra estructura en estos datos"',
-                  "✦ Descubre grupos desconocidos",
-                  "✦ No necesita anotación humana",
-                ]).map((txt, i) => (
-                  <text key={i} x="460" y={195 + i * 30} fill="hsl(0,0%,60%)" fontSize="12">{txt}</text>
-                ))}
-
-                <rect x="455" y="330" width="260" height="35" rx="10" fill="hsl(200,30%,10%)" stroke="hsl(200,50%,25%)" strokeWidth="1" />
-                <text x="585" y="352" textAnchor="middle" fill="hsl(200,60%,60%)" fontSize="11" fontWeight="600">
-                  {en ? '🔍 "What groups exist here?"' : '🔍 "¿Qué grupos hay aquí?"'}
-                </text>
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "800ms" }}>
-                <rect x="200" y="440" width="400" height="35" rx="17" fill="hsl(0,0%,8%)" stroke="hsl(0,0%,20%)" strokeWidth="1" />
-                <text x="400" y="462" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12">
-                  {en ? "One learns WITH answers, the other discovers WITHOUT them" : "Uno aprende CON respuestas, el otro descubre SIN ellas"}
-                </text>
-              </g>
-            </g>
-          )}
-
-          {/* Step 2: Types of Unsupervised Learning */}
-          {step === 2 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
-                {en ? "Types of Unsupervised Learning" : "Tipos de Aprendizaje No Supervisado"}
-              </text>
-
-              {(en ? [
-                { icon: "📊", title: "Clustering", desc: "Group similar data points together", example: "K-Means, DBSCAN, Hierarchical", color: "hsl(200,60%,40%)", y: 90 },
-                { icon: "📉", title: "Dimensionality Reduction", desc: "Compress data while preserving meaning", example: "PCA, t-SNE, UMAP", color: "hsl(150,50%,40%)", y: 200 },
-                { icon: "🔴", title: "Anomaly Detection", desc: "Find data points that don't fit", example: "Isolation Forest, Autoencoders", color: "hsl(0,60%,45%)", y: 310 },
-              ] : [
-                { icon: "📊", title: "Agrupamiento (Clustering)", desc: "Agrupar puntos de datos similares", example: "K-Means, DBSCAN, Jerárquico", color: "hsl(200,60%,40%)", y: 90 },
-                { icon: "📉", title: "Reducción de Dimensionalidad", desc: "Comprimir datos preservando significado", example: "PCA, t-SNE, UMAP", color: "hsl(150,50%,40%)", y: 200 },
-                { icon: "🔴", title: "Detección de Anomalías", desc: "Encontrar datos que no encajan", example: "Isolation Forest, Autoencoders", color: "hsl(0,60%,45%)", y: 310 },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${i * 350}ms` }}>
-                  <rect x="80" y={item.y} width="640" height="90" rx="16" fill="hsl(0,0%,7%)" stroke={item.color} strokeWidth="2" />
-                  <circle cx="135" cy={item.y + 45} r="28" fill={item.color} opacity="0.12" />
-                  <text x="135" y={item.y + 52} textAnchor="middle" fontSize="28">{item.icon}</text>
-                  <text x="185" y={item.y + 30} fill="hsl(0,0%,90%)" fontSize="15" fontWeight="700">{item.title}</text>
-                  <text x="185" y={item.y + 52} fill="hsl(0,0%,55%)" fontSize="12">{item.desc}</text>
-                  <text x="185" y={item.y + 74} fill={item.color} fontSize="11" fontWeight="500">{en ? "Algorithms: " : "Algoritmos: "}{item.example}</text>
-                </g>
-              ))}
-
-              <text x="400" y="450" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="13" fontWeight="600" opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}>
-                {en ? "Each type reveals different hidden structure in your data" : "Cada tipo revela diferente estructura oculta en tus datos"}
-              </text>
-            </g>
-          )}
-
-          {/* Step 3: Real-World Examples */}
-          {step === 3 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
-                {en ? "Real-World Applications" : "Aplicaciones en el Mundo Real"}
-              </text>
-
-              {(en ? [
-                { icon: "🛒", title: "Customer Segmentation", desc: "Group buyers by behavior without pre-defined categories", stat: "Amazon, Netflix", color: "hsl(200,60%,35%)" },
-                { icon: "💳", title: "Fraud Detection", desc: "Spot unusual transactions that don't fit normal patterns", stat: "Banks, PayPal", color: "hsl(0,55%,42%)" },
-                { icon: "🧬", title: "Genomics", desc: "Discover groups of similar genes across species", stat: "Cancer research", color: "hsl(150,50%,35%)" },
-                { icon: "📰", title: "Topic Discovery", desc: "Google News automatically groups related articles", stat: "Millions of articles", color: "hsl(40,70%,40%)" },
-                { icon: "🖼️", title: "Image Compression", desc: "Reduce image size by finding redundant patterns", stat: "JPEG, autoencoders", color: "hsl(280,50%,40%)" },
-              ] : [
-                { icon: "🛒", title: "Segmentación de Clientes", desc: "Agrupar compradores por comportamiento sin categorías previas", stat: "Amazon, Netflix", color: "hsl(200,60%,35%)" },
-                { icon: "💳", title: "Detección de Fraude", desc: "Detectar transacciones inusuales que no encajan en patrones normales", stat: "Bancos, PayPal", color: "hsl(0,55%,42%)" },
-                { icon: "🧬", title: "Genómica", desc: "Descubrir grupos de genes similares entre especies", stat: "Investigación de cáncer", color: "hsl(150,50%,35%)" },
-                { icon: "📰", title: "Descubrimiento de Temas", desc: "Google News agrupa automáticamente artículos relacionados", stat: "Millones de artículos", color: "hsl(40,70%,40%)" },
-                { icon: "🖼️", title: "Compresión de Imágenes", desc: "Reducir tamaño encontrando patrones redundantes", stat: "JPEG, autoencoders", color: "hsl(280,50%,40%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 200}ms` }}>
-                  <rect x="80" y={85 + i * 80} width="640" height="65" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <circle cx="125" cy={117 + i * 80} r="20" fill={item.color} opacity="0.15" />
-                  <text x="125" y={123 + i * 80} textAnchor="middle" fontSize="22">{item.icon}</text>
-                  <text x="165" y={108 + i * 80} fill="hsl(0,0%,90%)" fontSize="13" fontWeight="700">{item.title}</text>
-                  <text x="165" y={128 + i * 80} fill="hsl(0,0%,55%)" fontSize="11">{item.desc}</text>
-                  <text x="680" y={120 + i * 80} textAnchor="end" fill={item.color} fontSize="10" fontWeight="600">{item.stat}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {/* Step 4: When to use what */}
-          {step === 4 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
-                {en ? "When to Use Unsupervised?" : "¿Cuándo Usar No Supervisado?"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "It's ideal when you don't know what you're looking for" : "Es ideal cuando no sabes lo que estás buscando"}
-              </text>
-
-              {/* Decision tree */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="280" y="95" width="240" height="50" rx="14" fill="hsl(200,40%,10%)" stroke="hsl(200,60%,35%)" strokeWidth="2" />
-                <text x="400" y="125" textAnchor="middle" fill="hsl(200,70%,65%)" fontSize="13" fontWeight="700">
-                  {en ? "Do you have labels?" : "¿Tienes etiquetas?"}
-                </text>
-              </g>
-
-              {/* Yes branch */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "500ms" }}>
-                <line x1="330" y1="145" x2="200" y2="195" stroke="hsl(150,50%,35%)" strokeWidth="1.5" />
-                <text x="250" y="175" fill="hsl(150,60%,50%)" fontSize="12" fontWeight="600">{en ? "Yes" : "Sí"}</text>
-                <rect x="80" y="195" width="240" height="70" rx="14" fill="hsl(25,20%,7%)" stroke="hsl(25,70%,35%)" strokeWidth="1.5" />
-                <text x="200" y="220" textAnchor="middle" fill="hsl(25,100%,55%)" fontSize="14" fontWeight="700">→ {en ? "Supervised" : "Supervisado"}</text>
-                <text x="200" y="245" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Classification / Regression" : "Clasificación / Regresión"}</text>
-              </g>
-
-              {/* No branch */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "800ms" }}>
-                <line x1="470" y1="145" x2="600" y2="195" stroke="hsl(0,50%,45%)" strokeWidth="1.5" />
-                <text x="545" y="175" fill="hsl(0,60%,55%)" fontSize="12" fontWeight="600">No</text>
-                <rect x="480" y="195" width="240" height="70" rx="14" fill="hsl(200,20%,7%)" stroke="hsl(200,60%,35%)" strokeWidth="1.5" />
-                <text x="600" y="220" textAnchor="middle" fill="hsl(200,70%,55%)" fontSize="14" fontWeight="700">→ {en ? "Unsupervised" : "No Supervisado"}</text>
-                <text x="600" y="245" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Clustering / Discovery" : "Agrupamiento / Descubrimiento"}</text>
-              </g>
-
-              {/* Use cases */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1100ms" }}>
-                <text x="400" y="320" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="14" fontWeight="600">
-                  {en ? "Best scenarios for Unsupervised:" : "Mejores escenarios para No Supervisado:"}
-                </text>
-                {(en ? [
-                  "🔍 Exploring new, unlabeled datasets",
-                  "🧩 Finding hidden customer segments",
-                  "🔴 Detecting anomalies without examples of fraud",
-                  "📊 Preprocessing data before supervised learning",
-                ] : [
-                  "🔍 Explorar datasets nuevos sin etiquetar",
-                  "🧩 Encontrar segmentos ocultos de clientes",
-                  "🔴 Detectar anomalías sin ejemplos de fraude",
-                  "📊 Preprocesar datos antes de aprendizaje supervisado",
-                ]).map((txt, i) => (
-                  <text key={i} x="220" y={355 + i * 32} fill="hsl(0,0%,65%)" fontSize="12" opacity={animate ? 1 : 0} className="transition-opacity duration-500" style={{ transitionDelay: `${1300 + i * 200}ms` }}>
-                    {txt}
-                  </text>
-                ))}
-              </g>
-            </g>
-          )}
-
-          {/* Step 5: Semi-Supervised & Self-Supervised */}
-          {step === 5 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
-                {en ? "Beyond Unsupervised: Hybrid Approaches" : "Más Allá: Enfoques Híbridos"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "Modern techniques that combine labeled and unlabeled data" : "Técnicas modernas que combinan datos etiquetados y sin etiquetar"}
-              </text>
-
-              {/* Semi-supervised */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="55" y="95" width="320" height="300" rx="16" fill="hsl(150,20%,6%)" stroke="hsl(150,50%,30%)" strokeWidth="1.5" />
-                <rect x="55" y="95" width="320" height="40" rx="16" fill="hsl(150,30%,10%)" />
-                <text x="215" y="121" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="15" fontWeight="700">
-                  🏷️+❓ {en ? "Semi-Supervised" : "Semi-Supervisado"}
-                </text>
-                <text x="215" y="165" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="12">
-                  {en ? "Few labels + lots of unlabeled data" : "Pocas etiquetas + muchos datos sin etiquetar"}
-                </text>
-                <text x="215" y="215" textAnchor="middle" fontSize="22">🏷️ 🏷️ ❓ ❓ ❓ ❓ ❓</text>
-                {(en ? [
-                  "• Label 1% of data manually",
-                  "• Use unsupervised to propagate",
-                  "• 90%+ accuracy with 10x less labels",
-                ] : [
-                  "• Etiquetar 1% de datos manualmente",
-                  "• Usar no supervisado para propagar",
-                  "• 90%+ precisión con 10x menos etiquetas",
-                ]).map((txt, i) => (
-                  <text key={i} x="85" y={260 + i * 30} fill="hsl(0,0%,60%)" fontSize="11">{txt}</text>
-                ))}
-              </g>
-
-              {/* Self-supervised */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "500ms" }}>
-                <rect x="425" y="95" width="320" height="300" rx="16" fill="hsl(280,20%,6%)" stroke="hsl(280,50%,35%)" strokeWidth="1.5" />
-                <rect x="425" y="95" width="320" height="40" rx="16" fill="hsl(280,30%,10%)" />
-                <text x="585" y="121" textAnchor="middle" fill="hsl(280,60%,60%)" fontSize="15" fontWeight="700">
-                  🧠 {en ? "Self-Supervised" : "Auto-Supervisado"}
-                </text>
-                <text x="585" y="165" textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="12">
-                  {en ? "Data creates its own labels!" : "¡Los datos crean sus propias etiquetas!"}
-                </text>
-                <text x="585" y="215" textAnchor="middle" fontSize="26">📝 → 🧠 → 📝</text>
-                {(en ? [
-                  '• "Predict the next word" (GPT)',
-                  '• "Fill in the blank" (BERT)',
-                  "• Foundation of modern LLMs",
-                ] : [
-                  '• "Predice la siguiente palabra" (GPT)',
-                  '• "Rellena el espacio" (BERT)',
-                  "• Base de los LLMs modernos",
-                ]).map((txt, i) => (
-                  <text key={i} x="455" y={260 + i * 30} fill="hsl(0,0%,60%)" fontSize="11">{txt}</text>
-                ))}
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "900ms" }}>
-                <rect x="180" y="420" width="440" height="45" rx="16" fill="hsl(0,0%,8%)" stroke="hsl(0,0%,20%)" strokeWidth="1" />
-                <text x="400" y="448" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="12" fontWeight="600">
-                  {en ? "💡 Self-supervised learning is how GPT & BERT were trained!" : "💡 ¡El auto-supervisado es cómo se entrenaron GPT y BERT!"}
-                </text>
-              </g>
-            </g>
-          )}
-
-          {/* Step 6: Summary */}
-          {step === 6 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#ul-accent)" fontSize="20" fontWeight="bold" filter="url(#ul-glow)">
-                {en ? "Summary" : "Resumen"}
-              </text>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-500">
-                <rect x="100" y="75" width="600" height="380" rx="20" fill="hsl(0,0%,7%)" stroke="hsl(200,50%,25%)" strokeWidth="1.5" />
-              </g>
-
-              {(en ? [
-                { icon: "🔍", text: "Finds patterns without any human labels" },
-                { icon: "📊", text: "Three types: Clustering, Dimensionality Reduction, Anomaly Detection" },
-                { icon: "🧩", text: "Groups data by similarity — doesn't know what groups mean" },
-                { icon: "🔴", text: "Detects anomalies (data that doesn't fit any group)" },
-                { icon: "🛒", text: "Used for segmentation, fraud, genomics, topic discovery" },
-                { icon: "❓", text: "Ideal when you don't know what categories exist" },
-                { icon: "💡", text: "Often a first step before supervised learning" },
-              ] : [
-                { icon: "🔍", text: "Encuentra patrones sin etiquetas humanas" },
-                { icon: "📊", text: "Tres tipos: Agrupamiento, Reducción de dimensiones, Anomalías" },
-                { icon: "🧩", text: "Agrupa datos por similitud — no sabe qué significan" },
-                { icon: "🔴", text: "Detecta anomalías (datos que no encajan en ningún grupo)" },
-                { icon: "🛒", text: "Usado para segmentación, fraude, genómica, temas" },
-                { icon: "❓", text: "Ideal cuando no sabes qué categorías existen" },
-                { icon: "💡", text: "Frecuentemente un primer paso antes de supervisado" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: `${i * 150}ms` }}>
-                  <text x="150" y={123 + i * 46} textAnchor="middle" fontSize="20">{item.icon}</text>
-                  <text x="180" y={123 + i * 46} fill="hsl(0,0%,85%)" fontSize="13">{item.text}</text>
-                </g>
-              ))}
-
-              <text x="400" y="490" textAnchor="middle" fill="hsl(200,70%,55%)" fontSize="14" fontWeight="600" opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}>
-                {en ? "Mark this concept as completed! ↑" : "¡Marca este concepto como completado! ↑"}
-              </text>
-            </g>
-          )}
-
-
-        </svg>
-      </div>
-      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
-    </div>
+function SummarySlide() {
+  const { en, tone } = useDeck();
+  const c = tone(65);
+  return (
+    <g>
+      <SlideTitle>{en ? "Summary" : "Resumen"}</SlideTitle>
+      <Card
+        x={50}
+        y={70}
+        w={700}
+        h={362}
+        r={20}
+        delay={0.1}
+        fill={tone(7, 0.85)}
+      />
+      <ConceptList
+        x={96}
+        y={106}
+        dy={49}
+        delay={0.4}
+        fontSize={14}
+        badge={32}
+        items={
+          en
+            ? [
+                {
+                  icon: Search,
+                  text: "Finds patterns without any human labels",
+                  color: c,
+                },
+                {
+                  icon: BarChart3,
+                  text: "Three types: Clustering, Dimensionality Reduction, Anomaly Detection",
+                  color: GREEN,
+                },
+                {
+                  icon: Puzzle,
+                  text: "Groups data by similarity — doesn't know what groups mean",
+                  color: c,
+                },
+                {
+                  icon: AlertCircle,
+                  text: "Detects anomalies (data that doesn't fit any group)",
+                  color: RED,
+                },
+                {
+                  icon: ShoppingCart,
+                  text: "Used for segmentation, fraud, genomics, topic discovery",
+                  color: GOLD,
+                },
+                {
+                  icon: HelpCircle,
+                  text: "Ideal when you don't know what categories exist",
+                  color: PURPLE,
+                },
+                {
+                  icon: Lightbulb,
+                  text: "Often a first step before supervised learning",
+                  color: GOLD,
+                },
+              ]
+            : [
+                {
+                  icon: Search,
+                  text: "Encuentra patrones sin etiquetas humanas",
+                  color: c,
+                },
+                {
+                  icon: BarChart3,
+                  text: "Tres tipos: Agrupamiento, Reducción de dimensiones, Anomalías",
+                  color: GREEN,
+                },
+                {
+                  icon: Puzzle,
+                  text: "Agrupa datos por similitud — no sabe qué significan",
+                  color: c,
+                },
+                {
+                  icon: AlertCircle,
+                  text: "Detecta anomalías (datos que no encajan en ningún grupo)",
+                  color: RED,
+                },
+                {
+                  icon: ShoppingCart,
+                  text: "Usado para segmentación, fraude, genómica, temas",
+                  color: GOLD,
+                },
+                {
+                  icon: HelpCircle,
+                  text: "Ideal cuando no sabes qué categorías existen",
+                  color: PURPLE,
+                },
+                {
+                  icon: Lightbulb,
+                  text: "Frecuentemente un primer paso antes de supervisado",
+                  color: GOLD,
+                },
+              ]
+        }
+      />
+      <CompleteCTA y={466} />
+    </g>
   );
 }

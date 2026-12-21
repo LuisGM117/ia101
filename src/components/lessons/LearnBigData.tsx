@@ -1,277 +1,1162 @@
-import { useState, useEffect } from "react";
+import { m } from "motion/react";
+import {
+  BarChart3,
+  Binary,
+  BookOpen,
+  Bot,
+  BrainCircuit,
+  CheckCircle2,
+  Database,
+  Download,
+  Eraser,
+  Gem,
+  Globe,
+  Image,
+  Key,
+  Activity,
+  Package,
+  Palette,
+  Smartphone,
+  Tag,
+  TrendingUp,
+  Video,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { LessonNav } from "./LessonNav";
+import {
+  Card,
+  CompleteCTA,
+  ConceptList,
+  CountUp,
+  DrawLine,
+  DrawPath,
+  FadeText,
+  FlowDots,
+  GrowBar,
+  IconBadge,
+  INK,
+  LessonDeck,
+  Pulse,
+  Reveal,
+  SlideTitle,
+  useDeck,
+} from "./kit";
 
 export function LearnBigData() {
-  const [step, setStep] = useState(0);
-  const maxSteps = 7;
-  const [animate, setAnimate] = useState(false);
   const { lang } = useLanguage();
   const en = lang === "en";
-  useEffect(() => { const t = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(t); }, [step]);
-  useEffect(() => { setAnimate(false); }, [step]);
-
   return (
-    <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">Big Data</h2>
-        <p className="text-muted-foreground text-lg md:text-xl">{en ? "The fuel of modern AI" : "El combustible de la IA moderna"}</p>
-      </div>
-      <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="glowOrange"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-            <linearGradient id="bgGradBD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="hsl(30,40%,8%)" /><stop offset="100%" stopColor="hsl(0,0%,5%)" /></linearGradient>
-            <linearGradient id="barGradBD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="hsl(30,90%,45%)" /><stop offset="100%" stopColor="hsl(30,90%,20%)" /></linearGradient>
-            <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="hsl(30,90%,50%)" stopOpacity="0" /><stop offset="50%" stopColor="hsl(30,90%,50%)" stopOpacity="1" /><stop offset="100%" stopColor="hsl(30,90%,50%)" stopOpacity="0" /></linearGradient>
-          </defs>
-          <rect width="800" height="500" rx="16" fill="url(#bgGradBD)" />
+    <LessonDeck
+      title="Big Data"
+      subtitle={
+        en ? "The fuel of modern AI" : "El combustible de la IA moderna"
+      }
+      hue={30}
+      sat={90}
+      slides={[
+        WhatSlide,
+        ExplosionSlide,
+        SourcesSlide,
+        ScalingSlide,
+        PipelineSlide,
+        ModelsSlide,
+        SummarySlide,
+      ]}
+    />
+  );
+}
 
-          {step === 0 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="22" fontWeight="bold" filter="url(#glowOrange)">{en ? "What Is Big Data?" : "¿Qué es Big Data?"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Data so massive that traditional tools can't handle it" : "Datos tan masivos que las herramientas tradicionales no pueden manejarlos"}</text>
+/* ───────────── 0. What is Big Data? The 5 V's ───────────── */
 
-              {/* Central icon */}
-              <text x="400" y="145" textAnchor="middle" fontSize="50" opacity={animate?1:0} className="transition-opacity duration-700">📊</text>
+function WhatSlide() {
+  const { en, tone, ids, reduced } = useDeck();
+  const vs = en
+    ? [
+        { x: 140, label: "Volume", sub: "Petabytes", icon: Package },
+        { x: 270, label: "Velocity", sub: "Real-time", icon: Zap },
+        { x: 400, label: "Variety", sub: "Text/img/video", icon: Palette },
+        { x: 530, label: "Veracity", sub: "Trust", icon: CheckCircle2 },
+        { x: 660, label: "Value", sub: "Insights", icon: Gem },
+      ]
+    : [
+        { x: 140, label: "Volumen", sub: "Petabytes", icon: Package },
+        { x: 270, label: "Velocidad", sub: "Tiempo real", icon: Zap },
+        { x: 400, label: "Variedad", sub: "Texto/img/video", icon: Palette },
+        { x: 530, label: "Veracidad", sub: "Confianza", icon: CheckCircle2 },
+        { x: 660, label: "Valor", sub: "Insights", icon: Gem },
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Data so massive that traditional tools can't handle it"
+            : "Datos tan masivos que las herramientas tradicionales no pueden manejarlos"
+        }
+      >
+        {en ? "What Is Big Data?" : "¿Qué es Big Data?"}
+      </SlideTitle>
 
-              {/* 5 V's */}
-              {(en ? [
-                { x: 140, label: "Volume", sub: "Petabytes", icon: "📦" },
-                { x: 280, label: "Velocity", sub: "Real-time", icon: "⚡" },
-                { x: 400, label: "Variety", sub: "Text/img/video", icon: "🎨" },
-                { x: 520, label: "Veracity", sub: "Trust", icon: "✅" },
-                { x: 660, label: "Value", sub: "Insights", icon: "💎" },
-              ] : [
-                { x: 140, label: "Volumen", sub: "Petabytes", icon: "📦" },
-                { x: 280, label: "Velocidad", sub: "Tiempo real", icon: "⚡" },
-                { x: 400, label: "Variedad", sub: "Texto/img/video", icon: "🎨" },
-                { x: 520, label: "Veracidad", sub: "Confianza", icon: "✅" },
-                { x: 660, label: "Valor", sub: "Insights", icon: "💎" },
-              ]).map((v, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+1)*250}ms` }}>
-                  <rect x={v.x-55} y="195" width="110" height="100" rx="14" fill="hsl(30,15%,10%)" stroke="hsl(30,90%,30%)" strokeWidth="1.5" />
-                  <text x={v.x} y="235" textAnchor="middle" fontSize="26">{v.icon}</text>
-                  <text x={v.x} y="260" textAnchor="middle" fill="hsl(30,90%,65%)" fontSize="13" fontWeight="700">{v.label}</text>
-                  <text x={v.x} y="278" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="9">{v.sub}</text>
-                </g>
+      {vs.map((v, i) => {
+        const path = `M400,150 C400,175 ${v.x},170 ${v.x},200`;
+        return (
+          <g key={v.label}>
+            <DrawPath
+              d={path}
+              stroke={tone(40)}
+              strokeWidth="1.8"
+              delay={0.5 + i * 0.1}
+              duration={0.5}
+            />
+            <FlowDots
+              path={path}
+              count={2}
+              dur={1.6}
+              r={3}
+              color={tone(70)}
+              delay={1.2 + i * 0.1}
+            />
+          </g>
+        );
+      })}
+      {/* Central database, humming */}
+      <Reveal from="scale" spring delay={0.2}>
+        <Pulse scale={1.06} duration={2}>
+          <circle
+            cx="400"
+            cy="124"
+            r="34"
+            fill={INK.panel}
+            stroke={tone(55)}
+            strokeWidth="2.5"
+            filter={`url(#${ids.glow})`}
+          />
+          <Database x={382} y={106} width={36} height={36} color={tone(65)} />
+        </Pulse>
+      </Reveal>
+      {!reduced &&
+        [0, 1].map((i) => (
+          <m.circle
+            key={i}
+            cx="400"
+            cy="124"
+            r="34"
+            fill="none"
+            stroke={tone(60)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0.6, 0], scale: [1, 1.8] }}
+            transition={{ duration: 2, repeat: Infinity, delay: 1 + i }}
+          />
+        ))}
+
+      {vs.map((v, i) => {
+        const d = 0.6 + i * 0.15;
+        return (
+          <g key={v.label}>
+            <Card
+              x={v.x - 58}
+              y={200}
+              w={116}
+              h={104}
+              r={14}
+              delay={d}
+              stroke={tone(45)}
+            >
+              <text
+                x={v.x}
+                y="268"
+                textAnchor="middle"
+                fill={tone(70)}
+                fontSize="14"
+                fontWeight="800"
+              >
+                {v.label}
+              </text>
+              <text
+                x={v.x}
+                y="288"
+                textAnchor="middle"
+                fill={INK.muted}
+                fontSize="12"
+              >
+                {v.sub}
+              </text>
+            </Card>
+            <IconBadge
+              icon={v.icon}
+              x={v.x}
+              y={234}
+              size={34}
+              delay={d + 0.2}
+              ripple={false}
+            />
+          </g>
+        );
+      })}
+
+      <Card
+        x={150}
+        y={330}
+        w={500}
+        h={50}
+        r={12}
+        delay={1.6}
+        stroke={tone(50)}
+        fill={tone(8)}
+        glow
+      >
+        <text
+          x="400"
+          y="361"
+          textAnchor="middle"
+          fill={tone(75)}
+          fontSize="15"
+          fontWeight="700"
+        >
+          {en
+            ? "The 5 V's define what makes data 'Big'"
+            : "Las 5 V's definen qué hace que los datos sean 'Big'"}
+        </text>
+      </Card>
+      <FadeText
+        x="400"
+        y="426"
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="13.5"
+        delay={2}
+      >
+        {en
+          ? "Every day, humanity generates "
+          : "Cada día, la humanidad genera "}
+        <CountUp
+          inline
+          to={2.5}
+          decimals={1}
+          delay={2.2}
+          duration={1.6}
+          fill={tone(70)}
+          fontWeight="800"
+        />
+        {en ? " quintillion bytes of data" : " quintillones de bytes de datos"}
+      </FadeText>
+      <FlowDots
+        path="M60,460 L740,460"
+        count={8}
+        dur={4}
+        r={2.5}
+        color={tone(60)}
+        delay={2.4}
+      />
+    </g>
+  );
+}
+
+/* ───────────── 1. The data explosion ───────────── */
+
+function ExplosionSlide() {
+  const { en, tone, ids } = useDeck();
+  const bars = [
+    { x: 130, h: 30, year: "2000", amount: "2 EB" },
+    { x: 220, h: 50, year: "2005", amount: "130 EB" },
+    { x: 310, h: 90, year: "2010", amount: "2 ZB" },
+    { x: 400, h: 150, year: "2015", amount: "15 ZB" },
+    { x: 490, h: 220, year: "2020", amount: "64 ZB" },
+    { x: 580, h: 270, year: "2025", amount: "181 ZB" },
+    { x: 670, h: 300, year: "2030", amount: "612 ZB" },
+  ];
+  const base = 410;
+  const curve = `M${bars.map((b) => `${b.x},${base - b.h - 26}`).join(" L")}`;
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Growth of data generated per year"
+            : "Crecimiento de datos generados por año"
+        }
+      >
+        {en ? "The Data Explosion" : "La Explosión de Datos"}
+      </SlideTitle>
+      <defs>
+        <linearGradient id={`${ids.grad}-bar`} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stopColor={tone(30)} />
+          <stop offset="100%" stopColor={tone(62)} />
+        </linearGradient>
+      </defs>
+      <DrawLine
+        x1={90}
+        y1={base}
+        x2={710}
+        y2={base}
+        stroke={INK.stroke}
+        strokeWidth="2"
+        delay={0.1}
+        duration={0.6}
+      />
+      {bars.map((b, i) => {
+        const d = 0.3 + i * 0.22;
+        return (
+          <g key={b.year}>
+            <m.rect
+              x={b.x - 30}
+              width="60"
+              rx="6"
+              fill={`url(#${ids.grad}-bar)`}
+              initial={{ height: 0, y: base }}
+              animate={{ height: b.h, y: base - b.h }}
+              transition={{ duration: 0.7, delay: d, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <FadeText
+              x={b.x}
+              y={base - b.h - 10}
+              textAnchor="middle"
+              fill={tone(75)}
+              fontSize="12.5"
+              fontWeight="800"
+              delay={d + 0.5}
+            >
+              {b.amount}
+            </FadeText>
+            <FadeText
+              x={b.x}
+              y={base + 22}
+              textAnchor="middle"
+              fill={INK.muted}
+              fontSize="12.5"
+              delay={d}
+            >
+              {b.year}
+            </FadeText>
+          </g>
+        );
+      })}
+      <DrawPath
+        d={curve}
+        stroke={tone(70)}
+        strokeWidth="2"
+        strokeDasharray="5 5"
+        delay={2}
+        duration={1.2}
+      />
+      <FlowDots
+        path={curve}
+        count={2}
+        dur={2.6}
+        r={4}
+        color={INK.text}
+        delay={3.2}
+      />
+      <Reveal from="scale" spring delay={3}>
+        <TrendingUp x={690} y={70} width={30} height={30} color={tone(70)} />
+      </Reveal>
+      <FadeText
+        x="400"
+        y="472"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="13.5"
+        fontWeight="600"
+        delay={2.6}
+      >
+        {en
+          ? "EB = Exabyte · ZB = Zettabyte (1 ZB = 1 billion TB)"
+          : "EB = Exabyte · ZB = Zettabyte (1 ZB = mil millones de TB)"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 2. Where does the data come from? ───────────── */
+
+function SourcesSlide() {
+  const { en, tone, ids } = useDeck();
+  const sources = en
+    ? [
+        {
+          icon: Globe,
+          label: "Web Pages",
+          amount: "5.4 billion indexed pages",
+        },
+        {
+          icon: Smartphone,
+          label: "Social Media",
+          amount: "500M tweets + 2B posts/day",
+        },
+        { icon: Video, label: "YouTube", amount: "500 hrs of video/minute" },
+        {
+          icon: Image,
+          label: "Images",
+          amount: "ImageNet: 14M labeled images",
+        },
+        {
+          icon: BookOpen,
+          label: "Text",
+          amount: "Books, Wikipedia, Reddit, GitHub",
+        },
+        {
+          icon: Activity,
+          label: "Sensors/IoT",
+          amount: "Medical, industrial, financial data",
+        },
+      ]
+    : [
+        {
+          icon: Globe,
+          label: "Páginas Web",
+          amount: "5.4 mil millones indexadas",
+        },
+        {
+          icon: Smartphone,
+          label: "Redes Sociales",
+          amount: "500M tweets + 2B posts/día",
+        },
+        { icon: Video, label: "YouTube", amount: "500 hrs de video/minuto" },
+        {
+          icon: Image,
+          label: "Imágenes",
+          amount: "ImageNet: 14M imágenes etiquetadas",
+        },
+        {
+          icon: BookOpen,
+          label: "Texto",
+          amount: "Libros, Wikipedia, Reddit, GitHub",
+        },
+        {
+          icon: Activity,
+          label: "Sensores/IoT",
+          amount: "Datos médicos, industriales, financieros",
+        },
+      ];
+  const hub = { x: 672, y: 256 };
+  return (
+    <g>
+      <SlideTitle>
+        {en ? "Where Does the Data Come From?" : "¿De dónde vienen los datos?"}
+      </SlideTitle>
+      {sources.map((s, i) => {
+        const y = 92 + i * 56;
+        const d = 0.2 + i * 0.18;
+        const path = `M570,${y + 20} C610,${y + 20} 610,${hub.y} ${hub.x - 50},${hub.y}`;
+        return (
+          <g key={s.label}>
+            <Card
+              x={50}
+              y={y}
+              w={520}
+              h={42}
+              r={10}
+              delay={d}
+              stroke={tone(35)}
+            >
+              <text
+                x="120"
+                y={y + 26}
+                fill={tone(70)}
+                fontSize="14"
+                fontWeight="700"
+              >
+                {s.label}
+              </text>
+              <text
+                x="556"
+                y={y + 26}
+                textAnchor="end"
+                fill={INK.body}
+                fontSize="12.5"
+              >
+                {s.amount}
+              </text>
+            </Card>
+            <IconBadge
+              icon={s.icon}
+              x={84}
+              y={y + 21}
+              size={28}
+              delay={d + 0.15}
+              ripple={false}
+            />
+            <DrawPath
+              d={path}
+              stroke={tone(40)}
+              strokeWidth="1.5"
+              delay={1.2 + i * 0.08}
+              duration={0.5}
+            />
+            <FlowDots
+              path={path}
+              count={2}
+              dur={1.4 + (i % 3) * 0.3}
+              r={3}
+              color={tone(70)}
+              delay={1.7 + i * 0.1}
+            />
+          </g>
+        );
+      })}
+      <Reveal from="scale" spring delay={1.6}>
+        <Pulse scale={1.07} duration={1.6}>
+          <circle
+            cx={hub.x}
+            cy={hub.y}
+            r="50"
+            fill={INK.panel}
+            stroke={tone(60)}
+            strokeWidth="3"
+            filter={`url(#${ids.glowLg})`}
+          />
+          <BrainCircuit
+            x={hub.x - 26}
+            y={hub.y - 26}
+            width={52}
+            height={52}
+            color={tone(70)}
+          />
+        </Pulse>
+      </Reveal>
+      <FadeText
+        x="400"
+        y="452"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="15"
+        fontWeight="800"
+        delay={2.4}
+      >
+        {en
+          ? "All this feeds AI models"
+          : "Todo esto alimenta los modelos de IA"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 3. Big Data + AI: scaling laws ───────────── */
+
+function ScalingSlide() {
+  const { en, tone, ids } = useDeck();
+  const curve =
+    "M140,370 Q250,360 320,320 Q400,260 480,200 Q550,160 620,140 Q660,130 690,125";
+  const pts = en
+    ? [
+        { x: 200, y: 360, label: "100 examples" },
+        { x: 320, y: 320, label: "10K examples" },
+        { x: 480, y: 200, label: "1M examples" },
+        { x: 620, y: 140, label: "1B+ examples" },
+      ]
+    : [
+        { x: 200, y: 360, label: "100 ejemplos" },
+        { x: 320, y: 320, label: "10K ejemplos" },
+        { x: 480, y: 200, label: "1M ejemplos" },
+        { x: 620, y: 140, label: "1B+ ejemplos" },
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "More data = better AI performance (Scaling Laws)"
+            : "Más datos = mejor rendimiento de IA (Leyes de Escala)"
+        }
+      >
+        {en
+          ? "Big Data + AI: The Perfect Match"
+          : "Big Data + IA: La Combinación Perfecta"}
+      </SlideTitle>
+      <DrawLine
+        x1={120}
+        y1={384}
+        x2={710}
+        y2={384}
+        stroke={INK.stroke}
+        strokeWidth="2"
+        delay={0.1}
+        duration={0.6}
+      />
+      <DrawLine
+        x1={120}
+        y1={384}
+        x2={120}
+        y2={106}
+        stroke={INK.stroke}
+        strokeWidth="2"
+        delay={0.1}
+        duration={0.6}
+      />
+      <FadeText
+        x="70"
+        y="250"
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="12.5"
+        transform="rotate(-90,70,250)"
+        delay={0.3}
+      >
+        {en ? "Performance" : "Rendimiento"}
+      </FadeText>
+      <FadeText
+        x="415"
+        y="410"
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="12.5"
+        delay={0.3}
+      >
+        {en ? "Amount of Training Data" : "Cantidad de Datos de Entrenamiento"}
+      </FadeText>
+      <m.path
+        d={`${curve} L690,384 L140,384 Z`}
+        fill={tone(50)}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.1 }}
+        transition={{ duration: 1, delay: 2.2 }}
+      />
+      <DrawPath
+        d={curve}
+        stroke={tone(58)}
+        strokeWidth="3.5"
+        delay={0.5}
+        duration={1.8}
+        filter={`url(#${ids.glow})`}
+      />
+      <FlowDots
+        path={curve}
+        count={1}
+        dur={3.5}
+        r={6}
+        color={INK.text}
+        delay={2.4}
+      />
+      {pts.map((p, i) => (
+        <g key={p.label}>
+          <Reveal from="scale" spring delay={0.8 + i * 0.35}>
+            <circle
+              cx={p.x}
+              cy={p.y}
+              r="7"
+              fill={tone(60)}
+              stroke={INK.bg}
+              strokeWidth="2"
+              filter={`url(#${ids.glow})`}
+            />
+          </Reveal>
+          <FadeText
+            x={p.x}
+            y={p.y - 16}
+            textAnchor="middle"
+            fill={INK.text}
+            fontSize="12.5"
+            fontWeight="600"
+            delay={0.9 + i * 0.35}
+          >
+            {p.label}
+          </FadeText>
+        </g>
+      ))}
+      <Card
+        x={180}
+        y={428}
+        w={440}
+        h={42}
+        r={10}
+        delay={2.6}
+        stroke={tone(50)}
+        fill={tone(8)}
+      >
+        <text
+          x="400"
+          y="454"
+          textAnchor="middle"
+          fill={tone(75)}
+          fontSize="13.5"
+          fontWeight="700"
+        >
+          {en
+            ? "GPT-4: ~13 trillion tokens (leaked, unofficial)"
+            : "GPT-4: ~13 billones de tokens (filtración, no oficial)"}
+        </text>
+      </Card>
+    </g>
+  );
+}
+
+/* ───────────── 4. The data pipeline ───────────── */
+
+function PipelineSlide() {
+  const { en, tone } = useDeck();
+  const stages = en
+    ? [
+        {
+          x: 100,
+          label: "Collect",
+          sub: ["Scrape, APIs,", "sensors"],
+          icon: Download,
+        },
+        {
+          x: 250,
+          label: "Clean",
+          sub: ["Remove noise,", "duplicates"],
+          icon: Eraser,
+        },
+        { x: 400, label: "Label", sub: ["Annotate,", "categorize"], icon: Tag },
+        {
+          x: 550,
+          label: "Tokenize",
+          sub: ["Convert to", "numbers"],
+          icon: Binary,
+        },
+        { x: 700, label: "Train", sub: ["Feed to", "AI model"], icon: Bot },
+      ]
+    : [
+        {
+          x: 100,
+          label: "Recolectar",
+          sub: ["Scraping, APIs,", "sensores"],
+          icon: Download,
+        },
+        {
+          x: 250,
+          label: "Limpiar",
+          sub: ["Quitar ruido,", "duplicados"],
+          icon: Eraser,
+        },
+        {
+          x: 400,
+          label: "Etiquetar",
+          sub: ["Anotar,", "categorizar"],
+          icon: Tag,
+        },
+        {
+          x: 550,
+          label: "Tokenizar",
+          sub: ["Convertir a", "números"],
+          icon: Binary,
+        },
+        {
+          x: 700,
+          label: "Entrenar",
+          sub: ["Alimentar al", "modelo IA"],
+          icon: Bot,
+        },
+      ];
+  const stats = en
+    ? [
+        {
+          x: 200,
+          to: 80,
+          prefix: "",
+          suffix: "%",
+          label: ["of time is", "cleaning data"],
+        },
+        {
+          x: 400,
+          to: 1,
+          prefix: "$",
+          suffix: "B+",
+          label: ["spent yearly", "on labeling"],
+        },
+        {
+          x: 600,
+          to: 90,
+          prefix: "",
+          suffix: "%",
+          label: ["of data is", "unstructured"],
+        },
+      ]
+    : [
+        {
+          x: 200,
+          to: 80,
+          prefix: "",
+          suffix: "%",
+          label: ["del tiempo es", "limpiar datos"],
+        },
+        {
+          x: 400,
+          to: 1,
+          prefix: "$",
+          suffix: "B+",
+          label: ["gastados al año", "en etiquetado"],
+        },
+        {
+          x: 600,
+          to: 90,
+          prefix: "",
+          suffix: "%",
+          label: ["de los datos son", "no estructurados"],
+        },
+      ];
+  const belt = "M44,282 L756,282";
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Raw data must be processed before AI can use it"
+            : "Los datos crudos deben procesarse antes de que la IA los use"
+        }
+      >
+        {en ? "The Data Pipeline" : "El Pipeline de Datos"}
+      </SlideTitle>
+      {stages.map((s, i) => {
+        const d = 0.2 + i * 0.25;
+        return (
+          <g key={s.label}>
+            <Card
+              x={s.x - 62}
+              y={112}
+              w={124}
+              h={148}
+              r={16}
+              delay={d}
+              stroke={tone(35 + i * 6)}
+              fill={tone(10 + i * 2)}
+            >
+              <text
+                x={s.x}
+                y="200"
+                textAnchor="middle"
+                fill={tone(80)}
+                fontSize="14"
+                fontWeight="800"
+              >
+                {s.label}
+              </text>
+              {s.sub.map((line, li) => (
+                <text
+                  key={line}
+                  x={s.x}
+                  y={222 + li * 16}
+                  textAnchor="middle"
+                  fill={INK.body}
+                  fontSize="12"
+                >
+                  {line}
+                </text>
               ))}
+            </Card>
+            <IconBadge
+              icon={s.icon}
+              x={s.x}
+              y={156}
+              size={40}
+              delay={d + 0.2}
+            />
+            {i < stages.length - 1 && (
+              <Reveal from="left" delay={d + 0.3}>
+                <text
+                  x={s.x + 75}
+                  y="192"
+                  textAnchor="middle"
+                  fill={tone(60)}
+                  fontSize="18"
+                  fontWeight="800"
+                >
+                  →
+                </text>
+              </Reveal>
+            )}
+          </g>
+        );
+      })}
+      {/* Conveyor belt carrying data that gets cleaner (rounder, brighter) at each stage */}
+      <DrawLine
+        x1={44}
+        y1={282}
+        x2={756}
+        y2={282}
+        stroke={INK.stroke}
+        strokeWidth="6"
+        delay={1.4}
+        duration={0.8}
+      />
+      <FlowDots
+        path={belt}
+        count={6}
+        dur={5}
+        r={4.5}
+        color={tone(68)}
+        delay={2.2}
+      />
 
-              <rect x="150" y="340" width="500" height="50" rx="12" fill="hsl(30,20%,8%)" stroke="hsl(30,90%,25%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1500ms" }} />
-              <text x="400" y="370" textAnchor="middle" fill="hsl(30,90%,70%)" fontSize="14" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1500ms" }}>{en ? "The 5 V's define what makes data 'Big'" : "Las 5 V's definen qué hace que los datos sean 'Big'"}</text>
+      {stats.map((s, i) => (
+        <g key={s.x}>
+          <CountUp
+            x={s.x}
+            y="352"
+            textAnchor="middle"
+            fill={tone(66)}
+            fontSize="30"
+            fontWeight="900"
+            to={s.to}
+            prefix={s.prefix}
+            suffix={s.suffix}
+            delay={2 + i * 0.3}
+            duration={1.4}
+          />
+          <FadeText
+            x={s.x}
+            y="376"
+            textAnchor="middle"
+            fill={INK.body}
+            fontSize="12.5"
+            delay={2.1 + i * 0.3}
+          >
+            {s.label.map((line, k) => (
+              <tspan key={k} x={s.x} dy={k === 0 ? 0 : 16}>
+                {line}
+              </tspan>
+            ))}
+          </FadeText>
+        </g>
+      ))}
+    </g>
+  );
+}
 
-              <text x="400" y="440" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="12">{en ? "Every day, humanity generates 2.5 quintillion bytes of data" : "Cada día, la humanidad genera 2.5 quintillones de bytes de datos"}</text>
-            </g>
-          )}
+/* ───────────── 5. Training data: model comparison ───────────── */
 
-          {step === 1 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="22" fontWeight="bold" filter="url(#glowOrange)">{en ? "The Data Explosion" : "La Explosión de Datos"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Growth of data generated per year" : "Crecimiento de datos generados por año"}</text>
+function ModelsSlide() {
+  const { en, tone } = useDeck();
+  const rows = [
+    {
+      model: "GPT-2 (2019)",
+      data: "WebText (Reddit links)",
+      tokens: "~10B",
+      barW: 30,
+    },
+    {
+      model: "GPT-3 (2020)",
+      data: "Common Crawl + books",
+      tokens: "~300B",
+      barW: 90,
+    },
+    {
+      model: "LLaMA (2023)",
+      data: "Web + code + Wikipedia",
+      tokens: "~1.4T",
+      barW: 190,
+    },
+    {
+      model: "GPT-4 (2023)",
+      data: en ? "Internet-scale (unknown)" : "Escala internet (desconocido)",
+      tokens: "~13T?",
+      barW: 350,
+    },
+    {
+      model: "LLaMA 3 (2024)",
+      data: en ? "15T tokens from web" : "15T tokens de la web",
+      tokens: "~15T",
+      barW: 400,
+    },
+  ];
+  return (
+    <g>
+      <SlideTitle>
+        {en
+          ? "Training Data: Model Comparison"
+          : "Datos de Entrenamiento: Comparación de Modelos"}
+      </SlideTitle>
+      <Reveal from="down" delay={0.1}>
+        <rect x="60" y="78" width="680" height="36" rx="8" fill={tone(16)} />
+        <text
+          x="160"
+          y="101"
+          textAnchor="middle"
+          fill={tone(78)}
+          fontSize="13.5"
+          fontWeight="800"
+        >
+          {en ? "Model" : "Modelo"}
+        </text>
+        <text
+          x="350"
+          y="101"
+          textAnchor="middle"
+          fill={tone(78)}
+          fontSize="13.5"
+          fontWeight="800"
+        >
+          {en ? "Training Data" : "Datos de Entrenamiento"}
+        </text>
+        <text
+          x="604"
+          y="101"
+          textAnchor="middle"
+          fill={tone(78)}
+          fontSize="13.5"
+          fontWeight="800"
+        >
+          Tokens
+        </text>
+      </Reveal>
+      {rows.map((r, i) => {
+        const y = 124 + i * 56;
+        const d = 0.3 + i * 0.25;
+        return (
+          <m.g
+            key={r.model}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: d }}
+          >
+            <rect
+              x="60"
+              y={y}
+              width="680"
+              height="46"
+              rx="8"
+              fill={i % 2 ? INK.panelHi : INK.panel}
+              stroke={INK.stroke}
+              strokeOpacity="0.5"
+            />
+            <text
+              x="160"
+              y={y + 28}
+              textAnchor="middle"
+              fill={INK.text}
+              fontSize="14"
+              fontWeight="700"
+            >
+              {r.model}
+            </text>
+            <text
+              x="350"
+              y={y + 28}
+              textAnchor="middle"
+              fill={INK.body}
+              fontSize="12.5"
+            >
+              {r.data}
+            </text>
+            <text
+              x="530"
+              y={y + 28}
+              textAnchor="middle"
+              fill={tone(68)}
+              fontSize="14"
+              fontWeight="800"
+            >
+              {r.tokens}
+            </text>
+            <rect
+              x="574"
+              y={y + 15}
+              width="150"
+              height="16"
+              rx="4"
+              fill={INK.bg}
+            />
+          </m.g>
+        );
+      })}
+      {rows.map((r, i) => (
+        <GrowBar
+          key={r.model}
+          x={574}
+          y={124 + i * 56 + 15}
+          w={(r.barW / 400) * 150}
+          h={16}
+          r={4}
+          fill={tone(58)}
+          delay={0.8 + i * 0.25}
+          duration={0.9}
+        />
+      ))}
+      <FadeText
+        x="400"
+        y="432"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="14"
+        fontWeight="700"
+        delay={2.2}
+      >
+        {en
+          ? "Each generation needs exponentially more data"
+          : "Cada generación necesita exponencialmente más datos"}
+      </FadeText>
+      <Reveal from="scale" spring delay={2.4}>
+        <BarChart3 x={386} y={446} width={28} height={28} color={tone(55)} />
+      </Reveal>
+    </g>
+  );
+}
 
-              {/* Timeline bars */}
-              {[
-                { x: 130, h: 30, year: "2000", amount: "2 EB" },
-                { x: 220, h: 50, year: "2005", amount: "130 EB" },
-                { x: 310, h: 90, year: "2010", amount: "2 ZB" },
-                { x: 400, h: 150, year: "2015", amount: "15 ZB" },
-                { x: 490, h: 220, year: "2020", amount: "64 ZB" },
-                { x: 580, h: 280, year: "2025", amount: "181 ZB" },
-                { x: 670, h: 320, year: "2030", amount: "612 ZB" },
-              ].map((bar, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
-                  <rect x={bar.x-30} y={400-bar.h} width="60" height={bar.h} rx="6" fill="url(#barGradBD)" opacity="0.8" />
-                  <text x={bar.x} y={393-bar.h} textAnchor="middle" fill="hsl(30,90%,70%)" fontSize="11" fontWeight="bold">{bar.amount}</text>
-                  <text x={bar.x} y="425" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{bar.year}</text>
-                </g>
-              ))}
-              <line x1="90" y1="400" x2="710" y2="400" stroke="hsl(0,0%,25%)" strokeWidth="1" />
-              <text x="400" y="470" textAnchor="middle" fill="hsl(30,90%,50%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? "EB = Exabyte · ZB = Zettabyte (1 ZB = 1 billion TB)" : "EB = Exabyte · ZB = Zettabyte (1 ZB = mil millones de TB)"}</text>
-            </g>
-          )}
+/* ───────────── 6. Summary ───────────── */
 
-          {step === 2 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="22" fontWeight="bold" filter="url(#glowOrange)">{en ? "Where Does the Data Come From?" : "¿De dónde vienen los datos?"}</text>
-
-              {/* Data source pipeline */}
-              {(en ? [
-                { y: 110, icon: "🌐", label: "Web Pages", amount: "5.4 billion indexed pages", w: 280 },
-                { y: 160, icon: "📱", label: "Social Media", amount: "500M tweets + 2B posts/day", w: 300 },
-                { y: 210, icon: "🎥", label: "YouTube", amount: "500 hrs of video/minute", w: 260 },
-                { y: 260, icon: "📷", label: "Images", amount: "ImageNet: 14M labeled images", w: 280 },
-                { y: 310, icon: "📚", label: "Text", amount: "Books, Wikipedia, Reddit, GitHub", w: 300 },
-                { y: 360, icon: "🏥", label: "Sensors/IoT", amount: "Medical, industrial, financial data", w: 300 },
-              ] : [
-                { y: 110, icon: "🌐", label: "Páginas Web", amount: "5.4 mil millones indexadas", w: 280 },
-                { y: 160, icon: "📱", label: "Redes Sociales", amount: "500M tweets + 2B posts/día", w: 300 },
-                { y: 210, icon: "🎥", label: "YouTube", amount: "500 hrs de video/minuto", w: 260 },
-                { y: 260, icon: "📷", label: "Imágenes", amount: "ImageNet: 14M imágenes etiquetadas", w: 280 },
-                { y: 310, icon: "📚", label: "Texto", amount: "Libros, Wikipedia, Reddit, GitHub", w: 300 },
-                { y: 360, icon: "🏥", label: "Sensores/IoT", amount: "Datos médicos, industriales, financieros", w: 320 },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
-                  <rect x="100" y={item.y-20} width="600" height="38" rx="8" fill="hsl(30,10%,10%)" stroke="hsl(30,40%,20%)" strokeWidth="0.8" />
-                  <text x="135" y={item.y+2} fontSize="20">{item.icon}</text>
-                  <text x="170" y={item.y+2} fill="hsl(30,90%,65%)" fontSize="14" fontWeight="600">{item.label}</text>
-                  <text x="680" y={item.y+2} textAnchor="end" fill="hsl(0,0%,60%)" fontSize="12">{item.amount}</text>
-                </g>
-              ))}
-
-              {/* Arrow to AI */}
-              <path d="M400,400 L400,440" stroke="hsl(30,90%,40%)" strokeWidth="2" markerEnd="url(#arrowOrange)" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }} />
-              <text x="400" y="470" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="14" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1200ms" }}>{en ? "All this feeds AI models" : "Todo esto alimenta los modelos de IA"}</text>
-            </g>
-          )}
-
-          {step === 3 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="22" fontWeight="bold" filter="url(#glowOrange)">{en ? "Big Data + AI: The Perfect Match" : "Big Data + IA: La Combinación Perfecta"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "More data = better AI performance (Scaling Laws)" : "Más datos = mejor rendimiento de IA (Leyes de Escala)"}</text>
-
-              {/* Scaling curve */}
-              <line x1="120" y1="380" x2="700" y2="380" stroke="hsl(0,0%,25%)" strokeWidth="1" />
-              <line x1="120" y1="120" x2="120" y2="380" stroke="hsl(0,0%,25%)" strokeWidth="1" />
-              <text x="60" y="250" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="12" transform="rotate(-90,60,250)">{en ? "Performance" : "Rendimiento"}</text>
-              <text x="400" y="410" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="12">{en ? "Amount of Training Data" : "Cantidad de Datos de Entrenamiento"}</text>
-
-              {/* Curve path */}
-              <path d="M140,370 Q250,360 320,320 Q400,260 480,200 Q550,160 620,140 Q660,130 690,125" stroke="hsl(30,90%,50%)" strokeWidth="3" fill="none" filter="url(#glowOrange)" opacity={animate?1:0} className="transition-opacity duration-1000" />
-
-              {/* Data points */}
-              {(en ? [
-                { x: 200, y: 360, label: "100 examples" },
-                { x: 320, y: 320, label: "10K examples" },
-                { x: 480, y: 200, label: "1M examples" },
-                { x: 620, y: 140, label: "1B+ examples" },
-              ] : [
-                { x: 200, y: 360, label: "100 ejemplos" },
-                { x: 320, y: 320, label: "10K ejemplos" },
-                { x: 480, y: 200, label: "1M ejemplos" },
-                { x: 620, y: 140, label: "1B+ ejemplos" },
-              ]).map((pt, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+1)*350}ms` }}>
-                  <circle cx={pt.x} cy={pt.y} r="6" fill="hsl(30,90%,55%)" filter="url(#glowOrange)" />
-                  <text x={pt.x} y={pt.y-15} textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="11">{pt.label}</text>
-                </g>
-              ))}
-
-              <rect x="200" y="435" width="400" height="40" rx="10" fill="hsl(30,20%,8%)" stroke="hsl(30,90%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1600ms" }} />
-              <text x="400" y="460" textAnchor="middle" fill="hsl(30,90%,65%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1600ms" }}>{en ? "GPT-4: ~13 trillion tokens (leaked, unofficial)" : "GPT-4: ~13 billones de tokens (filtración, no oficial)"}</text>
-            </g>
-          )}
-
-          {step === 4 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="22" fontWeight="bold" filter="url(#glowOrange)">{en ? "The Data Pipeline" : "El Pipeline de Datos"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Raw data must be processed before AI can use it" : "Los datos crudos deben procesarse antes de que la IA los use"}</text>
-
-              {/* Pipeline stages */}
-              {(en ? [
-                { x: 100, label: "Collect", sub: "Scrape, APIs,\nsensors", icon: "📥", color: "hsl(30,60%,25%)" },
-                { x: 250, label: "Clean", sub: "Remove noise,\nduplicates", icon: "🧹", color: "hsl(30,70%,25%)" },
-                { x: 400, label: "Label", sub: "Annotate,\ncategorize", icon: "🏷️", color: "hsl(30,80%,28%)" },
-                { x: 550, label: "Tokenize", sub: "Convert to\nnumbers", icon: "🔢", color: "hsl(30,85%,30%)" },
-                { x: 700, label: "Train", sub: "Feed to\nAI model", icon: "🤖", color: "hsl(30,90%,35%)" },
-              ] : [
-                { x: 100, label: "Recolectar", sub: "Scraping, APIs,\nsensores", icon: "📥", color: "hsl(30,60%,25%)" },
-                { x: 250, label: "Limpiar", sub: "Quitar ruido,\nduplicados", icon: "🧹", color: "hsl(30,70%,25%)" },
-                { x: 400, label: "Etiquetar", sub: "Anotar,\ncategorizar", icon: "🏷️", color: "hsl(30,80%,28%)" },
-                { x: 550, label: "Tokenizar", sub: "Convertir a\nnúmeros", icon: "🔢", color: "hsl(30,85%,30%)" },
-                { x: 700, label: "Entrenar", sub: "Alimentar al\nmodelo IA", icon: "🤖", color: "hsl(30,90%,35%)" },
-              ]).map((stage, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*300}ms` }}>
-                  <rect x={stage.x-55} y="130" width="110" height="130" rx="16" fill={stage.color} stroke="hsl(30,90%,40%)" strokeWidth="1" />
-                  <text x={stage.x} y="175" textAnchor="middle" fontSize="30">{stage.icon}</text>
-                  <text x={stage.x} y="210" textAnchor="middle" fill="hsl(30,90%,80%)" fontSize="13" fontWeight="700">{stage.label}</text>
-                  {stage.sub.split("\n").map((line, li) => (
-                    <text key={li} x={stage.x} y={230+li*14} textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="10">{line}</text>
-                  ))}
-                  {i < 4 && <text x={stage.x+70} y="195" fill="hsl(30,90%,50%)" fontSize="20">→</text>}
-                </g>
-              ))}
-
-              {/* Stats below */}
-              {(en ? [
-                { x: 200, stat: "80%", label: "of time is cleaning data" },
-                { x: 400, stat: "$1B+", label: "spent yearly on labeling" },
-                { x: 600, stat: "90%", label: "of data is unstructured" },
-              ] : [
-                { x: 200, stat: "80%", label: "del tiempo es limpiar datos" },
-                { x: 400, stat: "$1B+", label: "gastados al año en etiquetado" },
-                { x: 600, stat: "90%", label: "de los datos son no-estructurados" },
-              ]).map((s, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${1500+i*250}ms` }}>
-                  <text x={s.x} y="340" textAnchor="middle" fill="hsl(30,90%,60%)" fontSize="28" fontWeight="bold">{s.stat}</text>
-                  <text x={s.x} y="362" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="11">{s.label}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {step === 5 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="22" fontWeight="bold" filter="url(#glowOrange)">{en ? "Training Data: Model Comparison" : "Datos de Entrenamiento: Comparación de Modelos"}</text>
-
-              {/* Table header */}
-              <rect x="80" y="90" width="640" height="35" rx="8" fill="hsl(30,40%,15%)" />
-              <text x="200" y="113" textAnchor="middle" fill="hsl(30,90%,70%)" fontSize="13" fontWeight="bold">{en ? "Model" : "Modelo"}</text>
-              <text x="380" y="113" textAnchor="middle" fill="hsl(30,90%,70%)" fontSize="13" fontWeight="bold">{en ? "Training Data" : "Datos de Entrenamiento"}</text>
-              <text x="580" y="113" textAnchor="middle" fill="hsl(30,90%,70%)" fontSize="13" fontWeight="bold">{en ? "Tokens" : "Tokens"}</text>
-
-              {/* Table rows */}
-              {[
-                { model: "GPT-2 (2019)", data: "WebText (Reddit links)", tokens: "~10B", barW: 30 },
-                { model: "GPT-3 (2020)", data: "Common Crawl + books", tokens: "~300B", barW: 90 },
-                { model: "LLaMA (2023)", data: "Web + code + Wikipedia", tokens: "~1.4T", barW: 190 },
-                { model: "GPT-4 (2023)", data: en ? "Internet-scale (unknown)" : "Escala internet (desconocido)", tokens: "~13T?", barW: 350 },
-                { model: "LLaMA 3 (2024)", data: en ? "15T tokens from web" : "15T tokens de la web", tokens: "~15T", barW: 400 },
-              ].map((row, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
-                  <rect x="80" y={130+i*50} width="640" height="40" rx="6" fill={i%2===0?"hsl(0,0%,8%)":"hsl(0,0%,10%)"} stroke="hsl(0,0%,15%)" strokeWidth="0.5" />
-                  <text x="200" y={155+i*50} textAnchor="middle" fill="hsl(0,0%,80%)" fontSize="13" fontWeight="600">{row.model}</text>
-                  <text x="380" y={155+i*50} textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{row.data}</text>
-                  <text x="560" y={155+i*50} textAnchor="middle" fill="hsl(30,90%,60%)" fontSize="13" fontWeight="bold">{row.tokens}</text>
-                  <rect x="600" y={142+i*50} width={row.barW * 0.25} height="16" rx="3" fill="url(#barGradBD)" opacity="0.7" />
-                </g>
-              ))}
-
-              <text x="400" y="440" textAnchor="middle" fill="hsl(30,90%,50%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1500ms" }}>{en ? "Each generation needs exponentially more data" : "Cada generación necesita exponencialmente más datos"}</text>
-            </g>
-          )}
-
-          {step === 6 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="22" fontWeight="bold" filter="url(#glowOrange)">{en ? "Summary" : "Resumen"}</text>
-              <rect x="80" y="85" width="640" height="330" rx="20" fill="hsl(0,0%,8%)" stroke="hsl(30,90%,25%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" />
-
-              {(en ? [
-                { y: 135, icon: "📊", text: "Big Data = massive data defined by 5 V's" },
-                { y: 180, icon: "📈", text: "Data has grown exponentially since 2000" },
-                { y: 225, icon: "🌐", text: "Sources: web, social media, images, sensors" },
-                { y: 270, icon: "⚡", text: "More data → better AI (Scaling Laws)" },
-                { y: 315, icon: "🔧", text: "80% of AI work is cleaning and preparing data" },
-                { y: 360, icon: "🔑", text: "Without Big Data, Deep Learning couldn't have taken off" },
-              ] : [
-                { y: 135, icon: "📊", text: "Big Data = datos masivos definidos por 5 V's" },
-                { y: 180, icon: "📈", text: "Los datos crecieron exponencialmente desde 2000" },
-                { y: 225, icon: "🌐", text: "Fuentes: web, redes sociales, imágenes, sensores" },
-                { y: 270, icon: "⚡", text: "Más datos → mejor IA (Leyes de Escala)" },
-                { y: 315, icon: "🔧", text: "80% del trabajo en IA es limpiar y preparar datos" },
-                { y: 360, icon: "🔑", text: "Sin Big Data, el Deep Learning no habría despegado" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
-                  <text x="140" y={item.y} fontSize="22">{item.icon}</text>
-                  <text x="180" y={item.y} fill="hsl(0,0%,85%)" fontSize="15">{item.text}</text>
-                </g>
-              ))}
-
-              <text x="400" y="455" textAnchor="middle" fill="hsl(30,90%,55%)" fontSize="15" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000">{en ? "Mark this concept as completed! ↑" : "¡Marca este concepto como completado! ↑"}</text>
-            </g>
-          )}
-        </svg>
-      </div>
-      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
-    </div>
+function SummarySlide() {
+  const { en, tone } = useDeck();
+  return (
+    <g>
+      <SlideTitle>{en ? "Summary" : "Resumen"}</SlideTitle>
+      <Card
+        x={80}
+        y={80}
+        w={640}
+        h={330}
+        r={20}
+        delay={0.1}
+        fill={tone(8, 0.85)}
+      />
+      <ConceptList
+        x={136}
+        y={124}
+        dy={50}
+        delay={0.4}
+        fontSize={15}
+        items={
+          en
+            ? [
+                {
+                  icon: BarChart3,
+                  text: "Big Data = massive data defined by 5 V's",
+                },
+                {
+                  icon: TrendingUp,
+                  text: "Data has grown exponentially since 2000",
+                },
+                {
+                  icon: Globe,
+                  text: "Sources: web, social media, images, sensors",
+                },
+                { icon: Zap, text: "More data → better AI (Scaling Laws)" },
+                {
+                  icon: Wrench,
+                  text: "80% of AI work is cleaning and preparing data",
+                },
+                {
+                  icon: Key,
+                  text: "Without Big Data, Deep Learning couldn't have taken off",
+                },
+              ]
+            : [
+                {
+                  icon: BarChart3,
+                  text: "Big Data = datos masivos definidos por 5 V's",
+                },
+                {
+                  icon: TrendingUp,
+                  text: "Los datos crecieron exponencialmente desde 2000",
+                },
+                {
+                  icon: Globe,
+                  text: "Fuentes: web, redes sociales, imágenes, sensores",
+                },
+                { icon: Zap, text: "Más datos → mejor IA (Leyes de Escala)" },
+                {
+                  icon: Wrench,
+                  text: "80% del trabajo en IA es limpiar y preparar datos",
+                },
+                {
+                  icon: Key,
+                  text: "Sin Big Data, el Deep Learning no habría despegado",
+                },
+              ]
+        }
+      />
+      <CompleteCTA y={452} />
+    </g>
   );
 }

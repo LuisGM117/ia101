@@ -325,10 +325,28 @@ All colors MUST be HSL.
 /* Grows with the screen (up to 72rem) but keeps the whole lesson — title,
    diagram and step controls — inside the viewport height. Never smaller than 48rem
    on wide screens, the previous fixed size. */
-.lesson-canvas > svg {
+.lesson-canvas > svg,
+.lesson-stage {
   min-width: 680px;
   max-width: max(48rem, min(72rem, calc((100dvh - 20rem) * 1.6)));
   margin-inline: auto;
+}
+
+/* Animated lessons: slides are stacked so the outgoing and incoming ones can cross-slide. */
+.lesson-stage {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.lesson-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* Respect the OS "reduce motion" setting. */

@@ -1,483 +1,1442 @@
-import { useState, useEffect } from "react";
+import { m } from "motion/react";
+import {
+  BookOpen,
+  Bot,
+  Brain,
+  Dumbbell,
+  FlaskConical,
+  HelpCircle,
+  Lock,
+  MessagesSquare,
+  Monitor,
+  RefreshCw,
+  Scale,
+  Search,
+  Swords,
+  Target,
+  Wrench,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { LessonNav } from "./LessonNav";
+import {
+  Card,
+  ChatBubble,
+  CompleteCTA,
+  ConceptList,
+  DrawLine,
+  DrawPath,
+  FadeText,
+  FlowDots,
+  FlowGlyphs,
+  IconBadge,
+  INK,
+  LessonDeck,
+  Person,
+  Pulse,
+  Reveal,
+  SlideTitle,
+  Typewriter,
+  useDeck,
+} from "./kit";
+
+const GOLD = "hsl(40,85%,58%)";
+const GREEN = "hsl(150,55%,50%)";
+const RED = "hsl(0,60%,58%)";
+const BLUE = "hsl(205,70%,58%)";
 
 export function LearnFilosofiaIA() {
-  const [step, setStep] = useState(0);
-  const maxSteps = 7;
-  const [animate, setAnimate] = useState(false);
   const { lang } = useLanguage();
   const en = lang === "en";
-
-  useEffect(() => {
-    setAnimate(false);
-    const t1 = setTimeout(() => setAnimate(true), 200);
-    return () => clearTimeout(t1);
-  }, [step]);
-
   return (
-    <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Philosophy of AI" : "Filosofía de la IA"}</h2>
-        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Is it real intelligence or just simulation?" : "¿Es inteligencia real o solo simulación?"}</p>
-      </div>
-      <div className="lesson-canvas">
-        <svg viewBox="0 0 800 520" className="w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="phil-bg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="hsl(280,15%,8%)" />
-              <stop offset="100%" stopColor="hsl(280,20%,4%)" />
-            </linearGradient>
-            <linearGradient id="phil-accent" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(280,70%,55%)" />
-              <stop offset="100%" stopColor="hsl(300,60%,50%)" />
-            </linearGradient>
-            <linearGradient id="phil-green" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(150,60%,40%)" />
-              <stop offset="100%" stopColor="hsl(170,50%,35%)" />
-            </linearGradient>
-            <linearGradient id="phil-red" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(0,60%,45%)" />
-              <stop offset="100%" stopColor="hsl(15,55%,40%)" />
-            </linearGradient>
-            <linearGradient id="phil-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(40,80%,50%)" />
-              <stop offset="100%" stopColor="hsl(30,70%,40%)" />
-            </linearGradient>
-            <filter id="phil-glow">
-              <feGaussianBlur stdDeviation="6" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <filter id="phil-softglow">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <marker id="phil-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-              <polygon points="0 0,8 3,0 6" fill="hsl(40,80%,50%)" />
-            </marker>
-          </defs>
-          <rect width="800" height="520" rx="16" fill="url(#phil-bg)" />
+    <LessonDeck
+      title={en ? "Philosophy of AI" : "Filosofía de la IA"}
+      subtitle={
+        en
+          ? "Is it real intelligence or just simulation?"
+          : "¿Es inteligencia real o solo simulación?"
+      }
+      hue={285}
+      sat={65}
+      slides={[
+        BigQuestionSlide,
+        ChineseRoomSlide,
+        ArgumentSlide,
+        StrongWeakSlide,
+        ThinkersSlide,
+        ModernDebateSlide,
+        SummarySlide,
+      ]}
+    />
+  );
+}
 
-          {/* Step 0: The Big Question */}
-          {step === 0 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#phil-accent)" fontSize="20" fontWeight="bold" filter="url(#phil-softglow)">
-                {en ? "The Big Question" : "La Gran Pregunta"}
+/** Large round emblem with a lucide icon, a glow and a slow breathing animation. */
+function Emblem({
+  x,
+  y,
+  r,
+  icon: Icon,
+  color,
+  delay,
+}: {
+  x: number;
+  y: number;
+  r: number;
+  icon: typeof Brain;
+  color: string;
+  delay: number;
+}) {
+  const { ids } = useDeck();
+  const size = r * 1.05;
+  return (
+    <Reveal from="scale" spring delay={delay}>
+      <Pulse scale={1.04} duration={3} delay={delay}>
+        <circle
+          cx={x}
+          cy={y}
+          r={r}
+          fill={INK.panel}
+          stroke={color}
+          strokeWidth="2.5"
+          filter={`url(#${ids.glow})`}
+        />
+        <circle
+          cx={x}
+          cy={y}
+          r={r * 0.78}
+          fill="none"
+          stroke={color}
+          strokeOpacity="0.25"
+          strokeDasharray="3 6"
+        />
+        <Icon
+          x={x - size / 2}
+          y={y - size / 2}
+          width={size}
+          height={size}
+          color={color}
+          strokeWidth={1.5}
+        />
+      </Pulse>
+    </Reveal>
+  );
+}
+
+/* ───────────── 0. Mind vs machine ───────────── */
+
+function BigQuestionSlide() {
+  const { en, tone } = useDeck();
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "A question that has haunted thinkers for decades"
+            : "Una pregunta que ha perseguido a los pensadores por décadas"
+        }
+      >
+        {en ? "The Big Question" : "La Gran Pregunta"}
+      </SlideTitle>
+
+      <Emblem
+        x={260}
+        y={196}
+        r={70}
+        icon={Brain}
+        color={tone(65)}
+        delay={0.2}
+      />
+      <Emblem x={540} y={196} r={70} icon={Monitor} color={BLUE} delay={0.4} />
+      <FadeText
+        x="260"
+        y="292"
+        textAnchor="middle"
+        fill={tone(72)}
+        fontSize="13"
+        fontWeight="800"
+        delay={0.6}
+      >
+        {en ? "MIND" : "MENTE"}
+      </FadeText>
+      <FadeText
+        x="540"
+        y="292"
+        textAnchor="middle"
+        fill={BLUE}
+        fontSize="13"
+        fontWeight="800"
+        delay={0.7}
+      >
+        {en ? "MACHINE" : "MÁQUINA"}
+      </FadeText>
+
+      {/* Thoughts traveling both ways: are they the same thing? */}
+      <DrawPath
+        d="M330,170 Q400,120 470,170"
+        stroke={tone(40)}
+        strokeWidth="1.5"
+        strokeDasharray="4 5"
+        delay={0.9}
+      />
+      <DrawPath
+        d="M470,222 Q400,272 330,222"
+        stroke={tone(40)}
+        strokeWidth="1.5"
+        strokeDasharray="4 5"
+        delay={1}
+      />
+      <FlowDots
+        path="M330,170 Q400,120 470,170"
+        count={2}
+        dur={2}
+        r={3.5}
+        color={tone(75)}
+        delay={1.3}
+      />
+      <FlowDots
+        path="M470,222 Q400,272 330,222"
+        count={2}
+        dur={2}
+        r={3.5}
+        color={BLUE}
+        delay={1.6}
+      />
+      <Reveal from="scale" spring delay={1.1}>
+        <Pulse scale={1.15} duration={2}>
+          <text
+            x="400"
+            y="203"
+            textAnchor="middle"
+            fill={tone(70)}
+            fontSize="30"
+            fontWeight="900"
+          >
+            vs
+          </text>
+        </Pulse>
+      </Reveal>
+      <FadeText
+        x="400"
+        y="226"
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="12.5"
+        delay={1.3}
+      >
+        {en ? "or the same?" : "¿o lo mismo?"}
+      </FadeText>
+
+      <Card
+        x={165}
+        y={318}
+        w={470}
+        h={54}
+        r={27}
+        delay={1.5}
+        stroke={tone(50)}
+        fill={tone(8)}
+      >
+        <Typewriter
+          x="400"
+          y="351"
+          textAnchor="middle"
+          fill={tone(82)}
+          fontSize="17"
+          fontWeight="700"
+          fontStyle="italic"
+          delay={1.8}
+          text={
+            en
+              ? '"Can a machine truly think?"'
+              : '"¿Puede una máquina realmente pensar?"'
+          }
+        />
+      </Card>
+      <FadeText
+        x="400"
+        y="404"
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="14"
+        delay={2.8}
+      >
+        {en
+          ? "Or does it only manipulate symbols without understanding?"
+          : "¿O solo manipula símbolos sin comprender nada?"}
+      </FadeText>
+      <FadeText
+        x="400"
+        y="458"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="13.5"
+        fontWeight="600"
+        delay={3.3}
+      >
+        {en
+          ? "The oldest and deepest debate in Artificial Intelligence"
+          : "El debate más antiguo y profundo de la Inteligencia Artificial"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 1. The Chinese Room ───────────── */
+
+function ChineseRoomSlide() {
+  const { en, tone, ids } = useDeck();
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "John Searle's famous thought experiment (1980)"
+            : "El famoso experimento mental de John Searle (1980)"
+        }
+      >
+        {en ? "The Chinese Room" : "La Habitación China"}
+      </SlideTitle>
+
+      {/* Sealed room */}
+      <Card
+        x={240}
+        y={98}
+        w={320}
+        h={286}
+        r={10}
+        delay={0.2}
+        stroke={GOLD}
+        fill={INK.panel}
+      />
+      <Reveal delay={0.4}>
+        <rect
+          x="241"
+          y="99"
+          width="318"
+          height="34"
+          rx="9"
+          fill="hsl(40,40%,12%)"
+        />
+        <Lock x={318} y={106} width={18} height={18} color={GOLD} />
+        <text
+          x="410"
+          y="122"
+          textAnchor="middle"
+          fill={GOLD}
+          fontSize="13"
+          fontWeight="800"
+        >
+          {en ? "SEALED ROOM" : "HABITACIÓN SELLADA"}
+        </text>
+      </Reveal>
+      <rect
+        x="236"
+        y="216"
+        width="10"
+        height="28"
+        rx="3"
+        fill={INK.bg}
+        stroke={GOLD}
+        strokeWidth="1"
+      />
+      <rect
+        x="554"
+        y="216"
+        width="10"
+        height="28"
+        rx="3"
+        fill={INK.bg}
+        stroke={GOLD}
+        strokeWidth="1"
+      />
+
+      <Person x={400} y={178} s={0.95} color="hsl(30,35%,35%)" delay={0.6} />
+      <FadeText
+        x="400"
+        y="252"
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="13"
+        fontWeight="600"
+        delay={0.8}
+      >
+        {en ? "English speaker only" : "Solo habla español"}
+      </FadeText>
+
+      {/* Rulebook with flipping page */}
+      <Reveal from="scale" spring delay={1}>
+        <rect
+          x="318"
+          y="270"
+          width="164"
+          height="62"
+          rx="9"
+          fill="hsl(40,45%,11%)"
+          stroke="hsl(40,60%,35%)"
+        />
+        <BookOpen x={386} y={278} width={28} height={28} color={GOLD} />
+        <m.rect
+          x="400"
+          y="282"
+          width="12"
+          height="18"
+          rx="2"
+          fill={GOLD}
+          fillOpacity="0.5"
+          animate={{ scaleX: [1, -1, 1] }}
+          style={{ transformOrigin: "0% 50%" }}
+          transition={{
+            duration: 1.6,
+            repeat: Infinity,
+            repeatDelay: 0.8,
+            delay: 1.6,
+          }}
+        />
+        <text
+          x="400"
+          y="322"
+          textAnchor="middle"
+          fill={GOLD}
+          fontSize="12"
+          fontWeight="600"
+        >
+          {en ? "Translation rulebook" : "Manual de reglas"}
+        </text>
+      </Reveal>
+
+      {/* Input and output notes */}
+      <Card
+        x={70}
+        y={204}
+        w={140}
+        h={52}
+        r={9}
+        delay={1.3}
+        stroke={RED}
+        fill="hsl(0,40%,9%)"
+      >
+        <text
+          x="140"
+          y="224"
+          textAnchor="middle"
+          fill={INK.muted}
+          fontSize="12"
+        >
+          {en ? "Question in" : "Pregunta en"}
+        </text>
+        <text
+          x="140"
+          y="245"
+          textAnchor="middle"
+          fill={INK.text}
+          fontSize="16"
+          fontWeight="800"
+        >
+          中文
+        </text>
+      </Card>
+      <Card
+        x={576}
+        y={204}
+        w={178}
+        h={52}
+        r={9}
+        delay={1.6}
+        stroke={GREEN}
+        fill="hsl(150,35%,8%)"
+      >
+        <text
+          x="665"
+          y="224"
+          textAnchor="middle"
+          fill={INK.muted}
+          fontSize="12"
+        >
+          {en ? "Perfect answer in" : "Respuesta perfecta en"}
+        </text>
+        <text
+          x="665"
+          y="245"
+          textAnchor="middle"
+          fill="hsl(150,60%,70%)"
+          fontSize="16"
+          fontWeight="800"
+        >
+          中文 ✓
+        </text>
+      </Card>
+      <FlowGlyphs
+        path="M212,230 L250,230 L360,200"
+        glyphs={["你", "好", "吗"]}
+        dur={2.6}
+        color={RED}
+        delay={1.9}
+      />
+      <FlowGlyphs
+        path="M440,200 L540,230 L574,230"
+        glyphs={["我", "很", "好"]}
+        dur={2.6}
+        color={GREEN}
+        delay={3}
+      />
+
+      <Card
+        x={150}
+        y={410}
+        w={500}
+        h={46}
+        r={23}
+        delay={2.4}
+        stroke={tone(50)}
+        fill={tone(9)}
+        glow
+      >
+        <text
+          x="400"
+          y="438"
+          textAnchor="middle"
+          fill={tone(82)}
+          fontSize="14"
+          fontWeight="700"
+          filter={`url(#${ids.glow})`}
+        >
+          {en
+            ? "Perfect answers... without understanding a single word"
+            : "Respuestas perfectas... sin entender una sola palabra"}
+        </text>
+      </Card>
+    </g>
+  );
+}
+
+/* ───────────── 2. Searle's argument ───────────── */
+
+function ArgumentSlide() {
+  const { en, tone } = useDeck();
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "What does this tell us about AI?"
+            : "¿Qué nos dice esto sobre la IA?"
+        }
+      >
+        {en ? "Searle's Argument" : "El Argumento de Searle"}
+      </SlideTitle>
+
+      <Card
+        x={70}
+        y={96}
+        w={290}
+        h={112}
+        r={14}
+        delay={0.2}
+        stroke={GOLD}
+        fill="hsl(40,30%,7%)"
+      >
+        <text
+          x="215"
+          y="156"
+          textAnchor="middle"
+          fill={GOLD}
+          fontSize="14"
+          fontWeight="800"
+        >
+          {en ? "Person + Rulebook" : "Persona + Manual"}
+        </text>
+        <text
+          x="215"
+          y="176"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="12.5"
+        >
+          {en
+            ? "Follows rules → correct output"
+            : "Sigue reglas → resultado correcto"}
+        </text>
+        <text
+          x="215"
+          y="196"
+          textAnchor="middle"
+          fill={RED}
+          fontSize="12.5"
+          fontWeight="700"
+        >
+          {en ? "✗ Does NOT understand Chinese" : "✗ NO entiende chino"}
+        </text>
+      </Card>
+      <IconBadge
+        icon={BookOpen}
+        x={215}
+        y={122}
+        size={32}
+        color={GOLD}
+        delay={0.5}
+        ripple={false}
+      />
+
+      <Reveal from="scale" spring delay={0.7}>
+        <Pulse scale={1.2} duration={1.8}>
+          <text
+            x="400"
+            y="166"
+            textAnchor="middle"
+            fill={tone(70)}
+            fontSize="34"
+            fontWeight="900"
+          >
+            =
+          </text>
+        </Pulse>
+      </Reveal>
+
+      <Card
+        x={440}
+        y={96}
+        w={290}
+        h={112}
+        r={14}
+        delay={0.6}
+        stroke={BLUE}
+        fill="hsl(205,30%,7%)"
+      >
+        <text
+          x="585"
+          y="156"
+          textAnchor="middle"
+          fill={BLUE}
+          fontSize="14"
+          fontWeight="800"
+        >
+          {en ? "AI + Algorithm" : "IA + Algoritmo"}
+        </text>
+        <text
+          x="585"
+          y="176"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="12.5"
+        >
+          {en
+            ? "Processes data → correct output"
+            : "Procesa datos → resultado correcto"}
+        </text>
+        <text
+          x="585"
+          y="196"
+          textAnchor="middle"
+          fill={RED}
+          fontSize="12.5"
+          fontWeight="700"
+        >
+          {en ? "✗ Does NOT understand meaning" : "✗ NO entiende significado"}
+        </text>
+      </Card>
+      <IconBadge
+        icon={Bot}
+        x={585}
+        y={122}
+        size={32}
+        color={BLUE}
+        delay={0.9}
+        ripple={false}
+      />
+
+      <DrawLine
+        x1={215}
+        y1={212}
+        x2={400}
+        y2={252}
+        stroke={tone(40)}
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+        delay={1.2}
+        duration={0.5}
+      />
+      <DrawLine
+        x1={585}
+        y1={212}
+        x2={400}
+        y2={252}
+        stroke={tone(40)}
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+        delay={1.2}
+        duration={0.5}
+      />
+      <Card
+        x={130}
+        y={254}
+        w={540}
+        h={78}
+        r={16}
+        delay={1.5}
+        stroke={tone(55)}
+        fill={tone(8)}
+        glow
+      >
+        <text
+          x="400"
+          y="284"
+          textAnchor="middle"
+          fill={tone(80)}
+          fontSize="16"
+          fontWeight="800"
+        >
+          {en
+            ? "Conclusion: Syntax ≠ Semantics"
+            : "Conclusión: Sintaxis ≠ Semántica"}
+        </text>
+        <text x="400" y="310" textAnchor="middle" fill={INK.body} fontSize="13">
+          {en
+            ? "Manipulating symbols correctly doesn't mean understanding them"
+            : "Manipular símbolos correctamente no significa comprenderlos"}
+        </text>
+      </Card>
+
+      <FadeText
+        x="400"
+        y="370"
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="13.5"
+        delay={2.1}
+      >
+        {en
+          ? "But not everyone agrees..."
+          : "Pero no todos están de acuerdo..."}
+      </FadeText>
+      {(en
+        ? [
+            { x: 200, icon: RefreshCw, label: "Systems Reply" },
+            { x: 400, icon: Bot, label: "Robot Reply" },
+            { x: 600, icon: Brain, label: "Brain Simulator Reply" },
+          ]
+        : [
+            { x: 200, icon: RefreshCw, label: "Réplica del Sistema" },
+            { x: 400, icon: Bot, label: "Réplica del Robot" },
+            { x: 600, icon: Brain, label: "Réplica del Simulador" },
+          ]
+      ).map((item, i) => (
+        <g key={item.x}>
+          <Card
+            x={item.x - 86}
+            y={388}
+            w={172}
+            h={70}
+            r={12}
+            delay={2.3 + i * 0.2}
+            stroke={INK.stroke}
+          >
+            <text
+              x={item.x}
+              y="446"
+              textAnchor="middle"
+              fill={INK.body}
+              fontSize="12.5"
+              fontWeight="600"
+            >
+              {item.label}
+            </text>
+          </Card>
+          <IconBadge
+            icon={item.icon}
+            x={item.x}
+            y={414}
+            size={30}
+            delay={2.5 + i * 0.2}
+            ripple={false}
+          />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/* ───────────── 3. Strong AI vs weak AI ───────────── */
+
+function StrongWeakSlide() {
+  const { en, tone } = useDeck();
+  const sides = [
+    {
+      x: 55,
+      color: GREEN,
+      fill: "hsl(150,25%,6%)",
+      icon: Dumbbell,
+      title: en ? "Strong AI" : "IA Fuerte",
+      quote: en
+        ? '"Machines CAN truly think"'
+        : '"Las máquinas SÍ pueden pensar"',
+      bullets: en
+        ? [
+            "• Consciousness can emerge",
+            "  from computation",
+            "• Mind = software pattern",
+            "• Advocates: Kurzweil, Hofstadter",
+          ]
+        : [
+            "• La conciencia puede emerger",
+            "  de la computación",
+            "• Mente = patrón de software",
+            "• Defensores: Kurzweil, Hofstadter",
+          ],
+      goal: en
+        ? "Goal: AGI / Superintelligence"
+        : "Meta: AGI / Superinteligencia",
+      motto: en
+        ? '"Sufficient complexity → consciousness"'
+        : '"Suficiente complejidad → conciencia"',
+    },
+    {
+      x: 425,
+      color: RED,
+      fill: "hsl(0,25%,6%)",
+      icon: Wrench,
+      title: en ? "Weak AI" : "IA Débil",
+      quote: en
+        ? '"It only simulates intelligence"'
+        : '"Solo simula inteligencia"',
+      bullets: en
+        ? [
+            "• Processes symbols without",
+            "  understanding meaning",
+            "• Useful tool, not a mind",
+            "• Advocates: Searle, Dreyfus",
+          ]
+        : [
+            "• Procesa símbolos sin",
+            "  comprender su significado",
+            "• Herramienta útil, no una mente",
+            "• Defensores: Searle, Dreyfus",
+          ],
+      goal: en ? "Goal: Practical tools" : "Meta: Herramientas prácticas",
+      motto: en
+        ? '"Behavior ≠ understanding"'
+        : '"Comportamiento ≠ comprensión"',
+    },
+  ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Two fundamentally different philosophical positions"
+            : "Dos posturas filosóficas fundamentalmente diferentes"
+        }
+      >
+        {en ? "Strong AI vs. Weak AI" : "IA Fuerte vs. IA Débil"}
+      </SlideTitle>
+      {sides.map((s, si) => {
+        const d = 0.2 + si * 0.4;
+        const cx = s.x + 160;
+        return (
+          <g key={s.title}>
+            <Card
+              x={s.x}
+              y={94}
+              w={320}
+              h={308}
+              r={16}
+              delay={d}
+              stroke={s.color}
+              fill={s.fill}
+            >
+              <text
+                x={s.x + 64}
+                y="128"
+                fill={s.color}
+                fontSize="17"
+                fontWeight="800"
+              >
+                {s.title}
               </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "A question that has haunted thinkers for decades" : "Una pregunta que ha perseguido a los pensadores por décadas"}
+              <text
+                x={cx}
+                y="164"
+                textAnchor="middle"
+                fill={INK.text}
+                fontSize="13.5"
+                fontStyle="italic"
+              >
+                {s.quote}
               </text>
-
-              {/* Brain vs Computer visual */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-1000">
-                <circle cx="270" cy="200" r="70" fill="hsl(280,30%,10%)" stroke="hsl(280,50%,35%)" strokeWidth="2" />
-                <text x="270" y="195" textAnchor="middle" fontSize="50">🧠</text>
-                <text x="270" y="235" textAnchor="middle" fill="hsl(280,60%,65%)" fontSize="12" fontWeight="600">{en ? "MIND" : "MENTE"}</text>
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "400ms" }}>
-                <text x="400" y="195" textAnchor="middle" fill="hsl(280,60%,50%)" fontSize="28" fontWeight="bold">vs</text>
-                <text x="400" y="220" textAnchor="middle" fill="hsl(0,0%,35%)" fontSize="11">{en ? "or the same?" : "¿o lo mismo?"}</text>
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-1000" style={{ transitionDelay: "300ms" }}>
-                <circle cx="530" cy="200" r="70" fill="hsl(200,30%,10%)" stroke="hsl(200,50%,35%)" strokeWidth="2" />
-                <text x="530" y="195" textAnchor="middle" fontSize="50">💻</text>
-                <text x="530" y="235" textAnchor="middle" fill="hsl(200,60%,65%)" fontSize="12" fontWeight="600">{en ? "MACHINE" : "MÁQUINA"}</text>
-              </g>
-
-              {/* Central question */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "800ms" }}>
-                <rect x="175" y="310" width="450" height="55" rx="27" fill="hsl(280,50%,8%)" stroke="hsl(280,60%,30%)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <text x="400" y="342" textAnchor="middle" fill="hsl(280,70%,75%)" fontSize="16" fontWeight="600" fontStyle="italic">
-                  {en ? '"Can a machine truly think?"' : '"¿Puede una máquina realmente pensar?"'}
+              {s.bullets.map((b, i) => (
+                <text
+                  key={i}
+                  x={s.x + 30}
+                  y={196 + i * 24}
+                  fill={INK.body}
+                  fontSize="13"
+                  style={{ whiteSpace: "pre" }}
+                >
+                  {b}
                 </text>
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1200ms" }}>
-                <text x="400" y="410" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13">
-                  {en ? "Or does it only manipulate symbols without understanding?" : "¿O solo manipula símbolos sin comprender nada?"}
-                </text>
-              </g>
-
-              <text x="400" y="480" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="12" opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: "1500ms" }}>
-                {en ? "The oldest and deepest debate in Artificial Intelligence" : "El debate más antiguo y profundo de la Inteligencia Artificial"}
-              </text>
-            </g>
-          )}
-
-          {/* Step 1: The Chinese Room - Setup */}
-          {step === 1 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#phil-accent)" fontSize="20" fontWeight="bold" filter="url(#phil-softglow)">
-                {en ? "The Chinese Room" : "La Habitación China"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "John Searle's famous thought experiment (1980)" : "El famoso experimento mental de John Searle (1980)"}
-              </text>
-
-              {/* Room */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="230" y="100" width="340" height="280" rx="8" fill="hsl(0,0%,9%)" stroke="hsl(40,70%,35%)" strokeWidth="2.5" />
-                <rect x="230" y="100" width="340" height="35" rx="8" fill="hsl(40,40%,12%)" />
-                <text x="400" y="124" textAnchor="middle" fill="hsl(40,80%,60%)" fontSize="13" fontWeight="700">
-                  {en ? "🔒 SEALED ROOM" : "🔒 HABITACIÓN SELLADA"}
-                </text>
-              </g>
-
-              {/* Person inside */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "500ms" }}>
-                <text x="400" y="200" textAnchor="middle" fontSize="45">🧑</text>
-                <text x="400" y="235" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="12" fontWeight="500">
-                  {en ? "English speaker only" : "Solo habla español"}
-                </text>
-              </g>
-
-              {/* Rulebook */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "800ms" }}>
-                <rect x="330" y="260" width="140" height="50" rx="8" fill="hsl(40,50%,12%)" stroke="hsl(40,60%,30%)" strokeWidth="1" />
-                <text x="400" y="282" textAnchor="middle" fontSize="18">📖</text>
-                <text x="400" y="302" textAnchor="middle" fill="hsl(40,70%,60%)" fontSize="10" fontWeight="500">
-                  {en ? "Translation rulebook" : "Manual de reglas"}
-                </text>
-              </g>
-
-              {/* Input arrow */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1100ms" }}>
-                <rect x="80" y="210" width="120" height="40" rx="8" fill="hsl(0,50%,12%)" stroke="hsl(0,50%,30%)" strokeWidth="1" />
-                <text x="140" y="225" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="10">{en ? "Question in" : "Pregunta en"}</text>
-                <text x="140" y="242" textAnchor="middle" fill="hsl(0,0%,90%)" fontSize="13" fontWeight="700">中文</text>
-                <line x1="200" y1="230" x2="228" y2="230" stroke="hsl(40,80%,50%)" strokeWidth="2" markerEnd="url(#phil-arrow)" />
-              </g>
-
-              {/* Output arrow */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1400ms" }}>
-                <line x1="572" y1="230" x2="600" y2="230" stroke="hsl(40,80%,50%)" strokeWidth="2" markerEnd="url(#phil-arrow)" />
-                <rect x="605" y="210" width="120" height="40" rx="8" fill="hsl(150,40%,12%)" stroke="hsl(150,40%,30%)" strokeWidth="1" />
-                <text x="665" y="225" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="10">{en ? "Perfect answer in" : "Respuesta perfecta en"}</text>
-                <text x="665" y="242" textAnchor="middle" fill="hsl(150,50%,70%)" fontSize="13" fontWeight="700">中文 ✅</text>
-              </g>
-
-              {/* Bottom insight */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1700ms" }}>
-                <rect x="160" y="420" width="480" height="45" rx="22" fill="hsl(280,50%,8%)" stroke="hsl(280,50%,25%)" strokeWidth="1" />
-                <text x="400" y="448" textAnchor="middle" fill="hsl(280,70%,75%)" fontSize="13" fontWeight="600">
-                  {en ? "Perfect answers... without understanding a single word" : "Respuestas perfectas... sin entender una sola palabra"}
-                </text>
-              </g>
-            </g>
-          )}
-
-          {/* Step 2: Chinese Room - The Argument */}
-          {step === 2 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#phil-accent)" fontSize="20" fontWeight="bold" filter="url(#phil-softglow)">
-                {en ? "Searle's Argument" : "El Argumento de Searle"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "What does this tell us about AI?" : "¿Qué nos dice esto sobre la IA?"}
-              </text>
-
-              {/* Analogy arrows */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="80" y="100" width="280" height="100" rx="14" fill="hsl(40,30%,8%)" stroke="hsl(40,60%,30%)" strokeWidth="1.5" />
-                <text x="220" y="125" textAnchor="middle" fontSize="22">🧑 📖</text>
-                <text x="220" y="148" textAnchor="middle" fill="hsl(40,70%,65%)" fontSize="13" fontWeight="600">{en ? "Person + Rulebook" : "Persona + Manual"}</text>
-                <text x="220" y="168" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Follows rules → correct output" : "Sigue reglas → resultado correcto"}</text>
-                <text x="220" y="186" textAnchor="middle" fill="hsl(0,60%,50%)" fontSize="11" fontWeight="600">{en ? "❌ Does NOT understand Chinese" : "❌ NO entiende chino"}</text>
-              </g>
-
-              <text x="400" y="170" textAnchor="middle" fill="hsl(280,60%,50%)" fontSize="22" fontWeight="bold" opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: "500ms" }}>=</text>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "600ms" }}>
-                <rect x="440" y="100" width="280" height="100" rx="14" fill="hsl(200,30%,8%)" stroke="hsl(200,50%,30%)" strokeWidth="1.5" />
-                <text x="580" y="125" textAnchor="middle" fontSize="22">🤖 ⚙️</text>
-                <text x="580" y="148" textAnchor="middle" fill="hsl(200,60%,65%)" fontSize="13" fontWeight="600">{en ? "AI + Algorithm" : "IA + Algoritmo"}</text>
-                <text x="580" y="168" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Processes data → correct output" : "Procesa datos → resultado correcto"}</text>
-                <text x="580" y="186" textAnchor="middle" fill="hsl(0,60%,50%)" fontSize="11" fontWeight="600">{en ? "❌ Does NOT understand meaning" : "❌ NO entiende significado"}</text>
-              </g>
-
-              {/* Conclusion */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1000ms" }}>
-                <line x1="400" y1="210" x2="400" y2="250" stroke="hsl(280,50%,30%)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <rect x="130" y="255" width="540" height="80" rx="16" fill="hsl(280,40%,7%)" stroke="hsl(280,50%,30%)" strokeWidth="1.5" />
-                <text x="400" y="285" textAnchor="middle" fill="hsl(280,70%,70%)" fontSize="15" fontWeight="700">
-                  {en ? "Conclusion: Syntax ≠ Semantics" : "Conclusión: Sintaxis ≠ Semántica"}
-                </text>
-                <text x="400" y="310" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="12">
-                  {en ? "Manipulating symbols correctly doesn't mean understanding them" : "Manipular símbolos correctamente no significa comprenderlos"}
-                </text>
-              </g>
-
-              {/* Counter-arguments teaser */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1400ms" }}>
-                <text x="400" y="390" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13">
-                  {en ? "But not everyone agrees..." : "Pero no todos están de acuerdo..."}
-                </text>
-                {(en ? [
-                  { x: 200, icon: "🔄", label: "Systems Reply" },
-                  { x: 400, icon: "🤖", label: "Robot Reply" },
-                  { x: 600, icon: "🧠", label: "Brain Simulator Reply" },
-                ] : [
-                  { x: 200, icon: "🔄", label: "Réplica del Sistema" },
-                  { x: 400, icon: "🤖", label: "Réplica del Robot" },
-                  { x: 600, icon: "🧠", label: "Réplica del Simulador" },
-                ]).map((item, i) => (
-                  <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: `${1600 + i * 250}ms` }}>
-                    <rect x={item.x - 70} y="415" width="140" height="55" rx="12" fill="hsl(0,0%,9%)" stroke="hsl(0,0%,20%)" strokeWidth="1" />
-                    <text x={item.x} y="440" textAnchor="middle" fontSize="18">{item.icon}</text>
-                    <text x={item.x} y="460" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="10" fontWeight="500">{item.label}</text>
-                  </g>
-                ))}
-              </g>
-            </g>
-          )}
-
-          {/* Step 3: Strong AI vs Weak AI */}
-          {step === 3 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#phil-accent)" fontSize="20" fontWeight="bold" filter="url(#phil-softglow)">
-                {en ? "Strong AI vs. Weak AI" : "IA Fuerte vs. IA Débil"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "Two fundamentally different philosophical positions" : "Dos posturas filosóficas fundamentalmente diferentes"}
-              </text>
-
-              {/* Strong AI */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="55" y="95" width="320" height="310" rx="16" fill="hsl(150,20%,6%)" stroke="url(#phil-green)" strokeWidth="2" />
-                <rect x="55" y="95" width="320" height="40" rx="16" fill="hsl(150,30%,10%)" />
-                <text x="75" y="121" fill="hsl(150,60%,55%)" fontSize="16">💪</text>
-                <text x="100" y="121" fill="hsl(150,60%,55%)" fontSize="16" fontWeight="700">
-                  {en ? "Strong AI" : "IA Fuerte"}
-                </text>
-                <text x="215" y="160" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="13" fontStyle="italic">
-                  {en ? '"Machines CAN truly think"' : '"Las máquinas SÍ pueden pensar"'}
-                </text>
-
-                {(en ? [
-                  "• Consciousness can emerge",
-                  "  from computation",
-                  "• Mind = software pattern",
-                  "• Advocates: Kurzweil, Hofstadter",
-                ] : [
-                  "• La conciencia puede emerger",
-                  "  de la computación",
-                  "• Mente = patrón de software",
-                  "• Defensores: Kurzweil, Hofstadter",
-                ]).map((txt, i) => (
-                  <text key={i} x="85" y={195 + i * 24} fill="hsl(0,0%,65%)" fontSize="12">{txt}</text>
-                ))}
-
-                <rect x="85" y="310" width="260" height="40" rx="10" fill="hsl(150,30%,10%)" stroke="hsl(150,40%,25%)" strokeWidth="1" />
-                <text x="100" y="335" fill="hsl(150,50%,60%)" fontSize="11">🎯</text>
-                <text x="120" y="335" fill="hsl(150,50%,60%)" fontSize="11" fontWeight="600">
-                  {en ? "Goal: AGI / Superintelligence" : "Meta: AGI / Superinteligencia"}
-                </text>
-
-                <text x="215" y="385" textAnchor="middle" fill="hsl(150,40%,45%)" fontSize="11">
-                  {en ? "\"Sufficient complexity → consciousness\"" : "\"Suficiente complejidad → conciencia\""}
-                </text>
-              </g>
-
-              {/* VS */}
-              <text x="400" y="260" textAnchor="middle" fill="hsl(280,60%,50%)" fontSize="22" fontWeight="bold" opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: "500ms" }}>VS</text>
-
-              {/* Weak AI */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "400ms" }}>
-                <rect x="425" y="95" width="320" height="310" rx="16" fill="hsl(0,20%,6%)" stroke="url(#phil-red)" strokeWidth="2" />
-                <rect x="425" y="95" width="320" height="40" rx="16" fill="hsl(0,30%,10%)" />
-                <text x="445" y="121" fill="hsl(0,60%,55%)" fontSize="16">🔧</text>
-                <text x="470" y="121" fill="hsl(0,60%,55%)" fontSize="16" fontWeight="700">
-                  {en ? "Weak AI" : "IA Débil"}
-                </text>
-                <text x="585" y="160" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="13" fontStyle="italic">
-                  {en ? '"It only simulates intelligence"' : '"Solo simula inteligencia"'}
-                </text>
-
-                {(en ? [
-                  "• Processes symbols without",
-                  "  understanding meaning",
-                  "• Useful tool, not a mind",
-                  "• Advocates: Searle, Dreyfus",
-                ] : [
-                  "• Procesa símbolos sin",
-                  "  comprender su significado",
-                  "• Herramienta útil, no una mente",
-                  "• Defensores: Searle, Dreyfus",
-                ]).map((txt, i) => (
-                  <text key={i} x="455" y={195 + i * 24} fill="hsl(0,0%,65%)" fontSize="12">{txt}</text>
-                ))}
-
-                <rect x="455" y="310" width="260" height="40" rx="10" fill="hsl(0,30%,10%)" stroke="hsl(0,40%,25%)" strokeWidth="1" />
-                <text x="470" y="335" fill="hsl(0,50%,55%)" fontSize="11">🎯</text>
-                <text x="490" y="335" fill="hsl(0,50%,55%)" fontSize="11" fontWeight="600">
-                  {en ? "Goal: Practical tools" : "Meta: Herramientas prácticas"}
-                </text>
-
-                <text x="585" y="385" textAnchor="middle" fill="hsl(0,40%,45%)" fontSize="11">
-                  {en ? "\"Behavior ≠ understanding\"" : "\"Comportamiento ≠ comprensión\""}
-                </text>
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "800ms" }}>
-                <rect x="120" y="430" width="560" height="35" rx="17" fill="hsl(280,40%,8%)" stroke="hsl(280,40%,25%)" strokeWidth="1" />
-                <text x="400" y="452" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">
-                  {en ? "Most current AI research operates under the Weak AI paradigm" : "La mayoría de la investigación actual en IA opera bajo el paradigma de IA Débil"}
-                </text>
-              </g>
-            </g>
-          )}
-
-          {/* Step 4: Key Philosophers */}
-          {step === 4 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#phil-accent)" fontSize="20" fontWeight="bold" filter="url(#phil-softglow)">
-                {en ? "Key Thinkers" : "Pensadores Clave"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "The minds behind the AI philosophy debate" : "Las mentes detrás del debate filosófico de la IA"}
-              </text>
-
-              {(en ? [
-                { icon: "🧮", name: "Alan Turing (1950)", idea: "\"Behavior defines intelligence\" → Turing Test", color: "hsl(200,60%,35%)" },
-                { icon: "🏠", name: "John Searle (1980)", idea: "\"Syntax without semantics\" → Chinese Room", color: "hsl(40,70%,40%)" },
-                { icon: "📐", name: "Hubert Dreyfus (1972)", idea: "\"Embodied cognition is essential\" → AI can't replicate it", color: "hsl(0,50%,40%)" },
-                { icon: "📚", name: "Daniel Dennett (1991)", idea: "\"Consciousness is functional\" → machines could have it", color: "hsl(150,50%,35%)" },
-                { icon: "🧠", name: "David Chalmers (1996)", idea: "\"Hard problem of consciousness\" → subjective experience", color: "hsl(270,50%,45%)" },
-              ] : [
-                { icon: "🧮", name: "Alan Turing (1950)", idea: "\"Comportamiento define inteligencia\" → Test de Turing", color: "hsl(200,60%,35%)" },
-                { icon: "🏠", name: "John Searle (1980)", idea: "\"Sintaxis sin semántica\" → Habitación China", color: "hsl(40,70%,40%)" },
-                { icon: "📐", name: "Hubert Dreyfus (1972)", idea: "\"Cognición corporeizada esencial\" → IA no puede replicarla", color: "hsl(0,50%,40%)" },
-                { icon: "📚", name: "Daniel Dennett (1991)", idea: "\"La conciencia es funcional\" → máquinas podrían tenerla", color: "hsl(150,50%,35%)" },
-                { icon: "🧠", name: "David Chalmers (1996)", idea: "\"Problema difícil de la conciencia\" → experiencia subjetiva", color: "hsl(270,50%,45%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 250}ms` }}>
-                  <rect x="80" y={95 + i * 78} width="640" height="65" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <circle cx="125" cy={127 + i * 78} r="20" fill={item.color} opacity="0.15" />
-                  <text x="125" y={133 + i * 78} textAnchor="middle" fontSize="22">{item.icon}</text>
-                  <text x="165" y={118 + i * 78} fill="hsl(0,0%,90%)" fontSize="14" fontWeight="700">{item.name}</text>
-                  <text x="165" y={143 + i * 78} fill="hsl(0,0%,55%)" fontSize="11">{item.idea}</text>
-                </g>
               ))}
-            </g>
-          )}
-
-          {/* Step 5: The Modern Debate */}
-          {step === 5 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#phil-accent)" fontSize="20" fontWeight="bold" filter="url(#phil-softglow)">
-                {en ? "The Modern Debate" : "El Debate Moderno"}
+              <text
+                x={cx}
+                y="388"
+                textAnchor="middle"
+                fill={s.color}
+                fontSize="12.5"
+                fontStyle="italic"
+              >
+                {s.motto}
               </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "LLMs have reignited the philosophical question" : "Los LLMs han reavivado la pregunta filosófica"}
+            </Card>
+            <IconBadge
+              icon={s.icon}
+              x={s.x + 38}
+              y={123}
+              size={34}
+              color={s.color}
+              delay={d + 0.3}
+              ripple={false}
+            />
+            <Reveal from="up" delay={d + 0.8}>
+              <rect
+                x={s.x + 30}
+                y="312"
+                width="260"
+                height="40"
+                rx="10"
+                fill={INK.panelHi}
+                stroke={s.color}
+                strokeOpacity="0.6"
+              />
+              <Target
+                x={s.x + 42}
+                y={323}
+                width={18}
+                height={18}
+                color={s.color}
+              />
+              <text
+                x={s.x + 68}
+                y="337"
+                fill={s.color}
+                fontSize="12.5"
+                fontWeight="700"
+              >
+                {s.goal}
               </text>
+            </Reveal>
+          </g>
+        );
+      })}
+      <Reveal from="scale" spring delay={0.9}>
+        <circle
+          cx="400"
+          cy="248"
+          r="20"
+          fill={INK.bg}
+          stroke={tone(55)}
+          strokeWidth="2"
+        />
+        <Swords x={389} y={237} width={22} height={22} color={tone(70)} />
+      </Reveal>
+      <Card
+        x={70}
+        y={420}
+        w={660}
+        h={38}
+        r={19}
+        delay={1.6}
+        stroke={tone(40)}
+        fill={tone(8)}
+      >
+        <text
+          x="400"
+          y="444"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="12.5"
+        >
+          {en
+            ? "Most current AI research operates under the Weak AI paradigm"
+            : "La mayoría de la investigación actual en IA opera bajo el paradigma de IA Débil"}
+        </text>
+      </Card>
+    </g>
+  );
+}
 
-              {/* ChatGPT moment */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="200" y="95" width="400" height="80" rx="14" fill="hsl(200,30%,8%)" stroke="hsl(200,50%,30%)" strokeWidth="1.5" />
-                <text x="240" y="130" fontSize="28">💬</text>
-                <text x="275" y="125" fill="hsl(200,70%,65%)" fontSize="14" fontWeight="600">{en ? "Modern LLMs" : "LLMs Modernos"}</text>
-                <text x="275" y="150" fill="hsl(0,0%,55%)" fontSize="12">
-                  {en ? "Generate text indistinguishable from human writing" : "Generan texto indistinguible de escritura humana"}
-                </text>
-              </g>
+/* ───────────── 4. Key thinkers ───────────── */
 
-              {/* The spectrum */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "600ms" }}>
-                <text x="400" y="210" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12" fontWeight="600">
-                  {en ? "THE SPECTRUM OF OPINIONS" : "EL ESPECTRO DE OPINIONES"}
-                </text>
-                <line x1="100" y1="235" x2="700" y2="235" stroke="hsl(0,0%,20%)" strokeWidth="3" />
-                <circle cx="100" cy="235" r="5" fill="hsl(0,60%,50%)" />
-                <circle cx="700" cy="235" r="5" fill="hsl(150,60%,50%)" />
-              </g>
-
-              {(en ? [
-                { x: 130, label: "\"Stochastic Parrot\"", desc: "Just patterns, no understanding", color: "hsl(0,50%,45%)", y: 260 },
-                { x: 310, label: "\"Useful Tool\"", desc: "Impressive but not thinking", color: "hsl(40,60%,45%)", y: 260 },
-                { x: 500, label: "\"Emergent Abilities\"", desc: "Something new is happening", color: "hsl(200,60%,45%)", y: 260 },
-                { x: 670, label: "\"Proto-consciousness\"", desc: "Early signs of understanding", color: "hsl(150,50%,45%)", y: 260 },
-              ] : [
-                { x: 130, label: "\"Loro Estocástico\"", desc: "Solo patrones, sin comprensión", color: "hsl(0,50%,45%)", y: 260 },
-                { x: 310, label: "\"Herramienta Útil\"", desc: "Impresionante pero no piensa", color: "hsl(40,60%,45%)", y: 260 },
-                { x: 500, label: "\"Capacidades Emergentes\"", desc: "Algo nuevo está pasando", color: "hsl(200,60%,45%)", y: 260 },
-                { x: 670, label: "\"Proto-conciencia\"", desc: "Indicios de comprensión", color: "hsl(150,50%,45%)", y: 260 },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: `${800 + i * 300}ms` }}>
-                  <line x1={item.x} y1="235" x2={item.x} y2="255" stroke={item.color} strokeWidth="1.5" />
-                  <text x={item.x} y={item.y + 15} textAnchor="middle" fill={item.color} fontSize="11" fontWeight="600">{item.label}</text>
-                  <text x={item.x} y={item.y + 32} textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="9.5">{item.desc}</text>
-                </g>
-              ))}
-
-              {/* Key questions */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1600ms" }}>
-                <text x="400" y="360" textAnchor="middle" fill="hsl(280,60%,60%)" fontSize="14" fontWeight="600">
-                  {en ? "Open questions today:" : "Preguntas abiertas hoy:"}
-                </text>
-                {(en ? [
-                  "🔍  Do LLMs \"understand\" or just predict the next token?",
-                  "🧪  Can we even test for machine consciousness?",
-                  "⚖️  Does it matter if the results are the same?",
-                ] : [
-                  "🔍  ¿Los LLMs \"comprenden\" o solo predicen el siguiente token?",
-                  "🧪  ¿Podemos siquiera evaluar la conciencia en máquinas?",
-                  "⚖️  ¿Importa si los resultados son iguales?",
-                ]).map((q, i) => (
-                  <text key={i} x="200" y={395 + i * 30} fill="hsl(0,0%,65%)" fontSize="12" opacity={animate ? 1 : 0} className="transition-opacity duration-500" style={{ transitionDelay: `${1800 + i * 200}ms` }}>
-                    {q}
-                  </text>
-                ))}
-              </g>
-            </g>
-          )}
-
-          {/* Step 6: Summary */}
-          {step === 6 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#phil-accent)" fontSize="20" fontWeight="bold" filter="url(#phil-softglow)">
-                {en ? "Summary" : "Resumen"}
+function ThinkersSlide() {
+  const { en } = useDeck();
+  const people = en
+    ? [
+        {
+          name: "Alan Turing (1950)",
+          idea: '"Behavior defines intelligence" → Turing Test',
+          color: BLUE,
+          hair: "hsl(25,30%,22%)",
+        },
+        {
+          name: "John Searle (1980)",
+          idea: '"Syntax without semantics" → Chinese Room',
+          color: GOLD,
+          hair: "hsl(0,0%,70%)",
+        },
+        {
+          name: "Hubert Dreyfus (1972)",
+          idea: '"Embodied cognition is essential" → AI can\'t replicate it',
+          color: RED,
+          hair: "hsl(30,20%,35%)",
+        },
+        {
+          name: "Daniel Dennett (1991)",
+          idea: '"Consciousness is functional" → machines could have it',
+          color: GREEN,
+          hair: "hsl(0,0%,88%)",
+        },
+        {
+          name: "David Chalmers (1996)",
+          idea: '"Hard problem of consciousness" → subjective experience',
+          color: "hsl(270,55%,64%)",
+          hair: "hsl(20,40%,15%)",
+        },
+      ]
+    : [
+        {
+          name: "Alan Turing (1950)",
+          idea: '"Comportamiento define inteligencia" → Test de Turing',
+          color: BLUE,
+          hair: "hsl(25,30%,22%)",
+        },
+        {
+          name: "John Searle (1980)",
+          idea: '"Sintaxis sin semántica" → Habitación China',
+          color: GOLD,
+          hair: "hsl(0,0%,70%)",
+        },
+        {
+          name: "Hubert Dreyfus (1972)",
+          idea: '"Cognición corporeizada esencial" → IA no puede replicarla',
+          color: RED,
+          hair: "hsl(30,20%,35%)",
+        },
+        {
+          name: "Daniel Dennett (1991)",
+          idea: '"La conciencia es funcional" → máquinas podrían tenerla',
+          color: GREEN,
+          hair: "hsl(0,0%,88%)",
+        },
+        {
+          name: "David Chalmers (1996)",
+          idea: '"Problema difícil de la conciencia" → experiencia subjetiva',
+          color: "hsl(270,55%,64%)",
+          hair: "hsl(20,40%,15%)",
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "The minds behind the AI philosophy debate"
+            : "Las mentes detrás del debate filosófico de la IA"
+        }
+      >
+        {en ? "Key Thinkers" : "Pensadores Clave"}
+      </SlideTitle>
+      {people.map((p, i) => {
+        const y = 94 + i * 76;
+        const d = 0.2 + i * 0.25;
+        return (
+          <g key={p.name}>
+            <Card x={70} y={y} w={660} h={64} r={14} delay={d} stroke={p.color}>
+              <text
+                x="170"
+                y={y + 27}
+                fill={INK.text}
+                fontSize="15"
+                fontWeight="800"
+              >
+                {p.name}
               </text>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-500">
-                <rect x="100" y="80" width="600" height="370" rx="20" fill="hsl(0,0%,7%)" stroke="hsl(280,50%,25%)" strokeWidth="1.5" />
-              </g>
-
-              {(en ? [
-                { icon: "🤔", text: "Think or simulate? The central debate of AI", color: "hsl(280,60%,55%)" },
-                { icon: "🏠", text: "Chinese Room: following rules ≠ understanding", color: "hsl(40,70%,50%)" },
-                { icon: "⚔️", text: "Syntax ≠ Semantics (Searle's core argument)", color: "hsl(0,50%,50%)" },
-                { icon: "💪", text: "Strong AI: consciousness can emerge from machines", color: "hsl(150,50%,45%)" },
-                { icon: "🔧", text: "Weak AI: useful tools without real understanding", color: "hsl(200,50%,50%)" },
-                { icon: "🧠", text: "5 key thinkers shaped this debate over 70 years", color: "hsl(270,50%,55%)" },
-                { icon: "💬", text: "LLMs have reignited the question — still unresolved", color: "hsl(280,60%,55%)" },
-              ] : [
-                { icon: "🤔", text: "¿Pensar o simular? El debate central de la IA", color: "hsl(280,60%,55%)" },
-                { icon: "🏠", text: "Habitación China: seguir reglas ≠ comprender", color: "hsl(40,70%,50%)" },
-                { icon: "⚔️", text: "Sintaxis ≠ Semántica (el argumento central de Searle)", color: "hsl(0,50%,50%)" },
-                { icon: "💪", text: "IA Fuerte: la conciencia puede emerger de máquinas", color: "hsl(150,50%,45%)" },
-                { icon: "🔧", text: "IA Débil: herramientas útiles sin comprensión real", color: "hsl(200,50%,50%)" },
-                { icon: "🧠", text: "5 pensadores clave moldearon este debate en 70 años", color: "hsl(270,50%,55%)" },
-                { icon: "💬", text: "Los LLMs reavivaron la pregunta — aún sin resolver", color: "hsl(280,60%,55%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 180}ms` }}>
-                  <circle cx="155" cy={125 + i * 45} r="16" fill={item.color} opacity="0.12" />
-                  <text x="155" y={131 + i * 45} textAnchor="middle" fontSize="18">{item.icon}</text>
-                  <text x="185" y={131 + i * 45} fill="hsl(0,0%,85%)" fontSize="13.5">{item.text}</text>
-                </g>
-              ))}
-
-              <text x="400" y="485" textAnchor="middle" fill="hsl(280,70%,60%)" fontSize="14" fontWeight="600" opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: "1400ms" }}>
-                {en ? "Mark this concept as completed! ↑" : "¡Marca este concepto como completado! ↑"}
+              <text x="170" y={y + 48} fill={INK.body} fontSize="12.5">
+                {p.idea}
               </text>
-            </g>
-          )}
+            </Card>
+            <Reveal from="scale" spring delay={d + 0.15}>
+              <circle
+                cx="118"
+                cy={y + 32}
+                r="24"
+                fill={INK.panelHi}
+                stroke={p.color}
+                strokeWidth="1.5"
+              />
+            </Reveal>
+            <Person
+              x={118}
+              y={y + 26}
+              s={0.5}
+              color={p.color}
+              hair={p.hair}
+              delay={d + 0.25}
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
 
+/* ───────────── 5. The modern debate ───────────── */
 
-        </svg>
-      </div>
-      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
-    </div>
+function ModernDebateSlide() {
+  const { en, tone, ids, reduced } = useDeck();
+  const opinions = en
+    ? [
+        {
+          x: 130,
+          label: '"Stochastic Parrot"',
+          desc: ["Just patterns,", "no understanding"],
+          color: RED,
+        },
+        {
+          x: 310,
+          label: '"Useful Tool"',
+          desc: ["Impressive but", "not thinking"],
+          color: GOLD,
+        },
+        {
+          x: 490,
+          label: '"Emergent Abilities"',
+          desc: ["Something new", "is happening"],
+          color: BLUE,
+        },
+        {
+          x: 670,
+          label: '"Proto-consciousness"',
+          desc: ["Early signs of", "understanding"],
+          color: GREEN,
+        },
+      ]
+    : [
+        {
+          x: 130,
+          label: '"Loro Estocástico"',
+          desc: ["Solo patrones,", "sin comprensión"],
+          color: RED,
+        },
+        {
+          x: 310,
+          label: '"Herramienta Útil"',
+          desc: ["Impresionante", "pero no piensa"],
+          color: GOLD,
+        },
+        {
+          x: 490,
+          label: '"Capacidades Emergentes"',
+          desc: ["Algo nuevo", "está pasando"],
+          color: BLUE,
+        },
+        {
+          x: 670,
+          label: '"Proto-conciencia"',
+          desc: ["Indicios de", "comprensión"],
+          color: GREEN,
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "LLMs have reignited the philosophical question"
+            : "Los LLMs han reavivado la pregunta filosófica"
+        }
+      >
+        {en ? "The Modern Debate" : "El Debate Moderno"}
+      </SlideTitle>
+
+      <Card
+        x={150}
+        y={94}
+        w={500}
+        h={84}
+        r={14}
+        delay={0.2}
+        stroke={BLUE}
+        fill="hsl(205,30%,7%)"
+      >
+        <text x="226" y="126" fill={BLUE} fontSize="15" fontWeight="800">
+          {en ? "Modern LLMs" : "LLMs Modernos"}
+        </text>
+        <text x="226" y="150" fill={INK.body} fontSize="13">
+          {en
+            ? "Generate text indistinguishable from human writing"
+            : "Generan texto indistinguible de escritura humana"}
+        </text>
+      </Card>
+      <IconBadge
+        icon={MessagesSquare}
+        x={190}
+        y={136}
+        size={42}
+        color={BLUE}
+        delay={0.5}
+      />
+
+      <FadeText
+        x="400"
+        y="210"
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="12.5"
+        fontWeight="800"
+        delay={0.8}
+      >
+        {en ? "THE SPECTRUM OF OPINIONS" : "EL ESPECTRO DE OPINIONES"}
+      </FadeText>
+      <defs>
+        <linearGradient id={`${ids.grad}-spectrum`} x1="0" x2="1">
+          <stop offset="0%" stopColor={RED} />
+          <stop offset="35%" stopColor={GOLD} />
+          <stop offset="65%" stopColor={BLUE} />
+          <stop offset="100%" stopColor={GREEN} />
+        </linearGradient>
+      </defs>
+      <m.rect
+        x="100"
+        y="230"
+        height="8"
+        rx="4"
+        fill={`url(#${ids.grad}-spectrum)`}
+        initial={{ width: 0 }}
+        animate={{ width: 600 }}
+        transition={{ duration: 1, delay: 0.9 }}
+      />
+      {/* The needle never settles: the debate is unresolved */}
+      <m.g
+        initial={{ x: 400, opacity: 0 }}
+        animate={
+          reduced
+            ? { x: 400, opacity: 1 }
+            : { x: [400, 160, 640, 300, 520, 400], opacity: 1 }
+        }
+        transition={{
+          duration: 10,
+          delay: 2,
+          repeat: Infinity,
+          ease: "easeInOut",
+          opacity: { delay: 2, duration: 0.4 },
+        }}
+      >
+        <path d="M0,222 L-7,212 L7,212 Z" fill={INK.text} />
+        <circle
+          cx="0"
+          cy="234"
+          r="7"
+          fill={INK.text}
+          stroke={tone(60)}
+          strokeWidth="2"
+        />
+      </m.g>
+      {opinions.map((o, i) => (
+        <Reveal key={o.x} from="up" delay={1.3 + i * 0.25}>
+          <line
+            x1={o.x}
+            y1="242"
+            x2={o.x}
+            y2="258"
+            stroke={o.color}
+            strokeWidth="2"
+          />
+          <text
+            x={o.x}
+            y="276"
+            textAnchor="middle"
+            fill={o.color}
+            fontSize="12.5"
+            fontWeight="800"
+          >
+            {o.label}
+          </text>
+          <text
+            x={o.x}
+            y="294"
+            textAnchor="middle"
+            fill={INK.muted}
+            fontSize="12"
+          >
+            {o.desc.map((line, k) => (
+              <tspan key={k} x={o.x} dy={k === 0 ? 0 : 16}>
+                {line}
+              </tspan>
+            ))}
+          </text>
+        </Reveal>
+      ))}
+
+      <FadeText
+        x="400"
+        y="342"
+        textAnchor="middle"
+        fill={tone(72)}
+        fontSize="15"
+        fontWeight="700"
+        delay={2.4}
+      >
+        {en ? "Open questions today:" : "Preguntas abiertas hoy:"}
+      </FadeText>
+      <ConceptList
+        x={180}
+        y={372}
+        dy={36}
+        fontSize={13.5}
+        badge={28}
+        delay={2.6}
+        items={
+          en
+            ? [
+                {
+                  icon: Search,
+                  text: 'Do LLMs "understand" or just predict the next token?',
+                },
+                {
+                  icon: FlaskConical,
+                  text: "Can we even test for machine consciousness?",
+                },
+                {
+                  icon: Scale,
+                  text: "Does it matter if the results are the same?",
+                },
+              ]
+            : [
+                {
+                  icon: Search,
+                  text: '¿Los LLMs "comprenden" o solo predicen el siguiente token?',
+                },
+                {
+                  icon: FlaskConical,
+                  text: "¿Podemos siquiera evaluar la conciencia en máquinas?",
+                },
+                {
+                  icon: Scale,
+                  text: "¿Importa si los resultados son iguales?",
+                },
+              ]
+        }
+      />
+      <ChatBubble
+        x={720}
+        y={326}
+        w={70}
+        side="right"
+        color={tone(30)}
+        delay={3.4}
+        text="…?"
+      />
+    </g>
+  );
+}
+
+/* ───────────── 6. Summary ───────────── */
+
+function SummarySlide() {
+  const { en, tone } = useDeck();
+  return (
+    <g>
+      <SlideTitle>{en ? "Summary" : "Resumen"}</SlideTitle>
+      <Card
+        x={90}
+        y={76}
+        w={620}
+        h={354}
+        r={20}
+        delay={0.1}
+        fill={tone(8, 0.85)}
+      />
+      <ConceptList
+        x={150}
+        y={112}
+        dy={47}
+        delay={0.4}
+        fontSize={14.5}
+        items={
+          en
+            ? [
+                {
+                  icon: HelpCircle,
+                  text: "Think or simulate? The central debate of AI",
+                  color: tone(68),
+                },
+                {
+                  icon: Lock,
+                  text: "Chinese Room: following rules ≠ understanding",
+                  color: GOLD,
+                },
+                {
+                  icon: Swords,
+                  text: "Syntax ≠ Semantics (Searle's core argument)",
+                  color: RED,
+                },
+                {
+                  icon: Dumbbell,
+                  text: "Strong AI: consciousness can emerge from machines",
+                  color: GREEN,
+                },
+                {
+                  icon: Wrench,
+                  text: "Weak AI: useful tools without real understanding",
+                  color: BLUE,
+                },
+                {
+                  icon: Brain,
+                  text: "5 key thinkers shaped this debate over 70 years",
+                  color: "hsl(270,55%,64%)",
+                },
+                {
+                  icon: MessagesSquare,
+                  text: "LLMs have reignited the question — still unresolved",
+                  color: tone(68),
+                },
+              ]
+            : [
+                {
+                  icon: HelpCircle,
+                  text: "¿Pensar o simular? El debate central de la IA",
+                  color: tone(68),
+                },
+                {
+                  icon: Lock,
+                  text: "Habitación China: seguir reglas ≠ comprender",
+                  color: GOLD,
+                },
+                {
+                  icon: Swords,
+                  text: "Sintaxis ≠ Semántica (el argumento central de Searle)",
+                  color: RED,
+                },
+                {
+                  icon: Dumbbell,
+                  text: "IA Fuerte: la conciencia puede emerger de máquinas",
+                  color: GREEN,
+                },
+                {
+                  icon: Wrench,
+                  text: "IA Débil: herramientas útiles sin comprensión real",
+                  color: BLUE,
+                },
+                {
+                  icon: Brain,
+                  text: "5 pensadores clave moldearon este debate en 70 años",
+                  color: "hsl(270,55%,64%)",
+                },
+                {
+                  icon: MessagesSquare,
+                  text: "Los LLMs reavivaron la pregunta — aún sin resolver",
+                  color: tone(68),
+                },
+              ]
+        }
+      />
+      <CompleteCTA />
+    </g>
   );
 }

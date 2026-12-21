@@ -1,363 +1,1511 @@
-import { useState, useEffect } from "react";
+import { m } from "motion/react";
+import {
+  Bone,
+  Bot,
+  Brain,
+  Car,
+  Compass,
+  Dog,
+  Factory,
+  Gamepad2,
+  Globe,
+  Joystick,
+  MessageSquare,
+  RefreshCw,
+  Scale,
+  ScrollText,
+  Trophy,
+  Users,
+  X,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { LessonNav } from "./LessonNav";
+import {
+  Card,
+  CompleteCTA,
+  ConceptList,
+  DrawPath,
+  FadeText,
+  FlowDots,
+  IconBadge,
+  INK,
+  LessonDeck,
+  Pulse,
+  Reveal,
+  Robot,
+  SlideTitle,
+  useDeck,
+} from "./kit";
+
+const BLUE = "hsl(200,65%,62%)";
+const ORANGE = "hsl(25,90%,60%)";
+const RED = "hsl(0,65%,60%)";
+const GOLD = "hsl(42,85%,60%)";
+const PURPLE = "hsl(280,55%,68%)";
 
 export function LearnRefuerzo() {
-  const [step, setStep] = useState(0);
-  const maxSteps = 7;
-  const [animate, setAnimate] = useState(false);
   const { lang } = useLanguage();
   const en = lang === "en";
-
-  useEffect(() => {
-    setAnimate(false);
-    const t1 = setTimeout(() => setAnimate(true), 200);
-    return () => clearTimeout(t1);
-  }, [step]);
-
-
   return (
-    <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Reinforcement Learning (RL)" : "Aprendizaje por Refuerzo (RL)"}</h2>
-        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Learning through rewards and penalties, like training a dog" : "Aprender a base de premios y castigos, como entrenar a un perro"}</p>
-      </div>
-      <div className="lesson-canvas">
-        <svg viewBox="0 0 800 520" className="w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="rl-bg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="hsl(150,15%,8%)" />
-              <stop offset="100%" stopColor="hsl(150,10%,4%)" />
-            </linearGradient>
-            <linearGradient id="rl-accent" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(150,60%,45%)" />
-              <stop offset="100%" stopColor="hsl(170,50%,40%)" />
-            </linearGradient>
-            <filter id="rl-glow">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <marker id="rl-arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-              <polygon points="0 0,8 3,0 6" fill="hsl(150,60%,45%)" />
-            </marker>
-            <marker id="rl-arr-orange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-              <polygon points="0 0,8 3,0 6" fill="hsl(25,100%,50%)" />
-            </marker>
-          </defs>
-          <rect width="800" height="520" rx="16" fill="url(#rl-bg)" />
+    <LessonDeck
+      title={
+        en ? "Reinforcement Learning (RL)" : "Aprendizaje por Refuerzo (RL)"
+      }
+      subtitle={
+        en
+          ? "Learning through rewards and penalties, like training a dog"
+          : "Aprender a base de premios y castigos, como entrenar a un perro"
+      }
+      hue={150}
+      sat={60}
+      slides={[
+        CycleSlide,
+        DogSlide,
+        ConceptsSlide,
+        ExploreSlide,
+        FamousSlide,
+        AdvancedSlide,
+        SummarySlide,
+      ]}
+    />
+  );
+}
 
-          {/* Step 0: The RL Cycle */}
-          {step === 0 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
-                {en ? "The Reinforcement Cycle" : "El Ciclo de Refuerzo"}
+/* ───────────── 0. The cycle: actions go out, rewards come back ───────────── */
+
+function CycleSlide() {
+  const { en, tone, reduced } = useDeck();
+  const top = "M270,210 Q400,120 530,210";
+  const bottom = "M530,290 Q400,380 270,290";
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Act → Observe → Get reward → Learn → Repeat"
+            : "Actuar → Observar → Recibir recompensa → Aprender → Repetir"
+        }
+      >
+        {en ? "The Reinforcement Cycle" : "El Ciclo de Refuerzo"}
+      </SlideTitle>
+
+      <Reveal from="scale" delay={0.2}>
+        <circle
+          cx="200"
+          cy="250"
+          r="62"
+          fill={tone(10)}
+          stroke={tone(45)}
+          strokeWidth="2.5"
+        />
+      </Reveal>
+      <Robot x={200} y={232} s={1} delay={0.3} />
+      <FadeText
+        x="200"
+        y="336"
+        textAnchor="middle"
+        fill={tone(65)}
+        fontSize="13.5"
+        fontWeight="900"
+        delay={0.5}
+      >
+        {en ? "AGENT" : "AGENTE"}
+      </FadeText>
+
+      <Reveal from="scale" delay={0.4}>
+        <circle
+          cx="600"
+          cy="250"
+          r="62"
+          fill="hsl(200,30%,10%)"
+          stroke={BLUE}
+          strokeWidth="2.5"
+        />
+        <m.g
+          style={{ transformOrigin: "50% 50%" }}
+          animate={reduced ? undefined : { rotate: 360 }}
+          transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+        >
+          <Globe
+            x={572}
+            y={222}
+            width={56}
+            height={56}
+            color={BLUE}
+            strokeWidth={1.5}
+          />
+        </m.g>
+      </Reveal>
+      <FadeText
+        x="600"
+        y="336"
+        textAnchor="middle"
+        fill={BLUE}
+        fontSize="13.5"
+        fontWeight="900"
+        delay={0.6}
+      >
+        {en ? "ENVIRONMENT" : "ENTORNO"}
+      </FadeText>
+
+      <DrawPath
+        d={top}
+        fill="none"
+        stroke={ORANGE}
+        strokeWidth="2.5"
+        delay={0.8}
+        duration={0.7}
+      />
+      <m.path
+        d="M518,196 L530,210 L512,208"
+        fill="none"
+        stroke={ORANGE}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4 }}
+      />
+      <FlowDots
+        path={top}
+        count={2}
+        dur={1.8}
+        r={5}
+        color={ORANGE}
+        delay={1.5}
+      />
+      <Reveal from="down" delay={1}>
+        <rect
+          x="336"
+          y="126"
+          width="128"
+          height="28"
+          rx="14"
+          fill="hsl(25,60%,10%)"
+          stroke={ORANGE}
+        />
+        <Zap x={354} y={133} width={14} height={14} color={ORANGE} />
+        <text
+          x="410"
+          y="145"
+          textAnchor="middle"
+          fill={ORANGE}
+          fontSize="13"
+          fontWeight="800"
+        >
+          {en ? "Action" : "Acción"}
+        </text>
+      </Reveal>
+
+      <DrawPath
+        d={bottom}
+        fill="none"
+        stroke={tone(55)}
+        strokeWidth="2.5"
+        delay={1.4}
+        duration={0.7}
+      />
+      <m.path
+        d="M282,304 L270,290 L288,292"
+        fill="none"
+        stroke={tone(55)}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2 }}
+      />
+      <FlowDots
+        path={bottom}
+        count={2}
+        dur={1.8}
+        r={5}
+        color={GOLD}
+        delay={2.4}
+      />
+      <Reveal from="up" delay={1.6}>
+        <rect
+          x="262"
+          y="346"
+          width="276"
+          height="28"
+          rx="14"
+          fill={tone(10)}
+          stroke={tone(45)}
+        />
+        <Trophy x={282} y={353} width={14} height={14} color={GOLD} />
+        <text
+          x="410"
+          y="365"
+          textAnchor="middle"
+          fill={tone(66)}
+          fontSize="12.5"
+          fontWeight="800"
+        >
+          {en ? "Reward + New State" : "Recompensa + Nuevo Estado"}
+        </text>
+      </Reveal>
+
+      {/* Reward pops at the agent each time a reward arrives */}
+      {!reduced && (
+        <m.text
+          x="252"
+          y="196"
+          fill={GOLD}
+          fontSize="16"
+          fontWeight="900"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: [0, 1, 0], y: [0, -18, -30] }}
+          transition={{
+            duration: 0.9,
+            repeat: Infinity,
+            repeatDelay: 0.9,
+            delay: 3.3,
+          }}
+        >
+          +1
+        </m.text>
+      )}
+
+      <Reveal from="up" delay={2.4}>
+        <m.g
+          style={{ transformOrigin: "50% 50%" }}
+          animate={reduced ? undefined : { rotate: 360 }}
+          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+        >
+          <RefreshCw x={128} y={414} width={16} height={16} color={INK.body} />
+        </m.g>
+        <text
+          x="410"
+          y="427"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="13.5"
+        >
+          {en
+            ? "Repeats millions of times until the agent masters the task"
+            : "Se repite millones de veces hasta que el agente domina la tarea"}
+        </text>
+      </Reveal>
+      <FadeText
+        x="400"
+        y="466"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="13.5"
+        fontWeight="700"
+        delay={2.8}
+      >
+        {en
+          ? "No labeled data needed — the reward signal IS the teacher"
+          : "No necesita datos etiquetados — la señal de recompensa ES el profesor"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 1. Training a dog ───────────── */
+
+function DogSlide() {
+  const { en, tone, reduced } = useDeck();
+  const good = tone(58);
+  const rows = en
+    ? [
+        {
+          action: "Dog sits on command",
+          result: "Treat!",
+          reward: "+1",
+          ok: true,
+        },
+        {
+          action: "Dog chews the couch",
+          result: "Scolded",
+          reward: "-1",
+          ok: false,
+        },
+        {
+          action: "Dog fetches the ball",
+          result: "Treat!",
+          reward: "+1",
+          ok: true,
+        },
+        {
+          action: "Dog barks at guests",
+          result: "No treat",
+          reward: "-1",
+          ok: false,
+        },
+      ]
+    : [
+        {
+          action: "Perro se sienta al ordenarlo",
+          result: "¡Premio!",
+          reward: "+1",
+          ok: true,
+        },
+        {
+          action: "Perro muerde el sofá",
+          result: "Regaño",
+          reward: "-1",
+          ok: false,
+        },
+        {
+          action: "Perro trae la pelota",
+          result: "¡Premio!",
+          reward: "+1",
+          ok: true,
+        },
+        {
+          action: "Perro ladra a los invitados",
+          result: "Sin premio",
+          reward: "-1",
+          ok: false,
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "RL works just like positive and negative reinforcement"
+            : "El RL funciona igual que el refuerzo positivo y negativo"
+        }
+      >
+        {en ? "Analogy: Training a Dog" : "Analogía: Entrenar un Perro"}
+      </SlideTitle>
+      {rows.map((r, i) => {
+        const y = 94 + i * 78;
+        const d = 0.2 + i * 0.35;
+        const c = r.ok ? good : RED;
+        return (
+          <g key={r.action}>
+            <Card
+              x={60}
+              y={y}
+              w={680}
+              h={64}
+              r={14}
+              delay={d}
+              stroke={c}
+              fill={r.ok ? tone(7) : "hsl(0,30%,8%)"}
+            />
+            <m.g
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: d + 0.1 }}
+            >
+              <m.g
+                style={{ transformOrigin: "50% 100%" }}
+                animate={
+                  reduced
+                    ? undefined
+                    : r.ok
+                      ? { rotate: [0, -6, 6, 0] }
+                      : { y: [0, 2, 0] }
+                }
+                transition={{
+                  duration: r.ok ? 0.6 : 1.4,
+                  repeat: Infinity,
+                  repeatDelay: r.ok ? 0.8 : 0,
+                }}
+              >
+                <Dog
+                  x={82}
+                  y={y + 16}
+                  width={32}
+                  height={32}
+                  color={INK.text}
+                />
+              </m.g>
+            </m.g>
+            <FadeText
+              x="132"
+              y={y + 37}
+              fill={INK.text}
+              fontSize="13.5"
+              delay={d + 0.15}
+            >
+              {r.action}
+            </FadeText>
+            <m.g
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{
+                type: "spring",
+                stiffness: 300,
+                damping: 12,
+                delay: d + 0.45,
+              }}
+            >
+              {r.ok ? (
+                <Bone x={454} y={y + 22} width={20} height={20} color={GOLD} />
+              ) : (
+                <X
+                  x={454}
+                  y={y + 22}
+                  width={20}
+                  height={20}
+                  color={RED}
+                  strokeWidth={3}
+                />
+              )}
+              <text
+                x="482"
+                y={y + 37}
+                fill={INK.text}
+                fontSize="13.5"
+                fontWeight="700"
+              >
+                {r.result}
               </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "Act → Observe → Get reward → Learn → Repeat" : "Actuar → Observar → Recibir recompensa → Aprender → Repetir"}
+            </m.g>
+            <m.g
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                type: "spring",
+                stiffness: 300,
+                damping: 12,
+                delay: d + 0.65,
+              }}
+            >
+              <rect
+                x="652"
+                y={y + 18}
+                width="62"
+                height="28"
+                rx="14"
+                fill={r.ok ? tone(16) : "hsl(0,40%,15%)"}
+                stroke={c}
+              />
+              <text
+                x="683"
+                y={y + 37}
+                textAnchor="middle"
+                fill={c}
+                fontSize="14"
+                fontWeight="900"
+              >
+                {r.reward}
               </text>
+            </m.g>
+          </g>
+        );
+      })}
+      <Card
+        x={120}
+        y={418}
+        w={560}
+        h={42}
+        r={21}
+        delay={1.8}
+        stroke={tone(35)}
+        fill={tone(8)}
+      >
+        <text
+          x="390"
+          y="444"
+          textAnchor="middle"
+          fill={tone(66)}
+          fontSize="13.5"
+          fontWeight="700"
+        >
+          {en
+            ? "Over time, the dog learns to maximize treats!"
+            : "Con el tiempo, ¡el perro aprende a maximizar premios!"}
+        </text>
+      </Card>
+      <Reveal from="scale" spring delay={2.1}>
+        <Pulse scale={1.2} duration={1.2}>
+          <Bone x={636} y={429} width={20} height={20} color={GOLD} />
+        </Pulse>
+      </Reveal>
+    </g>
+  );
+}
 
-              {/* Agent */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <circle cx="200" cy="250" r="60" fill="hsl(150,30%,10%)" stroke="hsl(150,60%,35%)" strokeWidth="2.5" />
-                <text x="200" y="240" textAnchor="middle" fontSize="38">🤖</text>
-                <text x="200" y="275" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="13" fontWeight="700">{en ? "AGENT" : "AGENTE"}</text>
-              </g>
+/* ───────────── 2. Key concepts, all visible in one little grid world ───────────── */
 
-              {/* Environment */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "400ms" }}>
-                <circle cx="600" cy="250" r="60" fill="hsl(200,30%,10%)" stroke="hsl(200,50%,35%)" strokeWidth="2.5" />
-                <text x="600" y="240" textAnchor="middle" fontSize="38">🌍</text>
-                <text x="600" y="275" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="13" fontWeight="700">{en ? "ENVIRONMENT" : "ENTORNO"}</text>
-              </g>
+function ConceptsSlide() {
+  const { en, tone, reduced } = useDeck();
+  const items: {
+    icon: LucideIcon;
+    title: string;
+    desc: string;
+    example: string;
+    color: string;
+  }[] = en
+    ? [
+        {
+          icon: Bot,
+          title: "Agent",
+          desc: "The learner / decision-maker",
+          example: "A robot, an AI player, a self-driving car",
+          color: tone(60),
+        },
+        {
+          icon: Globe,
+          title: "Environment",
+          desc: "The world the agent interacts with",
+          example: "A game board, a road, a market",
+          color: BLUE,
+        },
+        {
+          icon: Zap,
+          title: "Action",
+          desc: "What the agent chooses to do",
+          example: "Move left, place a piece, accelerate",
+          color: ORANGE,
+        },
+        {
+          icon: Trophy,
+          title: "Reward",
+          desc: "Numerical feedback for each action",
+          example: "+10 for winning, -1 for each step",
+          color: GOLD,
+        },
+        {
+          icon: ScrollText,
+          title: "Policy",
+          desc: "The agent's strategy (state → action)",
+          example: "If obstacle ahead → turn right",
+          color: PURPLE,
+        },
+      ]
+    : [
+        {
+          icon: Bot,
+          title: "Agente",
+          desc: "El aprendiz / tomador de decisiones",
+          example: "Un robot, un jugador IA, un auto autónomo",
+          color: tone(60),
+        },
+        {
+          icon: Globe,
+          title: "Entorno",
+          desc: "El mundo con el que interactúa el agente",
+          example: "Un tablero de juego, una carretera, un mercado",
+          color: BLUE,
+        },
+        {
+          icon: Zap,
+          title: "Acción",
+          desc: "Lo que el agente elige hacer",
+          example: "Moverse izquierda, colocar pieza, acelerar",
+          color: ORANGE,
+        },
+        {
+          icon: Trophy,
+          title: "Recompensa",
+          desc: "Retroalimentación numérica por cada acción",
+          example: "+10 por ganar, -1 por cada paso",
+          color: GOLD,
+        },
+        {
+          icon: ScrollText,
+          title: "Política (Policy)",
+          desc: "La estrategia del agente (estado → acción)",
+          example: "Si hay obstáculo → girar a la derecha",
+          color: PURPLE,
+        },
+      ];
+  // Grid world: 4×4 cells
+  const gx = 558;
+  const gy = 150;
+  const cell = 46;
+  const c = (col: number, row: number) => ({
+    x: gx + col * cell + cell / 2,
+    y: gy + row * cell + cell / 2,
+  });
+  const path = [
+    [0, 3],
+    [0, 2],
+    [1, 2],
+    [2, 2],
+    [2, 1],
+    [3, 1],
+    [3, 0],
+  ];
+  const walls = [
+    [1, 1],
+    [1, 3],
+    [2, 0],
+  ];
+  const arrows = ["↑", "→", "→", "↑", "→", "↑"];
+  const xs = path.map(([col, row]) => c(col, row).x);
+  const ys = path.map(([col, row]) => c(col, row).y);
+  const goal = c(3, 0);
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "The building blocks of Reinforcement Learning"
+            : "Los pilares del Aprendizaje por Refuerzo"
+        }
+      >
+        {en ? "Key Concepts" : "Conceptos Clave"}
+      </SlideTitle>
+      {items.map((it, i) => {
+        const y = 92 + i * 70;
+        const d = 0.2 + i * 0.2;
+        return (
+          <g key={it.title}>
+            <Card
+              x={36}
+              y={y}
+              w={484}
+              h={64}
+              r={12}
+              delay={d}
+              stroke={it.color}
+            />
+            <IconBadge
+              icon={it.icon}
+              x={70}
+              y={y + 32}
+              size={36}
+              color={it.color}
+              delay={d + 0.1}
+              ripple={false}
+            />
+            <FadeText
+              x="102"
+              y={y + 21}
+              fill={INK.text}
+              fontSize="14"
+              fontWeight="800"
+              delay={d + 0.15}
+            >
+              {it.title}
+            </FadeText>
+            <FadeText
+              x="102"
+              y={y + 39}
+              fill={INK.body}
+              fontSize="12.5"
+              delay={d + 0.2}
+            >
+              {it.desc}
+            </FadeText>
+            <FadeText
+              x="102"
+              y={y + 56}
+              fill={INK.muted}
+              fontSize="12"
+              fontStyle="italic"
+              delay={d + 0.25}
+            >
+              {it.example}
+            </FadeText>
+          </g>
+        );
+      })}
 
-              {/* Action arrow (top) */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "700ms" }}>
-                <path d="M 270 210 Q 400 120 530 210" fill="none" stroke="hsl(25,100%,50%)" strokeWidth="2.5" markerEnd="url(#rl-arr-orange)" />
-                <rect x="340" y="130" width="120" height="28" rx="14" fill="hsl(25,60%,10%)" stroke="hsl(25,80%,40%)" strokeWidth="1" />
-                <text x="400" y="149" textAnchor="middle" fill="hsl(25,100%,60%)" fontSize="12" fontWeight="600">⚡ {en ? "Action" : "Acción"}</text>
-              </g>
+      {/* Environment */}
+      <Reveal from="scale" delay={0.4}>
+        <rect
+          x={gx - 8}
+          y={gy - 8}
+          width={cell * 4 + 16}
+          height={cell * 4 + 16}
+          rx="14"
+          fill="hsl(200,30%,8%)"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+        {[0, 1, 2, 3].flatMap((col) =>
+          [0, 1, 2, 3].map((row) => {
+            const wall = walls.some(([wc, wr]) => wc === col && wr === row);
+            return (
+              <rect
+                key={`${col}-${row}`}
+                x={gx + col * cell + 2}
+                y={gy + row * cell + 2}
+                width={cell - 4}
+                height={cell - 4}
+                rx="6"
+                fill={wall ? INK.stroke : INK.panelHi}
+              />
+            );
+          }),
+        )}
+      </Reveal>
+      {/* Policy arrows appear along the learned route */}
+      {path.slice(0, -1).map(([col, row], i) => (
+        <FadeText
+          key={i}
+          x={c(col, row).x}
+          y={c(col, row).y + 5}
+          textAnchor="middle"
+          fill={PURPLE}
+          fontSize="15"
+          fontWeight="900"
+          delay={1.6 + i * 0.12}
+        >
+          {arrows[i]}
+        </FadeText>
+      ))}
+      {/* Reward */}
+      <Pulse scale={1.15} duration={1.4} delay={1}>
+        <Trophy
+          x={goal.x - 13}
+          y={goal.y - 13}
+          width={26}
+          height={26}
+          color={GOLD}
+        />
+      </Pulse>
+      {/* Agent taking actions */}
+      <m.circle
+        r="12"
+        fill={tone(55)}
+        stroke={INK.bg}
+        strokeWidth="2"
+        initial={{ cx: xs[0], cy: ys[0], opacity: 0 }}
+        animate={
+          reduced
+            ? { cx: xs[0], cy: ys[0], opacity: 1 }
+            : { cx: xs, cy: ys, opacity: 1 }
+        }
+        transition={
+          reduced
+            ? { delay: 1 }
+            : {
+                cx: {
+                  duration: 3.5,
+                  repeat: Infinity,
+                  repeatDelay: 1,
+                  delay: 1.2,
+                },
+                cy: {
+                  duration: 3.5,
+                  repeat: Infinity,
+                  repeatDelay: 1,
+                  delay: 1.2,
+                },
+                opacity: { delay: 1 },
+              }
+        }
+      />
+      {!reduced && (
+        <m.text
+          x={goal.x}
+          y={goal.y - 22}
+          textAnchor="middle"
+          fill={GOLD}
+          fontSize="14"
+          fontWeight="900"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: [0, 1, 0], y: [0, -10, -16] }}
+          transition={{
+            duration: 1,
+            repeat: Infinity,
+            repeatDelay: 3.5,
+            delay: 4.7,
+          }}
+        >
+          +10
+        </m.text>
+      )}
+    </g>
+  );
+}
 
-              {/* Reward + State arrow (bottom) */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1000ms" }}>
-                <path d="M 530 290 Q 400 380 270 290" fill="none" stroke="hsl(150,60%,45%)" strokeWidth="2.5" markerEnd="url(#rl-arr)" />
-                <rect x="270" y="340" width="260" height="28" rx="14" fill="hsl(150,40%,10%)" stroke="hsl(150,50%,30%)" strokeWidth="1" />
-                <text x="400" y="359" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="11" fontWeight="600">🏆 {en ? "Reward + New State" : "Recompensa + Nuevo Estado"}</text>
-              </g>
+/* ───────────── 3. Exploration vs exploitation ───────────── */
 
-              {/* Loop indicator */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1300ms" }}>
-                <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13">
-                  {en ? "🔄 Repeats millions of times until the agent masters the task" : "🔄 Se repite millones de veces hasta que el agente domina la tarea"}
-                </text>
-              </g>
+function ExploreSlide() {
+  const { en, tone, reduced } = useDeck();
+  const green = tone(58);
+  const explore = en
+    ? [
+        "Try unknown actions",
+        "Might find better strategies",
+        "Risk of bad rewards short-term",
+      ]
+    : [
+        "Probar acciones desconocidas",
+        "Podría encontrar mejores estrategias",
+        "Riesgo de malas recompensas a corto plazo",
+      ];
+  const exploit = en
+    ? [
+        "Use the best known action",
+        "Guaranteed decent reward",
+        "Might miss better options",
+      ]
+    : [
+        "Usar la mejor acción conocida",
+        "Recompensa decente garantizada",
+        "Podría perder mejores opciones",
+      ];
+  const wander =
+    "M110,222 C130,180 160,240 190,200 S240,170 250,214 S300,236 320,190";
+  const bullets = (items: string[], x: number, color: string, d: number) =>
+    items.map((t, i) => (
+      <g key={t}>
+        <m.circle
+          cx={x}
+          cy={276 + i * 24}
+          r="3"
+          fill={color}
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: d + i * 0.15 }}
+        />
+        <FadeText
+          x={x + 12}
+          y={280 + i * 24}
+          fill={INK.body}
+          fontSize="12"
+          delay={d + i * 0.15}
+        >
+          {t}
+        </FadeText>
+      </g>
+    ));
+  const balance = en ? "The best agents balance both!" : "¡Los mejores agentes equilibran ambos!";
+  // Scale icon + gap + text, centred as one group (monospaced font: 0.6em per glyph at 14px)
+  const balanceX = 400 - (28 + balance.length * 14 * 0.6) / 2;
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "The fundamental dilemma of Reinforcement Learning"
+            : "El dilema fundamental del Aprendizaje por Refuerzo"
+        }
+      >
+        {en ? "Exploration vs. Exploitation" : "Exploración vs. Explotación"}
+      </SlideTitle>
 
-              <text x="400" y="480" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="11" opacity={animate ? 1 : 0} className="transition-opacity duration-500" style={{ transitionDelay: "1600ms" }}>
-                {en ? "No labeled data needed — the reward signal IS the teacher" : "No necesita datos etiquetados — la señal de recompensa ES el profesor"}
+      <Card
+        x={30}
+        y={90}
+        w={360}
+        h={292}
+        r={16}
+        delay={0.1}
+        stroke={BLUE}
+        fill="hsl(200,30%,7%)"
+      />
+      <Compass x={132} y={103} width={18} height={18} color={BLUE} />
+      <text
+        x="222"
+        y="118"
+        textAnchor="middle"
+        fill={BLUE}
+        fontSize="16"
+        fontWeight="900"
+      >
+        {en ? "Exploration" : "Exploración"}
+      </text>
+      <FadeText
+        x="210"
+        y="148"
+        textAnchor="middle"
+        fill={INK.text}
+        fontSize="13"
+        fontStyle="italic"
+        delay={0.3}
+      >
+        {en ? '"Try something new!"' : '"¡Probar algo nuevo!"'}
+      </FadeText>
+      {[150, 230, 300].map((x, i) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={[196, 240, 206][i]}
+          r="5"
+          fill={i === 2 ? GOLD : INK.dim}
+        />
+      ))}
+      <DrawPath
+        d={wander}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="4 4"
+        delay={0.6}
+        duration={1.6}
+      />
+      {!reduced && (
+        <circle r="7" fill={BLUE}>
+          <animateMotion
+            dur="3.2s"
+            repeatCount="indefinite"
+            path={wander}
+            begin="0.6s"
+          />
+        </circle>
+      )}
+      {bullets(explore, 62, BLUE, 1)}
+      <FadeText
+        x="210"
+        y="364"
+        textAnchor="middle"
+        fill={BLUE}
+        fontSize="12.5"
+        delay={1.6}
+      >
+        {en
+          ? "Example: Try a new restaurant"
+          : "Ejemplo: Probar un restaurante nuevo"}
+      </FadeText>
+
+      <Card
+        x={410}
+        y={90}
+        w={360}
+        h={292}
+        r={16}
+        delay={0.2}
+        stroke={green}
+        fill={tone(7)}
+      />
+      <Trophy x={508} y={103} width={18} height={18} color={green} />
+      <text
+        x="602"
+        y="118"
+        textAnchor="middle"
+        fill={green}
+        fontSize="16"
+        fontWeight="900"
+      >
+        {en ? "Exploitation" : "Explotación"}
+      </text>
+      <FadeText
+        x="590"
+        y="148"
+        textAnchor="middle"
+        fill={INK.text}
+        fontSize="13"
+        fontStyle="italic"
+        delay={0.4}
+      >
+        {en ? '"Stick with what works!"' : '"¡Quedarse con lo que funciona!"'}
+      </FadeText>
+      <line
+        x1="490"
+        y1="214"
+        x2="682"
+        y2="214"
+        stroke={green}
+        strokeOpacity="0.4"
+        strokeWidth="2"
+      />
+      <Pulse scale={1.15} duration={1.4} delay={0.8}>
+        <Trophy x={684} y={201} width={26} height={26} color={GOLD} />
+      </Pulse>
+      <m.circle
+        cy="214"
+        r="7"
+        fill={green}
+        initial={{ cx: 490 }}
+        animate={reduced ? { cx: 676 } : { cx: [490, 676] }}
+        transition={
+          reduced
+            ? undefined
+            : {
+                duration: 1.4,
+                repeat: Infinity,
+                repeatDelay: 0.6,
+                ease: "easeIn",
+                delay: 0.8,
+              }
+        }
+      />
+      {bullets(exploit, 442, green, 1.2)}
+      <FadeText
+        x="590"
+        y="364"
+        textAnchor="middle"
+        fill={green}
+        fontSize="12.5"
+        delay={1.8}
+      >
+        {en
+          ? "Example: Go to your favorite restaurant"
+          : "Ejemplo: Ir a tu restaurante favorito"}
+      </FadeText>
+
+      <Card
+        x={90}
+        y={400}
+        w={620}
+        h={64}
+        r={16}
+        delay={2}
+        stroke={GOLD}
+        fill="hsl(40,30%,8%)"
+      >
+        <text
+          x={balanceX + 28}
+          y="426"
+          fill={GOLD}
+          fontSize="14"
+          fontWeight="800"
+        >
+          {balance}
+        </text>
+        <text
+          x="400"
+          y="450"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="12.5"
+        >
+          {en
+            ? "Start exploring more, gradually exploit more (ε-greedy strategy)"
+            : "Empezar explorando más, gradualmente explotar más (estrategia ε-greedy)"}
+        </text>
+      </Card>
+      <m.g
+        style={{ transformOrigin: "50% 50%" }}
+        initial={{ opacity: 0 }}
+        animate={
+          reduced ? { opacity: 1 } : { opacity: 1, rotate: [-10, 10, -10] }
+        }
+        transition={
+          reduced
+            ? { delay: 2.2 }
+            : {
+                opacity: { delay: 2.2 },
+                rotate: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
+              }
+        }
+      >
+        <Scale x={balanceX} y={410} width={20} height={20} color={GOLD} />
+      </m.g>
+    </g>
+  );
+}
+
+/* ───────────── 4. Famous examples ───────────── */
+
+function FamousSlide() {
+  const { en, tone } = useDeck();
+  const apps: {
+    icon: LucideIcon;
+    title: string;
+    desc: string;
+    stat: string;
+    color: string;
+  }[] = en
+    ? [
+        {
+          icon: Gamepad2,
+          title: "AlphaGo (2016)",
+          desc: "Beat world champion Lee Sedol at Go",
+          stat: "DeepMind",
+          color: BLUE,
+        },
+        {
+          icon: Joystick,
+          title: "Atari Games (2013)",
+          desc: "DQN learned 49 Atari games from raw pixels",
+          stat: "DeepMind",
+          color: PURPLE,
+        },
+        {
+          icon: Bot,
+          title: "Robotics",
+          desc: "Robots learn to walk and grasp without programming",
+          stat: "OpenAI",
+          color: tone(58),
+        },
+        {
+          icon: Car,
+          title: "Self-Driving Cars",
+          desc: "Learn driving policies via simulation",
+          stat: "Waymo, Tesla",
+          color: GOLD,
+        },
+        {
+          icon: MessageSquare,
+          title: "ChatGPT (RLHF)",
+          desc: "Uses RL with Human Feedback to align responses",
+          stat: "OpenAI",
+          color: ORANGE,
+        },
+      ]
+    : [
+        {
+          icon: Gamepad2,
+          title: "AlphaGo (2016)",
+          desc: "Venció al campeón mundial Lee Sedol en Go",
+          stat: "DeepMind",
+          color: BLUE,
+        },
+        {
+          icon: Joystick,
+          title: "Juegos de Atari (2013)",
+          desc: "DQN aprendió 49 juegos de Atari desde píxeles",
+          stat: "DeepMind",
+          color: PURPLE,
+        },
+        {
+          icon: Bot,
+          title: "Robótica",
+          desc: "Robots aprenden a caminar sin programación",
+          stat: "OpenAI",
+          color: tone(58),
+        },
+        {
+          icon: Car,
+          title: "Autos Autónomos",
+          desc: "Aprenden políticas de conducción en simulación",
+          stat: "Waymo, Tesla",
+          color: GOLD,
+        },
+        {
+          icon: MessageSquare,
+          title: "ChatGPT (RLHF)",
+          desc: "Usa RL con Feedback Humano para alinear respuestas",
+          stat: "OpenAI",
+          color: ORANGE,
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle>{en ? "Famous Examples" : "Ejemplos Famosos"}</SlideTitle>
+      {apps.map((a, i) => {
+        const y = 76 + i * 76;
+        const d = 0.2 + i * 0.2;
+        const pillW = a.stat.length * 7.4 + 26;
+        return (
+          <g key={a.title}>
+            <Card
+              x={40}
+              y={y}
+              w={720}
+              h={64}
+              r={14}
+              delay={d}
+              stroke={a.color}
+            />
+            <IconBadge
+              icon={a.icon}
+              x={78}
+              y={y + 32}
+              size={38}
+              color={a.color}
+              delay={d + 0.1}
+            />
+            <FadeText
+              x="112"
+              y={y + 26}
+              fill={INK.text}
+              fontSize="14.5"
+              fontWeight="800"
+              delay={d + 0.15}
+            >
+              {a.title}
+            </FadeText>
+            <FadeText
+              x="112"
+              y={y + 48}
+              fill={INK.muted}
+              fontSize="12.5"
+              delay={d + 0.2}
+            >
+              {a.desc}
+            </FadeText>
+            <m.g
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{
+                type: "spring",
+                stiffness: 300,
+                damping: 14,
+                delay: d + 0.45,
+              }}
+            >
+              <rect
+                x={744 - pillW}
+                y={y + 20}
+                width={pillW}
+                height="24"
+                rx="12"
+                fill={INK.panelHi}
+                stroke={a.color}
+              />
+              <text
+                x={744 - pillW / 2}
+                y={y + 37}
+                textAnchor="middle"
+                fill={a.color}
+                fontSize="12.5"
+                fontWeight="800"
+              >
+                {a.stat}
               </text>
-            </g>
-          )}
+            </m.g>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
 
-          {/* Step 1: Dog Training Analogy */}
-          {step === 1 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
-                {en ? "Analogy: Training a Dog" : "Analogía: Entrenar un Perro"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "RL works just like positive and negative reinforcement" : "El RL funciona igual que el refuerzo positivo y negativo"}
-              </text>
+/* ───────────── 5. Advanced RL ───────────── */
 
-              {(en ? [
-                { icon: "🐕", action: "Dog sits on command", result: "🦴 Treat!", reward: "+1", color: "hsl(150,50%,35%)", bg: "hsl(150,30%,7%)" },
-                { icon: "🐕", action: "Dog chews the couch", result: "❌ Scolded", reward: "-1", color: "hsl(0,55%,40%)", bg: "hsl(0,30%,7%)" },
-                { icon: "🐕", action: "Dog fetches the ball", result: "🦴 Treat!", reward: "+1", color: "hsl(150,50%,35%)", bg: "hsl(150,30%,7%)" },
-                { icon: "🐕", action: "Dog barks at guests", result: "❌ No treat", reward: "-1", color: "hsl(0,55%,40%)", bg: "hsl(0,30%,7%)" },
-              ] : [
-                { icon: "🐕", action: "Perro se sienta al ordenarlo", result: "🦴 ¡Premio!", reward: "+1", color: "hsl(150,50%,35%)", bg: "hsl(150,30%,7%)" },
-                { icon: "🐕", action: "Perro muerde el sofá", result: "❌ Regaño", reward: "-1", color: "hsl(0,55%,40%)", bg: "hsl(0,30%,7%)" },
-                { icon: "🐕", action: "Perro trae la pelota", result: "🦴 ¡Premio!", reward: "+1", color: "hsl(150,50%,35%)", bg: "hsl(150,30%,7%)" },
-                { icon: "🐕", action: "Perro ladra a los invitados", result: "❌ Sin premio", reward: "-1", color: "hsl(0,55%,40%)", bg: "hsl(0,30%,7%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 300}ms` }}>
-                  <rect x="80" y={100 + i * 80} width="640" height="65" rx="14" fill={item.bg} stroke={item.color} strokeWidth="1.5" />
-                  <text x="115" y={140 + i * 80} textAnchor="middle" fontSize="24">{item.icon}</text>
-                  <text x="155" y={137 + i * 80} fill="hsl(0,0%,80%)" fontSize="13">{item.action}</text>
-                  <text x="475" y={137 + i * 80} fill="hsl(0,0%,80%)" fontSize="13">{item.result}</text>
-                  <rect x="650" y={117 + i * 80} width="55" height="28" rx="14" fill={item.color} opacity="0.2" />
-                  <text x="677" y={136 + i * 80} textAnchor="middle" fill={item.color} fontSize="13" fontWeight="700">{item.reward}</text>
-                </g>
-              ))}
+function AdvancedSlide() {
+  const { en, tone } = useDeck();
+  const items: {
+    icon: LucideIcon;
+    title: string;
+    desc: string;
+    example: string;
+    color: string;
+  }[] = en
+    ? [
+        {
+          icon: Users,
+          title: "Multi-Agent RL (MARL)",
+          desc: "Multiple agents learn simultaneously, cooperating or competing",
+          example: "OpenAI Five: 5 AIs playing Dota 2 as a team",
+          color: BLUE,
+        },
+        {
+          icon: Factory,
+          title: "Sim-to-Real Transfer",
+          desc: "Train in a simulator, deploy in the real world",
+          example:
+            "Robot hands trained in simulation, then applied to real hardware",
+          color: PURPLE,
+        },
+        {
+          icon: Brain,
+          title: "Model-Based RL",
+          desc: "The agent builds an internal model of the world to plan ahead",
+          example: "MuZero: masters Go, Chess, Atari without knowing the rules",
+          color: GOLD,
+        },
+        {
+          icon: RefreshCw,
+          title: "Inverse RL",
+          desc: "Instead of giving rewards, learn the reward function from expert demonstrations",
+          example: "Self-driving cars learning from human drivers",
+          color: tone(58),
+        },
+      ]
+    : [
+        {
+          icon: Users,
+          title: "RL Multi-Agente (MARL)",
+          desc: "Múltiples agentes aprenden simultáneamente, cooperando o compitiendo",
+          example: "OpenAI Five: 5 IAs jugando Dota 2 en equipo",
+          color: BLUE,
+        },
+        {
+          icon: Factory,
+          title: "Transferencia Sim-to-Real",
+          desc: "Entrenar en un simulador, desplegar en el mundo real",
+          example:
+            "Manos robóticas entrenadas en simulación, luego aplicadas a hardware real",
+          color: PURPLE,
+        },
+        {
+          icon: Brain,
+          title: "RL Basado en Modelo",
+          desc: "El agente construye un modelo interno del mundo para planificar",
+          example: "MuZero: domina Go, Ajedrez, Atari sin conocer las reglas",
+          color: GOLD,
+        },
+        {
+          icon: RefreshCw,
+          title: "RL Inverso",
+          desc: "En vez de dar recompensas, aprende la función de recompensa de demostraciones",
+          example: "Autos autónomos aprendiendo de conductores humanos",
+          color: tone(58),
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "The cutting-edge frontiers of Reinforcement Learning"
+            : "Las fronteras de vanguardia del Aprendizaje por Refuerzo"
+        }
+      >
+        {en
+          ? "Advanced RL: Multi-Agent & Sim-to-Real"
+          : "RL Avanzado: Multi-Agente y Sim-to-Real"}
+      </SlideTitle>
+      {items.map((it, i) => {
+        const y = 92 + i * 94;
+        const d = 0.2 + i * 0.3;
+        return (
+          <g key={it.title}>
+            <Card
+              x={30}
+              y={y}
+              w={740}
+              h={82}
+              r={14}
+              delay={d}
+              stroke={it.color}
+            />
+            <IconBadge
+              icon={it.icon}
+              x={70}
+              y={y + 41}
+              size={42}
+              color={it.color}
+              delay={d + 0.1}
+            />
+            {i === 2 && (
+              <FlowDots
+                path={`M70,${y + 41} m-24,0 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0`}
+                count={2}
+                dur={2.4}
+                r={2.5}
+                color={GOLD}
+                delay={d + 0.4}
+              />
+            )}
+            <FadeText
+              x="106"
+              y={y + 26}
+              fill={INK.text}
+              fontSize="14.5"
+              fontWeight="800"
+              delay={d + 0.15}
+            >
+              {it.title}
+            </FadeText>
+            <FadeText
+              x="106"
+              y={y + 47}
+              fill={INK.body}
+              fontSize="12.5"
+              delay={d + 0.2}
+            >
+              {it.desc}
+            </FadeText>
+            <FadeText
+              x="106"
+              y={y + 67}
+              fill={INK.muted}
+              fontSize="12"
+              fontStyle="italic"
+              delay={d + 0.25}
+            >
+              {it.example}
+            </FadeText>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
 
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1300ms" }}>
-                <rect x="120" y="435" width="560" height="40" rx="20" fill="hsl(150,30%,8%)" stroke="hsl(150,50%,25%)" strokeWidth="1" />
-                <text x="400" y="460" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="12" fontWeight="600">
-                  {en ? "Over time, the dog learns to maximize treats! 🦴" : "Con el tiempo, ¡el perro aprende a maximizar premios! 🦴"}
-                </text>
-              </g>
-            </g>
-          )}
+/* ───────────── 6. Summary ───────────── */
 
-          {/* Step 2: Key Concepts */}
-          {step === 2 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
-                {en ? "Key Concepts" : "Conceptos Clave"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "The building blocks of Reinforcement Learning" : "Los pilares del Aprendizaje por Refuerzo"}
-              </text>
-
-              {(en ? [
-                { icon: "🤖", title: "Agent", desc: "The learner / decision-maker", example: "A robot, an AI player, a self-driving car", color: "hsl(150,50%,40%)" },
-                { icon: "🌍", title: "Environment", desc: "The world the agent interacts with", example: "A game board, a road, a market", color: "hsl(200,50%,40%)" },
-                { icon: "⚡", title: "Action", desc: "What the agent chooses to do", example: "Move left, place a piece, accelerate", color: "hsl(25,80%,45%)" },
-                { icon: "🏆", title: "Reward", desc: "Numerical feedback for each action", example: "+10 for winning, -1 for each step", color: "hsl(40,70%,45%)" },
-                { icon: "📋", title: "Policy", desc: "The agent's strategy (state → action)", example: "If obstacle ahead → turn right", color: "hsl(280,50%,45%)" },
-              ] : [
-                { icon: "🤖", title: "Agente", desc: "El aprendiz / tomador de decisiones", example: "Un robot, un jugador IA, un auto autónomo", color: "hsl(150,50%,40%)" },
-                { icon: "🌍", title: "Entorno", desc: "El mundo con el que interactúa el agente", example: "Un tablero de juego, una carretera, un mercado", color: "hsl(200,50%,40%)" },
-                { icon: "⚡", title: "Acción", desc: "Lo que el agente elige hacer", example: "Moverse izquierda, colocar pieza, acelerar", color: "hsl(25,80%,45%)" },
-                { icon: "🏆", title: "Recompensa", desc: "Retroalimentación numérica por cada acción", example: "+10 por ganar, -1 por cada paso", color: "hsl(40,70%,45%)" },
-                { icon: "📋", title: "Política (Policy)", desc: "La estrategia del agente (estado → acción)", example: "Si hay obstáculo → girar a la derecha", color: "hsl(280,50%,45%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 220}ms` }}>
-                  <rect x="80" y={90 + i * 80} width="640" height="65" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <circle cx="125" cy={122 + i * 80} r="20" fill={item.color} opacity="0.15" />
-                  <text x="125" y={128 + i * 80} textAnchor="middle" fontSize="20">{item.icon}</text>
-                  <text x="170" y={112 + i * 80} fill="hsl(0,0%,90%)" fontSize="14" fontWeight="700">{item.title}</text>
-                  <text x="170" y={132 + i * 80} fill="hsl(0,0%,55%)" fontSize="11">{item.desc}</text>
-                  <text x="170" y={148 + i * 80} fill="hsl(0,0%,40%)" fontSize="10" fontStyle="italic">{item.example}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {/* Step 3: Exploration vs Exploitation */}
-          {step === 3 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
-                {en ? "Exploration vs. Exploitation" : "Exploración vs. Explotación"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "The fundamental dilemma of Reinforcement Learning" : "El dilema fundamental del Aprendizaje por Refuerzo"}
-              </text>
-
-              {/* Exploration */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="55" y="95" width="320" height="280" rx="16" fill="hsl(200,20%,6%)" stroke="hsl(200,60%,35%)" strokeWidth="2" />
-                <rect x="55" y="95" width="320" height="40" rx="16" fill="hsl(200,30%,10%)" />
-                <text x="215" y="121" textAnchor="middle" fill="hsl(200,60%,60%)" fontSize="16" fontWeight="700">
-                  🔍 {en ? "Exploration" : "Exploración"}
-                </text>
-                <text x="215" y="165" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="13" fontStyle="italic">
-                  {en ? '"Try something new!"' : '"¡Probar algo nuevo!"'}
-                </text>
-                <text x="215" y="210" textAnchor="middle" fontSize="40">🗺️</text>
-                {(en ? [
-                  "• Try unknown actions",
-                  "• Might find better strategies",
-                  "• Risk of bad rewards short-term",
-                ] : [
-                  "• Probar acciones desconocidas",
-                  "• Podría encontrar mejores estrategias",
-                  "• Riesgo de malas recompensas a corto plazo",
-                ]).map((txt, i) => (
-                  <text key={i} x="90" y={250 + i * 25} fill="hsl(0,0%,60%)" fontSize="11">{txt}</text>
-                ))}
-                <text x="215" y="345" textAnchor="middle" fill="hsl(200,50%,50%)" fontSize="11">
-                  {en ? 'Example: Try a new restaurant' : 'Ejemplo: Probar un restaurante nuevo'}
-                </text>
-              </g>
-
-              {/* Exploitation */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "500ms" }}>
-                <rect x="425" y="95" width="320" height="280" rx="16" fill="hsl(150,20%,6%)" stroke="hsl(150,50%,35%)" strokeWidth="2" />
-                <rect x="425" y="95" width="320" height="40" rx="16" fill="hsl(150,30%,10%)" />
-                <text x="585" y="121" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="16" fontWeight="700">
-                  💰 {en ? "Exploitation" : "Explotación"}
-                </text>
-                <text x="585" y="165" textAnchor="middle" fill="hsl(0,0%,70%)" fontSize="13" fontStyle="italic">
-                  {en ? '"Stick with what works!"' : '"¡Quedarse con lo que funciona!"'}
-                </text>
-                <text x="585" y="210" textAnchor="middle" fontSize="40">🏆</text>
-                {(en ? [
-                  "• Use the best known action",
-                  "• Guaranteed decent reward",
-                  "• Might miss better options",
-                ] : [
-                  "• Usar la mejor acción conocida",
-                  "• Recompensa decente garantizada",
-                  "• Podría perder mejores opciones",
-                ]).map((txt, i) => (
-                  <text key={i} x="460" y={250 + i * 25} fill="hsl(0,0%,60%)" fontSize="11">{txt}</text>
-                ))}
-                <text x="585" y="345" textAnchor="middle" fill="hsl(150,50%,50%)" fontSize="11">
-                  {en ? 'Example: Go to your favorite restaurant' : 'Ejemplo: Ir a tu restaurante favorito'}
-                </text>
-              </g>
-
-              {/* Balance */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "900ms" }}>
-                <rect x="100" y="405" width="600" height="60" rx="16" fill="hsl(40,30%,7%)" stroke="hsl(40,60%,30%)" strokeWidth="1.5" />
-                <text x="400" y="430" textAnchor="middle" fill="hsl(40,70%,60%)" fontSize="13" fontWeight="600">
-                  ⚖️ {en ? "The best agents balance both!" : "¡Los mejores agentes equilibran ambos!"}
-                </text>
-                <text x="400" y="452" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="11">
-                  {en ? "Start exploring more, gradually exploit more (ε-greedy strategy)" : "Empezar explorando más, gradualmente explotar más (estrategia ε-greedy)"}
-                </text>
-              </g>
-            </g>
-          )}
-
-          {/* Step 4: Famous Examples */}
-          {step === 4 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
-                {en ? "Famous Examples" : "Ejemplos Famosos"}
-              </text>
-
-              {(en ? [
-                { icon: "🎮", title: "AlphaGo (2016)", desc: "Beat world champion Lee Sedol at Go", stat: "DeepMind", color: "hsl(200,60%,40%)" },
-                { icon: "🕹️", title: "Atari Games (2013)", desc: "DQN learned 49 Atari games from raw pixels", stat: "DeepMind", color: "hsl(280,50%,40%)" },
-                { icon: "🤖", title: "Robotics", desc: "Robots learn to walk and grasp without programming", stat: "OpenAI", color: "hsl(150,50%,35%)" },
-                { icon: "🚗", title: "Self-Driving Cars", desc: "Learn driving policies via simulation", stat: "Waymo, Tesla", color: "hsl(40,70%,40%)" },
-                { icon: "💬", title: "ChatGPT (RLHF)", desc: "Uses RL with Human Feedback to align responses", stat: "OpenAI", color: "hsl(25,80%,45%)" },
-              ] : [
-                { icon: "🎮", title: "AlphaGo (2016)", desc: "Venció al campeón mundial Lee Sedol en Go", stat: "DeepMind", color: "hsl(200,60%,40%)" },
-                { icon: "🕹️", title: "Juegos de Atari (2013)", desc: "DQN aprendió 49 juegos de Atari desde píxeles", stat: "DeepMind", color: "hsl(280,50%,40%)" },
-                { icon: "🤖", title: "Robótica", desc: "Robots aprenden a caminar sin programación", stat: "OpenAI", color: "hsl(150,50%,35%)" },
-                { icon: "🚗", title: "Autos Autónomos", desc: "Aprenden políticas de conducción en simulación", stat: "Waymo, Tesla", color: "hsl(40,70%,40%)" },
-                { icon: "💬", title: "ChatGPT (RLHF)", desc: "Usa RL con Feedback Humano para alinear respuestas", stat: "OpenAI", color: "hsl(25,80%,45%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 220}ms` }}>
-                  <rect x="80" y={80 + i * 82} width="640" height="68" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <circle cx="125" cy={114 + i * 82} r="22" fill={item.color} opacity="0.12" />
-                  <text x="125" y={120 + i * 82} textAnchor="middle" fontSize="22">{item.icon}</text>
-                  <text x="170" y={108 + i * 82} fill="hsl(0,0%,90%)" fontSize="13" fontWeight="700">{item.title}</text>
-                  <text x="170" y={128 + i * 82} fill="hsl(0,0%,55%)" fontSize="10.5">{item.desc}</text>
-                  <text x="170" y={143 + i * 82} fill={item.color} fontSize="10" fontWeight="600">{item.stat}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {/* Step 5: Multi-Agent RL & Future */}
-          {step === 5 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
-                {en ? "Advanced RL: Multi-Agent & Sim-to-Real" : "RL Avanzado: Multi-Agente y Sim-to-Real"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "The cutting-edge frontiers of Reinforcement Learning" : "Las fronteras de vanguardia del Aprendizaje por Refuerzo"}
-              </text>
-
-              {(en ? [
-                { icon: "👥", title: "Multi-Agent RL (MARL)", desc: "Multiple agents learn simultaneously, cooperating or competing", example: "OpenAI Five: 5 AIs playing Dota 2 as a team", color: "hsl(200,60%,40%)" },
-                { icon: "🏭", title: "Sim-to-Real Transfer", desc: "Train in a simulator, deploy in the real world", example: "Robot hands trained in simulation, then applied to real hardware", color: "hsl(280,50%,45%)" },
-                { icon: "🧠", title: "Model-Based RL", desc: "The agent builds an internal model of the world to plan ahead", example: "MuZero: masters Go, Chess, Atari without knowing the rules", color: "hsl(40,70%,40%)" },
-                { icon: "🔄", title: "Inverse RL", desc: "Instead of giving rewards, learn the reward function from expert demonstrations", example: "Self-driving cars learning from human drivers", color: "hsl(150,50%,40%)" },
-              ] : [
-                { icon: "👥", title: "RL Multi-Agente (MARL)", desc: "Múltiples agentes aprenden simultáneamente, cooperando o compitiendo", example: "OpenAI Five: 5 IAs jugando Dota 2 en equipo", color: "hsl(200,60%,40%)" },
-                { icon: "🏭", title: "Transferencia Sim-to-Real", desc: "Entrenar en un simulador, desplegar en el mundo real", example: "Manos robóticas entrenadas en simulación, luego aplicadas a hardware real", color: "hsl(280,50%,45%)" },
-                { icon: "🧠", title: "RL Basado en Modelo", desc: "El agente construye un modelo interno del mundo para planificar", example: "MuZero: domina Go, Ajedrez, Atari sin conocer las reglas", color: "hsl(40,70%,40%)" },
-                { icon: "🔄", title: "RL Inverso", desc: "En vez de dar recompensas, aprende la función de recompensa de demostraciones", example: "Autos autónomos aprendiendo de conductores humanos", color: "hsl(150,50%,40%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${i * 300}ms` }}>
-                  <rect x="80" y={95 + i * 100} width="640" height="82" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <circle cx="125" cy={130 + i * 100} r="22" fill={item.color} opacity="0.12" />
-                  <text x="125" y={137 + i * 100} textAnchor="middle" fontSize="24">{item.icon}</text>
-                  <text x="170" y={120 + i * 100} fill="hsl(0,0%,90%)" fontSize="14" fontWeight="700">{item.title}</text>
-                  <text x="170" y={142 + i * 100} fill="hsl(0,0%,55%)" fontSize="11">{item.desc}</text>
-                  <text x="170" y={162 + i * 100} fill="hsl(0,0%,40%)" fontSize="10" fontStyle="italic">{item.example}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {/* Step 6: Summary */}
-          {step === 6 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#rl-accent)" fontSize="20" fontWeight="bold" filter="url(#rl-glow)">
-                {en ? "Summary" : "Resumen"}
-              </text>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-500">
-                <rect x="100" y="75" width="600" height="380" rx="20" fill="hsl(0,0%,7%)" stroke="hsl(150,50%,25%)" strokeWidth="1.5" />
-              </g>
-
-              {(en ? [
-                { icon: "🔄", text: "Cycle: Action → Reward → Adjust strategy → Repeat" },
-                { icon: "🐕", text: "Like training a dog with treats and scolding" },
-                { icon: "🤖", text: "Agent, Environment, Action, Reward, Policy" },
-                { icon: "⚖️", text: "Must balance Exploration vs. Exploitation" },
-                { icon: "🎮", text: "Powers AlphaGo, robots, self-driving, game AI" },
-                { icon: "💬", text: "Foundation of RLHF — how ChatGPT is aligned" },
-                { icon: "⚡", text: "No labeled data needed — learns by trial and error" },
-              ] : [
-                { icon: "🔄", text: "Ciclo: Acción → Recompensa → Ajustar estrategia → Repetir" },
-                { icon: "🐕", text: "Como entrenar un perro con premios y regaños" },
-                { icon: "🤖", text: "Agente, Entorno, Acción, Recompensa, Política" },
-                { icon: "⚖️", text: "Debe equilibrar Exploración vs. Explotación" },
-                { icon: "🎮", text: "Impulsa AlphaGo, robots, autos autónomos, juegos" },
-                { icon: "💬", text: "Base del RLHF — cómo se alinea ChatGPT" },
-                { icon: "⚡", text: "No necesita datos etiquetados — aprende probando" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: `${i * 150}ms` }}>
-                  <text x="150" y={123 + i * 46} textAnchor="middle" fontSize="20">{item.icon}</text>
-                  <text x="180" y={123 + i * 46} fill="hsl(0,0%,85%)" fontSize="13">{item.text}</text>
-                </g>
-              ))}
-
-              <text x="400" y="490" textAnchor="middle" fill="hsl(150,60%,50%)" fontSize="14" fontWeight="600" opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}>
-                {en ? "Mark this concept as completed! ↑" : "¡Marca este concepto como completado! ↑"}
-              </text>
-            </g>
-          )}
-
-
-        </svg>
-      </div>
-      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
-    </div>
+function SummarySlide() {
+  const { en, tone } = useDeck();
+  const c = tone(62);
+  return (
+    <g>
+      <SlideTitle>{en ? "Summary" : "Resumen"}</SlideTitle>
+      <Card
+        x={60}
+        y={70}
+        w={680}
+        h={362}
+        r={20}
+        delay={0.1}
+        fill={tone(7, 0.85)}
+      />
+      <ConceptList
+        x={108}
+        y={106}
+        dy={49}
+        delay={0.4}
+        fontSize={14.5}
+        badge={32}
+        items={
+          en
+            ? [
+                {
+                  icon: RefreshCw,
+                  text: "Cycle: Action → Reward → Adjust strategy → Repeat",
+                  color: c,
+                },
+                {
+                  icon: Dog,
+                  text: "Like training a dog with treats and scolding",
+                  color: GOLD,
+                },
+                {
+                  icon: Bot,
+                  text: "Agent, Environment, Action, Reward, Policy",
+                  color: BLUE,
+                },
+                {
+                  icon: Scale,
+                  text: "Must balance Exploration vs. Exploitation",
+                  color: PURPLE,
+                },
+                {
+                  icon: Gamepad2,
+                  text: "Powers AlphaGo, robots, self-driving, game AI",
+                  color: c,
+                },
+                {
+                  icon: MessageSquare,
+                  text: "Foundation of RLHF — how ChatGPT is aligned",
+                  color: ORANGE,
+                },
+                {
+                  icon: Zap,
+                  text: "No labeled data needed — learns by trial and error",
+                  color: GOLD,
+                },
+              ]
+            : [
+                {
+                  icon: RefreshCw,
+                  text: "Ciclo: Acción → Recompensa → Ajustar estrategia → Repetir",
+                  color: c,
+                },
+                {
+                  icon: Dog,
+                  text: "Como entrenar un perro con premios y regaños",
+                  color: GOLD,
+                },
+                {
+                  icon: Bot,
+                  text: "Agente, Entorno, Acción, Recompensa, Política",
+                  color: BLUE,
+                },
+                {
+                  icon: Scale,
+                  text: "Debe equilibrar Exploración vs. Explotación",
+                  color: PURPLE,
+                },
+                {
+                  icon: Gamepad2,
+                  text: "Impulsa AlphaGo, robots, autos autónomos, juegos",
+                  color: c,
+                },
+                {
+                  icon: MessageSquare,
+                  text: "Base del RLHF — cómo se alinea ChatGPT",
+                  color: ORANGE,
+                },
+                {
+                  icon: Zap,
+                  text: "No necesita datos etiquetados — aprende probando",
+                  color: GOLD,
+                },
+              ]
+        }
+      />
+      <CompleteCTA y={466} />
+    </g>
   );
 }

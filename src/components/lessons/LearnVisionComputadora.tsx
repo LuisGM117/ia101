@@ -1,289 +1,1548 @@
-import { useState, useEffect } from "react";
+import { m } from "motion/react";
+import {
+  Car,
+  Cat,
+  Check,
+  Eye,
+  Factory,
+  Glasses,
+  Grid3x3,
+  Hexagon,
+  Hospital,
+  Lightbulb,
+  Palette,
+  RefreshCw,
+  Satellite,
+  ScanEye,
+  Shapes,
+  Shield,
+  Smartphone,
+  Tag,
+  TrendingDown,
+  type LucideIcon,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { LessonNav } from "./LessonNav";
+import {
+  Card,
+  CompleteCTA,
+  ConceptList,
+  CountUp,
+  DrawLine,
+  DrawPath,
+  FadeText,
+  FlowDots,
+  INK,
+  LessonDeck,
+  Pulse,
+  Reveal,
+  SlideTitle,
+  Timeline,
+  useDeck,
+} from "./kit";
+
+const GREEN = "hsl(150,55%,55%)";
+const GOLD = "hsl(42,85%,60%)";
+const PURPLE = "hsl(280,55%,68%)";
+
+/** Brightness of each pixel in the 8×8 "image" (a bright blob in the middle). */
+const PIXELS = [
+  45, 30, 25, 20, 20, 25, 30, 45, 30, 60, 70, 75, 75, 70, 60, 30, 25, 70, 85,
+  90, 90, 85, 70, 25, 20, 75, 90, 95, 95, 90, 75, 20, 20, 75, 90, 95, 95, 90,
+  75, 20, 25, 70, 85, 90, 90, 85, 70, 25, 30, 60, 70, 75, 75, 70, 60, 30, 45,
+  30, 25, 20, 20, 25, 30, 45,
+];
 
 export function LearnVisionComputadora() {
-  const [step, setStep] = useState(0);
-  const maxSteps = 7;
-  const [animate, setAnimate] = useState(false);
   const { lang } = useLanguage();
   const en = lang === "en";
-  useEffect(() => { const t = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(t); }, [step]);
-  useEffect(() => { setAnimate(false); }, [step]);
-
   return (
-    <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Computer Vision (CV)" : "Visión por Computadora (CV)"}</h2>
-        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Giving eyes to AI — understanding the visual world" : "Darle ojos a la IA — entender el mundo visual"}</p>
-      </div>
-      <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="glowCyan"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-            <linearGradient id="bgGradCV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="hsl(200,30%,7%)" /><stop offset="100%" stopColor="hsl(0,0%,5%)" /></linearGradient>
-            <linearGradient id="pixelGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="hsl(200,60%,30%)" /><stop offset="100%" stopColor="hsl(200,40%,15%)" /></linearGradient>
-          </defs>
-          <rect width="800" height="500" rx="16" fill="url(#bgGradCV)" />
+    <LessonDeck
+      title={en ? "Computer Vision (CV)" : "Visión por Computadora (CV)"}
+      subtitle={
+        en
+          ? "Giving eyes to AI — understanding the visual world"
+          : "Darle ojos a la IA — entender el mundo visual"
+      }
+      hue={195}
+      sat={70}
+      slides={[
+        SeeSlide,
+        CnnSlide,
+        TasksSlide,
+        EvolutionSlide,
+        AppsSlide,
+        VersusSlide,
+        SummarySlide,
+      ]}
+    />
+  );
+}
 
-          {step === 0 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="22" fontWeight="bold" filter="url(#glowCyan)">{en ? "How Does AI See?" : "¿Cómo ve una IA?"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Images are just grids of numbers — AI finds patterns in them" : "Las imágenes son solo cuadrículas de números — la IA encuentra patrones en ellas"}</text>
+function Arrow({
+  x1,
+  x2,
+  y,
+  color,
+  delay,
+}: {
+  x1: number;
+  x2: number;
+  y: number;
+  color: string;
+  delay: number;
+}) {
+  return (
+    <g>
+      <DrawLine
+        x1={x1}
+        y1={y}
+        x2={x2}
+        y2={y}
+        stroke={color}
+        strokeWidth="2.2"
+        delay={delay}
+        duration={0.4}
+      />
+      <m.path
+        d={`M${x2 - 9},${y - 6} L${x2},${y} L${x2 - 9},${y + 6}`}
+        fill="none"
+        stroke={color}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: delay + 0.35 }}
+      />
+      <FlowDots
+        path={`M${x1},${y} L${x2 - 6},${y}`}
+        count={2}
+        dur={1.1}
+        r={3}
+        color={color}
+        delay={delay + 0.4}
+      />
+    </g>
+  );
+}
 
-              {/* Pixel grid */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700">
-                <rect x="80" y="110" width="200" height="200" rx="8" fill="hsl(0,0%,8%)" stroke="hsl(200,40%,25%)" strokeWidth="1" />
-                {Array.from({ length: 64 }).map((_, i) => {
-                  const row = Math.floor(i / 8);
-                  const col = i % 8;
-                  const val = [45,30,25,20,20,25,30,45, 30,60,70,75,75,70,60,30, 25,70,85,90,90,85,70,25, 20,75,90,95,95,90,75,20, 20,75,90,95,95,90,75,20, 25,70,85,90,90,85,70,25, 30,60,70,75,75,70,60,30, 45,30,25,20,20,25,30,45][i];
-                  return <rect key={i} x={85+col*24} y={115+row*24} width="20" height="20" rx="2" fill={`hsl(200,40%,${val}%)`} opacity={animate?1:0} className="transition-opacity duration-300" style={{ transitionDelay: `${i*20}ms` }} />;
-                })}
-                <text x="180" y="335" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="12" fontWeight="600">{en ? "Image = Pixel Matrix" : "Imagen = Matriz de Píxeles"}</text>
-              </g>
+/* ───────────── 0. How does AI see? Pixels → CNN → label ───────────── */
 
-              {/* Arrow */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "600ms" }}>
-                <line x1="300" y1="210" x2="380" y2="210" stroke="hsl(200,60%,45%)" strokeWidth="2" />
-                <polygon points="375,200 395,210 375,220" fill="hsl(200,60%,45%)" />
-              </g>
+function SeeSlide() {
+  const { en, tone, reduced } = useDeck();
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Images are just grids of numbers — AI finds patterns in them"
+            : "Las imágenes son solo cuadrículas de números — la IA encuentra patrones en ellas"
+        }
+      >
+        {en ? "How Does AI See?" : "¿Cómo ve una IA?"}
+      </SlideTitle>
+      <Card
+        x={70}
+        y={104}
+        w={208}
+        h={208}
+        r={10}
+        delay={0.1}
+        stroke={tone(30)}
+      />
+      {PIXELS.map((v, i) => {
+        const row = Math.floor(i / 8);
+        const col = i % 8;
+        return (
+          <m.rect
+            key={i}
+            x={78 + col * 24}
+            y={112 + row * 24}
+            width="20"
+            height="20"
+            rx="2"
+            fill={`hsl(195,45%,${v}%)`}
+            initial={{ opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3, delay: 0.2 + (row + col) * 0.05 }}
+          />
+        );
+      })}
+      {/* A 3×3 filter sliding over the image, like a convolution */}
+      <m.rect
+        x={76}
+        y={110}
+        width="72"
+        height="72"
+        rx="4"
+        fill={tone(60, 0.12)}
+        stroke={tone(72)}
+        strokeWidth="2.5"
+        initial={{ opacity: 0 }}
+        animate={
+          reduced
+            ? { opacity: 1 }
+            : {
+                opacity: 1,
+                x: [0, 60, 120, 120, 60, 0, 0, 60, 120],
+                y: [0, 0, 0, 60, 60, 60, 120, 120, 120],
+              }
+        }
+        transition={
+          reduced
+            ? { delay: 1.2 }
+            : {
+                opacity: { delay: 1.2 },
+                x: {
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.2,
+                },
+                y: {
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.2,
+                },
+              }
+        }
+      />
+      <FadeText
+        x="174"
+        y="336"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="13"
+        fontWeight="800"
+        delay={0.8}
+      >
+        {en ? "Image = Pixel Matrix" : "Imagen = Matriz de Píxeles"}
+      </FadeText>
 
-              {/* Neural network */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "800ms" }}>
-                <rect x="400" y="140" width="160" height="140" rx="16" fill="hsl(200,25%,10%)" stroke="hsl(200,60%,35%)" strokeWidth="1.5" />
-                <text x="480" y="200" textAnchor="middle" fontSize="35">🧠</text>
-                <text x="480" y="235" textAnchor="middle" fill="hsl(200,60%,60%)" fontSize="12" fontWeight="600">CNN</text>
-                <text x="480" y="255" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="10">{en ? "Convolutional Net" : "Red Convolucional"}</text>
-              </g>
+      <Arrow x1={290} x2={384} y={208} color={tone(55)} delay={1} />
 
-              {/* Arrow */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1000ms" }}>
-                <line x1="575" y1="210" x2="625" y2="210" stroke="hsl(200,60%,45%)" strokeWidth="2" />
-                <polygon points="620,200 640,210 620,220" fill="hsl(200,60%,45%)" />
-              </g>
+      <Card
+        x={392}
+        y={136}
+        w={170}
+        h={144}
+        r={16}
+        delay={1.2}
+        stroke={tone(45)}
+        fill={tone(10)}
+        glow
+      >
+        <text
+          x="477"
+          y="238"
+          textAnchor="middle"
+          fill={tone(72)}
+          fontSize="14"
+          fontWeight="900"
+        >
+          CNN
+        </text>
+        <text
+          x="477"
+          y="260"
+          textAnchor="middle"
+          fill={INK.muted}
+          fontSize="12"
+        >
+          {en ? "Convolutional Net" : "Red Convolucional"}
+        </text>
+      </Card>
+      {/* Stacked feature maps inside the network */}
+      {[0, 1, 2, 3].map((k) => (
+        <m.rect
+          key={k}
+          x={434 + k * 14}
+          y={152 + k * 6}
+          width={44 - k * 6}
+          height={52 - k * 8}
+          rx="4"
+          fill={tone(20 + k * 8)}
+          stroke={tone(50 + k * 6)}
+          initial={{ opacity: 0, x: -10 }}
+          animate={
+            reduced ? { opacity: 1, x: 0 } : { opacity: [0.5, 1, 0.5], x: 0 }
+          }
+          transition={
+            reduced
+              ? { delay: 1.4 }
+              : {
+                  opacity: {
+                    duration: 1.6,
+                    repeat: Infinity,
+                    delay: 1.4 + k * 0.2,
+                  },
+                  x: { delay: 1.4 + k * 0.1 },
+                }
+          }
+        />
+      ))}
 
-              {/* Output */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1200ms" }}>
-                <rect x="645" y="160" width="110" height="100" rx="14" fill="hsl(150,30%,10%)" stroke="hsl(150,50%,35%)" strokeWidth="1.5" />
-                <text x="700" y="200" textAnchor="middle" fontSize="30">🐱</text>
-                <text x="700" y="225" textAnchor="middle" fill="hsl(0,0%,85%)" fontSize="14" fontWeight="bold">{en ? "Cat" : "Gato"}</text>
-                <text x="700" y="245" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="12">98.5%</text>
-              </g>
+      <Arrow x1={570} x2={636} y={208} color={GREEN} delay={1.8} />
 
-              <rect x="150" y="380" width="500" height="50" rx="12" fill="hsl(0,0%,8%)" stroke="hsl(200,40%,20%)" strokeWidth="0.8" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
-              <text x="400" y="410" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? "AI converts pixels into numbers and detects visual patterns" : "La IA convierte píxeles en números y detecta patrones visuales"}</text>
-            </g>
-          )}
+      <Card
+        x={644}
+        y={150}
+        w={120}
+        h={116}
+        r={14}
+        delay={2}
+        stroke={GREEN}
+        fill="hsl(150,30%,8%)"
+      >
+        <text
+          x="704"
+          y="226"
+          textAnchor="middle"
+          fill={INK.text}
+          fontSize="15"
+          fontWeight="900"
+        >
+          {en ? "Cat" : "Gato"}
+        </text>
+      </Card>
+      <Reveal from="scale" spring delay={2.2}>
+        <Cat x={688} y={164} width={32} height={32} color={INK.text} />
+      </Reveal>
+      <CountUp
+        x="704"
+        y="250"
+        textAnchor="middle"
+        fill={GREEN}
+        fontSize="13.5"
+        fontWeight="800"
+        to={98.5}
+        decimals={1}
+        suffix="%"
+        delay={2.3}
+        duration={1.2}
+      />
 
-          {step === 1 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="22" fontWeight="bold" filter="url(#glowCyan)">{en ? "CNN: How a Network Sees" : "CNN: Cómo ve una Red Neuronal"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Each layer detects increasingly complex features" : "Cada capa detecta características cada vez más complejas"}</text>
+      <Card x={110} y={380} w={580} h={52} r={12} delay={2.6} stroke={tone(28)}>
+        <text
+          x="400"
+          y="411"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="13.5"
+        >
+          {en
+            ? "AI converts pixels into numbers and detects visual patterns"
+            : "La IA convierte píxeles en números y detecta patrones visuales"}
+        </text>
+      </Card>
+    </g>
+  );
+}
 
-              {(en ? [
-                { x: 100, label: "Layer 1", sub: "Edges", desc: "Lines, corners", icon: "╱╲", color: "hsl(200,60%,35%)" },
-                { x: 250, label: "Layer 2", sub: "Textures", desc: "Fur, patterns", icon: "▓░", color: "hsl(190,55%,38%)" },
-                { x: 400, label: "Layer 3", sub: "Parts", desc: "Eyes, ears, nose", icon: "👁️", color: "hsl(180,50%,40%)" },
-                { x: 550, label: "Layer 4", sub: "Shapes", desc: "Face, body", icon: "🔷", color: "hsl(170,50%,42%)" },
-                { x: 700, label: "Output", sub: "Object", desc: "It's a cat!", icon: "🐱", color: "hsl(150,55%,40%)" },
-              ] : [
-                { x: 100, label: "Capa 1", sub: "Bordes", desc: "Líneas, esquinas", icon: "╱╲", color: "hsl(200,60%,35%)" },
-                { x: 250, label: "Capa 2", sub: "Texturas", desc: "Pelo, patrones", icon: "▓░", color: "hsl(190,55%,38%)" },
-                { x: 400, label: "Capa 3", sub: "Partes", desc: "Ojos, orejas, nariz", icon: "👁️", color: "hsl(180,50%,40%)" },
-                { x: 550, label: "Capa 4", sub: "Formas", desc: "Cara, cuerpo", icon: "🔷", color: "hsl(170,50%,42%)" },
-                { x: 700, label: "Salida", sub: "Objeto", desc: "¡Un gato!", icon: "🐱", color: "hsl(150,55%,40%)" },
-              ]).map((layer, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*280}ms` }}>
-                  <rect x={layer.x-55} y="120" width="110" height="220" rx="12" fill="hsl(0,0%,9%)" stroke={layer.color} strokeWidth="2" />
-                  <text x={layer.x} y="155" textAnchor="middle" fill={layer.color} fontSize="13" fontWeight="700">{layer.label}</text>
-                  <text x={layer.x} y="210" textAnchor="middle" fontSize="28">{layer.icon}</text>
-                  <text x={layer.x} y="260" textAnchor="middle" fill="hsl(0,0%,85%)" fontSize="14" fontWeight="600">{layer.sub}</text>
-                  <text x={layer.x} y="285" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">{layer.desc}</text>
-                  {i < 4 && (
-                    <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+1)*280+100}ms` }}>
-                      <line x1={layer.x+55} y1="230" x2={layer.x+95} y2="230" stroke="hsl(200,50%,40%)" strokeWidth="1.5" />
-                      <polygon points={`${layer.x+90},224 ${layer.x+100},230 ${layer.x+90},236`} fill="hsl(200,50%,40%)" />
-                    </g>
-                  )}
-                </g>
-              ))}
+/* ───────────── 1. CNN layers: edges → textures → parts → shapes → object ───────────── */
 
-              <rect x="120" y="380" width="560" height="50" rx="12" fill="hsl(200,15%,8%)" stroke="hsl(200,50%,25%)" strokeWidth="0.8" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1600ms" }} />
-              <text x="400" y="410" textAnchor="middle" fill="hsl(200,60%,60%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1600ms" }}>{en ? "Simple → Complex: the hierarchy of visual understanding" : "Simple → Complejo: la jerarquía de comprensión visual"}</text>
-            </g>
-          )}
+function CnnSlide() {
+  const { en, tone } = useDeck();
+  const layers = en
+    ? [
+        { label: "Layer 1", sub: "Edges", desc: "Lines, corners" },
+        { label: "Layer 2", sub: "Textures", desc: "Fur, patterns" },
+        { label: "Layer 3", sub: "Parts", desc: "Eyes, ears, nose" },
+        { label: "Layer 4", sub: "Shapes", desc: "Face, body" },
+        { label: "Output", sub: "Object", desc: "It's a cat!" },
+      ]
+    : [
+        { label: "Capa 1", sub: "Bordes", desc: "Líneas, esquinas" },
+        { label: "Capa 2", sub: "Texturas", desc: "Pelo, patrones" },
+        { label: "Capa 3", sub: "Partes", desc: "Ojos, nariz, boca" },
+        { label: "Capa 4", sub: "Formas", desc: "Cara, cuerpo" },
+        { label: "Salida", sub: "Objeto", desc: "¡Un gato!" },
+      ];
+  const colors = [
+    tone(52),
+    tone(56, 1, -10),
+    tone(58, 1, -20),
+    tone(58, 1, -30),
+    GREEN,
+  ];
+  const visual = (i: number, x: number, d: number) => {
+    const cy = 208;
+    if (i === 0)
+      return [
+        [-24, -18, -4, 2],
+        [4, -20, 24, -2],
+        [-22, 8, 2, 22],
+        [6, 22, 26, 8],
+      ].map(([a, b, c2, e], k) => (
+        <DrawLine
+          key={k}
+          x1={x + a}
+          y1={cy + b}
+          x2={x + c2}
+          y2={cy + e}
+          stroke={colors[0]}
+          strokeWidth="3"
+          delay={d + k * 0.12}
+          duration={0.3}
+        />
+      ));
+    if (i === 1)
+      return [0, 1, 2, 3, 4, 5].map((k) => (
+        <DrawLine
+          key={k}
+          x1={x - 26 + k * 9}
+          y1={cy + 22}
+          x2={x - 14 + k * 9}
+          y2={cy - 22}
+          stroke={colors[1]}
+          strokeWidth="2"
+          delay={d + k * 0.06}
+          duration={0.25}
+        />
+      ));
+    if (i === 2)
+      return (
+        <Reveal from="scale" spring delay={d}>
+          <Eye
+            x={x - 26}
+            y={cy - 22}
+            width={24}
+            height={24}
+            color={colors[2]}
+          />
+          <Eye x={x + 2} y={cy - 22} width={24} height={24} color={colors[2]} />
+          <path
+            d={`M${x - 6},${cy + 10} L${x},${cy + 16} L${x + 6},${cy + 10}`}
+            fill="none"
+            stroke={colors[2]}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </Reveal>
+      );
+    if (i === 3)
+      return (
+        <Reveal from="scale" spring delay={d}>
+          <Hexagon
+            x={x - 26}
+            y={cy - 26}
+            width={52}
+            height={52}
+            color={colors[3]}
+          />
+        </Reveal>
+      );
+    return (
+      <Reveal from="scale" spring delay={d}>
+        <Pulse scale={1.12} duration={1.6}>
+          <Cat x={x - 24} y={cy - 24} width={48} height={48} color={GREEN} />
+        </Pulse>
+      </Reveal>
+    );
+  };
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Each layer detects increasingly complex features"
+            : "Cada capa detecta características cada vez más complejas"
+        }
+      >
+        {en ? "CNN: How a Network Sees" : "CNN: Cómo ve una Red Neuronal"}
+      </SlideTitle>
+      {layers.map((l, i) => {
+        const x = 92 + i * 154;
+        const d = 0.2 + i * 0.3;
+        return (
+          <g key={l.label}>
+            <Card
+              x={x - 73}
+              y={112}
+              w={146}
+              h={230}
+              r={12}
+              delay={d}
+              stroke={colors[i]}
+              fill={i === 4 ? "hsl(150,30%,8%)" : undefined}
+              glow={i === 4}
+            />
+            <FadeText
+              x={x}
+              y={142}
+              textAnchor="middle"
+              fill={colors[i]}
+              fontSize="13.5"
+              fontWeight="800"
+              delay={d + 0.1}
+            >
+              {l.label}
+            </FadeText>
+            {visual(i, x, d + 0.3)}
+            <FadeText
+              x={x}
+              y={272}
+              textAnchor="middle"
+              fill={INK.text}
+              fontSize="14.5"
+              fontWeight="800"
+              delay={d + 0.2}
+            >
+              {l.sub}
+            </FadeText>
+            <FadeText
+              x={x}
+              y={296}
+              textAnchor="middle"
+              fill={INK.muted}
+              fontSize="12"
+              delay={d + 0.25}
+            >
+              {l.desc}
+            </FadeText>
+            {i < 4 && (
+              <m.path
+                d={`M${x + 75},${203} L${x + 80},${208} L${x + 75},${213}`}
+                fill="none"
+                stroke={colors[i + 1]}
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: d + 0.4 }}
+              />
+            )}
+          </g>
+        );
+      })}
+      <FlowDots
+        path="M24,326 L776,326"
+        count={4}
+        dur={3.2}
+        r={3.5}
+        color={tone(65)}
+        delay={1.8}
+      />
+      <Card
+        x={110}
+        y={378}
+        w={580}
+        h={52}
+        r={12}
+        delay={1.8}
+        stroke={tone(35)}
+        fill={tone(7)}
+      >
+        <text
+          x="400"
+          y="409"
+          textAnchor="middle"
+          fill={tone(68)}
+          fontSize="14"
+          fontWeight="700"
+        >
+          {en
+            ? "Simple → Complex: the hierarchy of visual understanding"
+            : "Simple → Complejo: la jerarquía de comprensión visual"}
+        </text>
+      </Card>
+    </g>
+  );
+}
 
-          {step === 2 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="22" fontWeight="bold" filter="url(#glowCyan)">{en ? "Core CV Tasks" : "Tareas Fundamentales de CV"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Different ways AI interprets visual information" : "Diferentes formas en que la IA interpreta información visual"}</text>
+/* ───────────── 2. Core tasks, each shown live ───────────── */
 
-              {(en ? [
-                { x: 200, y: 160, icon: "🏷️", title: "Classification", desc: "What is in the image?", example: '"This is a cat"' },
-                { x: 600, y: 160, icon: "📦", title: "Object Detection", desc: "Where are the objects?", example: "Bounding boxes + labels" },
-                { x: 200, y: 310, icon: "🎨", title: "Segmentation", desc: "Pixel-level understanding", example: "Every pixel classified" },
-                { x: 600, y: 310, icon: "🏃", title: "Pose Estimation", desc: "Where are body joints?", example: "Skeleton tracking" },
-              ] : [
-                { x: 200, y: 160, icon: "🏷️", title: "Clasificación", desc: "¿Qué hay en la imagen?", example: '"Esto es un gato"' },
-                { x: 600, y: 160, icon: "📦", title: "Detección de Objetos", desc: "¿Dónde están los objetos?", example: "Cajas + etiquetas" },
-                { x: 200, y: 310, icon: "🎨", title: "Segmentación", desc: "Comprensión a nivel píxel", example: "Cada píxel clasificado" },
-                { x: 600, y: 310, icon: "🏃", title: "Estimación de Pose", desc: "¿Dónde están las articulaciones?", example: "Seguimiento del esqueleto" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
-                  <rect x={item.x-120} y={item.y-25} width="240" height="120" rx="14" fill="hsl(200,15%,9%)" stroke="hsl(200,40%,25%)" strokeWidth="1" />
-                  <text x={item.x} y={item.y+8} textAnchor="middle" fontSize="28">{item.icon}</text>
-                  <text x={item.x} y={item.y+35} textAnchor="middle" fill="hsl(200,70%,65%)" fontSize="14" fontWeight="700">{item.title}</text>
-                  <text x={item.x} y={item.y+55} textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{item.desc}</text>
-                  <text x={item.x} y={item.y+75} textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="10" fontStyle="italic">{item.example}</text>
-                </g>
-              ))}
+function TasksSlide() {
+  const { en, tone, reduced } = useDeck();
+  const tasks = en
+    ? [
+        {
+          title: "Classification",
+          desc: "What is in the image?",
+          example: '"This is a cat"',
+        },
+        {
+          title: "Object Detection",
+          desc: "Where are the objects?",
+          example: "Bounding boxes + labels",
+        },
+        {
+          title: "Segmentation",
+          desc: "Pixel-level understanding",
+          example: "Every pixel classified",
+        },
+        {
+          title: "Pose Estimation",
+          desc: "Where are body joints?",
+          example: "Skeleton tracking",
+        },
+      ]
+    : [
+        {
+          title: "Clasificación",
+          desc: "¿Qué hay en la imagen?",
+          example: '"Esto es un gato"',
+        },
+        {
+          title: "Detección de Objetos",
+          desc: "¿Dónde están los objetos?",
+          example: "Cajas + etiquetas",
+        },
+        {
+          title: "Segmentación",
+          desc: "Comprensión a nivel píxel",
+          example: "Cada píxel clasificado",
+        },
+        {
+          title: "Estimación de Pose",
+          desc: "¿Dónde están las articulaciones?",
+          example: "Seguimiento del esqueleto",
+        },
+      ];
+  const c = tone(62);
+  const scene = (i: number, cx: number, cy: number, d: number) => {
+    if (i === 0)
+      return (
+        <g>
+          <rect
+            x={cx - 34}
+            y={cy - 28}
+            width="68"
+            height="56"
+            rx="6"
+            fill={INK.panelHi}
+            stroke={INK.stroke}
+          />
+          <Cat
+            x={cx - 16}
+            y={cy - 18}
+            width={32}
+            height={32}
+            color={INK.text}
+          />
+          <m.g
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              type: "spring",
+              stiffness: 260,
+              damping: 13,
+              delay: d + 0.3,
+            }}
+          >
+            <rect
+              x={cx + 44}
+              y={cy - 12}
+              width="44"
+              height="24"
+              rx="12"
+              fill={tone(15)}
+              stroke={c}
+            />
+            <Tag x={cx + 50} y={cy - 6} width={12} height={12} color={c} />
+            <Check
+              x={cx + 68}
+              y={cy - 6}
+              width={12}
+              height={12}
+              color={GREEN}
+              strokeWidth={3}
+            />
+          </m.g>
+        </g>
+      );
+    if (i === 1)
+      return (
+        <g>
+          <Cat
+            x={cx - 58}
+            y={cy - 14}
+            width={30}
+            height={30}
+            color={INK.text}
+          />
+          <Car
+            x={cx + 16}
+            y={cy - 18}
+            width={38}
+            height={38}
+            color={INK.text}
+          />
+          <DrawPath
+            d={`M${cx - 64},${cy - 20} h42 v42 h-42 Z`}
+            fill="none"
+            stroke={GREEN}
+            strokeWidth="2"
+            delay={d + 0.2}
+            duration={0.6}
+          />
+          <DrawPath
+            d={`M${cx + 10},${cy - 24} h50 v50 h-50 Z`}
+            fill="none"
+            stroke={GOLD}
+            strokeWidth="2"
+            delay={d + 0.5}
+            duration={0.6}
+          />
+          <FadeText
+            x={cx - 64}
+            y={cy - 25}
+            fill={GREEN}
+            fontSize="12"
+            fontWeight="800"
+            delay={d + 0.8}
+          >
+            0.97
+          </FadeText>
+          <FadeText
+            x={cx + 10}
+            y={cy - 29}
+            fill={GOLD}
+            fontSize="12"
+            fontWeight="800"
+            delay={d + 1}
+          >
+            0.93
+          </FadeText>
+        </g>
+      );
+    if (i === 2) {
+      const cells = [];
+      for (let r = 0; r < 6; r++)
+        for (let k = 0; k < 10; k++) {
+          const dx = (k - 4.5) / 4.5;
+          const dy = (r - 2.5) / 2.6;
+          const inside = dx * dx + dy * dy < 0.85;
+          cells.push(
+            <m.rect
+              key={`${r}-${k}`}
+              x={cx - 50 + k * 10}
+              y={cy - 30 + r * 10}
+              width="9"
+              height="9"
+              rx="1.5"
+              initial={{ fill: INK.panelHi }}
+              animate={
+                reduced
+                  ? { fill: inside ? c : INK.panelHi }
+                  : {
+                      fill: inside
+                        ? [INK.panelHi, c, c, INK.panelHi]
+                        : INK.panelHi,
+                    }
+              }
+              transition={
+                reduced
+                  ? undefined
+                  : {
+                      duration: 3.4,
+                      times: [0, 0.2, 0.85, 1],
+                      repeat: Infinity,
+                      delay: d + k * 0.06,
+                    }
+              }
+            />,
+          );
+        }
+      return <g>{cells}</g>;
+    }
+    // Pose: a stick figure waving
+    const j = { head: [cx, cy - 26], neck: [cx, cy - 16], hip: [cx, cy + 10] };
+    const loop = {
+      duration: 1.4,
+      repeat: Infinity,
+      repeatType: "reverse" as const,
+      ease: "easeInOut" as const,
+    };
+    return (
+      <g stroke={c} strokeWidth="2.5" strokeLinecap="round">
+        <circle cx={j.head[0]} cy={j.head[1]} r="7" fill="none" />
+        <line x1={j.neck[0]} y1={j.neck[1]} x2={j.hip[0]} y2={j.hip[1]} />
+        <line x1={cx} y1={cy - 12} x2={cx - 20} y2={cy + 2} />
+        <m.line
+          x1={cx}
+          y1={cy - 12}
+          initial={{ x2: cx + 20, y2: cy - 30 }}
+          animate={
+            reduced
+              ? undefined
+              : { x2: [cx + 20, cx + 24], y2: [cy - 30, cy - 16] }
+          }
+          transition={loop}
+        />
+        <line x1={cx} y1={cy + 10} x2={cx - 12} y2={cy + 32} />
+        <line x1={cx} y1={cy + 10} x2={cx + 12} y2={cy + 32} />
+        {[
+          [cx, cy - 12],
+          [cx, cy + 10],
+          [cx - 20, cy + 2],
+          [cx - 12, cy + 32],
+          [cx + 12, cy + 32],
+        ].map(([x, y], k) => (
+          <circle key={k} cx={x} cy={y} r="3.5" fill={GOLD} stroke="none" />
+        ))}
+        <m.circle
+          r="3.5"
+          fill={GOLD}
+          stroke="none"
+          initial={{ cx: cx + 20, cy: cy - 30 }}
+          animate={
+            reduced
+              ? undefined
+              : { cx: [cx + 20, cx + 24], cy: [cy - 30, cy - 16] }
+          }
+          transition={loop}
+        />
+      </g>
+    );
+  };
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Different ways AI interprets visual information"
+            : "Diferentes formas en que la IA interpreta información visual"
+        }
+      >
+        {en ? "Core CV Tasks" : "Tareas Fundamentales de CV"}
+      </SlideTitle>
+      {tasks.map((t, i) => {
+        const x = i % 2 ? 420 : 40;
+        const y = i < 2 ? 94 : 264;
+        const cx = x + 170;
+        const d = 0.2 + i * 0.25;
+        return (
+          <g key={t.title}>
+            <Card
+              x={x}
+              y={y}
+              w={340}
+              h={158}
+              r={14}
+              delay={d}
+              stroke={tone(30)}
+              fill={tone(7)}
+            />
+            {scene(i, cx, y + 44, d + 0.3)}
+            <FadeText
+              x={cx}
+              y={y + 104}
+              textAnchor="middle"
+              fill={tone(70)}
+              fontSize="15"
+              fontWeight="800"
+              delay={d + 0.15}
+            >
+              {t.title}
+            </FadeText>
+            <FadeText
+              x={cx}
+              y={y + 126}
+              textAnchor="middle"
+              fill={INK.body}
+              fontSize="12.5"
+              delay={d + 0.2}
+            >
+              {t.desc}
+            </FadeText>
+            <FadeText
+              x={cx}
+              y={y + 146}
+              textAnchor="middle"
+              fill={INK.muted}
+              fontSize="12"
+              fontStyle="italic"
+              delay={d + 0.25}
+            >
+              {t.example}
+            </FadeText>
+          </g>
+        );
+      })}
+      <FadeText
+        x="400"
+        y="458"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="14"
+        fontWeight="700"
+        delay={1.6}
+      >
+        {en
+          ? "Each task requires different architectures and training"
+          : "Cada tarea requiere diferentes arquitecturas y entrenamiento"}
+      </FadeText>
+    </g>
+  );
+}
 
-              <text x="400" y="460" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1200ms" }}>{en ? "Each task requires different architectures and training" : "Cada tarea requiere diferentes arquitecturas y entrenamiento"}</text>
-            </g>
-          )}
+/* ───────────── 3. Evolution: the picture gets sharper with every milestone ───────────── */
 
-          {step === 3 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="22" fontWeight="bold" filter="url(#glowCyan)">{en ? "Evolution of Computer Vision" : "Evolución de la Visión por Computadora"}</text>
+function EvolutionSlide() {
+  const { en, tone } = useDeck();
+  const items = en
+    ? [
+        {
+          year: "1966",
+          title: "Summer Vision (MIT)",
+          desc: "Thought: 1 summer",
+          color: INK.muted,
+        },
+        {
+          year: "1999",
+          title: "SIFT Features",
+          desc: "Hand-crafted features",
+          color: "hsl(0,0%,62%)",
+        },
+        {
+          year: "2009",
+          title: "ImageNet",
+          desc: "14M images, 1000 cls",
+          color: tone(55, 1, 5),
+        },
+        {
+          year: "2012",
+          title: "AlexNet",
+          desc: "CNN wins (15.3%)",
+          color: tone(62),
+        },
+        {
+          year: "2015",
+          title: "ResNet",
+          desc: "Beats humans",
+          color: "hsl(160,55%,55%)",
+        },
+        {
+          year: "2020+",
+          title: "Vision Transf.",
+          desc: "ViT, CLIP, SAM",
+          color: GREEN,
+        },
+      ]
+    : [
+        {
+          year: "1966",
+          title: "Summer Vision MIT",
+          desc: "Pensaron: 1 verano",
+          color: INK.muted,
+        },
+        {
+          year: "1999",
+          title: "SIFT Features",
+          desc: "Detección manual",
+          color: "hsl(0,0%,62%)",
+        },
+        {
+          year: "2009",
+          title: "ImageNet",
+          desc: "14M imágenes",
+          color: tone(55, 1, 5),
+        },
+        {
+          year: "2012",
+          title: "AlexNet",
+          desc: "CNN gana (15.3%)",
+          color: tone(62),
+        },
+        {
+          year: "2015",
+          title: "ResNet",
+          desc: "Supera humanos",
+          color: "hsl(160,55%,55%)",
+        },
+        {
+          year: "2020+",
+          title: "Vision Transf.",
+          desc: "ViT, CLIP, SAM",
+          color: GREEN,
+        },
+      ];
+  // Coarse pixel blocks that disappear in stages, revealing a crisp cat
+  const box = { x: 520, y: 110, s: 220 };
+  const levels = [
+    { n: 4, delay: 1.4 },
+    { n: 8, delay: 2.6 },
+  ];
+  return (
+    <g>
+      <SlideTitle>
+        {en
+          ? "Evolution of Computer Vision"
+          : "Evolución de la Visión por Computadora"}
+      </SlideTitle>
+      <Timeline
+        x={90}
+        y={98}
+        dy={52}
+        delay={0.2}
+        stagger={0.35}
+        titleSize={14}
+        items={items.map((it) => ({
+          year: it.year,
+          title: it.title,
+          desc: it.desc,
+          color: it.color,
+        }))}
+      />
 
-              <line x1="100" y1="130" x2="700" y2="130" stroke="hsl(200,40%,20%)" strokeWidth="2" />
+      <Card
+        x={box.x - 10}
+        y={box.y - 10}
+        w={box.s + 20}
+        h={box.s + 20}
+        r={14}
+        delay={0.3}
+        stroke={tone(35)}
+      />
+      <Cat
+        x={box.x + 40}
+        y={box.y + 40}
+        width={140}
+        height={140}
+        color={INK.text}
+        strokeWidth={1.5}
+      />
+      {levels.map((lv) =>
+        Array.from({ length: lv.n * lv.n }).map((_, k) => {
+          const r = Math.floor(k / lv.n);
+          const col = k % lv.n;
+          const size = box.s / lv.n;
+          const shade = 14 + ((r * 7 + col * 13) % 18);
+          return (
+            <m.rect
+              key={`${lv.n}-${k}`}
+              x={box.x + col * size}
+              y={box.y + r * size}
+              width={size}
+              height={size}
+              fill={`hsl(195,25%,${shade}%)`}
+              initial={{ opacity: 0.92 }}
+              animate={{ opacity: 0 }}
+              transition={{
+                duration: 0.5,
+                delay: lv.delay + ((r + col) % 4) * 0.08,
+              }}
+            />
+          );
+        }),
+      )}
+      <m.rect
+        x={box.x}
+        y={box.y}
+        width={box.s}
+        height="3"
+        fill={tone(70)}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0, 1, 1, 0], y: [0, 0, box.s, box.s] }}
+        transition={{ duration: 2.4, delay: 3.4 }}
+      />
 
-              {(en ? [
-                { x: 130, year: "1966", event: "Summer Vision (MIT)", desc: "Thought: 1 summer", color: "hsl(0,0%,40%)" },
-                { x: 230, year: "1999", event: "SIFT Features", desc: "Hand-crafted features", color: "hsl(0,0%,45%)" },
-                { x: 330, year: "2009", event: "ImageNet", desc: "14M images, 1000 cls", color: "hsl(200,40%,45%)" },
-                { x: 430, year: "2012", event: "AlexNet", desc: "CNN wins (15.3%)", color: "hsl(200,60%,50%)" },
-                { x: 530, year: "2015", event: "ResNet", desc: "Beats humans", color: "hsl(150,50%,45%)" },
-                { x: 630, year: "2020+", event: "Vision Transf.", desc: "ViT, CLIP, SAM", color: "hsl(150,60%,50%)" },
-              ] : [
-                { x: 130, year: "1966", event: "Summer Vision MIT", desc: "Pensaron: 1 verano", color: "hsl(0,0%,40%)" },
-                { x: 230, year: "1999", event: "SIFT Features", desc: "Detección manual", color: "hsl(0,0%,45%)" },
-                { x: 330, year: "2009", event: "ImageNet", desc: "14M imágenes", color: "hsl(200,40%,45%)" },
-                { x: 430, year: "2012", event: "AlexNet", desc: "CNN gana (15.3%)", color: "hsl(200,60%,50%)" },
-                { x: 530, year: "2015", event: "ResNet", desc: "Supera humanos", color: "hsl(150,50%,45%)" },
-                { x: 630, year: "2020+", event: "Vision Transf.", desc: "ViT, CLIP, SAM", color: "hsl(150,60%,50%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*220}ms` }}>
-                  <circle cx={item.x} cy="130" r="6" fill={item.color} filter={i>=3?"url(#glowCyan)":""} />
-                  <line x1={item.x} y1="140" x2={item.x} y2={170+i%2*30} stroke="hsl(0,0%,20%)" strokeWidth="1" strokeDasharray="3 3" />
-                  <rect x={item.x-48} y={175+i%2*30} width="96" height="80" rx="10" fill="hsl(0,0%,9%)" stroke={item.color} strokeWidth="0.8" />
-                  <text x={item.x} y={195+i%2*30} textAnchor="middle" fill={item.color} fontSize="11" fontWeight="bold">{item.year}</text>
-                  <text x={item.x} y={215+i%2*30} textAnchor="middle" fill="hsl(0,0%,75%)" fontSize="8.5" fontWeight="600">{item.event}</text>
-                  <text x={item.x} y={235+i%2*30} textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="8">{item.desc}</text>
-                </g>
-              ))}
+      <Card
+        x={110}
+        y={420}
+        w={580}
+        h={46}
+        r={12}
+        delay={2.4}
+        stroke={tone(35)}
+        fill={tone(7)}
+      >
+        <text
+          x="400"
+          y="448"
+          textAnchor="middle"
+          fill={tone(68)}
+          fontSize="14"
+          fontWeight="700"
+        >
+          {en
+            ? "From 'it'll take one summer' to surpassing human vision"
+            : "De 'tomará un verano' a superar la visión humana"}
+        </text>
+      </Card>
+    </g>
+  );
+}
 
-              <rect x="150" y="400" width="500" height="45" rx="10" fill="hsl(200,15%,8%)" stroke="hsl(200,50%,25%)" strokeWidth="0.8" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1500ms" }} />
-              <text x="400" y="428" textAnchor="middle" fill="hsl(200,60%,60%)" fontSize="13" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1500ms" }}>{en ? "From 'it'll take one summer' to surpassing human vision" : "De 'tomará un verano' a superar la visión humana"}</text>
-            </g>
-          )}
+/* ───────────── 4. Applications: every card gets a viewfinder ───────────── */
 
-          {step === 4 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="22" fontWeight="bold" filter="url(#glowCyan)">{en ? "Real-World Applications" : "Aplicaciones en el Mundo Real"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Computer Vision is everywhere — you use it daily" : "La Visión por Computadora está en todas partes — la usas a diario"}</text>
+function AppsSlide() {
+  const { en, tone, reduced } = useDeck();
+  const icons: LucideIcon[] = [
+    Smartphone,
+    Car,
+    Hospital,
+    Satellite,
+    Factory,
+    Shield,
+    Glasses,
+    Palette,
+  ];
+  const items = (
+    en
+      ? [
+          { label: "Face ID", sub: "30,000 IR dots", desc: "Unlocks in 0.1s" },
+          { label: "Self-Driving", sub: "8 cameras", desc: "360° perception" },
+          { label: "Medical AI", sub: "X-rays, MRIs", desc: "Detects tumors" },
+          {
+            label: "Satellites",
+            sub: "Earth observation",
+            desc: "Climate tracking",
+          },
+          {
+            label: "Quality Control",
+            sub: "Defect detection",
+            desc: "99.9% accuracy",
+          },
+          { label: "Security", sub: "Surveillance", desc: "Anomaly detection" },
+          { label: "AR/VR", sub: "Spatial tracking", desc: "Hand tracking" },
+          {
+            label: "Generative",
+            sub: "DALL-E, Midjourney",
+            desc: "Create from text",
+          },
+        ]
+      : [
+          {
+            label: "Face ID",
+            sub: "30,000 puntos IR",
+            desc: "Desbloquea en 0.1s",
+          },
+          {
+            label: "Autos Autónomos",
+            sub: "8 cámaras",
+            desc: "Percepción 360°",
+          },
+          { label: "IA Médica", sub: "Rayos X, MRIs", desc: "Detecta tumores" },
+          {
+            label: "Satélites",
+            sub: "Observación terrestre",
+            desc: "Monitoreo climático",
+          },
+          {
+            label: "Control Calidad",
+            sub: "Detección defectos",
+            desc: "99.9% precisión",
+          },
+          {
+            label: "Seguridad",
+            sub: "Vigilancia",
+            desc: "Detección anomalías",
+          },
+          {
+            label: "AR/VR",
+            sub: "Tracking espacial",
+            desc: "Seguimiento manos",
+          },
+          {
+            label: "Generativa",
+            sub: "DALL-E, Midjourney",
+            desc: "Crear desde texto",
+          },
+        ]
+  ).map((it, i) => ({
+    ...it,
+    icon: icons[i],
+    x: 112 + (i % 4) * 192,
+    y: i < 4 ? 98 : 270,
+  }));
+  const c = tone(66);
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Computer Vision is everywhere — you use it daily"
+            : "La Visión por Computadora está en todas partes — la usas a diario"
+        }
+      >
+        {en ? "Real-World Applications" : "Aplicaciones en el Mundo Real"}
+      </SlideTitle>
+      {items.map((it, i) => {
+        const d = 0.2 + i * 0.12;
+        const ix = it.x;
+        const iy = it.y + 40;
+        return (
+          <g key={it.label}>
+            <Card
+              x={ix - 90}
+              y={it.y}
+              w={180}
+              h={156}
+              r={14}
+              delay={d}
+              stroke={tone(28)}
+              fill={tone(7)}
+            >
+              <text
+                x={ix}
+                y={it.y + 96}
+                textAnchor="middle"
+                fill={c}
+                fontSize="14"
+                fontWeight="800"
+              >
+                {it.label}
+              </text>
+              <text
+                x={ix}
+                y={it.y + 118}
+                textAnchor="middle"
+                fill={INK.body}
+                fontSize="12.5"
+              >
+                {it.sub}
+              </text>
+              <text
+                x={ix}
+                y={it.y + 138}
+                textAnchor="middle"
+                fill={INK.muted}
+                fontSize="12"
+              >
+                {it.desc}
+              </text>
+            </Card>
+            <Reveal from="scale" spring delay={d + 0.15}>
+              <it.icon
+                x={ix - 15}
+                y={iy - 15}
+                width={30}
+                height={30}
+                color={INK.text}
+              />
+            </Reveal>
+            {/* Viewfinder corners that lock onto the icon */}
+            <m.g
+              initial={{ opacity: 0, scale: 1.6 }}
+              animate={
+                reduced
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 1, scale: [1.6, 1, 1.08, 1] }
+              }
+              transition={{ duration: 0.8, delay: d + 0.4 }}
+              style={{ transformOrigin: "50% 50%" }}
+              stroke={c}
+              strokeWidth="2"
+              fill="none"
+              strokeLinecap="round"
+            >
+              <path
+                d={`M${ix - 26},${iy - 16} v-10 h10 M${ix + 16},${iy - 26} h10 v10 M${ix + 26},${iy + 16} v10 h-10 M${ix - 16},${iy + 26} h-10 v-10`}
+              />
+            </m.g>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
 
-              {(en ? [
-                { x: 130, y: 155, icon: "📱", label: "Face ID", sub: "30,000 IR dots", desc: "Unlocks in 0.1s" },
-                { x: 310, y: 155, icon: "🚗", label: "Self-Driving", sub: "8 cameras", desc: "360° perception" },
-                { x: 490, y: 155, icon: "🏥", label: "Medical AI", sub: "X-rays, MRIs", desc: "Detects tumors" },
-                { x: 670, y: 155, icon: "🛰️", label: "Satellites", sub: "Earth observation", desc: "Climate tracking" },
-                { x: 130, y: 320, icon: "🏭", label: "Quality Control", sub: "Defect detection", desc: "99.9% accuracy" },
-                { x: 310, y: 320, icon: "🛡️", label: "Security", sub: "Surveillance", desc: "Anomaly detection" },
-                { x: 490, y: 320, icon: "🎮", label: "AR/VR", sub: "Spatial tracking", desc: "Hand tracking" },
-                { x: 670, y: 320, icon: "🎨", label: "Generative", sub: "DALL-E, Midjourney", desc: "Create from text" },
-              ] : [
-                { x: 130, y: 155, icon: "📱", label: "Face ID", sub: "30,000 puntos IR", desc: "Desbloquea en 0.1s" },
-                { x: 310, y: 155, icon: "🚗", label: "Autos Autónomos", sub: "8 cámaras", desc: "Percepción 360°" },
-                { x: 490, y: 155, icon: "🏥", label: "IA Médica", sub: "Rayos X, MRIs", desc: "Detecta tumores" },
-                { x: 670, y: 155, icon: "🛰️", label: "Satélites", sub: "Observación terrestre", desc: "Monitoreo climático" },
-                { x: 130, y: 320, icon: "🏭", label: "Control Calidad", sub: "Detección defectos", desc: "99.9% precisión" },
-                { x: 310, y: 320, icon: "🛡️", label: "Seguridad", sub: "Vigilancia", desc: "Detección anomalías" },
-                { x: 490, y: 320, icon: "🎮", label: "AR/VR", sub: "Tracking espacial", desc: "Seguimiento manos" },
-                { x: 670, y: 320, icon: "🎨", label: "Generativa", sub: "DALL-E, Midjourney", desc: "Crear desde texto" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150}ms` }}>
-                  <rect x={item.x-65} y={item.y-20} width="130" height="115" rx="12" fill="hsl(200,12%,9%)" stroke="hsl(200,30%,22%)" strokeWidth="0.8" />
-                  <text x={item.x} y={item.y+15} textAnchor="middle" fontSize="26">{item.icon}</text>
-                  <text x={item.x} y={item.y+40} textAnchor="middle" fill="hsl(200,70%,65%)" fontSize="11" fontWeight="700">{item.label}</text>
-                  <text x={item.x} y={item.y+57} textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="9">{item.sub}</text>
-                  <text x={item.x} y={item.y+72} textAnchor="middle" fill="hsl(0,0%,38%)" fontSize="8">{item.desc}</text>
-                </g>
-              ))}
-            </g>
-          )}
+/* ───────────── 5. CNN vs ViT: local window vs global attention ───────────── */
 
-          {step === 5 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="22" fontWeight="bold" filter="url(#glowCyan)">{en ? "CNNs vs Vision Transformers" : "CNNs vs Vision Transformers"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "The new paradigm shift in Computer Vision" : "El nuevo cambio de paradigma en Visión por Computadora"}</text>
+function VersusSlide() {
+  const { en, tone, reduced } = useDeck();
+  const rows = en
+    ? [
+        {
+          cnn: "Local patterns (convolutions)",
+          vit: "Global attention (self-attention)",
+        },
+        { cnn: "Fixed receptive field", vit: "Sees entire image at once" },
+        { cnn: "Translation invariant", vit: "Position-aware with embeddings" },
+        { cnn: "Efficient with less data", vit: "Needs massive datasets" },
+        { cnn: "AlexNet, ResNet, EfficientNet", vit: "ViT, DeiT, Swin, CLIP" },
+        {
+          cnn: "Still great for edge devices",
+          vit: "State-of-the-art on benchmarks",
+        },
+        { cnn: "Inductive bias: locality", vit: "Learns bias from data" },
+      ]
+    : [
+        {
+          cnn: "Patrones locales (convoluciones)",
+          vit: "Atención global (self-attention)",
+        },
+        { cnn: "Campo receptivo fijo", vit: "Ve toda la imagen a la vez" },
+        { cnn: "Invariante a traslación", vit: "Consciente de posición" },
+        { cnn: "Eficiente con menos datos", vit: "Necesita datasets masivos" },
+        { cnn: "AlexNet, ResNet, EfficientNet", vit: "ViT, DeiT, Swin, CLIP" },
+        {
+          cnn: "Excelente para dispositivos edge",
+          vit: "Estado del arte en benchmarks",
+        },
+        {
+          cnn: "Sesgo inductivo: localidad",
+          vit: "Aprende sesgo de los datos",
+        },
+      ];
+  const blue = tone(62);
+  const grid = (x0: number, y0: number, color: string) =>
+    Array.from({ length: 16 }).map((_, k) => (
+      <rect
+        key={k}
+        x={x0 + (k % 4) * 20}
+        y={y0 + Math.floor(k / 4) * 20}
+        width="17"
+        height="17"
+        rx="3"
+        fill={INK.panelHi}
+        stroke={color}
+        strokeOpacity="0.35"
+      />
+    ));
+  // The highlighted patch (row 1, column 1) of the ViT grid
+  const center = { x: 450 + 20 + 8.5, y: 118 + 20 + 8.5 };
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "The new paradigm shift in Computer Vision"
+            : "El nuevo cambio de paradigma en Visión por Computadora"
+        }
+      >
+        CNNs vs Vision Transformers
+      </SlideTitle>
+      <Card
+        x={36}
+        y={92}
+        w={348}
+        h={340}
+        r={16}
+        delay={0.1}
+        stroke={blue}
+        fill={tone(7)}
+      />
+      <Card
+        x={416}
+        y={92}
+        w={348}
+        h={340}
+        r={16}
+        delay={0.2}
+        stroke={GREEN}
+        fill="hsl(150,25%,7%)"
+      />
 
-              <rect x="60" y="100" width="320" height="310" rx="16" fill="hsl(200,15%,8%)" stroke="hsl(200,50%,30%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" />
-              <rect x="420" y="100" width="320" height="310" rx="16" fill="hsl(150,15%,8%)" stroke="hsl(150,50%,30%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" />
+      {/* CNN: a small window slides around */}
+      {grid(70, 118, blue)}
+      <m.rect
+        x={68}
+        y={116}
+        width="41"
+        height="41"
+        rx="4"
+        fill={tone(55, 0.25)}
+        stroke={blue}
+        strokeWidth="2"
+        animate={
+          reduced
+            ? undefined
+            : { x: [0, 20, 40, 40, 20, 0, 0], y: [0, 0, 0, 20, 20, 20, 40] }
+        }
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <text
+        x="262"
+        y="150"
+        textAnchor="middle"
+        fill={blue}
+        fontSize="16"
+        fontWeight="900"
+      >
+        CNN (2012+)
+      </text>
 
-              <text x="220" y="130" textAnchor="middle" fill="hsl(200,60%,60%)" fontSize="16" fontWeight="bold">CNN (2012+)</text>
-              <text x="580" y="130" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="16" fontWeight="bold">ViT (2020+)</text>
+      {/* ViT: one patch attends to every other patch */}
+      {grid(450, 118, GREEN)}
+      {Array.from({ length: 16 }).map((_, k) => {
+        if (k === 5) return null;
+        const tx = 450 + (k % 4) * 20 + 8.5;
+        const ty = 118 + Math.floor(k / 4) * 20 + 8.5;
+        return (
+          <m.line
+            key={k}
+            x1={center.x}
+            y1={center.y}
+            x2={tx}
+            y2={ty}
+            stroke={GREEN}
+            strokeWidth="1.2"
+            initial={{ opacity: 0 }}
+            animate={reduced ? { opacity: 0.5 } : { opacity: [0, 0.8, 0.2] }}
+            transition={
+              reduced
+                ? { delay: 0.8 }
+                : {
+                    duration: 2,
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                    delay: 0.6 + (k % 5) * 0.15,
+                  }
+            }
+          />
+        );
+      })}
+      <Pulse scale={1.2} duration={1.4}>
+        <rect
+          x={center.x - 8.5}
+          y={center.y - 8.5}
+          width="17"
+          height="17"
+          rx="3"
+          fill={GREEN}
+        />
+      </Pulse>
+      <text
+        x="642"
+        y="150"
+        textAnchor="middle"
+        fill={GREEN}
+        fontSize="16"
+        fontWeight="900"
+      >
+        ViT (2020+)
+      </text>
 
-              {(en ? [
-                { y: 165, cnn: "Local patterns (convolutions)", vit: "Global attention (self-attention)" },
-                { y: 200, cnn: "Fixed receptive field", vit: "Sees entire image at once" },
-                { y: 235, cnn: "Translation invariant", vit: "Position-aware with embeddings" },
-                { y: 270, cnn: "Efficient with less data", vit: "Needs massive datasets" },
-                { y: 305, cnn: "AlexNet, ResNet, EfficientNet", vit: "ViT, DeiT, Swin, CLIP" },
-                { y: 340, cnn: "Still great for edge devices", vit: "State-of-the-art on benchmarks" },
-                { y: 375, cnn: "Inductive bias: locality", vit: "Learns bias from data" },
-              ] : [
-                { y: 165, cnn: "Patrones locales (convoluciones)", vit: "Atención global (self-attention)" },
-                { y: 200, cnn: "Campo receptivo fijo", vit: "Ve toda la imagen a la vez" },
-                { y: 235, cnn: "Invariante a traslación", vit: "Consciente de posición" },
-                { y: 270, cnn: "Eficiente con menos datos", vit: "Necesita datasets masivos" },
-                { y: 305, cnn: "AlexNet, ResNet, EfficientNet", vit: "ViT, DeiT, Swin, CLIP" },
-                { y: 340, cnn: "Excelente para dispositivos edge", vit: "Estado del arte en benchmarks" },
-                { y: 375, cnn: "Sesgo inductivo: localidad", vit: "Aprende sesgo de los datos" },
-              ]).map((row, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${(i+1)*150}ms` }}>
-                  <text x="85" y={row.y} fill="hsl(0,0%,60%)" fontSize="10">{row.cnn}</text>
-                  <text x="445" y={row.y} fill="hsl(0,0%,72%)" fontSize="10">{row.vit}</text>
-                </g>
-              ))}
+      {rows.map((r, i) => {
+        const y = 222 + i * 29;
+        const d = 0.6 + i * 0.18;
+        return (
+          <g key={i}>
+            <m.g
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: d }}
+            >
+              <circle cx="58" cy={y - 4} r="3" fill={blue} />
+              <text x="70" y={y} fill={INK.body} fontSize="12">
+                {r.cnn}
+              </text>
+            </m.g>
+            <m.g
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: d + 0.1 }}
+            >
+              <circle cx="438" cy={y - 4} r="3" fill={GREEN} />
+              <text x="450" y={y} fill={INK.text} fontSize="12">
+                {r.vit}
+              </text>
+            </m.g>
+          </g>
+        );
+      })}
+      <FadeText
+        x="400"
+        y="464"
+        textAnchor="middle"
+        fill={GREEN}
+        fontSize="14"
+        fontWeight="700"
+        delay={2}
+      >
+        {en
+          ? "Modern models often combine both approaches"
+          : "Los modelos modernos a menudo combinan ambos enfoques"}
+      </FadeText>
+    </g>
+  );
+}
 
-              <text x="400" y="450" textAnchor="middle" fill="hsl(150,60%,50%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }}>{en ? "Modern models often combine both approaches" : "Los modelos modernos a menudo combinan ambos enfoques"}</text>
-            </g>
-          )}
+/* ───────────── 6. Summary ───────────── */
 
-          {step === 6 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="22" fontWeight="bold" filter="url(#glowCyan)">{en ? "Summary" : "Resumen"}</text>
-              <rect x="80" y="85" width="640" height="330" rx="20" fill="hsl(0,0%,8%)" stroke="hsl(200,50%,25%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" />
-
-              {(en ? [
-                { y: 135, icon: "👁️", text: "CV gives AI the ability to 'see' and understand images" },
-                { y: 180, icon: "🔲", text: "Images = grids of numbers (pixel matrices)" },
-                { y: 225, icon: "📐", text: "CNNs detect: edges → textures → parts → objects" },
-                { y: 270, icon: "📈", text: "From 26% error (2011) to 3.6% (2015) — surpassed humans" },
-                { y: 315, icon: "🔄", text: "Vision Transformers (ViT) are the new frontier" },
-                { y: 360, icon: "💡", text: "Used in: Face ID, self-driving, medicine, DALL-E" },
-              ] : [
-                { y: 135, icon: "👁️", text: "CV le da a la IA la capacidad de 'ver' y entender imágenes" },
-                { y: 180, icon: "🔲", text: "Imágenes = cuadrículas de números (matrices de píxeles)" },
-                { y: 225, icon: "📐", text: "CNNs detectan: bordes → texturas → partes → objetos" },
-                { y: 270, icon: "📈", text: "De 26% error (2011) a 3.6% (2015) — superó humanos" },
-                { y: 315, icon: "🔄", text: "Vision Transformers (ViT) son la nueva frontera" },
-                { y: 360, icon: "💡", text: "Usado en: Face ID, autos autónomos, medicina, DALL-E" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
-                  <text x="140" y={item.y} fontSize="22">{item.icon}</text>
-                  <text x="180" y={item.y} fill="hsl(0,0%,85%)" fontSize="15">{item.text}</text>
-                </g>
-              ))}
-
-              <text x="400" y="455" textAnchor="middle" fill="hsl(200,70%,60%)" fontSize="15" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000">{en ? "Mark this concept as completed! ↑" : "¡Marca este concepto como completado! ↑"}</text>
-            </g>
-          )}
-        </svg>
-      </div>
-      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
-    </div>
+function SummarySlide() {
+  const { en, tone } = useDeck();
+  const c = tone(65);
+  return (
+    <g>
+      <SlideTitle>{en ? "Summary" : "Resumen"}</SlideTitle>
+      <Card
+        x={60}
+        y={74}
+        w={680}
+        h={350}
+        r={20}
+        delay={0.1}
+        fill={tone(7, 0.85)}
+      />
+      <ConceptList
+        x={108}
+        y={116}
+        dy={53}
+        delay={0.4}
+        fontSize={14.5}
+        items={
+          en
+            ? [
+                {
+                  icon: ScanEye,
+                  text: "CV gives AI the ability to 'see' and understand images",
+                  color: c,
+                },
+                {
+                  icon: Grid3x3,
+                  text: "Images = grids of numbers (pixel matrices)",
+                  color: c,
+                },
+                {
+                  icon: Shapes,
+                  text: "CNNs detect: edges → textures → parts → objects",
+                  color: PURPLE,
+                },
+                {
+                  icon: TrendingDown,
+                  text: "From 26% error (2011) to 3.6% (2015) — surpassed humans",
+                  color: GREEN,
+                },
+                {
+                  icon: RefreshCw,
+                  text: "Vision Transformers (ViT) are the new frontier",
+                  color: GREEN,
+                },
+                {
+                  icon: Lightbulb,
+                  text: "Used in: Face ID, self-driving, medicine, DALL-E",
+                  color: GOLD,
+                },
+              ]
+            : [
+                {
+                  icon: ScanEye,
+                  text: "CV le da a la IA la capacidad de 'ver' y entender imágenes",
+                  color: c,
+                },
+                {
+                  icon: Grid3x3,
+                  text: "Imágenes = cuadrículas de números (matrices de píxeles)",
+                  color: c,
+                },
+                {
+                  icon: Shapes,
+                  text: "CNNs detectan: bordes → texturas → partes → objetos",
+                  color: PURPLE,
+                },
+                {
+                  icon: TrendingDown,
+                  text: "De 26% error (2011) a 3.6% (2015) — superó humanos",
+                  color: GREEN,
+                },
+                {
+                  icon: RefreshCw,
+                  text: "Vision Transformers (ViT) son la nueva frontera",
+                  color: GREEN,
+                },
+                {
+                  icon: Lightbulb,
+                  text: "Usado en: Face ID, autos autónomos, medicina, DALL-E",
+                  color: GOLD,
+                },
+              ]
+        }
+      />
+      <CompleteCTA y={462} />
+    </g>
   );
 }

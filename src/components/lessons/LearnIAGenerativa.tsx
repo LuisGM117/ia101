@@ -1,317 +1,1437 @@
-import { useState, useEffect } from "react";
+import { m } from "motion/react";
+import {
+  Brain,
+  Clapperboard,
+  Code2,
+  Coins,
+  Dna,
+  FileText,
+  Gamepad2,
+  GraduationCap,
+  Hospital,
+  Image,
+  Lightbulb,
+  MessageSquare,
+  Palette,
+  PenLine,
+  Scale,
+  Sparkles,
+  Thermometer,
+  Type,
+  Users,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { LessonNav } from "./LessonNav";
+import {
+  Card,
+  CompleteCTA,
+  ConceptList,
+  CountUp,
+  DrawLine,
+  FadeText,
+  FlowDots,
+  GrowBar,
+  IconBadge,
+  INK,
+  LessonDeck,
+  Pulse,
+  Reveal,
+  SlideTitle,
+  Timeline,
+  Typewriter,
+  useDeck,
+  wrapWords,
+} from "./kit";
+
+const GREEN = "hsl(150,55%,55%)";
+const BLUE = "hsl(215,70%,64%)";
+const GOLD = "hsl(42,85%,60%)";
+const ORANGE = "hsl(30,75%,60%)";
+const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 
 export function LearnIAGenerativa() {
-  const [step, setStep] = useState(0);
-  const maxSteps = 7;
-  const [animate, setAnimate] = useState(false);
   const { lang } = useLanguage();
   const en = lang === "en";
-  useEffect(() => { const t = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(t); }, [step]);
-  useEffect(() => { setAnimate(false); }, [step]);
-
   return (
-    <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Generative AI (GenAI)" : "IA Generativa (GenAI)"}</h2>
-        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Creating entirely new content that never existed before" : "Crear contenido completamente nuevo que nunca existió"}</p>
-      </div>
-      <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="glowViolet"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-            <linearGradient id="bgGradGen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="hsl(280,25%,7%)" /><stop offset="100%" stopColor="hsl(0,0%,5%)" /></linearGradient>
-            <linearGradient id="genCardGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="hsl(280,25%,12%)" /><stop offset="100%" stopColor="hsl(280,15%,7%)" /></linearGradient>
-          </defs>
-          <rect width="800" height="500" rx="16" fill="url(#bgGradGen)" />
+    <LessonDeck
+      title={en ? "Generative AI (GenAI)" : "IA Generativa (GenAI)"}
+      subtitle={
+        en
+          ? "Creating entirely new content that never existed before"
+          : "Crear contenido completamente nuevo que nunca existió"
+      }
+      hue={280}
+      sat={65}
+      slides={[
+        WhatSlide,
+        TypesSlide,
+        TextGenSlide,
+        DiffusionSlide,
+        TimelineSlide,
+        ImpactSlide,
+        SummarySlide,
+      ]}
+    />
+  );
+}
 
-          {step === 0 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="22" fontWeight="bold" filter="url(#glowViolet)">{en ? "What Does Generative AI Do?" : "¿Qué hace la IA Generativa?"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "It creates new content — text, images, audio, video, code" : "Crea contenido nuevo — texto, imágenes, audio, video, código"}</text>
+function DownArrow({
+  y1,
+  y2,
+  color,
+  delay,
+}: {
+  y1: number;
+  y2: number;
+  color: string;
+  delay: number;
+}) {
+  return (
+    <g>
+      <DrawLine
+        x1={400}
+        y1={y1}
+        x2={400}
+        y2={y2}
+        stroke={color}
+        strokeWidth="2.2"
+        delay={delay}
+        duration={0.3}
+      />
+      <m.path
+        d={`M394,${y2 - 8} L400,${y2} L406,${y2 - 8}`}
+        fill="none"
+        stroke={color}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: delay + 0.3 }}
+      />
+      <FlowDots
+        path={`M400,${y1} L400,${y2 - 4}`}
+        count={2}
+        dur={0.9}
+        r={3}
+        color={color}
+        delay={delay + 0.3}
+      />
+    </g>
+  );
+}
 
-              {/* Prompt input */}
-              <rect x="150" y="110" width="500" height="60" rx="14" fill="hsl(0,0%,10%)" stroke="hsl(280,40%,30%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-500" />
-              <text x="180" y="135" fill="hsl(0,0%,45%)" fontSize="12">💬 Prompt:</text>
-              <text x="180" y="158" fill="hsl(0,0%,80%)" fontSize="14" fontStyle="italic">{en ? '"Write me a poem about the sea"' : '"Escríbeme un poema sobre el mar"'}</text>
+/* ───────────── 0. What does GenAI do? Prompt → model → brand-new text ───────────── */
 
-              {/* Arrow down */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "400ms" }}>
-                <line x1="400" y1="175" x2="400" y2="215" stroke="hsl(280,60%,45%)" strokeWidth="2" />
-                <polygon points="393,210 407,210 400,222" fill="hsl(280,60%,45%)" />
+function WhatSlide() {
+  const { en, tone, reduced } = useDeck();
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "It creates new content — text, images, audio, video, code"
+            : "Crea contenido nuevo — texto, imágenes, audio, video, código"
+        }
+      >
+        {en ? "What Does Generative AI Do?" : "¿Qué hace la IA Generativa?"}
+      </SlideTitle>
+      <Card x={150} y={100} w={500} h={64} r={14} delay={0.1} stroke={tone(35)}>
+        <MessageSquare
+          x={172}
+          y={112}
+          width={15}
+          height={15}
+          color={INK.muted}
+        />
+        <text x="194" y="124" fill={INK.muted} fontSize="12.5">
+          Prompt:
+        </text>
+      </Card>
+      <Typewriter
+        x="172"
+        y="150"
+        fill={INK.text}
+        fontSize="14.5"
+        fontStyle="italic"
+        delay={0.4}
+        speed={30}
+        text={
+          en
+            ? '"Write me a poem about the sea"'
+            : '"Escríbeme un poema sobre el mar"'
+        }
+      />
+
+      <DownArrow y1={168} y2={212} color={tone(55)} delay={1.5} />
+
+      <Card
+        x={270}
+        y={216}
+        w={260}
+        h={84}
+        r={16}
+        delay={1.7}
+        stroke={tone(50)}
+        fill={tone(11)}
+        glow
+      >
+        <text
+          x="400"
+          y="286"
+          textAnchor="middle"
+          fill={tone(72)}
+          fontSize="13"
+          fontWeight="700"
+        >
+          {en ? "Generates token by token" : "Genera token por token"}
+        </text>
+      </Card>
+      <Pulse scale={1.1} duration={1.6} delay={1.9}>
+        <Brain x={384} y={228} width={32} height={32} color={tone(72)} />
+      </Pulse>
+      {[352, 448].map((x, k) => (
+        <m.g
+          key={x}
+          style={{ transformOrigin: "50% 50%" }}
+          initial={{ opacity: 0 }}
+          animate={
+            reduced
+              ? { opacity: 1 }
+              : { opacity: 1, rotate: k ? -360 : 360, scale: [1, 1.2, 1] }
+          }
+          transition={
+            reduced
+              ? { delay: 2 }
+              : {
+                  opacity: { delay: 2 },
+                  rotate: { duration: 4, repeat: Infinity, ease: "linear" },
+                  scale: { duration: 1.6, repeat: Infinity },
+                }
+          }
+        >
+          <Sparkles x={x - 11} y={233} width={22} height={22} color={GOLD} />
+        </m.g>
+      ))}
+
+      <DownArrow y1={304} y2={340} color={GREEN} delay={2.2} />
+
+      <Card
+        x={110}
+        y={344}
+        w={580}
+        h={74}
+        r={14}
+        delay={2.4}
+        stroke={GREEN}
+        fill="hsl(150,25%,8%)"
+      />
+      <Typewriter
+        x="400"
+        y="372"
+        textAnchor="middle"
+        fill={INK.text}
+        fontSize="14"
+        fontStyle="italic"
+        delay={2.6}
+        speed={34}
+        text={
+          en
+            ? '"The waves dance beneath the silver moon, whispering..."'
+            : '"Las olas danzan bajo la luna plateada, susurrando..."'
+        }
+      />
+      <Reveal from="up" delay={4.2}>
+        <Sparkles x={250} y={389} width={15} height={15} color={GREEN} />
+        <text
+          x="410"
+          y="401"
+          textAnchor="middle"
+          fill={GREEN}
+          fontSize="12.5"
+          fontWeight="700"
+        >
+          {en
+            ? "Content that did NOT exist before"
+            : "Contenido que NO existía antes"}
+        </text>
+      </Reveal>
+
+      <FadeText
+        x="400"
+        y="458"
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="13.5"
+        delay={4.4}
+      >
+        {en
+          ? "This is the defining feature: creation, not classification"
+          : "Esta es la característica definitoria: creación, no clasificación"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 1. Types of GenAI ───────────── */
+
+function TypesSlide() {
+  const { en, reduced } = useDeck();
+  const types: {
+    icon: LucideIcon;
+    label: string;
+    models: string;
+    examples: string;
+    color: string;
+  }[] = en
+    ? [
+        {
+          icon: FileText,
+          label: "Text",
+          models: "GPT-4, Claude, LLaMA",
+          examples: "Essays, code, emails, chat",
+          color: BLUE,
+        },
+        {
+          icon: Image,
+          label: "Images",
+          models: "DALL-E 3, Midjourney, Flux",
+          examples: "Art, photos, designs",
+          color: "hsl(280,60%,68%)",
+        },
+        {
+          icon: Sparkles,
+          label: "Audio",
+          models: "Suno, ElevenLabs, Udio",
+          examples: "Music, voices, effects",
+          color: GREEN,
+        },
+        {
+          icon: Clapperboard,
+          label: "Video",
+          models: "Sora, Runway, Kling",
+          examples: "Clips, animations, VFX",
+          color: ORANGE,
+        },
+        {
+          icon: Code2,
+          label: "Code",
+          models: "Copilot, Cursor, Claude",
+          examples: "Functions, apps, debug",
+          color: "hsl(200,70%,60%)",
+        },
+        {
+          icon: Dna,
+          label: "3D / Science",
+          models: "AlphaFold, Point-E",
+          examples: "Proteins, molecules, 3D",
+          color: "hsl(170,60%,55%)",
+        },
+        {
+          icon: Gamepad2,
+          label: "Games",
+          models: "Procedural gen, NPCs",
+          examples: "Levels, dialogue, assets",
+          color: "hsl(0,65%,62%)",
+        },
+      ]
+    : [
+        {
+          icon: FileText,
+          label: "Texto",
+          models: "GPT-4, Claude, LLaMA",
+          examples: "Ensayos, código, emails",
+          color: BLUE,
+        },
+        {
+          icon: Image,
+          label: "Imágenes",
+          models: "DALL-E 3, Midjourney, Flux",
+          examples: "Arte, fotos, diseños",
+          color: "hsl(280,60%,68%)",
+        },
+        {
+          icon: Sparkles,
+          label: "Audio",
+          models: "Suno, ElevenLabs, Udio",
+          examples: "Música, voces, efectos",
+          color: GREEN,
+        },
+        {
+          icon: Clapperboard,
+          label: "Video",
+          models: "Sora, Runway, Kling",
+          examples: "Clips, animaciones, VFX",
+          color: ORANGE,
+        },
+        {
+          icon: Code2,
+          label: "Código",
+          models: "Copilot, Cursor, Claude",
+          examples: "Funciones, apps, debug",
+          color: "hsl(200,70%,60%)",
+        },
+        {
+          icon: Dna,
+          label: "3D / Ciencia",
+          models: "AlphaFold, Point-E",
+          examples: "Proteínas, moléculas, 3D",
+          color: "hsl(170,60%,55%)",
+        },
+        {
+          icon: Gamepad2,
+          label: "Juegos",
+          models: "Gen. procedural, NPCs",
+          examples: "Niveles, diálogo, assets",
+          color: "hsl(0,65%,62%)",
+        },
+      ];
+  const pos = (i: number) =>
+    i < 4 ? { x: 106 + i * 196, y: 94 } : { x: 204 + (i - 4) * 196, y: 278 };
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "AI can generate any type of content"
+            : "La IA puede generar cualquier tipo de contenido"
+        }
+      >
+        {en ? "Types of Generative AI" : "Tipos de IA Generativa"}
+      </SlideTitle>
+      {types.map((t, i) => {
+        const { x, y } = pos(i);
+        const d = 0.2 + i * 0.14;
+        const iy = y + 36;
+        const models = wrapWords(t.models, 20);
+        const examples = wrapWords(t.examples, 22);
+        return (
+          <g key={t.label}>
+            <Card
+              x={x - 94}
+              y={y}
+              w={188}
+              h={172}
+              r={14}
+              delay={d}
+              stroke={t.color}
+              fill="hsl(280,20%,8%)"
+            >
+              <text
+                x={x}
+                y={y + 84}
+                textAnchor="middle"
+                fill={t.color}
+                fontSize="14.5"
+                fontWeight="800"
+              >
+                {t.label}
+              </text>
+              {models.map((line, j) => (
+                <text
+                  key={`m${j}`}
+                  x={x}
+                  y={y + 106 + j * 17}
+                  textAnchor="middle"
+                  fill={INK.body}
+                  fontSize="12"
+                >
+                  {line}
+                </text>
+              ))}
+              {examples.map((line, j) => (
+                <text
+                  key={`e${j}`}
+                  x={x}
+                  y={y + 110 + (models.length + j) * 17}
+                  textAnchor="middle"
+                  fill={INK.muted}
+                  fontSize="12"
+                >
+                  {line}
+                </text>
+              ))}
+            </Card>
+            {i === 2 ? (
+              // Audio: a live equalizer
+              <g>
+                {[0, 1, 2, 3, 4, 5, 6].map((k) => (
+                  <m.rect
+                    key={k}
+                    x={x - 31 + k * 9}
+                    width="6"
+                    rx="3"
+                    fill={t.color}
+                    initial={{ y: iy - 4, height: 8 }}
+                    animate={
+                      reduced
+                        ? { y: iy - 10, height: 20 }
+                        : {
+                            y: [iy - 4, iy - 18, iy - 8, iy - 4],
+                            height: [8, 36, 16, 8],
+                          }
+                    }
+                    transition={
+                      reduced
+                        ? { delay: d }
+                        : {
+                            duration: 0.9 + (k % 3) * 0.25,
+                            repeat: Infinity,
+                            delay: d + k * 0.08,
+                          }
+                    }
+                  />
+                ))}
               </g>
+            ) : (
+              <IconBadge
+                icon={t.icon}
+                x={x}
+                y={iy}
+                size={44}
+                color={t.color}
+                delay={d + 0.15}
+              />
+            )}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
 
-              {/* Model */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "600ms" }}>
-                <rect x="280" y="225" width="240" height="80" rx="16" fill="hsl(280,25%,11%)" stroke="hsl(280,60%,40%)" strokeWidth="1.5" />
-                <text x="400" y="260" textAnchor="middle" fontSize="28">✨🧠✨</text>
-                <text x="400" y="290" textAnchor="middle" fill="hsl(280,60%,60%)" fontSize="12" fontWeight="600">{en ? "Generates token by token" : "Genera token por token"}</text>
-              </g>
+/* ───────────── 2. Text generation: probabilities → the next token ───────────── */
 
-              {/* Arrow down */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "800ms" }}>
-                <line x1="400" y1="310" x2="400" y2="340" stroke="hsl(280,60%,45%)" strokeWidth="2" />
-                <polygon points="393,335 407,335 400,347" fill="hsl(280,60%,45%)" />
-              </g>
+function TextGenSlide() {
+  const { en, tone, reduced } = useDeck();
+  const words = en
+    ? ["The", "cat", "sat", "on", "the", "warm"]
+    : ["El", "gato", "se", "sentó", "en", "la"];
+  const probs = en
+    ? [
+        { word: "rug", prob: 42 },
+        { word: "blanket", prob: 23 },
+        { word: "table", prob: 15 },
+        { word: "chair", prob: 8 },
+        { word: "floor", prob: 7 },
+        { word: "other", prob: 5 },
+      ]
+    : [
+        { word: "alfombra", prob: 42 },
+        { word: "manta", prob: 23 },
+        { word: "mesa", prob: 15 },
+        { word: "silla", prob: 8 },
+        { word: "suelo", prob: 7 },
+        { word: "otro", prob: 5 },
+      ];
+  const c = tone(65);
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Next-token prediction: one word at a time"
+            : "Predicción del siguiente token: una palabra a la vez"
+        }
+      >
+        {en
+          ? "How Does Text Generation Work?"
+          : "¿Cómo funciona la Generación de Texto?"}
+      </SlideTitle>
+      <Card
+        x={70}
+        y={98}
+        w={660}
+        h={56}
+        r={10}
+        delay={0.1}
+        stroke={INK.stroke}
+      />
+      {words.map((w, i) => (
+        <Reveal key={i} from="scale" delay={0.2 + i * 0.12}>
+          <rect
+            x={86 + i * 90}
+            y={108}
+            width="80"
+            height="36"
+            rx="8"
+            fill={INK.panelHi}
+            stroke={INK.stroke}
+          />
+          <text
+            x={126 + i * 90}
+            y={131}
+            textAnchor="middle"
+            fill={INK.text}
+            fontSize="13.5"
+            fontFamily={MONO}
+          >
+            {w}
+          </text>
+        </Reveal>
+      ))}
+      {/* The blank slot fills in with the winning token */}
+      <m.rect
+        x={626}
+        y={108}
+        width="94"
+        height="36"
+        rx="8"
+        fill={tone(16)}
+        stroke={c}
+        strokeWidth="2"
+        initial={{ opacity: 0 }}
+        animate={reduced ? { opacity: 1 } : { opacity: [0.5, 1, 0.5] }}
+        transition={
+          reduced ? { delay: 1 } : { duration: 1.2, repeat: Infinity, delay: 1 }
+        }
+      />
+      <m.text
+        x={673}
+        y={131}
+        textAnchor="middle"
+        fill={c}
+        fontSize="13.5"
+        fontWeight="800"
+        fontFamily={MONO}
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 0 }}
+        transition={{ delay: 3.4, duration: 0.2 }}
+      >
+        ___
+      </m.text>
+      <Typewriter
+        x="673"
+        y="131"
+        textAnchor="middle"
+        fill={c}
+        fontSize="13"
+        fontWeight="800"
+        fontFamily={MONO}
+        delay={3.6}
+        speed={20}
+        text={probs[0].word}
+      />
 
-              {/* Output */}
-              <g opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1000ms" }}>
-                <rect x="120" y="350" width="560" height="65" rx="14" fill="hsl(150,20%,9%)" stroke="hsl(150,40%,30%)" strokeWidth="1.5" />
-                <text x="400" y="378" textAnchor="middle" fill="hsl(0,0%,85%)" fontSize="14" fontStyle="italic">{en ? '"The waves dance beneath the silver moon, whispering..."' : '"Las olas danzan bajo la luna plateada, susurrando..."'}</text>
-                <text x="400" y="403" textAnchor="middle" fill="hsl(150,50%,50%)" fontSize="11">🆕 {en ? "Content that did NOT exist before" : "Contenido que NO existía antes"}</text>
-              </g>
+      <FadeText
+        x="400"
+        y="186"
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="13.5"
+        delay={0.9}
+      >
+        {en
+          ? "Model calculates probabilities for next token:"
+          : "El modelo calcula probabilidades para el siguiente token:"}
+      </FadeText>
+      {probs.map((p, i) => {
+        const y = 206 + i * 32;
+        const d = 1.2 + i * 0.15;
+        return (
+          <g key={p.word}>
+            <FadeText
+              x="150"
+              y={y + 14}
+              textAnchor="end"
+              fill={i === 0 ? c : INK.body}
+              fontSize="12.5"
+              fontFamily={MONO}
+              fontWeight={i === 0 ? 800 : 400}
+              delay={d}
+            >
+              {p.word}
+            </FadeText>
+            <GrowBar
+              x={160}
+              y={y}
+              w={p.prob * 5}
+              h={20}
+              r={4}
+              fill={tone(30 + p.prob, 0.9)}
+              delay={d + 0.05}
+              duration={0.8}
+            />
+            <CountUp
+              x={170 + p.prob * 5}
+              y={y + 15}
+              fill={INK.muted}
+              fontSize="12"
+              to={p.prob}
+              suffix="%"
+              delay={d + 0.05}
+              duration={0.8}
+            />
+          </g>
+        );
+      })}
+      {/* Highlight the sampled winner */}
+      <m.rect
+        x={156}
+        y={202}
+        width={250}
+        height="28"
+        rx="6"
+        fill="none"
+        stroke={c}
+        strokeWidth="1.5"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 3 }}
+      />
 
-              <text x="400" y="460" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1300ms" }}>{en ? "This is the defining feature: creation, not classification" : "Esta es la característica definitoria: creación, no clasificación"}</text>
-            </g>
-          )}
+      <Card
+        x={436}
+        y={204}
+        w={328}
+        h={160}
+        r={12}
+        delay={1.4}
+        stroke={tone(35)}
+        fill="hsl(280,20%,8%)"
+      >
+        <Thermometer x={526} y={217} width={18} height={18} color={c} />
+        <text
+          x="610"
+          y="232"
+          textAnchor="middle"
+          fill={c}
+          fontSize="14"
+          fontWeight="800"
+        >
+          {en ? "Temperature" : "Temperatura"}
+        </text>
+        <text x="600" y="258" textAnchor="middle" fill={INK.body} fontSize="12">
+          {en
+            ? "Low (0.1): almost always the top word"
+            : "Baja (0.1): casi siempre la más probable"}
+        </text>
+        <text x="600" y="280" textAnchor="middle" fill={INK.body} fontSize="12">
+          {en
+            ? "High (1.0): more random/creative"
+            : "Alta (1.0): más aleatoria/creativa"}
+        </text>
+        <text
+          x="600"
+          y="306"
+          textAnchor="middle"
+          fill={c}
+          fontSize="12.5"
+          fontWeight="700"
+        >
+          {en
+            ? "Controls creativity vs accuracy"
+            : "Controla creatividad vs precisión"}
+        </text>
+      </Card>
+      {/* A temperature slider moving back and forth */}
+      <rect x="480" y="334" width="240" height="6" rx="3" fill={INK.panelHi} />
+      <FadeText
+        x="480"
+        y="356"
+        fill={BLUE}
+        fontSize="12"
+        fontWeight="700"
+        delay={1.8}
+      >
+        0.1
+      </FadeText>
+      <FadeText
+        x="720"
+        y="356"
+        textAnchor="end"
+        fill={ORANGE}
+        fontSize="12"
+        fontWeight="700"
+        delay={1.8}
+      >
+        1.0
+      </FadeText>
+      <m.circle
+        cx={480}
+        cy={337}
+        r="8"
+        fill={c}
+        stroke={INK.bg}
+        strokeWidth="2"
+        initial={{ opacity: 0 }}
+        animate={reduced ? { opacity: 1 } : { opacity: 1, x: [0, 240, 0] }}
+        transition={
+          reduced
+            ? { delay: 1.8 }
+            : {
+                opacity: { delay: 1.8 },
+                x: {
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.8,
+                },
+              }
+        }
+      />
 
-          {step === 1 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="22" fontWeight="bold" filter="url(#glowViolet)">{en ? "Types of Generative AI" : "Tipos de IA Generativa"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "AI can generate any type of content" : "La IA puede generar cualquier tipo de contenido"}</text>
+      <FadeText
+        x="400"
+        y="452"
+        textAnchor="middle"
+        fill={c}
+        fontSize="14"
+        fontWeight="700"
+        delay={3.8}
+      >
+        {en
+          ? "This process repeats thousands of times to generate full text"
+          : "Este proceso se repite miles de veces para generar texto completo"}
+      </FadeText>
+    </g>
+  );
+}
 
-              {(en ? [
-                { x: 130, y: 155, icon: "📝", label: "Text", models: "GPT-4, Claude, LLaMA", examples: "Essays, code, emails, chat", color: "hsl(220,60%,50%)" },
-                { x: 310, y: 155, icon: "🖼️", label: "Images", models: "DALL-E 3, Midjourney, Flux", examples: "Art, photos, designs", color: "hsl(280,60%,50%)" },
-                { x: 490, y: 155, icon: "🎵", label: "Audio", models: "Suno, ElevenLabs, Udio", examples: "Music, voices, effects", color: "hsl(150,60%,45%)" },
-                { x: 670, y: 155, icon: "🎬", label: "Video", models: "Sora, Runway, Kling", examples: "Clips, animations, VFX", color: "hsl(30,70%,50%)" },
-                { x: 200, y: 330, icon: "💻", label: "Code", models: "Copilot, Cursor, Claude", examples: "Functions, apps, debug", color: "hsl(200,70%,50%)" },
-                { x: 400, y: 330, icon: "🧬", label: "3D / Science", models: "AlphaFold, Point-E", examples: "Proteins, molecules, 3D", color: "hsl(170,60%,45%)" },
-                { x: 600, y: 330, icon: "🎮", label: "Games", models: "Procedural gen, NPCs", examples: "Levels, dialogue, assets", color: "hsl(0,60%,50%)" },
-              ] : [
-                { x: 130, y: 155, icon: "📝", label: "Texto", models: "GPT-4, Claude, LLaMA", examples: "Ensayos, código, emails", color: "hsl(220,60%,50%)" },
-                { x: 310, y: 155, icon: "🖼️", label: "Imágenes", models: "DALL-E 3, Midjourney, Flux", examples: "Arte, fotos, diseños", color: "hsl(280,60%,50%)" },
-                { x: 490, y: 155, icon: "🎵", label: "Audio", models: "Suno, ElevenLabs, Udio", examples: "Música, voces, efectos", color: "hsl(150,60%,45%)" },
-                { x: 670, y: 155, icon: "🎬", label: "Video", models: "Sora, Runway, Kling", examples: "Clips, animaciones, VFX", color: "hsl(30,70%,50%)" },
-                { x: 200, y: 330, icon: "💻", label: "Código", models: "Copilot, Cursor, Claude", examples: "Funciones, apps, debug", color: "hsl(200,70%,50%)" },
-                { x: 400, y: 330, icon: "🧬", label: "3D / Ciencia", models: "AlphaFold, Point-E", examples: "Proteínas, moléculas, 3D", color: "hsl(170,60%,45%)" },
-                { x: 600, y: 330, icon: "🎮", label: "Juegos", models: "Gen. procedural, NPCs", examples: "Niveles, diálogo, assets", color: "hsl(0,60%,50%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*160}ms` }}>
-                  <rect x={item.x-65} y={item.y-20} width="130" height="120" rx="14" fill="url(#genCardGrad)" stroke={item.color} strokeWidth="1" opacity="0.9" />
-                  <text x={item.x} y={item.y+15} textAnchor="middle" fontSize="28">{item.icon}</text>
-                  <text x={item.x} y={item.y+40} textAnchor="middle" fill={item.color} fontSize="12" fontWeight="700">{item.label}</text>
-                  <text x={item.x} y={item.y+58} textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="8">{item.models}</text>
-                  <text x={item.x} y={item.y+75} textAnchor="middle" fill="hsl(0,0%,38%)" fontSize="8">{item.examples}</text>
-                </g>
-              ))}
-            </g>
-          )}
+/* ───────────── 3. Diffusion: noise slowly turns into a picture ───────────── */
 
-          {step === 2 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="22" fontWeight="bold" filter="url(#glowViolet)">{en ? "How Does Text Generation Work?" : "¿Cómo funciona la Generación de Texto?"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Next-token prediction: one word at a time" : "Predicción del siguiente token: una palabra a la vez"}</text>
+/** Deterministic pseudo-random value in [0, 1). */
+const noise = (a: number, b: number) => {
+  const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453;
+  return v - Math.floor(v);
+};
 
-              {/* Input tokens */}
-              <rect x="80" y="110" width="640" height="55" rx="10" fill="hsl(0,0%,9%)" stroke="hsl(280,30%,20%)" strokeWidth="0.8" opacity={animate?1:0} className="transition-opacity duration-500" />
-              {(en ? ["The", "cat", "sat", "on", "the", "warm", "___"] : ["El", "gato", "se", "sentó", "en", "la", "___"]).map((word, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-500" style={{ transitionDelay: `${i*150}ms` }}>
-                  <rect x={100+i*85} y="120" width={i===6?70:70} height="35" rx="8" fill={i===6?"hsl(280,40%,18%)":"hsl(0,0%,14%)"} stroke={i===6?"hsl(280,60%,50%)":"hsl(0,0%,22%)"} strokeWidth={i===6?2:1} />
-                  <text x={135+i*85} y="143" textAnchor="middle" fill={i===6?"hsl(280,70%,65%)":"hsl(0,0%,75%)"} fontSize="14" fontWeight={i===6?"bold":"normal"} fontFamily="monospace">{word}</text>
-                </g>
-              ))}
+function DiffusionSlide() {
+  const { en, tone, reduced } = useDeck();
+  const frames = en
+    ? [
+        { label: "Pure Noise", step: "Step 0" },
+        { label: "Shapes appear", step: "Step 250" },
+        { label: "Details form", step: "Step 500" },
+        { label: "Refinement", step: "Step 750" },
+        { label: "Final Image", step: "Step 1000" },
+      ]
+    : [
+        { label: "Ruido puro", step: "Paso 0" },
+        { label: "Formas aparecen", step: "Paso 250" },
+        { label: "Detalles se forman", step: "Paso 500" },
+        { label: "Refinamiento", step: "Paso 750" },
+        { label: "Imagen final", step: "Paso 1000" },
+      ];
+  // Target picture on a 5×5 grid: a little sun
+  const target = (r: number, c: number) => {
+    const dx = c - 2;
+    const dy = r - 2;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    return d < 1.2
+      ? 1
+      : d < 2.3 && (dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy))
+        ? 0.7
+        : 0.05;
+  };
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Diffusion models: start from noise, refine to art"
+            : "Modelos de difusión: comienzan desde ruido, refinan hasta arte"
+        }
+      >
+        {en
+          ? "How Do Image Models Work?"
+          : "¿Cómo funcionan los modelos de imagen?"}
+      </SlideTitle>
+      {frames.map((f, i) => {
+        const cx = 100 + i * 150;
+        const t = i / 4;
+        const d = 0.2 + i * 0.4;
+        return (
+          <g key={f.step}>
+            <Card
+              x={cx - 55}
+              y={100}
+              w={110}
+              h={110}
+              r={12}
+              delay={d}
+              stroke={tone(30 + i * 8)}
+              fill={INK.panel}
+            />
+            {Array.from({ length: 25 }).map((_, k) => {
+              const r = Math.floor(k / 5);
+              const c = k % 5;
+              const n = noise(k, i);
+              const v = (1 - t) * n + t * target(r, c);
+              const light = 12 + v * 58;
+              const sat = 15 + t * 60;
+              return (
+                <m.rect
+                  key={k}
+                  x={cx - 46 + c * 19}
+                  y={109 + r * 19}
+                  width="16"
+                  height="16"
+                  rx="2"
+                  fill={`hsl(${i === 4 && v > 0.6 ? 45 : 280},${sat}%,${light}%)`}
+                  initial={{ opacity: 0 }}
+                  animate={
+                    i === 0 && !reduced
+                      ? { opacity: [0.4, 1, 0.5, 0.9] }
+                      : { opacity: 1 }
+                  }
+                  transition={
+                    i === 0 && !reduced
+                      ? {
+                          duration: 0.6 + n,
+                          repeat: Infinity,
+                          repeatType: "reverse",
+                          delay: d,
+                        }
+                      : { duration: 0.4, delay: d + 0.2 + n * 0.3 }
+                  }
+                />
+              );
+            })}
+            <FadeText
+              x={cx}
+              y="234"
+              textAnchor="middle"
+              fill={tone(70)}
+              fontSize="13"
+              fontWeight="800"
+              delay={d + 0.2}
+            >
+              {f.step}
+            </FadeText>
+            <FadeText
+              x={cx}
+              y="254"
+              textAnchor="middle"
+              fill={INK.muted}
+              fontSize="12"
+              delay={d + 0.25}
+            >
+              {f.label}
+            </FadeText>
+            {i < 4 && (
+              <FlowDots
+                path={`M${cx + 58},155 L${cx + 92},155`}
+                count={1}
+                dur={0.9}
+                r={3}
+                color={tone(65)}
+                delay={d + 0.4}
+              />
+            )}
+          </g>
+        );
+      })}
+      <Card
+        x={110}
+        y={286}
+        w={580}
+        h={64}
+        r={12}
+        delay={2.2}
+        stroke={tone(35)}
+        fill="hsl(280,20%,8%)"
+      >
+        <text
+          x="400"
+          y="312"
+          textAnchor="middle"
+          fill={tone(70)}
+          fontSize="13"
+          fontWeight="700"
+        >
+          {en
+            ? "Text prompt guides the denoising process via CLIP embeddings"
+            : "El prompt de texto guía el proceso de denoise via CLIP embeddings"}
+        </text>
+        <text
+          x="400"
+          y="334"
+          textAnchor="middle"
+          fill={INK.muted}
+          fontSize="12"
+        >
+          {en
+            ? '"A cat sitting on a rainbow" → CLIP → guides noise removal direction'
+            : '"Un gato sentado en un arcoíris" → CLIP → guía la dirección del denoise'}
+        </text>
+      </Card>
+      <FadeText
+        x="400"
+        y="384"
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="13"
+        delay={2.6}
+      >
+        {en ? "Key models:" : "Modelos clave:"}
+      </FadeText>
+      {["DALL-E 3", "Midjourney v6", "Stable Diffusion", "Flux"].map(
+        (md, i) => (
+          <m.g
+            key={md}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              type: "spring",
+              stiffness: 260,
+              damping: 14,
+              delay: 2.8 + i * 0.15,
+            }}
+          >
+            <rect
+              x={105 + i * 150}
+              y="398"
+              width="140"
+              height="32"
+              rx="8"
+              fill={tone(13)}
+              stroke={tone(40)}
+            />
+            <text
+              x={175 + i * 150}
+              y="419"
+              textAnchor="middle"
+              fill={tone(74)}
+              fontSize="12.5"
+              fontWeight="700"
+            >
+              {md}
+            </text>
+          </m.g>
+        ),
+      )}
+    </g>
+  );
+}
 
-              {/* Probability distribution */}
-              <text x="400" y="200" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="13" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "1000ms" }}>{en ? "Model calculates probabilities for next token:" : "El modelo calcula probabilidades para el siguiente token:"}</text>
+/* ───────────── 4. GenAI timeline ───────────── */
 
-              {(en ? [
-                { word: "rug", prob: 42, color: "hsl(280,60%,45%)" },
-                { word: "blanket", prob: 23, color: "hsl(280,40%,35%)" },
-                { word: "table", prob: 15, color: "hsl(280,30%,30%)" },
-                { word: "chair", prob: 8, color: "hsl(280,20%,25%)" },
-                { word: "floor", prob: 7, color: "hsl(280,15%,22%)" },
-                { word: "other", prob: 5, color: "hsl(280,10%,20%)" },
-              ] : [
-                { word: "alfombra", prob: 42, color: "hsl(280,60%,45%)" },
-                { word: "manta", prob: 23, color: "hsl(280,40%,35%)" },
-                { word: "mesa", prob: 15, color: "hsl(280,30%,30%)" },
-                { word: "silla", prob: 8, color: "hsl(280,20%,25%)" },
-                { word: "suelo", prob: 7, color: "hsl(280,15%,22%)" },
-                { word: "otro", prob: 5, color: "hsl(280,10%,20%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${1200+i*150}ms` }}>
-                  <text x="195" y={238+i*32} fill="hsl(0,0%,65%)" fontSize="12" textAnchor="end" fontFamily="monospace">{item.word}</text>
-                  <rect x="205" y={224+i*32} width={item.prob*4.5} height="18" rx="4" fill={item.color} />
-                  <text x={215+item.prob*4.5} y={238+i*32} fill="hsl(0,0%,55%)" fontSize="11">{item.prob}%</text>
-                </g>
-              ))}
+function TimelineSlide() {
+  const { en, tone } = useDeck();
+  const hi = tone(66);
+  const lo = INK.muted;
+  const items = en
+    ? [
+        {
+          year: "2014",
+          title: "GANs (Goodfellow)",
+          desc: "First generative adversarial networks",
+          color: lo,
+        },
+        {
+          year: "2017",
+          title: "Transformers",
+          desc: '"Attention Is All You Need"',
+          color: hi,
+        },
+        {
+          year: "2020",
+          title: "GPT-3",
+          desc: "175B params — text generation at scale",
+          color: hi,
+        },
+        {
+          year: "2021",
+          title: "DALL-E 1",
+          desc: "Text-to-image generation arrives",
+          color: lo,
+        },
+        {
+          year: "2022",
+          title: "ChatGPT + Stable Diffusion",
+          desc: "GenAI reaches the masses — 100M users in 2 months",
+          color: hi,
+        },
+        {
+          year: "2023",
+          title: "GPT-4 + Midjourney v5",
+          desc: "Multimodal AI + photorealistic images",
+          color: hi,
+        },
+        {
+          year: "2024",
+          title: "Sora, Claude 3, Flux",
+          desc: "Video generation, 200K context, open models",
+          color: hi,
+        },
+        {
+          year: "2025",
+          title: "AI Agents + Reasoning",
+          desc: "o3, DeepSeek-R1, autonomous coding",
+          color: lo,
+        },
+      ]
+    : [
+        {
+          year: "2014",
+          title: "GANs (Goodfellow)",
+          desc: "Primeras redes adversarias generativas",
+          color: lo,
+        },
+        {
+          year: "2017",
+          title: "Transformers",
+          desc: '"Attention Is All You Need"',
+          color: hi,
+        },
+        {
+          year: "2020",
+          title: "GPT-3",
+          desc: "175B params — generación de texto a escala",
+          color: hi,
+        },
+        {
+          year: "2021",
+          title: "DALL-E 1",
+          desc: "Llega la generación texto-a-imagen",
+          color: lo,
+        },
+        {
+          year: "2022",
+          title: "ChatGPT + Stable Diffusion",
+          desc: "GenAI llega a las masas — 100M usuarios en 2 meses",
+          color: hi,
+        },
+        {
+          year: "2023",
+          title: "GPT-4 + Midjourney v5",
+          desc: "IA multimodal + imágenes fotorrealistas",
+          color: hi,
+        },
+        {
+          year: "2024",
+          title: "Sora, Claude 3, Flux",
+          desc: "Generación de video, 200K contexto, modelos abiertos",
+          color: hi,
+        },
+        {
+          year: "2025",
+          title: "Agentes IA + Razonamiento",
+          desc: "o3, DeepSeek-R1, coding autónomo",
+          color: lo,
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle>
+        {en ? "The GenAI Timeline" : "La Línea de Tiempo de GenAI"}
+      </SlideTitle>
+      <Timeline
+        x={100}
+        y={88}
+        dy={47}
+        delay={0.2}
+        stagger={0.25}
+        titleSize={14}
+        items={items}
+      />
+      <FlowDots
+        path="M100,78 L100,427"
+        count={2}
+        dur={3.5}
+        r={4}
+        color={tone(72)}
+        delay={2.4}
+      />
+    </g>
+  );
+}
 
-              {/* Temperature explanation */}
-              <rect x="450" y="220" width="270" height="120" rx="12" fill="hsl(280,15%,8%)" stroke="hsl(280,40%,25%)" strokeWidth="0.8" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }} />
-              <text x="585" y="248" textAnchor="middle" fill="hsl(280,60%,60%)" fontSize="13" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>🌡️ {en ? "Temperature" : "Temperatura"}</text>
-              <text x="585" y="270" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "Low (0.1): almost always the top word" : "Baja (0.1): casi siempre la más probable"}</text>
-              <text x="585" y="290" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "High (1.0): more random/creative" : "Alta (1.0): más aleatoria/creativa"}</text>
-              <text x="585" y="318" textAnchor="middle" fill="hsl(280,50%,55%)" fontSize="10" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2000ms" }}>{en ? "Controls creativity vs accuracy" : "Controla creatividad vs precisión"}</text>
+/* ───────────── 5. Impact & numbers ───────────── */
 
-              <text x="400" y="460" textAnchor="middle" fill="hsl(280,60%,55%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "2200ms" }}>{en ? "This process repeats thousands of times to generate full text" : "Este proceso se repite miles de veces para generar texto completo"}</text>
-            </g>
-          )}
+function ImpactSlide() {
+  const { en, tone } = useDeck();
+  const stats: {
+    icon: LucideIcon;
+    to: number;
+    prefix?: string;
+    suffix: string;
+    decimals?: number;
+    label: string;
+  }[] = [
+    {
+      icon: Users,
+      to: 200,
+      suffix: "M+",
+      label: en ? "ChatGPT weekly users" : "Usuarios semanales ChatGPT",
+    },
+    {
+      icon: Coins,
+      to: 1.3,
+      prefix: "$",
+      suffix: "T",
+      decimals: 1,
+      label: en ? "Projected market by 2032" : "Mercado proyectado 2032",
+    },
+    {
+      icon: Zap,
+      to: 40,
+      suffix: "%",
+      label: en ? "of work tasks automatable" : "de tareas automatizables",
+    },
+  ];
+  const rows: { icon: LucideIcon; industry: string; impact: string }[] = en
+    ? [
+        {
+          icon: PenLine,
+          industry: "Content Creation",
+          impact: "10x faster writing, design, video production",
+        },
+        {
+          icon: Code2,
+          industry: "Software Development",
+          impact: "55% faster coding with AI assistants (GitHub data)",
+        },
+        {
+          icon: GraduationCap,
+          industry: "Education",
+          impact: "Personalized tutoring, instant feedback, curriculum design",
+        },
+        {
+          icon: Hospital,
+          industry: "Healthcare",
+          impact: "Drug discovery 4x faster, clinical note automation",
+        },
+        {
+          icon: Scale,
+          industry: "Legal",
+          impact: "Contract review 90% faster, case research automation",
+        },
+      ]
+    : [
+        {
+          icon: PenLine,
+          industry: "Creación de Contenido",
+          impact: "10x más rápido en escritura, diseño, producción video",
+        },
+        {
+          icon: Code2,
+          industry: "Desarrollo de Software",
+          impact: "55% más rápido con asistentes IA (datos GitHub)",
+        },
+        {
+          icon: GraduationCap,
+          industry: "Educación",
+          impact: "Tutoría personalizada, feedback instantáneo",
+        },
+        {
+          icon: Hospital,
+          industry: "Salud",
+          impact: "Descubrimiento de fármacos 4x más rápido",
+        },
+        {
+          icon: Scale,
+          industry: "Legal",
+          impact: "Revisión contratos 90% más rápido",
+        },
+      ];
+  const c = tone(66);
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Generative AI is reshaping every industry"
+            : "La IA Generativa está transformando cada industria"
+        }
+      >
+        {en ? "Impact & Numbers" : "Impacto y Números"}
+      </SlideTitle>
+      {stats.map((s, i) => {
+        const x = 160 + i * 240;
+        const d = 0.2 + i * 0.3;
+        return (
+          <g key={s.label}>
+            <Card
+              x={x - 106}
+              y={94}
+              w={212}
+              h={104}
+              r={14}
+              delay={d}
+              stroke={tone(35)}
+              fill="hsl(280,20%,8%)"
+              glow={i === 0}
+            />
+            <IconBadge
+              icon={s.icon}
+              x={x}
+              y={120}
+              size={32}
+              color={c}
+              delay={d + 0.1}
+              ripple={false}
+            />
+            <CountUp
+              x={x}
+              y="166"
+              textAnchor="middle"
+              fill={c}
+              fontSize="24"
+              fontWeight="900"
+              to={s.to}
+              prefix={s.prefix}
+              suffix={s.suffix}
+              decimals={s.decimals ?? 0}
+              delay={d + 0.2}
+              duration={1.4}
+            />
+            <FadeText
+              x={x}
+              y="186"
+              textAnchor="middle"
+              fill={INK.muted}
+              fontSize="12"
+              delay={d + 0.3}
+            >
+              {s.label}
+            </FadeText>
+          </g>
+        );
+      })}
+      {rows.map((r, i) => {
+        const y = 216 + i * 48;
+        const d = 1.2 + i * 0.17;
+        return (
+          <g key={r.industry}>
+            <Card
+              x={40}
+              y={y}
+              w={720}
+              h={40}
+              r={10}
+              delay={d}
+              stroke={INK.stroke}
+              fill={i % 2 === 0 ? tone(7) : INK.panel}
+            />
+            <IconBadge
+              icon={r.icon}
+              x={66}
+              y={y + 20}
+              size={28}
+              color={c}
+              delay={d + 0.1}
+              ripple={false}
+            />
+            <FadeText
+              x="92"
+              y={y + 25}
+              fill={c}
+              fontSize="13.5"
+              fontWeight="800"
+              delay={d + 0.15}
+            >
+              {r.industry}
+            </FadeText>
+            <FadeText
+              x="296"
+              y={y + 25}
+              fill={INK.body}
+              fontSize="12.5"
+              delay={d + 0.2}
+            >
+              {r.impact}
+            </FadeText>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
 
-          {step === 3 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="22" fontWeight="bold" filter="url(#glowViolet)">{en ? "How Do Image Models Work?" : "¿Cómo funcionan los modelos de imagen?"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Diffusion models: start from noise, refine to art" : "Modelos de difusión: comienzan desde ruido, refinan hasta arte"}</text>
+/* ───────────── 6. Summary ───────────── */
 
-              {/* Diffusion process */}
-              {(en ? [
-                { x: 100, label: "Pure Noise", step: "Step 0" },
-                { x: 250, label: "Shapes appear", step: "Step 250" },
-                { x: 400, label: "Details form", step: "Step 500" },
-                { x: 550, label: "Refinement", step: "Step 750" },
-                { x: 700, label: "Final Image", step: "Step 1000" },
-              ] : [
-                { x: 100, label: "Ruido puro", step: "Paso 0" },
-                { x: 250, label: "Formas aparecen", step: "Paso 250" },
-                { x: 400, label: "Detalles se forman", step: "Paso 500" },
-                { x: 550, label: "Refinamiento", step: "Paso 750" },
-                { x: 700, label: "Imagen final", step: "Paso 1000" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*350}ms` }}>
-                  <rect x={item.x-50} y="120" width="100" height="100" rx="12" fill={`hsl(280,${10+i*15}%,${8+i*3}%)`} stroke={`hsl(280,${20+i*10}%,${25+i*8}%)`} strokeWidth="1" />
-                  {/* Noise visualization */}
-                  {Array.from({ length: 16 }).map((_, j) => {
-                    const nx = item.x-40 + (j%4)*22;
-                    const ny = 130 + Math.floor(j/4)*22;
-                    const clarity = i * 25;
-                    return <rect key={j} x={nx} y={ny} width="18" height="18" rx="2" fill={`hsl(280,${clarity}%,${15+Math.random()*(clarity/2)}%)`} opacity="0.8" />;
-                  })}
-                  <text x={item.x} y="245" textAnchor="middle" fill="hsl(280,60%,60%)" fontSize="11" fontWeight="bold">{item.step}</text>
-                  <text x={item.x} y="265" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="9">{item.label}</text>
-                  {i < 4 && <text x={item.x+65} y="175" fill="hsl(280,50%,45%)" fontSize="16">→</text>}
-                </g>
-              ))}
-
-              {/* Text conditioning */}
-              <rect x="150" y="300" width="500" height="55" rx="12" fill="hsl(280,15%,8%)" stroke="hsl(280,40%,25%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1800ms" }} />
-              <text x="400" y="322" textAnchor="middle" fill="hsl(280,60%,60%)" fontSize="12" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1800ms" }}>{en ? "Text prompt guides the denoising process via CLIP embeddings" : "El prompt de texto guía el proceso de denoise via CLIP embeddings"}</text>
-              <text x="400" y="342" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="10" opacity={animate?1:0} className="transition-opacity duration-1000" style={{ transitionDelay: "1800ms" }}>{en ? '"A cat sitting on a rainbow" → CLIP → guides noise removal direction' : '"Un gato sentado en un arcoíris" → CLIP → guía la dirección del denoise'}</text>
-
-              {/* Models */}
-              <text x="400" y="390" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="12" opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: "2000ms" }}>{en ? "Key models:" : "Modelos clave:"}</text>
-              {["DALL-E 3", "Midjourney v6", "Stable Diffusion", "Flux"].map((model, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${2200+i*150}ms` }}>
-                  <rect x={130+i*150} y="405" width="130" height="30" rx="8" fill="hsl(280,20%,12%)" stroke="hsl(280,40%,30%)" strokeWidth="0.8" />
-                  <text x={195+i*150} y="425" textAnchor="middle" fill="hsl(280,60%,65%)" fontSize="11" fontWeight="600">{model}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {step === 4 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="22" fontWeight="bold" filter="url(#glowViolet)">{en ? "The GenAI Timeline" : "La Línea de Tiempo de GenAI"}</text>
-
-              <line x1="100" y1="110" x2="100" y2="440" stroke="hsl(280,40%,20%)" strokeWidth="2" />
-
-              {(en ? [
-                { y: 120, year: "2014", event: "GANs (Goodfellow)", desc: "First generative adversarial networks", highlight: false },
-                { y: 165, year: "2017", event: "Transformers", desc: '"Attention Is All You Need"', highlight: true },
-                { y: 210, year: "2020", event: "GPT-3", desc: "175B params — text generation at scale", highlight: true },
-                { y: 255, year: "2021", event: "DALL-E 1", desc: "Text-to-image generation arrives", highlight: false },
-                { y: 300, year: "2022", event: "ChatGPT + Stable Diffusion", desc: "GenAI reaches the masses — 100M users in 2 months", highlight: true },
-                { y: 345, year: "2023", event: "GPT-4 + Midjourney v5", desc: "Multimodal AI + photorealistic images", highlight: true },
-                { y: 390, year: "2024", event: "Sora, Claude 3, Flux", desc: "Video generation, 200K context, open models", highlight: true },
-                { y: 435, year: "2025", event: "AI Agents + Reasoning", desc: "o3, DeepSeek-R1, autonomous coding", highlight: false },
-              ] : [
-                { y: 120, year: "2014", event: "GANs (Goodfellow)", desc: "Primeras redes adversarias generativas", highlight: false },
-                { y: 165, year: "2017", event: "Transformers", desc: '"Attention Is All You Need"', highlight: true },
-                { y: 210, year: "2020", event: "GPT-3", desc: "175B params — generación de texto a escala", highlight: true },
-                { y: 255, year: "2021", event: "DALL-E 1", desc: "Llega la generación texto-a-imagen", highlight: false },
-                { y: 300, year: "2022", event: "ChatGPT + Stable Diffusion", desc: "GenAI llega a las masas — 100M usuarios en 2 meses", highlight: true },
-                { y: 345, year: "2023", event: "GPT-4 + Midjourney v5", desc: "IA multimodal + imágenes fotorrealistas", highlight: true },
-                { y: 390, year: "2024", event: "Sora, Claude 3, Flux", desc: "Generación de video, 200K contexto, modelos abiertos", highlight: true },
-                { y: 435, year: "2025", event: "Agentes IA + Razonamiento", desc: "o3, DeepSeek-R1, coding autónomo", highlight: false },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*160}ms` }}>
-                  <circle cx="100" cy={item.y} r={item.highlight?6:4} fill={item.highlight?"hsl(280,60%,55%)":"hsl(0,0%,35%)"} filter={item.highlight?"url(#glowViolet)":""} />
-                  <text x="125" y={item.y+1} fill={item.highlight?"hsl(280,70%,65%)":"hsl(0,0%,50%)"} fontSize="12" fontWeight="bold">{item.year}</text>
-                  <text x="185" y={item.y+1} fill={item.highlight?"hsl(0,0%,80%)":"hsl(0,0%,50%)"} fontSize="12" fontWeight={item.highlight?"bold":"normal"}>{item.event}</text>
-                  <text x="185" y={item.y+17} fill="hsl(0,0%,42%)" fontSize="10">{item.desc}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {step === 5 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="22" fontWeight="bold" filter="url(#glowViolet)">{en ? "Impact & Numbers" : "Impacto y Números"}</text>
-              <text x="400" y="80" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Generative AI is reshaping every industry" : "La IA Generativa está transformando cada industria"}</text>
-
-              {/* Big stats */}
-              {(en ? [
-                { x: 200, y: 160, stat: "200M+", label: "ChatGPT weekly users", icon: "👥" },
-                { x: 400, y: 160, stat: "$1.3T", label: "Projected market by 2032", icon: "💰" },
-                { x: 600, y: 160, stat: "40%", label: "of work tasks automatable", icon: "⚡" },
-              ] : [
-                { x: 200, y: 160, stat: "200M+", label: "Usuarios semanales ChatGPT", icon: "👥" },
-                { x: 400, y: 160, stat: "$1.3T", label: "Mercado proyectado 2032", icon: "💰" },
-                { x: 600, y: 160, stat: "40%", label: "de tareas automatizables", icon: "⚡" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*300}ms` }}>
-                  <rect x={item.x-80} y={item.y-15} width="160" height="90" rx="14" fill="hsl(280,15%,9%)" stroke="hsl(280,40%,25%)" strokeWidth="1" />
-                  <text x={item.x} y={item.y+15} textAnchor="middle" fontSize="20">{item.icon}</text>
-                  <text x={item.x} y={item.y+42} textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="22" fontWeight="bold">{item.stat}</text>
-                  <text x={item.x} y={item.y+62} textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="9">{item.label}</text>
-                </g>
-              ))}
-
-              {/* Industry impact */}
-              {(en ? [
-                { y: 290, icon: "✍️", industry: "Content Creation", impact: "10x faster writing, design, video production" },
-                { y: 330, icon: "💻", industry: "Software Development", impact: "55% faster coding with AI assistants (GitHub data)" },
-                { y: 370, icon: "🎓", industry: "Education", impact: "Personalized tutoring, instant feedback, curriculum design" },
-                { y: 410, icon: "🏥", industry: "Healthcare", impact: "Drug discovery 4x faster, clinical note automation" },
-                { y: 450, icon: "⚖️", industry: "Legal", impact: "Contract review 90% faster, case research automation" },
-              ] : [
-                { y: 290, icon: "✍️", industry: "Creación de Contenido", impact: "10x más rápido en escritura, diseño, producción video" },
-                { y: 330, icon: "💻", industry: "Desarrollo de Software", impact: "55% más rápido con asistentes IA (datos GitHub)" },
-                { y: 370, icon: "🎓", industry: "Educación", impact: "Tutoría personalizada, feedback instantáneo" },
-                { y: 410, icon: "🏥", industry: "Salud", impact: "Descubrimiento de fármacos 4x más rápido" },
-                { y: 450, icon: "⚖️", industry: "Legal", impact: "Revisión contratos 90% más rápido" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${900+i*170}ms` }}>
-                  <text x="100" y={item.y} fontSize="16">{item.icon}</text>
-                  <text x="130" y={item.y} fill="hsl(280,60%,60%)" fontSize="12" fontWeight="600">{item.industry}</text>
-                  <text x="720" y={item.y} textAnchor="end" fill="hsl(0,0%,50%)" fontSize="10">{item.impact}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {step === 6 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="22" fontWeight="bold" filter="url(#glowViolet)">{en ? "Summary" : "Resumen"}</text>
-              <rect x="80" y="85" width="640" height="330" rx="20" fill="hsl(0,0%,8%)" stroke="hsl(280,50%,25%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500" />
-
-              {(en ? [
-                { y: 135, icon: "✨", text: "GenAI creates new content that never existed before" },
-                { y: 180, icon: "📝", text: "Generates text, images, audio, video, code, and 3D" },
-                { y: 225, icon: "🔤", text: "Text models work by next-token prediction" },
-                { y: 270, icon: "🎨", text: "Image models use diffusion (noise → image)" },
-                { y: 315, icon: "🌡️", text: "Temperature controls creativity vs accuracy" },
-                { y: 360, icon: "💡", text: "ChatGPT, DALL-E, Midjourney, Sora, Claude — all GenAI" },
-              ] : [
-                { y: 135, icon: "✨", text: "GenAI crea contenido nuevo que nunca existió antes" },
-                { y: 180, icon: "📝", text: "Genera texto, imágenes, audio, video, código y 3D" },
-                { y: 225, icon: "🔤", text: "Modelos de texto: predicen el siguiente token" },
-                { y: 270, icon: "🎨", text: "Modelos de imagen usan difusión (ruido → imagen)" },
-                { y: 315, icon: "🌡️", text: "La temperatura controla creatividad vs precisión" },
-                { y: 360, icon: "💡", text: "ChatGPT, DALL-E, Midjourney, Sora, Claude — todos GenAI" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
-                  <text x="125" y={item.y} fontSize="22">{item.icon}</text>
-                  <text x="165" y={item.y} fill="hsl(0,0%,85%)" fontSize="13.5">{item.text}</text>
-                </g>
-              ))}
-
-              <text x="400" y="455" textAnchor="middle" fill="hsl(280,70%,65%)" fontSize="15" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000">{en ? "Mark this concept as completed! ↑" : "¡Marca este concepto como completado! ↑"}</text>
-            </g>
-          )}
-        </svg>
-      </div>
-      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
-    </div>
+function SummarySlide() {
+  const { en, tone } = useDeck();
+  const c = tone(66);
+  return (
+    <g>
+      <SlideTitle>{en ? "Summary" : "Resumen"}</SlideTitle>
+      <Card
+        x={60}
+        y={74}
+        w={680}
+        h={350}
+        r={20}
+        delay={0.1}
+        fill={tone(7, 0.85)}
+      />
+      <ConceptList
+        x={108}
+        y={116}
+        dy={53}
+        delay={0.4}
+        fontSize={14.5}
+        items={
+          en
+            ? [
+                {
+                  icon: Sparkles,
+                  text: "GenAI creates new content that never existed before",
+                  color: GOLD,
+                },
+                {
+                  icon: FileText,
+                  text: "Generates text, images, audio, video, code, and 3D",
+                  color: BLUE,
+                },
+                {
+                  icon: Type,
+                  text: "Text models work by next-token prediction",
+                  color: c,
+                },
+                {
+                  icon: Palette,
+                  text: "Image models use diffusion (noise → image)",
+                  color: c,
+                },
+                {
+                  icon: Thermometer,
+                  text: "Temperature controls creativity vs accuracy",
+                  color: ORANGE,
+                },
+                {
+                  icon: Lightbulb,
+                  text: "ChatGPT, DALL-E, Midjourney, Sora, Claude — all GenAI",
+                  color: GOLD,
+                },
+              ]
+            : [
+                {
+                  icon: Sparkles,
+                  text: "GenAI crea contenido nuevo que nunca existió antes",
+                  color: GOLD,
+                },
+                {
+                  icon: FileText,
+                  text: "Genera texto, imágenes, audio, video, código y 3D",
+                  color: BLUE,
+                },
+                {
+                  icon: Type,
+                  text: "Modelos de texto: predicen el siguiente token",
+                  color: c,
+                },
+                {
+                  icon: Palette,
+                  text: "Modelos de imagen usan difusión (ruido → imagen)",
+                  color: c,
+                },
+                {
+                  icon: Thermometer,
+                  text: "La temperatura controla creatividad vs precisión",
+                  color: ORANGE,
+                },
+                {
+                  icon: Lightbulb,
+                  text: "ChatGPT, DALL-E, Midjourney, Sora, Claude — todos GenAI",
+                  color: GOLD,
+                },
+              ]
+        }
+      />
+      <CompleteCTA y={462} />
+    </g>
   );
 }

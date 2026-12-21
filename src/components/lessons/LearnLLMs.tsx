@@ -1,223 +1,1112 @@
-import { useState, useEffect } from "react";
+import type { ReactNode } from "react";
+import { m } from "motion/react";
+import {
+  BarChart3,
+  BookMarked,
+  BookOpen,
+  Brain,
+  Building2,
+  Code2,
+  Coins,
+  FileText,
+  FlaskConical,
+  Globe,
+  GraduationCap,
+  Image,
+  Languages,
+  Lightbulb,
+  MessageSquare,
+  Music,
+  Newspaper,
+  PenLine,
+  Rocket,
+  ScrollText,
+  Theater,
+  Users,
+  Video,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { LessonNav } from "./LessonNav";
+import {
+  Card,
+  CompleteCTA,
+  ConceptList,
+  CountUp,
+  DrawLine,
+  DrawPath,
+  FadeText,
+  FlowDots,
+  FlowGlyphs,
+  GrowBar,
+  IconBadge,
+  INK,
+  LessonDeck,
+  Neuron,
+  Pulse,
+  Reveal,
+  SlideTitle,
+  useDeck,
+} from "./kit";
+
+const GREEN = "hsl(140,60%,55%)";
+const PURPLE = "hsl(270,60%,68%)";
+const ORANGE = "hsl(30,80%,60%)";
+const PINK = "hsl(330,65%,65%)";
 
 export function LearnLLMs() {
-  const [step, setStep] = useState(0);
-  const maxSteps = 7;
-  const [animate, setAnimate] = useState(false);
   const { lang } = useLanguage();
   const en = lang === "en";
-  useEffect(() => { const ti = setTimeout(() => setAnimate(true), 300); return () => clearTimeout(ti); }, [step]);
-  useEffect(() => { setAnimate(false); }, [step]);
-
   return (
-    <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "Foundation Models (LLMs)" : "Modelos Fundacionales (LLMs)"}</h2>
-        <p className="text-muted-foreground text-lg md:text-xl">{en ? "Giant general-purpose models" : "Modelos gigantes de propósito general"}</p>
-      </div>
-      <div className="lesson-canvas">
-        <svg viewBox="0 0 800 500" className="w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="glowBlue"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            <linearGradient id="gradBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="hsl(220,80%,50%)"/><stop offset="100%" stopColor="hsl(260,70%,50%)"/></linearGradient>
-            <radialGradient id="coreGlow" cx="50%" cy="50%"><stop offset="0%" stopColor="hsl(220,80%,30%)" stopOpacity="0.6"/><stop offset="100%" stopColor="hsl(220,80%,10%)" stopOpacity="0"/></radialGradient>
-          </defs>
-          <rect width="800" height="500" rx="16" fill="hsl(0,0%,7%)" />
+    <LessonDeck
+      title={en ? "Foundation Models (LLMs)" : "Modelos Fundacionales (LLMs)"}
+      subtitle={
+        en
+          ? "Giant general-purpose models"
+          : "Modelos gigantes de propósito general"
+      }
+      hue={220}
+      sat={80}
+      slides={[
+        WhatSlide,
+        ScaleSlide,
+        MajorSlide,
+        FoundationSlide,
+        DataSlide,
+        MultimodalSlide,
+        SummarySlide,
+      ]}
+    />
+  );
+}
 
-          {/* Step 0: What is an LLM */}
-          {step === 0 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? "What is an LLM?" : "¿Qué es un LLM?"}</text>
-              <text x="400" y="78" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "Large Language Model — Giant Language Model" : "Large Language Model — Modelo de Lenguaje Grande"}</text>
-              
-              <circle cx="400" cy="230" r="90" fill="url(#coreGlow)" opacity={animate?1:0} className="transition-opacity duration-500"/>
-              <circle cx="400" cy="230" r="70" fill="hsl(220,80%,8%)" stroke="url(#gradBlue)" strokeWidth="2.5" filter="url(#glowBlue)" opacity={animate?1:0} className="transition-opacity duration-700">
-                <animate attributeName="r" values="68;73;68" dur="4s" repeatCount="indefinite"/>
-              </circle>
-              <text x="400" y="222" textAnchor="middle" fill="hsl(220,80%,75%)" fontSize="18" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700">LLM</text>
-              <text x="400" y="245" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="11" opacity={animate?1:0} className="transition-opacity duration-700">{en ? "Billions of parameters" : "Miles de millones de parámetros"}</text>
-              
-              {[
-                { angle: -90, es: "Chat", en: "Chat" },
-                { angle: -30, es: "Código", en: "Code" },
-                { angle: 30, es: "Análisis", en: "Analysis" },
-                { angle: 90, es: "Traducción", en: "Translation" },
-                { angle: 150, es: "Resumen", en: "Summary" },
-                { angle: 210, es: "Texto", en: "Text" },
-              ].map((item, i) => {
-                const rad = (item.angle * Math.PI) / 180;
-                const x = 400 + Math.cos(rad) * 155;
-                const y = 230 + Math.sin(rad) * 125;
-                return (
-                  <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*120}ms` }}>
-                    <line x1={400+Math.cos(rad)*72} y1={230+Math.sin(rad)*72} x2={x} y2={y} stroke="hsl(220,80%,25%)" strokeWidth="1" strokeDasharray="4 3"/>
-                    <rect x={x-42} y={y-15} width="84" height="30" rx="10" fill="hsl(220,80%,10%)" stroke="hsl(220,80%,30%)" strokeWidth="1"/>
-                    <text x={x} y={y+4} textAnchor="middle" fill="hsl(0,0%,75%)" fontSize="12">{en ? item.en : item.es}</text>
-                  </g>
-                );
-              })}
-              <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "A single model that handles many different tasks" : "Un solo modelo que hace muchas tareas diferentes"}</text>
-            </g>
-          )}
+/** Glowing core with a ring of particles orbiting it. */
+function Core({
+  x,
+  y,
+  r,
+  delay = 0,
+  children,
+}: {
+  x: number;
+  y: number;
+  r: number;
+  delay?: number;
+  children?: ReactNode;
+}) {
+  const { tone, reduced } = useDeck();
+  return (
+    <g>
+      <Neuron x={x} y={y} r={r} delay={delay}>
+        {children}
+      </Neuron>
+      <m.g
+        initial={{ opacity: 0 }}
+        animate={reduced ? { opacity: 1 } : { opacity: 1, rotate: 360 }}
+        transition={{
+          opacity: { delay: delay + 0.4 },
+          rotate: { duration: 14, repeat: Infinity, ease: "linear" },
+        }}
+      >
+        <circle
+          cx={x}
+          cy={y}
+          r={r + 16}
+          fill="none"
+          stroke={tone(40, 0.5)}
+          strokeDasharray="2 7"
+        />
+        {[0, 1, 2].map((k) => (
+          <circle
+            key={k}
+            cx={x + Math.cos((k * 2 * Math.PI) / 3) * (r + 16)}
+            cy={y + Math.sin((k * 2 * Math.PI) / 3) * (r + 16)}
+            r="3.5"
+            fill={tone(75)}
+          />
+        ))}
+      </m.g>
+    </g>
+  );
+}
 
-          {/* Step 1: Scale visualization */}
-          {step === 1 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? "The Scale of LLMs" : "La Escala de los LLMs"}</text>
-              {[
-                { y: 100, label: "GPT-2 (2019)", params: "1.5B", w: 30, color: "hsl(220,60%,35%)" },
-                { y: 155, label: "GPT-3 (2020)", params: "175B", w: 120, color: "hsl(220,70%,40%)" },
-                { y: 210, label: "Llama 3.1 (2024)", params: "405B", w: 220, color: "hsl(220,75%,45%)" },
-                { y: 265, label: "DeepSeek R1 (2025)", params: "671B", w: 320, color: "hsl(220,80%,48%)" },
-                { y: 320, label: en ? "GPT-4 (2023, est.)" : "GPT-4 (2023, estim.)", params: "~1.8T?", w: 480, color: "hsl(260,70%,50%)" },
-              ].map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*180}ms` }}>
-                  <text x="100" y={item.y+15} fill="hsl(0,0%,75%)" fontSize="13" fontWeight="500">{item.label}</text>
-                  <rect x="290" y={item.y} width={animate ? item.w : 0} height="28" rx="6" fill={item.color} opacity="0.7" className="transition-all duration-1000" style={{ transitionDelay: `${i*180+200}ms` }}/>
-                  <text x={295 + item.w + 10} y={item.y+18} fill="hsl(0,0%,60%)" fontSize="12" fontWeight="600">{item.params}</text>
-                </g>
-              ))}
-              <text x="400" y="400" textAnchor="middle" fill="hsl(220,80%,55%)" fontSize="14" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000">{en ? "Parameters = connections learned from data" : "Parámetros = conexiones aprendidas de los datos"}</text>
-              <text x="400" y="425" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="12">{en ? "More parameters ≠ always better (efficiency matters)" : "Más parámetros ≠ siempre mejor (la eficiencia importa)"}</text>
-            </g>
-          )}
+/* ───────────── 0. What is an LLM? One model, many tasks ───────────── */
 
-          {/* Step 2: The main LLMs */}
-          {step === 2 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? "The Major LLMs" : "Los Principales LLMs"}</text>
-              {[
-                { y: 100, icon: "🟢", name: "GPT-4 (OpenAI)", params: "~1.8T?", note: en?"Most well-known":"El más conocido", color: "hsl(140,60%,50%)" },
-                { y: 160, icon: "🟣", name: "Claude (Anthropic)", params: "?", note: en?"Safety focus":"Énfasis en seguridad", color: "hsl(270,60%,55%)" },
-                { y: 220, icon: "🔵", name: "Gemini (Google)", params: "?", note: en?"Native multimodal":"Multimodal nativo", color: "hsl(210,70%,55%)" },
-                { y: 280, icon: "🟠", name: "Llama 3.1 (Meta)", params: "405B", note: en?"Open weights":"Pesos abiertos", color: "hsl(30,80%,55%)" },
-                { y: 340, icon: "⚫", name: "DeepSeek R1", params: "671B", note: en?"MoE + reasoning":"MoE + razonamiento", color: "hsl(0,0%,60%)" },
-              ].map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150}ms` }}>
-                  <rect x="80" y={item.y-18} width="640" height="44" rx="10" fill="hsl(0,0%,10%)" stroke="hsl(0,0%,18%)" strokeWidth="1"/>
-                  <text x="105" y={item.y+5} fontSize="18">{item.icon}</text>
-                  <text x="140" y={item.y+5} fill="hsl(0,0%,90%)" fontSize="15" fontWeight="600">{item.name}</text>
-                  <rect x="420" y={item.y-8} width="80" height="24" rx="6" fill="hsl(220,80%,12%)" stroke="hsl(220,80%,30%)" strokeWidth="1"/>
-                  <text x="460" y={item.y+7} textAnchor="middle" fill={item.color} fontSize="12" fontWeight="600">{item.params}</text>
-                  <text x="530" y={item.y+5} fill="hsl(0,0%,50%)" fontSize="12">{item.note}</text>
-                </g>
-              ))}
-              <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="13">{en ? "? = size not published (GPT-4's ~1.8T comes from leaks)" : "? = tamaño no publicado (los ~1.8T de GPT-4 vienen de filtraciones)"}</text>
-            </g>
-          )}
+function WhatSlide() {
+  const { en, tone } = useDeck();
+  const tasks: { angle: number; label: string; icon: LucideIcon }[] = [
+    { angle: -90, label: "Chat", icon: MessageSquare },
+    { angle: -30, label: en ? "Code" : "Código", icon: Code2 },
+    { angle: 30, label: en ? "Analysis" : "Análisis", icon: BarChart3 },
+    { angle: 90, label: en ? "Translation" : "Traducción", icon: Languages },
+    { angle: 150, label: en ? "Summary" : "Resumen", icon: ScrollText },
+    { angle: 210, label: en ? "Text" : "Texto", icon: PenLine },
+  ];
+  const c = { x: 400, y: 244 };
+  const params = en ? "Billions of parameters" : "Miles de millones de parámetros";
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Large Language Model — Giant Language Model"
+            : "Large Language Model — Modelo de Lenguaje Grande"
+        }
+      >
+        {en ? "What is an LLM?" : "¿Qué es un LLM?"}
+      </SlideTitle>
+      <Core x={c.x} y={c.y} r={58} delay={0.2}>
+        <text
+          x={c.x}
+          y={c.y + 7}
+          textAnchor="middle"
+          fill={tone(80)}
+          fontSize="22"
+          fontWeight="900"
+        >
+          LLM
+        </text>
+      </Core>
+      {tasks.map((t, i) => {
+        const rad = (t.angle * Math.PI) / 180;
+        const x = c.x + Math.cos(rad) * 225;
+        const y = c.y + Math.sin(rad) * 128;
+        const from = {
+          x: c.x + Math.cos(rad) * 78,
+          y: c.y + Math.sin(rad) * 78,
+        };
+        const to = { x: x - Math.cos(rad) * 70, y: y - Math.sin(rad) * 20 };
+        const d = 0.6 + i * 0.15;
+        return (
+          <g key={t.label}>
+            <DrawLine
+              x1={from.x}
+              y1={from.y}
+              x2={to.x}
+              y2={to.y}
+              stroke={tone(35)}
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+              delay={d}
+              duration={0.4}
+            />
+            <FlowDots
+              path={`M${from.x},${from.y} L${to.x},${to.y}`}
+              count={1}
+              dur={1.4}
+              r={3}
+              color={tone(75)}
+              delay={d + 0.6}
+            />
+            <Reveal from="scale" spring delay={d + 0.2}>
+              <rect
+                x={x - 66}
+                y={y - 18}
+                width="132"
+                height="36"
+                rx="12"
+                fill={tone(10)}
+                stroke={tone(45)}
+                strokeWidth="1.5"
+              />
+              <t.icon
+                x={x - 54}
+                y={y - 9}
+                width={18}
+                height={18}
+                color={tone(70)}
+              />
+              <text
+                x={x - 28}
+                y={y + 5}
+                fill={INK.text}
+                fontSize="13"
+                fontWeight="600"
+              >
+                {t.label}
+              </text>
+            </Reveal>
+          </g>
+        );
+      })}
+      {/* Drawn after the connectors, on an opaque pill, so the line to "Translation" passes behind it */}
+      <Reveal from="fade" delay={0.8}>
+        <rect
+          x={c.x - (params.length * 12.5 * 0.6) / 2 - 8}
+          y={c.y + 88}
+          width={params.length * 12.5 * 0.6 + 16}
+          height={18}
+          rx={9}
+          fill={INK.bg}
+        />
+        <text x={c.x} y={c.y + 101} textAnchor="middle" fill={INK.muted} fontSize="12.5">
+          {params}
+        </text>
+      </Reveal>
+      <FadeText
+        x="400"
+        y="452"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="15"
+        fontWeight="700"
+        delay={1.8}
+      >
+        {en
+          ? "A single model that handles many different tasks"
+          : "Un solo modelo que hace muchas tareas diferentes"}
+      </FadeText>
+    </g>
+  );
+}
 
-          {/* Step 3: Why "Foundation"? */}
-          {step === 3 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? 'Why "Foundation"?' : '¿Por qué "Fundacionales"?'}</text>
-              
-              {/* Building pyramid */}
-              <polygon points="400,90 170,335 630,335" fill="none" stroke="hsl(220,80%,25%)" strokeWidth="1.5" strokeDasharray="6 4" opacity={animate?1:0} className="transition-opacity duration-500"/>
-              
-              {[
-                { y: 290, x: 400, w: 340, label: en?"Pre-training (internet)":"Pre-entrenamiento (internet)", icon: "📚", color: "hsl(220,80%,15%)", border: "hsl(220,80%,35%)" },
-                { y: 235, x: 400, w: 250, label: en?"Fine-tuning (SFT)":"Fine-tuning (SFT)", icon: "🎓", color: "hsl(250,60%,15%)", border: "hsl(250,60%,40%)" },
-                { y: 180, x: 400, w: 180, label: en?"RLHF alignment":"Alineación RLHF", icon: "👥", color: "hsl(280,50%,15%)", border: "hsl(280,50%,40%)" },
-                { y: 125, x: 400, w: 130, label: en?"Applications":"Aplicaciones", icon: "🚀", color: "hsl(310,50%,15%)", border: "hsl(310,50%,40%)" },
-              ].map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*250}ms` }}>
-                  <rect x={item.x-item.w/2} y={item.y} width={item.w} height="38" rx="8" fill={item.color} stroke={item.border} strokeWidth="1.5"/>
-                  <text x={item.x-item.w/2+15} y={item.y+24} fontSize="14">{item.icon}</text>
-                  <text x={item.x-item.w/2+35} y={item.y+24} fill="hsl(0,0%,80%)" fontSize="12" fontWeight="500">{item.label}</text>
-                </g>
-              ))}
+/* ───────────── 1. The scale of LLMs ───────────── */
 
-              <text x="400" y="370" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="14">{en ? "The foundation upon which all AI apps are built" : "La base sobre la que se construyen las apps de IA"}</text>
-              <text x="400" y="400" textAnchor="middle" fill="hsl(220,80%,55%)" fontSize="13" fontWeight="600">{en ? "Cost: $10M-$100M+ to train from scratch" : "Costo: $10M-$100M+ entrenar uno desde cero"}</text>
-            </g>
-          )}
+function ScaleSlide() {
+  const { en, tone, reduced } = useDeck();
+  const models = [
+    {
+      label: "GPT-2 (2019)",
+      w: 30,
+      to: 1.5,
+      decimals: 1,
+      prefix: "",
+      suffix: "B",
+      color: tone(40),
+    },
+    {
+      label: "GPT-3 (2020)",
+      w: 120,
+      to: 175,
+      decimals: 0,
+      prefix: "",
+      suffix: "B",
+      color: tone(46),
+    },
+    {
+      label: "Llama 3.1 (2024)",
+      w: 220,
+      to: 405,
+      decimals: 0,
+      prefix: "",
+      suffix: "B",
+      color: tone(52),
+    },
+    {
+      label: "DeepSeek R1 (2025)",
+      w: 320,
+      to: 671,
+      decimals: 0,
+      prefix: "",
+      suffix: "B",
+      color: tone(58),
+    },
+    {
+      label: en ? "GPT-4 (2023, est.)" : "GPT-4 (2023, estim.)",
+      w: 480,
+      to: 1.8,
+      decimals: 1,
+      prefix: "~",
+      suffix: "T?",
+      color: PURPLE,
+    },
+  ];
+  const k = 0.92;
+  return (
+    <g>
+      <SlideTitle>
+        {en ? "The Scale of LLMs" : "La Escala de los LLMs"}
+      </SlideTitle>
+      {models.map((md, i) => {
+        const y = 92 + i * 58;
+        const d = 0.3 + i * 0.25;
+        const w = md.w * k;
+        return (
+          <g key={md.label}>
+            <FadeText
+              x="60"
+              y={y + 20}
+              fill={INK.text}
+              fontSize="13.5"
+              fontWeight="600"
+              delay={d}
+            >
+              {md.label}
+            </FadeText>
+            <rect
+              x="250"
+              y={y}
+              width={480 * k}
+              height="30"
+              rx="7"
+              fill={INK.panel}
+            />
+            <GrowBar
+              x={250}
+              y={y}
+              w={w}
+              h={30}
+              r={7}
+              fill={md.color}
+              delay={d + 0.2}
+              duration={1.2}
+            />
+            {/* A shine sweeps across each bar */}
+            {!reduced && w > 40 && (
+              <m.rect
+                x={250}
+                y={y}
+                width="24"
+                height="30"
+                rx="7"
+                fill="hsla(0,0%,100%,0.18)"
+                initial={{ x: 0, opacity: 0 }}
+                animate={{ x: [0, w - 24], opacity: [0, 1, 0] }}
+                transition={{
+                  duration: 1.8,
+                  delay: d + 1.6,
+                  repeat: Infinity,
+                  repeatDelay: 1.5,
+                }}
+              />
+            )}
+            <CountUp
+              x={260 + w}
+              y={y + 20}
+              fill={md.color}
+              fontSize="13.5"
+              fontWeight="800"
+              to={md.to}
+              decimals={md.decimals}
+              prefix={md.prefix}
+              suffix={md.suffix}
+              delay={d + 0.2}
+              duration={1.2}
+            />
+          </g>
+        );
+      })}
+      <Card
+        x={110}
+        y={382}
+        w={580}
+        h={66}
+        r={14}
+        delay={1.8}
+        stroke={tone(45)}
+        fill={tone(6)}
+      >
+        <text
+          x="400"
+          y="408"
+          textAnchor="middle"
+          fill={tone(70)}
+          fontSize="14.5"
+          fontWeight="700"
+        >
+          {en
+            ? "Parameters = connections learned from data"
+            : "Parámetros = conexiones aprendidas de los datos"}
+        </text>
+        <text
+          x="400"
+          y="432"
+          textAnchor="middle"
+          fill={INK.muted}
+          fontSize="12.5"
+        >
+          {en
+            ? "More parameters ≠ always better (efficiency matters)"
+            : "Más parámetros ≠ siempre mejor (la eficiencia importa)"}
+        </text>
+      </Card>
+    </g>
+  );
+}
 
-          {/* Step 4: Training data */}
-          {step === 4 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? "What Do They Learn From?" : "¿De qué aprenden?"}</text>
-              
-              <circle cx="400" cy="240" r="110" fill="hsl(220,80%,6%)" stroke="hsl(220,80%,20%)" strokeWidth="1" opacity={animate?1:0} className="transition-opacity duration-500"/>
-              <text x="400" y="240" textAnchor="middle" fill="hsl(220,80%,50%)" fontSize="14" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-700">{en ? "TRAINING DATA" : "DATOS DE ENTRENAMIENTO"}</text>
-              <text x="400" y="260" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="11">~15T+ tokens</text>
-              
-              {[
-                { angle: -90, icon: "🌐", es: "Internet", en: "Web" },
-                { angle: -30, icon: "📚", es: "Libros", en: "Books" },
-                { angle: 30, icon: "💻", es: "Código", en: "Code" },
-                { angle: 90, icon: "🗞️", es: "Noticias", en: "News" },
-                { angle: 150, icon: "📖", es: "Wikipedia", en: "Wikipedia" },
-                { angle: 210, icon: "🔬", es: "Papers", en: "Papers" },
-              ].map((item, i) => {
-                const rad = (item.angle * Math.PI) / 180;
-                const x = 400 + Math.cos(rad) * 175;
-                const y = 240 + Math.sin(rad) * 155;
-                return (
-                  <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150}ms` }}>
-                    <line x1={400+Math.cos(rad)*112} y1={240+Math.sin(rad)*112} x2={x-Math.cos(rad)*18} y2={y-Math.sin(rad)*18} stroke="hsl(220,80%,30%)" strokeWidth="1" strokeDasharray="3 3"/>
-                    <text x={x} y={y-8} textAnchor="middle" fontSize="20">{item.icon}</text>
-                    <text x={x} y={y+12} textAnchor="middle" fill="hsl(0,0%,65%)" fontSize="11">{en ? item.en : item.es}</text>
-                  </g>
-                );
-              })}
-              <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "They read virtually all of human knowledge" : "Leen prácticamente todo el conocimiento humano"}</text>
-            </g>
-          )}
+/* ───────────── 2. The major LLMs ───────────── */
 
-          {/* Step 5: Multimodal */}
-          {step === 5 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? "Multimodal: Beyond Text" : "Multimodal: Más allá del texto"}</text>
-              
-              {[
-                { x: 150, y: 160, icon: "📝", label: en?"Text":"Texto", desc: en?"Read & write":"Leer y escribir", color: "hsl(220,80%,40%)" },
-                { x: 350, y: 160, icon: "🖼️", label: en?"Images":"Imágenes", desc: en?"See & generate":"Ver y generar", color: "hsl(260,70%,45%)" },
-                { x: 550, y: 160, icon: "🎵", label: en?"Audio":"Audio", desc: en?"Listen & speak":"Escuchar y hablar", color: "hsl(300,60%,45%)" },
-                { x: 250, y: 310, icon: "🎬", label: en?"Video":"Video", desc: en?"Watch & create":"Ver y crear", color: "hsl(340,60%,45%)" },
-                { x: 450, y: 310, icon: "💻", label: en?"Code":"Código", desc: en?"Read & write":"Leer y escribir", color: "hsl(160,60%,40%)" },
-              ].map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*200}ms` }}>
-                  <rect x={item.x-60} y={item.y-20} width="120" height="80" rx="14" fill="hsl(0,0%,9%)" stroke={item.color} strokeWidth="1.5"/>
-                  <text x={item.x} y={item.y+5} textAnchor="middle" fontSize="24">{item.icon}</text>
-                  <text x={item.x} y={item.y+28} textAnchor="middle" fill="hsl(0,0%,80%)" fontSize="13" fontWeight="600">{item.label}</text>
-                  <text x={item.x} y={item.y+45} textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">{item.desc}</text>
-                </g>
-              ))}
-              
-              {/* Connecting lines to center */}
-              <text x="350" y="260" textAnchor="middle" fill="hsl(220,80%,55%)" fontSize="13" fontWeight="bold" opacity={animate?1:0} className="transition-opacity duration-1000">{en ? "ONE model" : "UN modelo"}</text>
-              <text x="350" y="278" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="11">{en ? "understands everything" : "entiende todo"}</text>
-              
-              <text x="400" y="430" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">{en ? "GPT-4o, Gemini 2.0, Claude 3.5 → all multimodal" : "GPT-4o, Gemini 2.0, Claude 3.5 → todos multimodales"}</text>
-            </g>
-          )}
+function MajorSlide() {
+  const { en, tone, reduced } = useDeck();
+  const models = [
+    {
+      name: "GPT-4 (OpenAI)",
+      params: "~1.8T?",
+      note: en ? "Most well-known" : "El más conocido",
+      color: GREEN,
+    },
+    {
+      name: "Claude (Anthropic)",
+      params: "?",
+      note: en ? "Safety focus" : "Énfasis en seguridad",
+      color: PURPLE,
+    },
+    {
+      name: "Gemini (Google)",
+      params: "?",
+      note: en ? "Native multimodal" : "Multimodal nativo",
+      color: "hsl(210,75%,62%)",
+    },
+    {
+      name: "Llama 3.1 (Meta)",
+      params: "405B",
+      note: en ? "Open weights" : "Pesos abiertos",
+      color: ORANGE,
+    },
+    {
+      name: "DeepSeek R1",
+      params: "671B",
+      note: en ? "MoE + reasoning" : "MoE + razonamiento",
+      color: "hsl(0,0%,72%)",
+    },
+  ];
+  return (
+    <g>
+      <SlideTitle>{en ? "The Major LLMs" : "Los Principales LLMs"}</SlideTitle>
+      {models.map((md, i) => {
+        const y = 78 + i * 64;
+        const d = 0.2 + i * 0.2;
+        return (
+          <g key={md.name}>
+            <Card
+              x={70}
+              y={y}
+              w={660}
+              h={52}
+              r={12}
+              delay={d}
+              stroke={md.color}
+            >
+              <text
+                x="132"
+                y={y + 32}
+                fill={INK.text}
+                fontSize="15"
+                fontWeight="800"
+              >
+                {md.name}
+              </text>
+              <rect
+                x="400"
+                y={y + 13}
+                width="86"
+                height="26"
+                rx="7"
+                fill={tone(12)}
+                stroke={tone(40)}
+              />
+              <text
+                x="443"
+                y={y + 31}
+                textAnchor="middle"
+                fill={md.color}
+                fontSize="13"
+                fontWeight="800"
+              >
+                {md.params}
+              </text>
+              <text x="508" y={y + 31} fill={INK.body} fontSize="13">
+                {md.note}
+              </text>
+            </Card>
+            {/* Each model is a little living orb */}
+            <Reveal from="scale" spring delay={d + 0.15}>
+              <m.circle
+                cx="102"
+                cy={y + 26}
+                r="11"
+                fill={md.color}
+                fillOpacity="0.85"
+                animate={
+                  reduced
+                    ? undefined
+                    : { r: [10, 12.5, 10], fillOpacity: [0.85, 1, 0.85] }
+                }
+                transition={{
+                  duration: 2 + i * 0.25,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+              <circle cx="98" cy={y + 22} r="3" fill="hsla(0,0%,100%,0.6)" />
+            </Reveal>
+          </g>
+        );
+      })}
+      <FadeText
+        x="400"
+        y="420"
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="13"
+        delay={1.4}
+      >
+        {en
+          ? "? = size not published (GPT-4's ~1.8T comes from leaks)"
+          : "? = tamaño no publicado (los ~1.8T de GPT-4 vienen de filtraciones)"}
+      </FadeText>
+    </g>
+  );
+}
 
-          {/* Step 6: Summary */}
-          {step === 6 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="22" fontWeight="bold">{en ? "Summary" : "Resumen"}</text>
-              <rect x="100" y="80" width="600" height="340" rx="20" fill="hsl(0,0%,9%)" stroke="hsl(220,80%,25%)" strokeWidth="1.5" opacity={animate?1:0} className="transition-opacity duration-500"/>
-              {[
-                { icon: "🧠", es: "Modelos con miles de millones de parámetros", en: "Models with billions of parameters" },
-                { icon: "🌍", es: "Entrenados con internet → conocimiento general", en: "Trained on internet → general knowledge" },
-                { icon: "🔧", es: "Un modelo, muchas tareas (texto, código, análisis)", en: "One model, many tasks (text, code, analysis)" },
-                { icon: "🏗️", es: "Base de las aplicaciones de IA actuales", en: "Foundation of current AI applications" },
-                { icon: "🎭", es: "Multimodales: texto, imagen, audio, video, código", en: "Multimodal: text, image, audio, video, code" },
-                { icon: "💡", es: "GPT-4, Claude, Gemini, Llama, DeepSeek", en: "GPT-4, Claude, Gemini, Llama, DeepSeek" },
-              ].map((item, i) => (
-                <g key={i} opacity={animate?1:0} className="transition-opacity duration-700" style={{ transitionDelay: `${i*150}ms` }}>
-                  <text x="155" y={130+i*48} fontSize="22">{item.icon}</text>
-                  <text x="195" y={130+i*48} fill="hsl(0,0%,85%)" fontSize="15">{en ? item.en : item.es}</text>
-                </g>
-              ))}
-              <text x="400" y="460" textAnchor="middle" fill="hsl(220,80%,60%)" fontSize="15" fontWeight="600" opacity={animate?1:0} className="transition-opacity duration-1000">{en ? "Mark this concept as completed! ↑" : "¡Marca este concepto como completado! ↑"}</text>
-            </g>
-          )}
-        </svg>
-      </div>
-      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
-    </div>
+/* ───────────── 3. Why "foundation"? Layers stack up ───────────── */
+
+function FoundationSlide() {
+  const { en, tone } = useDeck();
+  const layers = [
+    {
+      y: 292,
+      w: 360,
+      label: en ? "Pre-training (internet)" : "Pre-entrenamiento (internet)",
+      icon: BookOpen,
+      hue: 220,
+    },
+    {
+      y: 240,
+      w: 280,
+      label: "Fine-tuning (SFT)",
+      icon: GraduationCap,
+      hue: 250,
+    },
+    {
+      y: 188,
+      w: 210,
+      label: en ? "RLHF alignment" : "Alineación RLHF",
+      icon: Users,
+      hue: 280,
+    },
+    {
+      y: 136,
+      w: 150,
+      label: en ? "Applications" : "Aplicaciones",
+      icon: Rocket,
+      hue: 310,
+    },
+  ];
+  const cost = en ? "Cost: $10M-$100M+ to train from scratch" : "Costo: $10M-$100M+ entrenar uno desde cero";
+  // Pill sized to its content: padding 20 + coin 20 + gap 8 + text (0.6em per glyph) + padding 20
+  const costW = 68 + cost.length * 13.5 * 0.6;
+  return (
+    <g>
+      <SlideTitle>
+        {en ? 'Why "Foundation"?' : '¿Por qué "Fundacionales"?'}
+      </SlideTitle>
+      <DrawPath
+        d="M400,84 L150,336 L650,336 Z"
+        stroke={tone(30)}
+        strokeWidth="1.5"
+        strokeDasharray="6 5"
+        delay={0.1}
+        duration={1.2}
+      />
+      {layers.map((l, i) => {
+        const d = 0.4 + i * 0.4;
+        const x = 400 - l.w / 2;
+        return (
+          <m.g
+            key={l.label}
+            initial={{ opacity: 0, y: -60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              type: "spring",
+              stiffness: 220,
+              damping: 16,
+              delay: d,
+            }}
+          >
+            <rect
+              x={x}
+              y={l.y}
+              width={l.w}
+              height="42"
+              rx="9"
+              fill={`hsl(${l.hue},55%,14%)`}
+              stroke={`hsl(${l.hue},55%,48%)`}
+              strokeWidth="1.5"
+            />
+            <l.icon
+              x={x + 14}
+              y={l.y + 12}
+              width={18}
+              height={18}
+              color={`hsl(${l.hue},70%,72%)`}
+            />
+            <text
+              x={x + 40}
+              y={l.y + 26}
+              fill={INK.text}
+              fontSize="13"
+              fontWeight="600"
+            >
+              {l.label}
+            </text>
+          </m.g>
+        );
+      })}
+      {/* Knowledge rises from the base to the apps */}
+      <FlowDots
+        path="M400,330 L400,140"
+        count={3}
+        dur={2.4}
+        r={3.5}
+        color={tone(78)}
+        delay={2.2}
+      />
+
+      <FadeText
+        x="400"
+        y="376"
+        textAnchor="middle"
+        fill={INK.text}
+        fontSize="15"
+        fontWeight="600"
+        delay={2.2}
+      >
+        {en
+          ? "The foundation upon which all AI apps are built"
+          : "La base sobre la que se construyen las apps de IA"}
+      </FadeText>
+      <Reveal from="up" delay={2.5}>
+        <rect
+          x={400 - costW / 2}
+          y="398"
+          width={costW}
+          height="40"
+          rx="20"
+          fill={tone(9)}
+          stroke={tone(45)}
+        />
+        <Coins x={400 - costW / 2 + 20} y={408} width={20} height={20} color="hsl(45,85%,62%)" />
+        <text
+          x={400 - costW / 2 + 48}
+          y="423"
+          fill={tone(72)}
+          fontSize="13.5"
+          fontWeight="700"
+        >
+          {cost}
+        </text>
+      </Reveal>
+    </g>
+  );
+}
+
+/* ───────────── 4. What do they learn from? ───────────── */
+
+function DataSlide() {
+  const { en, tone, ids } = useDeck();
+  const sources: {
+    angle: number;
+    label: string;
+    icon: LucideIcon;
+    glyphs: string[];
+  }[] = [
+    {
+      angle: -90,
+      label: en ? "Web" : "Internet",
+      icon: Globe,
+      glyphs: ["www", "html"],
+    },
+    {
+      angle: -30,
+      label: en ? "Books" : "Libros",
+      icon: BookOpen,
+      glyphs: ["Aa", "¶"],
+    },
+    {
+      angle: 30,
+      label: en ? "Code" : "Código",
+      icon: Code2,
+      glyphs: ["{ }", "def"],
+    },
+    {
+      angle: 90,
+      label: en ? "News" : "Noticias",
+      icon: Newspaper,
+      glyphs: ["“…”"],
+    },
+    { angle: 150, label: "Wikipedia", icon: BookMarked, glyphs: ["W", "[1]"] },
+    { angle: 210, label: "Papers", icon: FlaskConical, glyphs: ["∑", "E=mc²"] },
+  ];
+  const c = { x: 400, y: 254 };
+  return (
+    <g>
+      <SlideTitle>
+        {en ? "What Do They Learn From?" : "¿De qué aprenden?"}
+      </SlideTitle>
+      <Reveal from="scale" delay={0.2}>
+        <Pulse scale={1.04} duration={3}>
+          <circle
+            cx={c.x}
+            cy={c.y}
+            r="100"
+            fill={tone(7)}
+            stroke={tone(40)}
+            strokeWidth="2"
+            filter={`url(#${ids.glow})`}
+          />
+          <Brain
+            x={c.x - 18}
+            y={c.y - 62}
+            width={36}
+            height={36}
+            color={tone(68)}
+          />
+          <text
+            x={c.x}
+            y={c.y + 4}
+            textAnchor="middle"
+            fill={tone(72)}
+            fontSize="13"
+            fontWeight="800"
+          >
+            {en ? "TRAINING DATA" : "DATOS DE ENTRENAMIENTO"}
+          </text>
+        </Pulse>
+      </Reveal>
+      <CountUp
+        x={c.x}
+        y={c.y + 34}
+        textAnchor="middle"
+        fill={INK.body}
+        fontSize="15"
+        fontWeight="700"
+        to={15}
+        prefix="~"
+        suffix="T+ tokens"
+        delay={0.6}
+        duration={2}
+      />
+      {sources.map((s, i) => {
+        const rad = (s.angle * Math.PI) / 180;
+        const x = c.x + Math.cos(rad) * 250;
+        const y = c.y + Math.sin(rad) * 150;
+        // Top/bottom sources sit only ~20px from the core: their connector starts just past the
+        // label (top) or the badge (bottom), and they carry no flowing glyphs (no room for them).
+        const vertical = Math.abs(Math.cos(rad)) < 0.01;
+        const start = vertical
+          ? { x, y: s.angle < 0 ? y + 36 : y - 31 }
+          : { x: x - Math.cos(rad) * 30, y: y - Math.sin(rad) * 26 };
+        const end = {
+          x: c.x + Math.cos(rad) * 104,
+          y: c.y + Math.sin(rad) * 104,
+        };
+        const d = 0.6 + i * 0.18;
+        return (
+          <g key={s.label}>
+            <DrawLine
+              x1={start.x}
+              y1={start.y}
+              x2={end.x}
+              y2={end.y}
+              stroke={tone(30)}
+              strokeWidth="1.2"
+              strokeDasharray="3 4"
+              delay={d}
+              duration={0.5}
+            />
+            {!vertical && (
+              <FlowGlyphs
+                path={`M${start.x},${start.y} L${end.x},${end.y}`}
+                glyphs={s.glyphs}
+                dur={2.6}
+                color={tone(72)}
+                delay={d + 0.7}
+                fontSize={12}
+                fontWeight={600}
+              />
+            )}
+            <IconBadge
+              icon={s.icon}
+              x={x}
+              y={y - 8}
+              size={38}
+              delay={d + 0.1}
+            />
+            <FadeText
+              x={x}
+              y={y + 28}
+              textAnchor="middle"
+              fill={INK.body}
+              fontSize="13"
+              fontWeight="600"
+              delay={d + 0.2}
+            >
+              {s.label}
+            </FadeText>
+          </g>
+        );
+      })}
+      <FadeText
+        x="400"
+        y="470"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="15"
+        fontWeight="700"
+        delay={2}
+      >
+        {en
+          ? "They read virtually all of human knowledge"
+          : "Leen prácticamente todo el conocimiento humano"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 5. Multimodal ───────────── */
+
+function MultimodalSlide() {
+  const { en, tone } = useDeck();
+  const hub = { x: 400, y: 262 };
+  const modes: {
+    x: number;
+    y: number;
+    icon: LucideIcon;
+    label: string;
+    desc: string;
+    color: string;
+  }[] = [
+    {
+      x: 140,
+      y: 140,
+      icon: FileText,
+      label: en ? "Text" : "Texto",
+      desc: en ? "Read & write" : "Leer y escribir",
+      color: tone(65),
+    },
+    {
+      x: 400,
+      y: 118,
+      icon: Image,
+      label: en ? "Images" : "Imágenes",
+      desc: en ? "See & generate" : "Ver y generar",
+      color: PURPLE,
+    },
+    {
+      x: 660,
+      y: 140,
+      icon: Music,
+      label: "Audio",
+      desc: en ? "Listen & speak" : "Escuchar y hablar",
+      color: PINK,
+    },
+    {
+      x: 220,
+      y: 372,
+      icon: Video,
+      label: "Video",
+      desc: en ? "Watch & create" : "Ver y crear",
+      color: "hsl(350,65%,65%)",
+    },
+    {
+      x: 580,
+      y: 372,
+      icon: Code2,
+      label: en ? "Code" : "Código",
+      desc: en ? "Read & write" : "Leer y escribir",
+      color: "hsl(160,60%,55%)",
+    },
+  ];
+  return (
+    <g>
+      <SlideTitle>
+        {en ? "Multimodal: Beyond Text" : "Multimodal: Más allá del texto"}
+      </SlideTitle>
+      {modes.map((md, i) => {
+        const d = 0.3 + i * 0.2;
+        const path = `M${md.x},${md.y} L${hub.x},${hub.y}`;
+        return (
+          <g key={md.label}>
+            <DrawLine
+              x1={md.x}
+              y1={md.y}
+              x2={hub.x}
+              y2={hub.y}
+              stroke={md.color}
+              strokeOpacity="0.4"
+              strokeWidth="1.5"
+              delay={d + 0.3}
+              duration={0.5}
+            />
+            <FlowDots
+              path={path}
+              count={2}
+              dur={1.8}
+              r={3}
+              color={md.color}
+              delay={d + 0.8}
+            />
+            <Card
+              x={md.x - 75}
+              y={md.y - 42}
+              w={150}
+              h={84}
+              r={14}
+              delay={d}
+              stroke={md.color}
+              fill={INK.panel}
+            >
+              <text
+                x={md.x}
+                y={md.y + 18}
+                textAnchor="middle"
+                fill={INK.text}
+                fontSize="13.5"
+                fontWeight="800"
+              >
+                {md.label}
+              </text>
+              <text
+                x={md.x}
+                y={md.y + 34}
+                textAnchor="middle"
+                fill={INK.muted}
+                fontSize="12"
+              >
+                {md.desc}
+              </text>
+            </Card>
+            <md.icon
+              x={md.x - 11}
+              y={md.y - 32}
+              width={22}
+              height={22}
+              color={md.color}
+            />
+          </g>
+        );
+      })}
+      <Core x={hub.x} y={hub.y} r={60} delay={1.2}>
+        <text
+          x={hub.x}
+          y={hub.y + 5}
+          textAnchor="middle"
+          fill={tone(80)}
+          fontSize="14"
+          fontWeight="900"
+        >
+          {en ? "ONE model" : "UN modelo"}
+        </text>
+      </Core>
+      <FadeText
+        x={hub.x}
+        y={hub.y + 92}
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="12.5"
+        delay={1.6}
+      >
+        {en ? "understands everything" : "entiende todo"}
+      </FadeText>
+      <FadeText
+        x="400"
+        y="474"
+        textAnchor="middle"
+        fill={tone(66)}
+        fontSize="14"
+        fontWeight="700"
+        delay={2.2}
+      >
+        {en
+          ? "GPT-4o, Gemini 2.0, Claude 3.5 → all multimodal"
+          : "GPT-4o, Gemini 2.0, Claude 3.5 → todos multimodales"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 6. Summary ───────────── */
+
+function SummarySlide() {
+  const { en, tone } = useDeck();
+  return (
+    <g>
+      <SlideTitle>{en ? "Summary" : "Resumen"}</SlideTitle>
+      <Card
+        x={70}
+        y={74}
+        w={660}
+        h={350}
+        r={20}
+        delay={0.1}
+        fill={tone(7, 0.85)}
+      />
+      <ConceptList
+        x={124}
+        y={116}
+        dy={53}
+        delay={0.4}
+        fontSize={15}
+        items={
+          en
+            ? [
+                {
+                  icon: Brain,
+                  text: "Models with billions of parameters",
+                  color: tone(68),
+                },
+                {
+                  icon: Globe,
+                  text: "Trained on internet → general knowledge",
+                  color: GREEN,
+                },
+                {
+                  icon: Wrench,
+                  text: "One model, many tasks (text, code, analysis)",
+                  color: ORANGE,
+                },
+                {
+                  icon: Building2,
+                  text: "Foundation of current AI applications",
+                  color: tone(68),
+                },
+                {
+                  icon: Theater,
+                  text: "Multimodal: text, image, audio, video, code",
+                  color: PINK,
+                },
+                {
+                  icon: Lightbulb,
+                  text: "GPT-4, Claude, Gemini, Llama, DeepSeek",
+                  color: "hsl(45,85%,62%)",
+                },
+              ]
+            : [
+                {
+                  icon: Brain,
+                  text: "Modelos con miles de millones de parámetros",
+                  color: tone(68),
+                },
+                {
+                  icon: Globe,
+                  text: "Entrenados con internet → conocimiento general",
+                  color: GREEN,
+                },
+                {
+                  icon: Wrench,
+                  text: "Un modelo, muchas tareas (texto, código, análisis)",
+                  color: ORANGE,
+                },
+                {
+                  icon: Building2,
+                  text: "Base de las aplicaciones de IA actuales",
+                  color: tone(68),
+                },
+                {
+                  icon: Theater,
+                  text: "Multimodales: texto, imagen, audio, video, código",
+                  color: PINK,
+                },
+                {
+                  icon: Lightbulb,
+                  text: "GPT-4, Claude, Gemini, Llama, DeepSeek",
+                  color: "hsl(45,85%,62%)",
+                },
+              ]
+        }
+      />
+      <CompleteCTA y={462} />
+    </g>
   );
 }

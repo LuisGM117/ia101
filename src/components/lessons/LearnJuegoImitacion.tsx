@@ -1,473 +1,1249 @@
-import { useState, useEffect } from "react";
+import { m } from "motion/react";
+import {
+  BarChart3,
+  Brain,
+  EyeOff,
+  FileText,
+  Fish,
+  Lightbulb,
+  MessageSquare,
+  MessagesSquare,
+  Timer,
+  Trophy,
+  Bot,
+  VenetianMask,
+  Zap,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { LessonNav } from "./LessonNav";
+import {
+  Card,
+  ChatBubble,
+  DrawLine,
+  DrawPath,
+  FadeText,
+  FlowDots,
+  GrowBar,
+  IconBadge,
+  IconCardGrid,
+  INK,
+  LessonDeck,
+  Person,
+  Pulse,
+  Reveal,
+  Robot,
+  SPRING,
+  SlideTitle,
+  Timeline,
+  Typewriter,
+  useDeck,
+} from "./kit";
+
+const HUMAN = "hsl(150,55%,45%)";
+const MACHINE = "hsl(270,60%,62%)";
 
 export function LearnJuegoImitacion() {
-  const [step, setStep] = useState(0);
-  const maxSteps = 7;
-  const [animate, setAnimate] = useState(false);
   const { lang } = useLanguage();
   const en = lang === "en";
+  return (
+    <LessonDeck
+      title={en ? "The Imitation Game" : "El Juego de la Imitación"}
+      subtitle={
+        en
+          ? 'The origin of the question "Can machines think?"'
+          : 'El origen de la pregunta "¿pueden las máquinas pensar?"'
+      }
+      hue={205}
+      sat={80}
+      slides={[
+        TuringSlide,
+        ActorsSlide,
+        RulesSlide,
+        VerdictSlide,
+        MilestonesSlide,
+        CriticismSlide,
+        TodaySlide,
+      ]}
+    />
+  );
+}
 
-  useEffect(() => {
-    setAnimate(false);
-    const t1 = setTimeout(() => setAnimate(true), 200);
-    return () => clearTimeout(t1);
-  }, [step]);
+/* ───────────── 0. Alan Turing turns a vague question into an experiment ───────────── */
 
-  const messageBubble = (x: number, y: number, w: number, text: string, color: string, delay: number, align: "left" | "right" = "left") => (
-    <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${delay}ms` }}>
-      <rect x={align === "right" ? x - w : x} y={y} width={w} height={32} rx="12" fill={color} />
-      <polygon
-        points={
-          align === "right"
-            ? `${x - 4},${y + 28} ${x + 8},${y + 40} ${x - 16},${y + 28}`
-            : `${x + 4},${y + 28} ${x - 8},${y + 40} ${x + 16},${y + 28}`
-        }
-        fill={color}
-      />
-      <text x={align === "right" ? x - w / 2 : x + w / 2} y={y + 20} textAnchor="middle" fill="hsl(0,0%,95%)" fontSize="11" fontWeight="500">{text}</text>
+function TuringSlide() {
+  const { en, tone, reduced } = useDeck();
+  const doubts = en
+    ? [
+        { t: "what is thinking?", x: 122, y: 158 },
+        { t: "consciousness?", x: 290, y: 170 },
+        { t: "a mind?", x: 108, y: 262 },
+        { t: "feelings?", x: 300, y: 270 },
+      ]
+    : [
+        { t: "¿qué es pensar?", x: 122, y: 158 },
+        { t: "¿conciencia?", x: 290, y: 170 },
+        { t: "¿mente?", x: 108, y: 262 },
+        { t: "¿sentir?", x: 300, y: 270 },
+      ];
+  return (
+    <g>
+      <SlideTitle sub='"Computing Machinery and Intelligence"'>Alan Turing, 1950</SlideTitle>
+
+      {/* Left: the philosophical question, surrounded by undefinable words */}
+      <Card x={40} y={94} w={330} h={240} delay={0.1} stroke={INK.stroke}>
+        <text x="205" y="118" textAnchor="middle" fill={INK.muted} fontSize="12" fontWeight="800" letterSpacing="1.5">
+          {en ? "PHILOSOPHICAL QUESTION" : "PREGUNTA FILOSÓFICA"}
+        </text>
+      </Card>
+      {doubts.map((d, i) => (
+        <m.g
+          key={d.t}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: reduced ? 0.8 : [0, 0.9, 0] }}
+          transition={reduced ? { delay: 0.6 + i * 0.2 } : { opacity: { duration: 3.2, repeat: Infinity, delay: 0.6 + i * 0.8, ease: "easeInOut" } }}
+        >
+          <m.g
+            animate={reduced ? undefined : { y: [4, -10] }}
+            transition={{ duration: 3.2, repeat: Infinity, delay: 0.6 + i * 0.8, ease: "linear" }}
+          >
+            <text x={d.x} y={d.y} textAnchor="middle" fill={INK.muted} fontSize="11.5" fontStyle="italic">
+              {d.t}
+            </text>
+          </m.g>
+        </m.g>
+      ))}
+      <m.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0.45] }} transition={{ duration: 2.6, times: [0, 0.12, 0.85, 1], delay: 0.3 }}>
+        <text x="205" y="211" textAnchor="middle" fill={INK.text} fontSize="15" fontWeight="800">
+          {en ? '"Can machines think?"' : '"¿Pueden las máquinas pensar?"'}
+        </text>
+      </m.g>
+      <DrawLine x1={72} y1={206} x2={338} y2={206} stroke={INK.bad} strokeWidth="2.5" delay={2.5} duration={0.5} />
+      <FadeText x="205" y="322" textAnchor="middle" fill={INK.bad} fontSize="11.5" fontWeight="600" delay={2.8}>
+        {en ? "✕ No clear definition: can't be measured" : "✕ Sin definición clara: no se puede medir"}
+      </FadeText>
+
+      {/* Middle: Turing's paper carries the idea across */}
+      <FlowDots path="M372,209 L428,209" count={2} dur={1.2} r={3} color={tone(75)} delay={1.3} />
+      <IconBadge icon={FileText} x={400} y={209} size={38} delay={1.1} />
+      <FadeText x="400" y="248" textAnchor="middle" fill={tone(70)} fontSize="10.5" fontWeight="700" delay={1.3}>
+        Turing
+      </FadeText>
+
+      {/* Right: a concrete, repeatable test */}
+      <Card x={430} y={94} w={330} h={240} delay={1.5} stroke={tone(50)} fill={tone(7)} glow>
+        <text x="595" y="118" textAnchor="middle" fill={tone(75)} fontSize="12" fontWeight="800" letterSpacing="1.5">
+          {en ? "EXPERIMENT" : "EXPERIMENTO"}
+        </text>
+      </Card>
+      <Reveal from="fade" delay={1.7}>
+        <rect x="452" y="132" width="286" height="112" rx="10" fill={INK.bg} stroke={INK.stroke} />
+        {[0, 1, 2].map((k) => (
+          <circle key={k} cx={466 + k * 10} cy={142} r="2.8" fill={INK.stroke} />
+        ))}
+      </Reveal>
+      <MiniBubble x={464} y={152} text={en ? "What did you do yesterday?" : "¿Qué hiciste ayer?"} color="hsl(205,60%,32%)" delay={2} />
+      <MiniBubble x={726} y={184} align="end" text={en ? "Went to the movies with friends" : "Fui al cine con amigos"} color="hsl(270,35%,32%)" delay={2.6} />
+      <TypingDots x={464} y={216} color="hsl(205,60%,32%)" delay={3.2} />
+
+      <FadeText x="595" y="264" textAnchor="middle" fill={tone(78)} fontSize="12" fontWeight="700" delay={3}>
+        {en ? "Human or machine?" : "¿Humano o máquina?"}
+      </FadeText>
+      <Reveal from="up" delay={3.1}>
+        {[
+          { cx: 545, t: en ? "Human" : "Humano", c: HUMAN },
+          { cx: 645, t: en ? "Machine" : "Máquina", c: MACHINE },
+        ].map((chip) => (
+          <g key={chip.cx}>
+            <rect x={chip.cx - 43} y="274" width="86" height="24" rx="12" fill={INK.panelHi} stroke={chip.c} strokeOpacity="0.6" />
+            <text x={chip.cx} y="290" textAnchor="middle" fill={chip.c} fontSize="11.5" fontWeight="700">
+              {chip.t}
+            </text>
+          </g>
+        ))}
+      </Reveal>
+      {!reduced && (
+        <m.rect
+          y="271"
+          width="92"
+          height="30"
+          rx="15"
+          fill="none"
+          stroke={tone(80)}
+          strokeWidth="2"
+          initial={{ x: 499, opacity: 0 }}
+          animate={{ x: [499, 499, 599, 599, 499], opacity: 1 }}
+          transition={{ x: { duration: 3, times: [0, 0.4, 0.5, 0.9, 1], repeat: Infinity, delay: 3.6 }, opacity: { delay: 3.6 } }}
+        />
+      )}
+      <FadeText x="595" y="322" textAnchor="middle" fill={INK.good} fontSize="11.5" fontWeight="600" delay={3.4}>
+        {en ? "✓ Observable: measurable and repeatable" : "✓ Observable: se puede medir y repetir"}
+      </FadeText>
+
+      {/* The reformulated question */}
+      <FadeText x="400" y="366" textAnchor="middle" fill={INK.muted} fontSize="13" delay={3.6}>
+        {en ? "Turing swapped it for a question that can be tested:" : "Turing la cambió por una pregunta que se puede comprobar:"}
+      </FadeText>
+      <Card x={80} y={378} w={640} h={46} r={23} delay={3.8} stroke={tone(55)} fill={tone(10)} glow>
+        <Typewriter
+          x="400"
+          y="407"
+          textAnchor="middle"
+          fill={tone(85)}
+          fontSize="15"
+          fontWeight="700"
+          delay={4}
+          text={en ? '"Can a machine imitate a human in conversation?"' : '"¿Puede una máquina imitar a un humano conversando?"'}
+        />
+      </Card>
+      <FadeText x="400" y="464" textAnchor="middle" fill={tone(66)} fontSize="14" fontWeight="600" delay={5.6}>
+        {en ? "This became known as the Turing Test" : "Esto se conoció como el Test de Turing"}
+      </FadeText>
     </g>
   );
+}
 
+/** Small chat bubble sized to its text. `x` is the left edge, or the right edge when `align` is "end". */
+function MiniBubble({
+  x,
+  y,
+  text,
+  color,
+  delay,
+  align = "start",
+}: {
+  x: number;
+  y: number;
+  text: string;
+  color: string;
+  delay: number;
+  align?: "start" | "end";
+}) {
+  const w = text.length * 6.9 + 22;
+  const left = align === "end" ? x - w : x;
   return (
-    <div className="space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">{en ? "The Imitation Game" : "El Juego de la Imitación"}</h2>
-        <p className="text-muted-foreground text-lg md:text-xl">{en ? 'The origin of the question "Can machines think?"' : 'El origen de la pregunta "¿pueden las máquinas pensar?"'}</p>
-      </div>
-      <div className="lesson-canvas">
-        <svg viewBox="0 0 800 520" className="w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="hsl(220,15%,8%)" />
-              <stop offset="100%" stopColor="hsl(220,20%,4%)" />
-            </linearGradient>
-            <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(200,80%,50%)" />
-              <stop offset="100%" stopColor="hsl(220,80%,60%)" />
-            </linearGradient>
-            <linearGradient id="green-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(150,60%,35%)" />
-              <stop offset="100%" stopColor="hsl(120,50%,30%)" />
-            </linearGradient>
-            <linearGradient id="purple-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(270,60%,45%)" />
-              <stop offset="100%" stopColor="hsl(290,50%,35%)" />
-            </linearGradient>
-            <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(40,90%,55%)" />
-              <stop offset="100%" stopColor="hsl(30,80%,45%)" />
-            </linearGradient>
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="6" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <filter id="softglow">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-              <polygon points="0 0,8 3,0 6" fill="hsl(200,80%,50%)" />
-            </marker>
-          </defs>
-          <rect width="800" height="520" rx="16" fill="url(#bg-grad)" />
+    <m.g
+      initial={{ opacity: 0, scale: 0.6 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ ...SPRING, delay }}
+      style={{ transformOrigin: align === "end" ? "100% 100%" : "0% 100%" }}
+    >
+      <rect x={left} y={y} width={w} height={24} rx={11} fill={color} />
+      <text x={left + w / 2} y={y + 16} textAnchor="middle" fill="hsl(0,0%,96%)" fontSize="11.5">
+        {text}
+      </text>
+    </m.g>
+  );
+}
 
-          {/* Step 0: Alan Turing Introduction */}
-          {step === 0 && (
-            <g>
-              <text x="400" y="50" textAnchor="middle" fill="url(#accent-grad)" fontSize="20" fontWeight="bold" filter="url(#softglow)">
-                {en ? "Alan Turing, 1950" : "Alan Turing, 1950"}
+/** A bubble with bouncing dots: someone is typing. */
+function TypingDots({ x, y, color, delay }: { x: number; y: number; color: string; delay: number }) {
+  const { reduced } = useDeck();
+  return (
+    <m.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay }}>
+      <rect x={x} y={y} width={46} height={20} rx={10} fill={color} />
+      {[0, 1, 2].map((i) => (
+        <m.circle
+          key={i}
+          cx={x + 13 + i * 10}
+          cy={y + 10}
+          r="2.6"
+          fill="hsla(0,0%,100%,0.85)"
+          animate={reduced ? undefined : { y: [0, -3, 0] }}
+          transition={{ duration: 0.6, repeat: Infinity, delay: delay + i * 0.12 }}
+        />
+      ))}
+    </m.g>
+  );
+}
+
+/* ───────────── 1. The three actors: from parlor game to Turing's version ───────────── */
+
+const SWAP = 3.2;
+
+function ActorsSlide() {
+  const { en, tone, reduced, ids } = useDeck();
+  const seatTop = 128;
+  return (
+    <g>
+      <SlideTitle sub={en ? "Turing started from a parlor game" : "Turing partió de un juego de salón"}>
+        {en ? "The Three Actors" : "Los Tres Actores"}
+      </SlideTitle>
+
+      {/* Version switch: original game → Turing's version */}
+      <Reveal from="fade" delay={0.1}>
+        <rect x="225" y="90" width="350" height="28" rx="14" fill={INK.panel} stroke={INK.stroke} />
+      </Reveal>
+      <m.rect
+        y="93"
+        width="168"
+        height="22"
+        rx="11"
+        fill={tone(22)}
+        stroke={tone(60)}
+        initial={{ x: 229, opacity: 0 }}
+        animate={{ x: reduced ? 403 : [229, 229, 403], opacity: 1 }}
+        transition={{ x: { duration: SWAP, times: [0, 0.88, 1], ease: "easeInOut" }, opacity: { delay: 0.2 } }}
+      />
+      <FadeText x="313" y="108" textAnchor="middle" fill={INK.body} fontSize="11.5" fontWeight="700" delay={0.2}>
+        {en ? "Parlor game" : "Juego de salón"}
+      </FadeText>
+      <FadeText x="487" y="108" textAnchor="middle" fill={tone(82)} fontSize="11.5" fontWeight="700" delay={0.2}>
+        {en ? "Turing's version" : "Versión de Turing"}
+      </FadeText>
+
+      {/* Walls with a message slot */}
+      {[250, 540].map((wx) => (
+        <Reveal key={wx} from="down" delay={0.3}>
+          <rect x={wx} y={seatTop} width="10" height="82" rx="3" fill={INK.panelHi} stroke={INK.stroke} />
+          <rect x={wx} y={seatTop + 98} width="10" height="82" rx="3" fill={INK.panelHi} stroke={INK.stroke} />
+        </Reveal>
+      ))}
+
+      {/* Messages through the slots */}
+      <FlowDots path={`M282,${seatTop + 90} L226,${seatTop + 90}`} count={1} dur={1.6} r={3.5} color={tone(75)} delay={1.2} />
+      <FlowDots path={`M226,${seatTop + 90} L282,${seatTop + 90}`} count={1} dur={1.6} r={3.5} color={MACHINE} delay={2} />
+      <FlowDots path={`M518,${seatTop + 90} L574,${seatTop + 90}`} count={1} dur={1.6} r={3.5} color={tone(75)} delay={1.4} />
+      <FlowDots path={`M574,${seatTop + 90} L518,${seatTop + 90}`} count={1} dur={1.6} r={3.5} color={HUMAN} delay={2.2} />
+
+      {/* Judge in the middle room */}
+      <Card x={280} y={seatTop} w={240} h={180} delay={0.2} stroke={tone(50)} fill={tone(7)} glow />
+      <Person x={400} y={seatTop + 40} s={0.8} color="hsl(215,30%,30%)" delay={0.4} />
+      <Reveal from="up" delay={0.6}>
+        <rect x="326" y={seatTop + 84} width="148" height="58" rx="7" fill={INK.bg} stroke={tone(45)} />
+        {[0, 1].map((k) => {
+          const px = 334 + k * 70;
+          return (
+            <g key={k}>
+              <rect x={px} y={seatTop + 91} width="62" height="44" rx="4" fill={INK.panel} />
+              <text x={px + 8} y={seatTop + 104} fill={tone(78)} fontSize="11" fontWeight="900">
+                {k === 0 ? "X" : "Y"}
               </text>
-              <text x="400" y="75" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? '"Computing Machinery and Intelligence"' : '"Computing Machinery and Intelligence"'}
-              </text>
-
-              {/* Turing portrait placeholder */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-1000">
-                <circle cx="400" cy="180" r="65" fill="hsl(200,30%,12%)" stroke="hsl(200,80%,40%)" strokeWidth="2" />
-                <text x="400" y="175" textAnchor="middle" fontSize="50">🧑‍💻</text>
-                <text x="400" y="210" textAnchor="middle" fill="hsl(200,80%,70%)" fontSize="12" fontWeight="600">Alan Turing</text>
-              </g>
-
-              {/* The big question */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "400ms" }}>
-                <rect x="200" y="280" width="400" height="50" rx="25" fill="none" stroke="hsl(200,80%,40%)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <text x="400" y="310" textAnchor="middle" fill="hsl(200,80%,70%)" fontSize="16" fontWeight="600" fontStyle="italic">
-                  {en ? '"Can machines think?"' : '"¿Pueden las máquinas pensar?"'}
+              <Pulse scale={1.25} duration={1.6} delay={k * 0.4}>
+                <text x={px + 50} y={seatTop + 105} textAnchor="middle" fill={INK.warn} fontSize="12" fontWeight="900">
+                  ?
                 </text>
-              </g>
-
-              {/* Turing's reformulation */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "800ms" }}>
-                <line x1="400" y1="340" x2="400" y2="370" stroke="hsl(200,80%,30%)" strokeWidth="1.5" strokeDasharray="3 3" />
-                <text x="400" y="390" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="13">
-                  {en ? "Turing rephrased it as a practical experiment:" : "Turing la reformuló como un experimento práctico:"}
-                </text>
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1200ms" }}>
-                <rect x="150" y="410" width="500" height="45" rx="22" fill="hsl(200,80%,10%)" stroke="hsl(200,80%,35%)" strokeWidth="1.5" />
-                <text x="400" y="438" textAnchor="middle" fill="hsl(200,80%,80%)" fontSize="14" fontWeight="600">
-                  {en ? '"Can a machine imitate a human in conversation?"' : '"¿Puede una máquina imitar a un humano en una conversación?"'}
-                </text>
-              </g>
-
-              <text x="400" y="495" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="12" opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: "1600ms" }}>
-                {en ? "This became known as the Turing Test" : "Esto se conoció como el Test de Turing"}
-              </text>
+              </Pulse>
+              <GrowBar x={px + 8} y={seatTop + 113} w={42} h={4} r={2} fill={INK.stroke} delay={1.2 + k * 0.3} />
+              <GrowBar x={px + 8} y={seatTop + 123} w={30} h={4} r={2} fill={INK.stroke} delay={1.5 + k * 0.3} />
             </g>
-          )}
+          );
+        })}
+      </Reveal>
+      <FadeText x="400" y={seatTop + 164} textAnchor="middle" fill={tone(78)} fontSize="12" fontWeight="800" delay={0.7}>
+        {en ? "C · JUDGE" : "C · JUEZ"}
+      </FadeText>
 
-          {/* Step 1: The Setup - 3 actors */}
-          {step === 1 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#accent-grad)" fontSize="20" fontWeight="bold" filter="url(#softglow)">
-                {en ? "The Three Actors" : "Los Tres Actores"}
+      {/* Seat X: player A (a man in the parlor game, then a machine) */}
+      <Seat x={40} top={seatTop} tag="X" color={MACHINE} delay={0.5} />
+      <m.g initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ delay: SWAP - 0.3, duration: 0.4 }}>
+        <Person x={135} y={seatTop + 72} s={0.8} color="hsl(215,25%,42%)" delay={0.6} />
+        <FadeText x="135" y={seatTop + 164} textAnchor="middle" fill={INK.body} fontSize="12" fontWeight="800" delay={0.8}>
+          {en ? "A · Man" : "A · Hombre"}
+        </FadeText>
+      </m.g>
+      {!reduced && (
+        <m.circle
+          cx={135}
+          cy={seatTop + 84}
+          r={30}
+          fill="none"
+          stroke={MACHINE}
+          strokeWidth="2"
+          filter={`url(#${ids.glow})`}
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: [0, 1, 0], scale: [0.5, 1.6, 2] }}
+          transition={{ duration: 0.9, delay: SWAP - 0.1 }}
+          style={{ transformOrigin: "50% 50%" }}
+        />
+      )}
+      <Robot x={135} y={seatTop + 76} s={0.8} color={MACHINE} delay={SWAP} />
+      <FadeText x="135" y={seatTop + 164} textAnchor="middle" fill={MACHINE} fontSize="12" fontWeight="800" delay={SWAP + 0.1}>
+        {en ? "A · Machine" : "A · Máquina"}
+      </FadeText>
+
+      {/* Seat Y: player B, a human who helps the judge */}
+      <Seat x={570} top={seatTop} tag="Y" color={HUMAN} delay={0.6} />
+      <Person x={665} y={seatTop + 72} s={0.8} color={HUMAN} delay={0.7} />
+      <m.g initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ delay: SWAP - 0.3, duration: 0.4 }}>
+        <FadeText x="665" y={seatTop + 164} textAnchor="middle" fill={HUMAN} fontSize="12" fontWeight="800" delay={0.9}>
+          {en ? "B · Woman" : "B · Mujer"}
+        </FadeText>
+      </m.g>
+      <FadeText x="665" y={seatTop + 164} textAnchor="middle" fill={HUMAN} fontSize="12" fontWeight="800" delay={SWAP + 0.1}>
+        {en ? "B · Human" : "B · Humano"}
+      </FadeText>
+
+      {/* What each one wants (Turing's version) */}
+      <IconCardGrid
+        cols={3}
+        x={40}
+        y={326}
+        w={230}
+        h={100}
+        gapX={15}
+        fontSize={11.5}
+        delay={SWAP + 0.4}
+        items={[
+          {
+            icon: VenetianMask,
+            title: en ? "Machine (A)" : "Máquina (A)",
+            color: MACHINE,
+            text: en ? "Imitates a human to fool the judge" : "Imita a un humano para engañar al juez",
+          },
+          {
+            icon: MessagesSquare,
+            title: en ? "Judge (C)" : "Juez (C)",
+            color: tone(70),
+            text: en ? "Asks in writing and decides who is the machine" : "Pregunta por escrito y decide quién es la máquina",
+          },
+          {
+            icon: MessageSquare,
+            title: en ? "Human (B)" : "Humano (B)",
+            color: HUMAN,
+            text: en ? "Tells the truth to help the judge" : "Dice la verdad para ayudar al juez",
+          },
+        ]}
+      />
+      <FadeText x="400" y="462" textAnchor="middle" fill={tone(66)} fontSize="14" fontWeight="600" delay={SWAP + 1.2}>
+        {en ? 'The judge only sees "X" and "Y": who is who?' : "El juez solo ve «X» e «Y»: ¿quién es quién?"}
+      </FadeText>
+    </g>
+  );
+}
+
+/** A player's booth with the anonymous tag the judge sees. */
+function Seat({ x, top, tag, color, delay }: { x: number; top: number; tag: string; color: string; delay: number }) {
+  return (
+    <Card x={x} y={top} w={190} h={180} delay={delay} stroke={INK.stroke}>
+      <rect x={x + 12} y={top + 12} width="30" height="22" rx="6" fill={INK.panelHi} stroke={color} strokeOpacity="0.7" />
+      <text x={x + 27} y={top + 28} textAnchor="middle" fill={color} fontSize="12" fontWeight="900">
+        {tag}
+      </text>
+    </Card>
+  );
+}
+
+/* ───────────── 2. The rules: a wall and a text-only chat ───────────── */
+
+function RulesSlide() {
+  const { en, tone } = useDeck();
+  return (
+    <g>
+      <SlideTitle>{en ? "The Rules" : "Las Reglas"}</SlideTitle>
+
+      {/* Wall with message slots */}
+      <Reveal from="down" delay={0.1}>
+        <rect
+          x="388"
+          y="74"
+          width="24"
+          height="320"
+          rx="6"
+          fill={INK.panelHi}
+          stroke={INK.stroke}
+        />
+        <text
+          x="400"
+          y="234"
+          textAnchor="middle"
+          fill={INK.dim}
+          fontSize="11"
+          fontWeight="700"
+          transform="rotate(-90,400,234)"
+        >
+          {en ? "SCREEN / WALL" : "PANTALLA / MURO"}
+        </text>
+      </Reveal>
+
+      {/* Judge side */}
+      <Person x={150} y={104} s={0.85} color="hsl(215,30%,30%)" delay={0.3} />
+      <FadeText
+        x="150"
+        y="170"
+        textAnchor="middle"
+        fill={tone(75)}
+        fontSize="13"
+        fontWeight="700"
+        delay={0.4}
+      >
+        {en ? "Judge" : "Juez"}
+      </FadeText>
+
+      {/* Hidden players side */}
+      <Person x={600} y={104} s={0.75} color={HUMAN} delay={0.4} />
+      <Robot x={690} y={108} s={0.75} color={MACHINE} delay={0.5} />
+      <FadeText
+        x="645"
+        y="170"
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="12.5"
+        delay={0.6}
+      >
+        {en ? "Hidden from the judge" : "Ocultos del juez"}
+      </FadeText>
+
+      {/* Conversation crossing the wall */}
+      <ChatBubble
+        x={70}
+        y={190}
+        w={240}
+        side="left"
+        color="hsl(205,60%,32%)"
+        delay={0.8}
+        text={
+          en ? "What's your favorite color?" : "¿Cuál es tu color favorito?"
+        }
+      />
+      <FlowDots
+        path="M320,207 L480,207"
+        count={1}
+        dur={1.4}
+        r={4}
+        color={tone(75)}
+        delay={1.6}
+      />
+      <ChatBubble
+        x={740}
+        y={238}
+        w={200}
+        side="right"
+        color="hsl(150,40%,26%)"
+        delay={1.8}
+        text={en ? "Blue, like the sky" : "Azul, como el cielo"}
+      />
+      <FlowDots
+        path="M530,255 L320,255"
+        count={1}
+        dur={1.4}
+        r={4}
+        color={HUMAN}
+        delay={2.6}
+      />
+      <ChatBubble
+        x={740}
+        y={290}
+        w={230}
+        side="right"
+        color="hsl(270,40%,30%)"
+        delay={2.6}
+        text={en ? "I also love blue! 💙" : "¡Yo también amo el azul! 💙"}
+      />
+      <FlowDots
+        path="M500,307 L320,307"
+        count={1}
+        dur={1.4}
+        r={4}
+        color={MACHINE}
+        delay={3.4}
+      />
+      <ChatBubble
+        x={70}
+        y={340}
+        w={230}
+        side="left"
+        color="hsl(205,60%,26%)"
+        delay={3.4}
+        text={en ? "Which one is the machine...?" : "¿Cuál es la máquina...?"}
+      />
+
+      {/* Rules */}
+      {[
+        {
+          x: 140,
+          icon: MessageSquare,
+          text: en ? "Text-only communication" : "Solo comunicación por texto",
+        },
+        {
+          x: 400,
+          icon: EyeOff,
+          text: en ? "No voice, no appearance" : "Sin voz, sin apariencia",
+        },
+        {
+          x: 660,
+          icon: Timer,
+          text: en
+            ? "Limited time for questions"
+            : "Tiempo limitado para preguntar",
+        },
+      ].map((r, i) => (
+        <g key={r.x}>
+          <IconBadge
+            icon={r.icon}
+            x={r.x}
+            y={428}
+            size={30}
+            delay={4 + i * 0.2}
+            ripple={false}
+          />
+          <FadeText
+            x={r.x}
+            y="468"
+            textAnchor="middle"
+            fill={INK.body}
+            fontSize="13"
+            delay={4.1 + i * 0.2}
+          >
+            {r.text}
+          </FadeText>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/* ───────────── 3. Pass or fail ───────────── */
+
+function VerdictSlide() {
+  const { en, tone } = useDeck();
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "How do we determine the result?"
+            : "¿Cómo se determina el resultado?"
+        }
+      >
+        {en ? "Pass or Fail?" : "¿Pasa o No Pasa?"}
+      </SlideTitle>
+
+      {/* Passes: the judge can't tell, 50/50 */}
+      <Card
+        x={60}
+        y={98}
+        w={320}
+        h={264}
+        r={16}
+        delay={0.2}
+        stroke={INK.good}
+        fill="hsl(150,30%,6%)"
+      >
+        <text
+          x="220"
+          y="128"
+          textAnchor="middle"
+          fill={INK.good}
+          fontSize="17"
+          fontWeight="800"
+        >
+          ✓ {en ? "PASSES" : "PASA"}
+        </text>
+        <text
+          x="220"
+          y="226"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="12.5"
+          fontStyle="italic"
+        >
+          {en
+            ? '"I can\'t tell which is the machine"'
+            : '"No puedo distinguir cuál es la máquina"'}
+        </text>
+        <text
+          x="220"
+          y="346"
+          textAnchor="middle"
+          fill={INK.good}
+          fontSize="13"
+          fontWeight="700"
+        >
+          {en
+            ? "Machine shows intelligence"
+            : "La máquina muestra inteligencia"}
+        </text>
+      </Card>
+      <Person x={220} y={160} s={0.75} color="hsl(215,30%,30%)" delay={0.5} />
+      <Person x={150} y={262} s={0.55} color={HUMAN} delay={0.9} />
+      <Robot x={290} y={264} s={0.55} color={MACHINE} delay={1} />
+      {[150, 290].map((x, i) => (
+        <g key={x}>
+          <rect
+            x={x - 40}
+            y="304"
+            width="80"
+            height="10"
+            rx="5"
+            fill={INK.panelHi}
+          />
+          <GrowBar
+            x={x - 40}
+            y={304}
+            w={40}
+            h={10}
+            r={5}
+            fill={i ? MACHINE : HUMAN}
+            delay={1.3}
+          />
+          <FadeText
+            x={x}
+            y="330"
+            textAnchor="middle"
+            fill={INK.body}
+            fontSize="13"
+            fontWeight="700"
+            delay={1.5}
+          >
+            50%
+          </FadeText>
+        </g>
+      ))}
+
+      {/* Fails: the machine is obvious */}
+      <Card
+        x={420}
+        y={98}
+        w={320}
+        h={264}
+        r={16}
+        delay={0.6}
+        stroke={INK.bad}
+        fill="hsl(0,30%,6%)"
+      >
+        <text
+          x="580"
+          y="128"
+          textAnchor="middle"
+          fill={INK.bad}
+          fontSize="17"
+          fontWeight="800"
+        >
+          ✗ {en ? "FAILS" : "NO PASA"}
+        </text>
+        <text
+          x="580"
+          y="226"
+          textAnchor="middle"
+          fill={INK.body}
+          fontSize="12.5"
+          fontStyle="italic"
+        >
+          {en
+            ? '"That one is clearly the machine"'
+            : '"Ese es claramente la máquina"'}
+        </text>
+        <text
+          x="580"
+          y="346"
+          textAnchor="middle"
+          fill={INK.bad}
+          fontSize="13"
+          fontWeight="700"
+        >
+          {en
+            ? "Machine is easily detected"
+            : "La máquina es fácilmente detectada"}
+        </text>
+      </Card>
+      <Person x={580} y={160} s={0.75} color="hsl(215,30%,30%)" delay={0.9} />
+      <Person x={510} y={262} s={0.55} color={HUMAN} delay={1.3} />
+      <Robot x={650} y={264} s={0.55} color={MACHINE} delay={1.4} />
+      <Reveal from="scale" spring delay={1.8}>
+        <circle
+          cx="510"
+          cy="318"
+          r="12"
+          fill="hsl(150,40%,12%)"
+          stroke={INK.good}
+          strokeWidth="2"
+        />
+        <path
+          d="M504,318 L509,323 L517,313"
+          stroke={INK.good}
+          strokeWidth="2.5"
+          fill="none"
+          strokeLinecap="round"
+        />
+      </Reveal>
+      <Reveal from="scale" spring delay={2}>
+        <circle
+          cx="650"
+          cy="318"
+          r="12"
+          fill="hsl(0,40%,12%)"
+          stroke={INK.bad}
+          strokeWidth="2"
+        />
+        <path
+          d="M645,313 L655,323 M655,313 L645,323"
+          stroke={INK.bad}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+      </Reveal>
+
+      <Card
+        x={190}
+        y={386}
+        w={420}
+        h={42}
+        r={21}
+        delay={2.3}
+        fill={tone(10)}
+        stroke={tone(50)}
+        glow
+      >
+        <text
+          x="400"
+          y="412"
+          textAnchor="middle"
+          fill={tone(82)}
+          fontSize="14"
+          fontWeight="700"
+        >
+          {en
+            ? "The key: behavior, not consciousness"
+            : "La clave: comportamiento, no conciencia"}
+        </text>
+      </Card>
+      <FadeText
+        x="400"
+        y="462"
+        textAnchor="middle"
+        fill={INK.muted}
+        fontSize="12.5"
+        delay={2.8}
+      >
+        {en
+          ? "Turing focused on observable behavior, not inner experience"
+          : "Turing se enfocó en el comportamiento observable, no la experiencia interna"}
+      </FadeText>
+    </g>
+  );
+}
+
+/* ───────────── 4. Historical milestones ───────────── */
+
+function MilestonesSlide() {
+  const { en } = useDeck();
+  return (
+    <g>
+      <SlideTitle>
+        {en ? "Historical Milestones" : "Hitos Históricos"}
+      </SlideTitle>
+      <Timeline
+        x={110}
+        y={98}
+        dy={68}
+        items={[
+          {
+            year: "1950",
+            icon: FileText,
+            color: "hsl(205,70%,55%)",
+            title: en
+              ? "Turing publishes his paper"
+              : "Turing publica su paper",
+            desc: '"Computing Machinery and Intelligence"',
+          },
+          {
+            year: "1966",
+            icon: MessagesSquare,
+            color: "hsl(150,55%,48%)",
+            title: en ? "ELIZA is created" : "Se crea ELIZA",
+            desc: en
+              ? "First chatbot — fooled some humans"
+              : "Primer chatbot — engañó a algunos humanos",
+          },
+          {
+            year: "1990",
+            icon: Trophy,
+            color: "hsl(40,85%,55%)",
+            title: en ? "Loebner Prize begins" : "Comienza el Premio Loebner",
+            desc: en
+              ? "Annual Turing Test competition"
+              : "Competencia anual del Test de Turing",
+          },
+          {
+            year: "2011",
+            icon: Brain,
+            color: "hsl(270,55%,62%)",
+            title: en ? "Watson wins Jeopardy!" : "Watson gana en Jeopardy!",
+            desc: en
+              ? "IBM's system beats human champions"
+              : "El sistema de IBM vence a campeones humanos",
+          },
+          {
+            year: "2014",
+            icon: Bot,
+            color: "hsl(0,60%,58%)",
+            title: en ? 'Eugene Goostman "passes"' : 'Eugene Goostman "pasa"',
+            desc: en
+              ? "Controversial: posed as a 13-year-old"
+              : "Controvertido: se hizo pasar por un niño de 13",
+          },
+          {
+            year: "2022+",
+            icon: Zap,
+            color: "hsl(205,85%,60%)",
+            title: en
+              ? "ChatGPT reignites the debate"
+              : "ChatGPT reaviva el debate",
+            desc: en
+              ? "LLMs blur the line dramatically"
+              : "Los LLMs difuminan la línea drásticamente",
+          },
+        ]}
+      />
+    </g>
+  );
+}
+
+/* ───────────── 5. Criticisms ───────────── */
+
+function CriticismSlide() {
+  const { en } = useDeck();
+  const items = en
+    ? [
+        {
+          icon: Brain,
+          title: "Chinese Room (Searle, 1980)",
+          desc: "Following rules ≠ understanding",
+          detail:
+            "A person following Chinese translation rules doesn't understand Chinese",
+          color: "hsl(0,60%,58%)",
+        },
+        {
+          icon: VenetianMask,
+          title: "It tests deception, not intelligence",
+          desc: "Fooling a judge isn't the same as thinking",
+          detail: "ELIZA fooled people with simple pattern matching",
+          color: "hsl(40,85%,58%)",
+        },
+        {
+          icon: Fish,
+          title: "Non-human intelligence is excluded",
+          desc: "Animals and alien minds would fail",
+          detail: "A dolphin is intelligent but can't chat in English",
+          color: "hsl(270,55%,64%)",
+        },
+        {
+          icon: BarChart3,
+          title: "Too subjective",
+          desc: "Results depend on the judge's skill",
+          detail: "An expert and a novice will reach different conclusions",
+          color: "hsl(205,70%,58%)",
+        },
+      ]
+    : [
+        {
+          icon: Brain,
+          title: "Habitación China (Searle, 1980)",
+          desc: "Seguir reglas ≠ comprender",
+          detail:
+            "Una persona siguiendo reglas de traducción al chino no entiende chino",
+          color: "hsl(0,60%,58%)",
+        },
+        {
+          icon: VenetianMask,
+          title: "Evalúa el engaño, no la inteligencia",
+          desc: "Engañar a un juez no es lo mismo que pensar",
+          detail:
+            "ELIZA engañó a personas con simple reconocimiento de patrones",
+          color: "hsl(40,85%,58%)",
+        },
+        {
+          icon: Fish,
+          title: "Excluye inteligencia no humana",
+          desc: "Animales y mentes alienígenas fallarían",
+          detail: "Un delfín es inteligente pero no puede chatear en inglés",
+          color: "hsl(270,55%,64%)",
+        },
+        {
+          icon: BarChart3,
+          title: "Demasiado subjetivo",
+          desc: "Los resultados dependen de la habilidad del juez",
+          detail: "Un experto y un novato llegarán a conclusiones distintas",
+          color: "hsl(205,70%,58%)",
+        },
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "Is the Turing Test really a good measure?"
+            : "¿Es realmente el Test de Turing una buena medida?"
+        }
+      >
+        {en ? "Criticisms of the Test" : "Críticas al Test"}
+      </SlideTitle>
+      {items.map((item, i) => {
+        const y = 98 + i * 92;
+        const d = 0.3 + i * 0.3;
+        return (
+          <g key={i}>
+            <Card
+              x={70}
+              y={y}
+              w={660}
+              h={80}
+              r={14}
+              delay={d}
+              stroke={item.color}
+              fill={INK.panel}
+            >
+              <text
+                x="160"
+                y={y + 28}
+                fill={INK.text}
+                fontSize="15"
+                fontWeight="800"
+              >
+                {item.title}
               </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "Who participates in the Imitation Game?" : "¿Quiénes participan en el Juego de la Imitación?"}
+              <text x="160" y={y + 49} fill={INK.body} fontSize="13">
+                {item.desc}
               </text>
-
-              {/* Judge */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <circle cx="400" cy="160" r="50" fill="hsl(200,40%,12%)" stroke="url(#accent-grad)" strokeWidth="2.5" />
-                <text x="400" y="152" textAnchor="middle" fontSize="36">👨‍⚖️</text>
-                <text x="400" y="180" textAnchor="middle" fill="hsl(200,80%,70%)" fontSize="11" fontWeight="700">{en ? "JUDGE" : "JUEZ"}</text>
-                <text x="400" y="230" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12">{en ? "A human evaluator" : "Un evaluador humano"}</text>
-              </g>
-
-              {/* Human player */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "600ms" }}>
-                <circle cx="200" cy="370" r="45" fill="hsl(150,30%,10%)" stroke="url(#green-grad)" strokeWidth="2.5" />
-                <text x="200" y="365" textAnchor="middle" fontSize="32">🧑</text>
-                <text x="200" y="390" textAnchor="middle" fill="hsl(150,60%,60%)" fontSize="10" fontWeight="700">{en ? "HUMAN" : "HUMANO"}</text>
-                <text x="200" y="435" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Answers honestly" : "Responde honestamente"}</text>
-              </g>
-
-              {/* Machine player */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1000ms" }}>
-                <circle cx="600" cy="370" r="45" fill="hsl(270,30%,10%)" stroke="url(#purple-grad)" strokeWidth="2.5" />
-                <text x="600" y="365" textAnchor="middle" fontSize="32">🤖</text>
-                <text x="600" y="390" textAnchor="middle" fill="hsl(270,60%,70%)" fontSize="10" fontWeight="700">{en ? "MACHINE" : "MÁQUINA"}</text>
-                <text x="600" y="435" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Tries to imitate a human" : "Intenta imitar al humano"}</text>
-              </g>
-
-              {/* Connection lines */}
-              <line x1="365" y1="200" x2="235" y2="330" stroke="hsl(200,60%,30%)" strokeWidth="1.5" strokeDasharray="6 4" opacity={animate ? 0.6 : 0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
-              <line x1="435" y1="200" x2="565" y2="330" stroke="hsl(200,60%,30%)" strokeWidth="1.5" strokeDasharray="6 4" opacity={animate ? 0.6 : 0} className="transition-opacity duration-1000" style={{ transitionDelay: "1400ms" }} />
-
-              {/* Question mark */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1400ms" }}>
-                <text x="400" y="320" textAnchor="middle" fill="hsl(200,80%,50%)" fontSize="28" fontWeight="bold" filter="url(#softglow)">?</text>
-                <text x="400" y="490" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="12">
-                  {en ? "The judge doesn't know who is who" : "El juez no sabe quién es quién"}
-                </text>
-              </g>
-            </g>
-          )}
-
-          {/* Step 2: The Rules */}
-          {step === 2 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#accent-grad)" fontSize="20" fontWeight="bold" filter="url(#softglow)">
-                {en ? "The Rules" : "Las Reglas"}
+              <text
+                x="160"
+                y={y + 68}
+                fill={INK.muted}
+                fontSize="12"
+                fontStyle="italic"
+              >
+                {item.detail}
               </text>
-
-              {/* Wall/Screen separator */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700">
-                <rect x="388" y="90" width="24" height="340" rx="6" fill="hsl(0,0%,14%)" stroke="hsl(0,0%,25%)" strokeWidth="1" />
-                <text x="400" y="270" textAnchor="middle" fill="hsl(0,0%,35%)" fontSize="10" transform="rotate(-90,400,270)" fontWeight="600">
-                  {en ? "SCREEN / WALL" : "PANTALLA / MURO"}
-                </text>
-              </g>
-
-              {/* Judge side */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "300ms" }}>
-                <text x="200" y="115" textAnchor="middle" fontSize="40">👨‍⚖️</text>
-                <text x="200" y="150" textAnchor="middle" fill="hsl(200,80%,70%)" fontSize="13" fontWeight="600">{en ? "Judge" : "Juez"}</text>
-              </g>
-
-              {/* Players side */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "300ms" }}>
-                <text x="560" y="115" textAnchor="middle" fontSize="28">🧑</text>
-                <text x="640" y="115" textAnchor="middle" fontSize="28">🤖</text>
-                <text x="600" y="150" textAnchor="middle" fill="hsl(0,0%,55%)" fontSize="11">{en ? "Hidden from the judge" : "Ocultos del juez"}</text>
-              </g>
-
-              {/* Chat bubbles animation */}
-              {messageBubble(110, 180, 200, en ? "What's your favorite color?" : "¿Cuál es tu color favorito?", "hsl(200,60%,30%)", 600)}
-              {messageBubble(350, 230, 160, en ? "Blue, like the sky" : "Azul, como el cielo", "hsl(150,40%,25%)", 1000, "right")}
-              {messageBubble(350, 290, 180, en ? "I also love blue! 💙" : "¡Yo también amo el azul! 💙", "hsl(270,40%,28%)", 1400, "right")}
-              {messageBubble(110, 340, 220, en ? "Which one is the machine...?" : "¿Cuál es la máquina...?", "hsl(200,60%,25%)", 1800)}
-
-              {/* Rules list */}
-              {[
-                { icon: "💬", text: en ? "Text-only communication" : "Solo comunicación por texto" },
-                { icon: "🚫", text: en ? "No voice, no appearance" : "Sin voz, sin apariencia" },
-                { icon: "⏱️", text: en ? "Limited time for questions" : "Tiempo limitado para preguntar" },
-              ].map((r, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: `${2000 + i * 300}ms` }}>
-                  <text x="480" y={420 + i * 28} fontSize="14">{r.icon}</text>
-                  <text x="505" y={420 + i * 28} fill="hsl(0,0%,70%)" fontSize="12">{r.text}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {/* Step 3: Pass or Fail */}
-          {step === 3 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#accent-grad)" fontSize="20" fontWeight="bold" filter="url(#softglow)">
-                {en ? "Pass or Fail?" : "¿Pasa o No Pasa?"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "How do we determine the result?" : "¿Cómo se determina el resultado?"}
-              </text>
-
-              {/* Scenario A: Pass */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "300ms" }}>
-                <rect x="60" y="100" width="310" height="260" rx="16" fill="hsl(150,30%,6%)" stroke="hsl(150,50%,25%)" strokeWidth="1.5" />
-                <text x="215" y="135" textAnchor="middle" fill="hsl(150,60%,55%)" fontSize="16" fontWeight="700">✅ {en ? "PASSES" : "PASA"}</text>
-                <text x="215" y="175" textAnchor="middle" fontSize="40">👨‍⚖️</text>
-                <text x="215" y="210" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12">
-                  {en ? '"I can\'t tell which is the machine"' : '"No puedo distinguir cuál es la máquina"'}
-                </text>
-                <line x1="215" y1="225" x2="215" y2="250" stroke="hsl(150,50%,30%)" strokeWidth="1" strokeDasharray="3 3" />
-                <text x="155" y="280" textAnchor="middle" fontSize="24">🧑</text>
-                <text x="155" y="300" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">50%</text>
-                <text x="275" y="280" textAnchor="middle" fontSize="24">🤖</text>
-                <text x="275" y="300" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">50%</text>
-                <text x="215" y="345" textAnchor="middle" fill="hsl(150,60%,50%)" fontSize="12" fontWeight="600">
-                  {en ? "Machine shows intelligence" : "La máquina muestra inteligencia"}
-                </text>
-              </g>
-
-              {/* Scenario B: Fail */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "700ms" }}>
-                <rect x="430" y="100" width="310" height="260" rx="16" fill="hsl(0,30%,6%)" stroke="hsl(0,50%,30%)" strokeWidth="1.5" />
-                <text x="585" y="135" textAnchor="middle" fill="hsl(0,60%,55%)" fontSize="16" fontWeight="700">❌ {en ? "FAILS" : "NO PASA"}</text>
-                <text x="585" y="175" textAnchor="middle" fontSize="40">👨‍⚖️</text>
-                <text x="585" y="210" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12">
-                  {en ? '"That one is clearly the machine"' : '"Ese es claramente la máquina"'}
-                </text>
-                <line x1="585" y1="225" x2="585" y2="250" stroke="hsl(0,50%,30%)" strokeWidth="1" strokeDasharray="3 3" />
-                <text x="525" y="280" textAnchor="middle" fontSize="24">🧑</text>
-                <text x="525" y="300" textAnchor="middle" fill="hsl(150,50%,50%)" fontSize="10">✓</text>
-                <text x="645" y="280" textAnchor="middle" fontSize="24">🤖</text>
-                <text x="645" y="300" textAnchor="middle" fill="hsl(0,50%,50%)" fontSize="10">✗</text>
-                <text x="585" y="345" textAnchor="middle" fill="hsl(0,60%,50%)" fontSize="12" fontWeight="600">
-                  {en ? "Machine is easily detected" : "La máquina es fácilmente detectada"}
-                </text>
-              </g>
-
-              {/* Bottom note */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1100ms" }}>
-                <rect x="200" y="400" width="400" height="40" rx="20" fill="hsl(200,60%,10%)" stroke="hsl(200,60%,30%)" strokeWidth="1" />
-                <text x="400" y="425" textAnchor="middle" fill="hsl(200,80%,70%)" fontSize="13" fontWeight="600">
-                  {en ? "The key: behavior, not consciousness" : "La clave: comportamiento, no conciencia"}
-                </text>
-              </g>
-
-              <text x="400" y="480" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="11">
-                {en ? "Turing focused on observable behavior, not inner experience" : "Turing se enfocó en el comportamiento observable, no la experiencia interna"}
-              </text>
-            </g>
-          )}
-
-          {/* Step 4: Historical Milestones */}
-          {step === 4 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#accent-grad)" fontSize="20" fontWeight="bold" filter="url(#softglow)">
-                {en ? "Historical Milestones" : "Hitos Históricos"}
-              </text>
-
-              {/* Timeline line */}
-              <line x1="120" y1="100" x2="120" y2="470" stroke="hsl(200,60%,20%)" strokeWidth="2" opacity={animate ? 1 : 0} className="transition-opacity duration-500" />
-
-              {(en ? [
-                { y: 110, year: "1950", icon: "📄", title: "Turing publishes his paper", desc: '"Computing Machinery and Intelligence"', color: "hsl(200,60%,40%)" },
-                { y: 180, year: "1966", icon: "💬", title: "ELIZA is created", desc: "First chatbot — fooled some humans", color: "hsl(150,50%,35%)" },
-                { y: 250, year: "1990", icon: "🏆", title: "Loebner Prize begins", desc: "Annual Turing Test competition", color: "hsl(40,80%,45%)" },
-                { y: 320, year: "2011", icon: "🧠", title: "Watson wins Jeopardy!", desc: "IBM's system beats human champions", color: "hsl(270,50%,45%)" },
-                { y: 390, year: "2014", icon: "🤖", title: 'Eugene Goostman "passes"', desc: "Controversial: posed as a 13-year-old", color: "hsl(0,50%,45%)" },
-                { y: 460, year: "2022+", icon: "⚡", title: "ChatGPT reignites the debate", desc: "LLMs blur the line dramatically", color: "hsl(200,80%,50%)" },
-              ] : [
-                { y: 110, year: "1950", icon: "📄", title: "Turing publica su paper", desc: '"Computing Machinery and Intelligence"', color: "hsl(200,60%,40%)" },
-                { y: 180, year: "1966", icon: "💬", title: "Se crea ELIZA", desc: "Primer chatbot — engañó a algunos humanos", color: "hsl(150,50%,35%)" },
-                { y: 250, year: "1990", icon: "🏆", title: "Comienza el Premio Loebner", desc: "Competencia anual del Test de Turing", color: "hsl(40,80%,45%)" },
-                { y: 320, year: "2011", icon: "🧠", title: "Watson gana en Jeopardy!", desc: "El sistema de IBM vence a campeones humanos", color: "hsl(270,50%,45%)" },
-                { y: 390, year: "2014", icon: "🤖", title: 'Eugene Goostman "pasa"', desc: "Controvertido: se hizo pasar por un niño de 13", color: "hsl(0,50%,45%)" },
-                { y: 460, year: "2022+", icon: "⚡", title: "ChatGPT reaviva el debate", desc: "Los LLMs difuminan la línea drásticamente", color: "hsl(200,80%,50%)" },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-600" style={{ transitionDelay: `${i * 250}ms` }}>
-                  <circle cx="120" cy={item.y + 15} r="6" fill={item.color} />
-                  <text x="150" y={item.y + 5} fill={item.color} fontSize="13" fontWeight="700">{item.year}</text>
-                  <text x="220" y={item.y + 5} fontSize="16">{item.icon}</text>
-                  <text x="245" y={item.y + 5} fill="hsl(0,0%,85%)" fontSize="14" fontWeight="600">{item.title}</text>
-                  <text x="245" y={item.y + 25} fill="hsl(0,0%,55%)" fontSize="11">{item.desc}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {/* Step 5: Criticisms */}
-          {step === 5 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#accent-grad)" fontSize="20" fontWeight="bold" filter="url(#softglow)">
-                {en ? "Criticisms of the Test" : "Críticas al Test"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "Is the Turing Test really a good measure?" : "¿Es realmente el Test de Turing una buena medida?"}
-              </text>
-
-              {(en ? [
-                {
-                  icon: "🧠", title: "Chinese Room (Searle, 1980)",
-                  desc: "Following rules ≠ understanding",
-                  detail: "A person following Chinese translation rules doesn't understand Chinese",
-                  color: "hsl(0,50%,40%)"
-                },
-                {
-                  icon: "🎭", title: "It tests deception, not intelligence",
-                  desc: "Fooling a judge isn't the same as thinking",
-                  detail: "ELIZA fooled people with simple pattern matching",
-                  color: "hsl(40,70%,45%)"
-                },
-                {
-                  icon: "🐙", title: "Non-human intelligence is excluded",
-                  desc: "Animals and alien minds would fail",
-                  detail: "A dolphin is intelligent but can't chat in English",
-                  color: "hsl(270,50%,45%)"
-                },
-                {
-                  icon: "📊", title: "Too subjective",
-                  desc: "Results depend on the judge's skill",
-                  detail: "An expert and a novice will reach different conclusions",
-                  color: "hsl(200,60%,45%)"
-                },
-              ] : [
-                {
-                  icon: "🧠", title: "Habitación China (Searle, 1980)",
-                  desc: "Seguir reglas ≠ comprender",
-                  detail: "Una persona siguiendo reglas de traducción al chino no entiende chino",
-                  color: "hsl(0,50%,40%)"
-                },
-                {
-                  icon: "🎭", title: "Evalúa el engaño, no la inteligencia",
-                  desc: "Engañar a un juez no es lo mismo que pensar",
-                  detail: "ELIZA engañó a personas con simple reconocimiento de patrones",
-                  color: "hsl(40,70%,45%)"
-                },
-                {
-                  icon: "🐙", title: "Excluye inteligencia no humana",
-                  desc: "Animales y mentes alienígenas fallarían",
-                  detail: "Un delfín es inteligente pero no puede chatear en inglés",
-                  color: "hsl(270,50%,45%)"
-                },
-                {
-                  icon: "📊", title: "Demasiado subjetivo",
-                  desc: "Los resultados dependen de la habilidad del juez",
-                  detail: "Un experto y un novato llegarán a conclusiones distintas",
-                  color: "hsl(200,60%,45%)"
-                },
-              ]).map((item, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: `${i * 350}ms` }}>
-                  <rect x="80" y={105 + i * 100} width="640" height="80" rx="14" fill="hsl(0,0%,8%)" stroke={item.color} strokeWidth="1.5" />
-                  <text x="120" y={140 + i * 100} fontSize="26">{item.icon}</text>
-                  <text x="160" y={135 + i * 100} fill="hsl(0,0%,90%)" fontSize="14" fontWeight="700">{item.title}</text>
-                  <text x="160" y={157 + i * 100} fill="hsl(0,0%,60%)" fontSize="12">{item.desc}</text>
-                  <text x="160" y={175 + i * 100} fill="hsl(0,0%,45%)" fontSize="11" fontStyle="italic">{item.detail}</text>
-                </g>
-              ))}
-            </g>
-          )}
-
-          {/* Step 6: Modern Relevance */}
-          {step === 6 && (
-            <g>
-              <text x="400" y="45" textAnchor="middle" fill="url(#accent-grad)" fontSize="20" fontWeight="bold" filter="url(#softglow)">
-                {en ? "Today: Beyond the Turing Test" : "Hoy: Más Allá del Test de Turing"}
-              </text>
-              <text x="400" y="70" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="13">
-                {en ? "New benchmarks for measuring AI" : "Nuevos referentes para medir la IA"}
-              </text>
-
-              {/* Central comparison */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <rect x="60" y="95" width="310" height="150" rx="14" fill="hsl(0,0%,8%)" stroke="hsl(0,0%,20%)" strokeWidth="1" />
-                <text x="215" y="125" textAnchor="middle" fill="hsl(0,0%,40%)" fontSize="13" fontWeight="700">{en ? "TURING TEST (1950)" : "TEST DE TURING (1950)"}</text>
-                <text x="215" y="155" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12">{en ? "Can it fool a human?" : "¿Puede engañar a un humano?"}</text>
-                <text x="215" y="180" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="11">{en ? "✦ Subjective evaluation" : "✦ Evaluación subjetiva"}</text>
-                <text x="215" y="200" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="11">{en ? "✦ Text-only" : "✦ Solo texto"}</text>
-                <text x="215" y="220" textAnchor="middle" fill="hsl(0,0%,45%)" fontSize="11">{en ? "✦ Binary pass/fail" : "✦ Pasa / no pasa binario"}</text>
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "200ms" }}>
-                <text x="400" y="175" textAnchor="middle" fill="hsl(200,80%,50%)" fontSize="24" fontWeight="bold">→</text>
-              </g>
-
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "600ms" }}>
-                <rect x="430" y="95" width="310" height="150" rx="14" fill="hsl(200,30%,8%)" stroke="hsl(200,60%,30%)" strokeWidth="1.5" />
-                <text x="585" y="125" textAnchor="middle" fill="hsl(200,80%,60%)" fontSize="13" fontWeight="700">{en ? "MODERN BENCHMARKS" : "BENCHMARKS MODERNOS"}</text>
-                <text x="585" y="155" textAnchor="middle" fill="hsl(0,0%,60%)" fontSize="12">{en ? "Can it reason and solve?" : "¿Puede razonar y resolver?"}</text>
-                <text x="585" y="180" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="11">{en ? "✦ MMLU, ARC, HellaSwag" : "✦ MMLU, ARC, HellaSwag"}</text>
-                <text x="585" y="200" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="11">{en ? "✦ Multimodal tasks" : "✦ Tareas multimodales"}</text>
-                <text x="585" y="220" textAnchor="middle" fill="hsl(200,60%,55%)" fontSize="11">{en ? "✦ Quantitative scoring" : "✦ Puntuación cuantitativa"}</text>
-              </g>
-
-              {/* Legacy note */}
-              <g opacity={animate ? 1 : 0} className="transition-all duration-700" style={{ transitionDelay: "1000ms" }}>
-                <rect x="120" y="280" width="560" height="60" rx="14" fill="hsl(40,40%,8%)" stroke="hsl(40,60%,30%)" strokeWidth="1" />
-                <text x="160" y="315" fontSize="22">💡</text>
-                <text x="190" y="308" fill="hsl(40,70%,65%)" fontSize="13" fontWeight="600">
-                  {en ? "The Turing Test's legacy:" : "El legado del Test de Turing:"}
-                </text>
-                <text x="190" y="328" fill="hsl(0,0%,60%)" fontSize="11">
-                  {en ? "It defined the philosophical framework for AI — even if the test itself is outdated" : "Definió el marco filosófico de la IA — aunque el test en sí esté superado"}
-                </text>
-              </g>
-
-              {/* Modern models */}
-              {(en ? [
-                { x: 180, icon: "🌐", name: "GPT-4", label: "Often judged human" },
-                { x: 370, icon: "🔬", name: "Claude", label: "Nuanced answers" },
-                { x: 560, icon: "♊", name: "Gemini", label: "Multimodal" },
-              ] : [
-                { x: 180, icon: "🌐", name: "GPT-4", label: "A menudo parece humano" },
-                { x: 370, icon: "🔬", name: "Claude", label: "Respuestas matizadas" },
-                { x: 560, icon: "♊", name: "Gemini", label: "Multimodal" },
-              ]).map((m, i) => (
-                <g key={i} opacity={animate ? 1 : 0} className="transition-all duration-500" style={{ transitionDelay: `${1400 + i * 250}ms` }}>
-                  <rect x={m.x - 60} y="375" width="120" height="70" rx="12" fill="hsl(0,0%,9%)" stroke="hsl(200,40%,25%)" strokeWidth="1" />
-                  <text x={m.x} y="405" textAnchor="middle" fontSize="20">{m.icon}</text>
-                  <text x={m.x} y="422" textAnchor="middle" fill="hsl(0,0%,80%)" fontSize="12" fontWeight="600">{m.name}</text>
-                  <text x={m.x} y="438" textAnchor="middle" fill="hsl(0,0%,50%)" fontSize="10">{m.label}</text>
-                </g>
-              ))}
-
-              <text x="400" y="490" textAnchor="middle" fill="hsl(200,80%,50%)" fontSize="13" fontWeight="600" opacity={animate ? 1 : 0} className="transition-opacity duration-700" style={{ transitionDelay: "2000ms" }}>
-                {en ? "Today's LLMs would pass Turing's original test — the bar has moved" : "Los LLMs actuales pasarían el test original de Turing — la vara ha subido"}
-              </text>
-            </g>
-          )}
-
-          {/* Step indicator at bottom of SVG */}
-          <g>
-            {Array.from({ length: maxSteps }).map((_, i) => (
-              <circle
-                key={i}
-                cx={400 + (i - (maxSteps - 1) / 2) * 18}
-                cy="510"
-                r={i === step ? 4 : 2.5}
-                fill={i === step ? "hsl(200,80%,50%)" : "hsl(0,0%,25%)"}
-                className="transition-all duration-300"
-              />
-            ))}
+            </Card>
+            <IconBadge
+              icon={item.icon}
+              x={114}
+              y={y + 40}
+              size={46}
+              color={item.color}
+              delay={d + 0.2}
+            />
           </g>
-        </svg>
-      </div>
-      <LessonNav step={step} maxSteps={maxSteps} setStep={setStep} />
-    </div>
+        );
+      })}
+    </g>
+  );
+}
+
+/* ───────────── 6. Today: beyond the Turing Test ───────────── */
+
+function TodaySlide() {
+  const { en, tone } = useDeck();
+  const old = en
+    ? ["✦ Subjective evaluation", "✦ Text-only", "✦ Binary pass/fail"]
+    : ["✦ Evaluación subjetiva", "✦ Solo texto", "✦ Pasa / no pasa binario"];
+  const modern = en
+    ? ["✦ MMLU, ARC, HellaSwag", "✦ Multimodal tasks", "✦ Quantitative scoring"]
+    : [
+        "✦ MMLU, ARC, HellaSwag",
+        "✦ Tareas multimodales",
+        "✦ Puntuación cuantitativa",
+      ];
+  return (
+    <g>
+      <SlideTitle
+        sub={
+          en
+            ? "New benchmarks for measuring AI"
+            : "Nuevos referentes para medir la IA"
+        }
+      >
+        {en
+          ? "Today: Beyond the Turing Test"
+          : "Hoy: Más Allá del Test de Turing"}
+      </SlideTitle>
+
+      <Card
+        x={60}
+        y={96}
+        w={300}
+        h={142}
+        r={14}
+        delay={0.2}
+        stroke={INK.stroke}
+      >
+        <text
+          x="210"
+          y="124"
+          textAnchor="middle"
+          fill={INK.muted}
+          fontSize="13"
+          fontWeight="800"
+        >
+          {en ? "TURING TEST (1950)" : "TEST DE TURING (1950)"}
+        </text>
+        <text x="210" y="150" textAnchor="middle" fill={INK.body} fontSize="13">
+          {en ? "Can it fool a human?" : "¿Puede engañar a un humano?"}
+        </text>
+        {old.map((t, i) => (
+          <text
+            key={t}
+            x="210"
+            y={176 + i * 20}
+            textAnchor="middle"
+            fill={INK.dim}
+            fontSize="12.5"
+          >
+            {t}
+          </text>
+        ))}
+      </Card>
+
+      <DrawLine
+        x1={372}
+        y1={167}
+        x2={424}
+        y2={167}
+        stroke={tone(60)}
+        strokeWidth="3"
+        delay={0.7}
+        duration={0.5}
+      />
+      <DrawPath
+        d="M416,158 L428,167 L416,176"
+        stroke={tone(65)}
+        strokeWidth="3"
+        delay={1}
+        duration={0.3}
+      />
+      <FlowDots
+        path="M370,167 L428,167"
+        count={2}
+        dur={1}
+        r={3}
+        color={tone(80)}
+        delay={1.2}
+      />
+
+      <Card
+        x={440}
+        y={96}
+        w={300}
+        h={142}
+        r={14}
+        delay={0.8}
+        stroke={tone(50)}
+        fill={tone(8)}
+        glow
+      >
+        <text
+          x="590"
+          y="124"
+          textAnchor="middle"
+          fill={tone(72)}
+          fontSize="13"
+          fontWeight="800"
+        >
+          {en ? "MODERN BENCHMARKS" : "BENCHMARKS MODERNOS"}
+        </text>
+        <text x="590" y="150" textAnchor="middle" fill={INK.body} fontSize="13">
+          {en ? "Can it reason and solve?" : "¿Puede razonar y resolver?"}
+        </text>
+        {modern.map((t, i) => (
+          <text
+            key={t}
+            x="590"
+            y={176 + i * 20}
+            textAnchor="middle"
+            fill={tone(70)}
+            fontSize="12.5"
+          >
+            {t}
+          </text>
+        ))}
+      </Card>
+
+      <Card
+        x={60}
+        y={250}
+        w={680}
+        h={82}
+        r={14}
+        delay={1.4}
+        stroke="hsl(40,70%,45%)"
+        fill="hsl(40,40%,7%)"
+      >
+        <text
+          x="138"
+          y="274"
+          fill="hsl(40,85%,68%)"
+          fontSize="14"
+          fontWeight="700"
+        >
+          {en ? "The Turing Test's legacy:" : "El legado del Test de Turing:"}
+        </text>
+        <text x="138" y="296" fill={INK.body} fontSize="13">
+          {en
+            ? "It defined the philosophical framework for AI —"
+            : "Definió el marco filosófico de la IA —"}
+        </text>
+        <text x="138" y="316" fill={INK.body} fontSize="13">
+          {en
+            ? "even if the test itself is outdated"
+            : "aunque el test en sí esté superado"}
+        </text>
+      </Card>
+      <IconBadge
+        icon={Lightbulb}
+        x={100}
+        y={291}
+        size={38}
+        color="hsl(40,90%,60%)"
+        delay={1.6}
+      />
+
+      {(en
+        ? [
+            { x: 160, name: "GPT-4", label: "Often judged human" },
+            { x: 400, name: "Claude", label: "Nuanced answers" },
+            { x: 640, name: "Gemini", label: "Multimodal" },
+          ]
+        : [
+            { x: 160, name: "GPT-4", label: "A menudo parece humano" },
+            { x: 400, name: "Claude", label: "Respuestas matizadas" },
+            { x: 640, name: "Gemini", label: "Multimodal" },
+          ]
+      ).map((mdl, i) => (
+        <Reveal key={mdl.name} from="up" spring delay={2 + i * 0.2}>
+          <rect
+            x={mdl.x - 105}
+            y="346"
+            width="210"
+            height="72"
+            rx="12"
+            fill={INK.panel}
+            stroke={tone(35)}
+          />
+          <Robot x={mdl.x - 78} y={374} s={0.42} delay={2.1 + i * 0.2} />
+          <text
+            x={mdl.x + 16}
+            y="376"
+            textAnchor="middle"
+            fill={INK.text}
+            fontSize="14"
+            fontWeight="700"
+          >
+            {mdl.name}
+          </text>
+          <text
+            x={mdl.x + 16}
+            y="396"
+            textAnchor="middle"
+            fill={INK.muted}
+            fontSize="12"
+          >
+            {mdl.label}
+          </text>
+        </Reveal>
+      ))}
+
+      <FadeText
+        x="400"
+        y="458"
+        textAnchor="middle"
+        fill={tone(68)}
+        fontSize="14"
+        fontWeight="700"
+        delay={2.8}
+      >
+        {en
+          ? "Today's LLMs would pass Turing's original test — the bar has moved"
+          : "Los LLMs actuales pasarían el test original de Turing — la vara ha subido"}
+      </FadeText>
+    </g>
   );
 }
