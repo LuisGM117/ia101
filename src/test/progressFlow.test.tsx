@@ -11,6 +11,7 @@ vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
 const STORAGE_KEY = "ai-roadmap-progress";
 const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as string[];
 const scrollIntoView = vi.fn();
+const scrollBy = vi.fn();
 
 function open(path: string) {
   window.history.pushState({}, "", path);
@@ -20,9 +21,11 @@ function open(path: string) {
 beforeEach(() => {
   localStorage.clear();
   scrollIntoView.mockClear();
+  scrollBy.mockClear();
   // Browser APIs that jsdom doesn't implement.
   Element.prototype.scrollIntoView = scrollIntoView;
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+  window.scrollBy = scrollBy as unknown as typeof window.scrollBy;
   (SVGElement.prototype as unknown as { getTotalLength: () => number }).getTotalLength = () => 100;
   vi.stubGlobal(
     "IntersectionObserver",
@@ -51,14 +54,15 @@ describe("completing a lesson", () => {
     expect(stored()).toEqual(["0-0-0"]);
   });
 
-  it("does not move the page when concepts are checked in the list", async () => {
+  it("does not move the page when concepts are checked in the list without finishing a sub-phase", async () => {
     open("/");
     fireEvent.click(document.getElementById("0-0-0")!);
-    fireEvent.click(document.getElementById("0-0-1")!);
     fireEvent.click(document.getElementById("0-1-0")!);
-    expect(stored()).toEqual(["0-0-0", "0-0-1", "0-1-0"]);
+    fireEvent.click(document.getElementById("0-2-0")!);
+    expect(stored()).toEqual(["0-0-0", "0-1-0", "0-2-0"]);
     await act(() => new Promise((r) => setTimeout(r, 1500)));
     expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(scrollBy).not.toHaveBeenCalled();
   });
 });
 
@@ -68,14 +72,16 @@ describe("finishing a sub-phase", () => {
   const complete = (...ids: string[]) => localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
   const check = (id: string) => fireEvent.click(document.getElementById(id)!);
 
-  it("opens the next one only when its last concept is checked", async () => {
+  it("opens the next one and scrolls to it only when its last concept is checked", async () => {
     open("/");
     check("0-0-0");
     await act(() => new Promise((r) => setTimeout(r, 1300)));
     expect(isOpen("0-1")).toBe(false);
+    expect(scrollBy).not.toHaveBeenCalled();
     check("0-0-1");
     await waitFor(() => expect(isOpen("0-1")).toBe(true), { timeout: 2000 });
     expect(isOpen("0-0")).toBe(true);
+    await waitFor(() => expect(scrollBy).toHaveBeenCalled());
   });
 
   it("moves on to the next phase, past the sub-phases already completed", async () => {

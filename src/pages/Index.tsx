@@ -48,6 +48,38 @@ const socialLinks = [
   { href: "https://www.youtube.com/@iaconluis", label: "YouTube", Icon: Youtube },
 ];
 
+/**
+ * Glides until the top of the sub-phase is at a quarter of the screen, so the one before it is still in sight.
+ * It follows the card frame by frame because the phases above may be opening and closing meanwhile, and a normal
+ * smooth scroll would aim at where the card was. It has to outlast that, and the scroll that RoadmapPhase does
+ * 600 ms after opening. The user can take over at any moment.
+ */
+function glideToSubPhase(key: string, duration = 800) {
+  const card = document.querySelector(`[data-subphase="${key}"]`);
+  if (!card) return;
+  const from = card.getBoundingClientRect().top;
+  const start = performance.now();
+  let frame = 0;
+
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("wheel", stop);
+    window.removeEventListener("touchstart", stop);
+  };
+  const tick = (now: number) => {
+    if (!card.isConnected) return stop(); // the user left the page
+    const t = Math.min(1, Math.max(0, (now - start) / duration));
+    const eased = prefersReducedMotion() ? 1 : 1 - Math.pow(1 - t, 3);
+    const top = from + (window.innerHeight / 4 - from) * eased;
+    window.scrollBy({ top: card.getBoundingClientRect().top - top, behavior: "instant" });
+    if (t < 1) frame = requestAnimationFrame(tick);
+    else stop();
+  };
+  window.addEventListener("wheel", stop, { passive: true });
+  window.addEventListener("touchstart", stop, { passive: true });
+  frame = requestAnimationFrame(tick);
+}
+
 /** setTimeout that is cleared automatically when the component unmounts. */
 function useTimeouts() {
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
@@ -502,7 +534,7 @@ const Index = () => {
     });
   }, []);
 
-  /** If `id` finished its sub-phase: confetti, then open the next pending one, which may be in another phase. */
+  /** If `id` finished its sub-phase: confetti, then open the next pending one (maybe in another phase) and scroll to it. */
   const celebrateMilestones = useCallback(
     ({ phase, subPhase, subIndex }: ConceptLocation, id: string, startMs: number) => {
       // The state may not include `id` yet, so count it as done.
@@ -514,17 +546,19 @@ const Index = () => {
       const upNext = getResumeConcept(phases, done, key);
       if (!upNext) return; // everything is completed
       const { phaseNumber } = upNext.phase;
+      const nextKey = subPhaseKey(phaseNumber, upNext.subIndex);
       // Changing phase closes the current one, so the confetti gets more time.
       const delay = phaseNumber === phase.phaseNumber ? 600 : 1500;
       schedule(() => {
         setExpandedPhase(phaseNumber);
-        setSubPhaseToOpen({ key: subPhaseKey(phaseNumber, upNext.subIndex) });
+        setSubPhaseToOpen({ key: nextKey });
+        glideToSubPhase(nextKey);
       }, startMs + delay);
     },
     [phases, isCompleted, schedule, fireSubPhaseConfetti]
   );
 
-  // Checking a concept in the list: celebrated in place, without moving the page.
+  // Checking a concept in the list: celebrated in place. The page only moves if it finishes the sub-phase.
   const handleToggleItem = useCallback(
     (id: string) => {
       const found = findConcept(phases, id);
