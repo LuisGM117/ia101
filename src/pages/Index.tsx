@@ -1,17 +1,34 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { RoadmapPhase } from "@/components/RoadmapPhase";
 import { RoadmapConnector } from "@/components/RoadmapConnector";
 import { FloatingParticles } from "@/components/FloatingParticles";
 import BrainVector from "@/components/BrainVector";
 import { SettingsToggles } from "@/components/SettingsToggles";
-import { getPhases, findConcept, subPhaseKey, type ConceptLocation } from "@/data/roadmap";
-import { useProgress, getLastPosition, setLastPosition, type Progress } from "@/hooks/useProgress";
+import {
+  findConcept,
+  getPhases,
+  getResumeConcept,
+  listConcepts,
+  subPhaseKey,
+  type ConceptLocation,
+} from "@/data/roadmap";
+import {
+  getLastPosition,
+  markLessonVisited,
+  setLastPosition,
+  useProgress,
+  wasLessonVisited,
+  type Progress,
+} from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useTheme } from "@/hooks/useTheme";
-import { Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
+import { ArrowRight, Sparkles, Trophy, Linkedin, Youtube } from "lucide-react";
+import type { Phase } from "@/data/roadmapData";
 import confetti from "canvas-confetti";
+import { CONFETTI_COLORS } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { PageTransition } from "@/components/PageTransition";
 import { ScrollToggleButton } from "@/components/ScrollToggleButton";
 
@@ -160,8 +177,6 @@ function useCountUp(target: number, duration = 1100) {
 }
 
 const MILESTONES = [0, 25, 50, 75, 100];
-// canvas-confetti only understands hex colors.
-const SPARK_COLORS = ["#ff791a", "#ffaa33", "#ffd24d", "#ff4000"];
 
 interface ProgressBurst {
   id: number;
@@ -218,7 +233,7 @@ function HeroProgress({
         scalar: big ? 1 : 0.75,
         ticks: 140,
         origin,
-        colors: SPARK_COLORS,
+        colors: CONFETTI_COLORS,
         disableForReducedMotion: true,
       });
     }, 800);
@@ -232,7 +247,7 @@ function HeroProgress({
   const celebrating = burst !== null;
 
   return (
-    <div ref={barRef} className="max-w-3xl mx-auto mt-12 animate-scale-in opacity-0 [animation-delay:0.6s]">
+    <div ref={barRef} className="max-w-3xl mx-auto mt-8 animate-scale-in opacity-0 [animation-delay:0.6s]">
       {/* Inner wrapper: the entrance animation above owns `transform`, so the pulse scale lives here. */}
       <div className={cn("transition-transform duration-500", pulse && "scale-105")}>
         <div className="flex items-center justify-between mb-5">
@@ -368,6 +383,35 @@ function HeroProgress({
   );
 }
 
+/** What this is, in one sentence, and the button that takes you to your next lesson. */
+function HeroIntro({ phases, next, started }: { phases: Phase[]; next: ConceptLocation | null; started: boolean }) {
+  const { t } = useLanguage();
+  const all = listConcepts(phases);
+  const target = next ?? all[0];
+  return (
+    <div className="animate-fade-in-up opacity-0 [animation-delay:0.3s] mb-8">
+      <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-5">{t("hero.tagline")}</p>
+      <Button asChild size="lg" className="text-base font-bold hover:scale-105 active:scale-95 transition-all duration-300">
+        <Link to={`/learn/${target.concept.id}`}>
+          {t(!next ? "hero.review" : started ? "hero.continue" : "hero.start")}
+          <ArrowRight className="w-5 h-5 ml-1" aria-hidden="true" />
+        </Link>
+      </Button>
+      <p className="text-sm text-muted-foreground mt-3 px-2">
+        {!next ? (
+          t("hero.allDone")
+        ) : started ? (
+          <>
+            {t("hero.nextUp")} <span className="text-foreground font-medium">{next.concept.title}</span>
+          </>
+        ) : (
+          `${all.length} ${t("hero.lessons")} · ${phases.length} ${t("hero.phases")} · ${t("hero.free")}`
+        )}
+      </p>
+    </div>
+  );
+}
+
 const Index = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -384,26 +428,38 @@ const Index = () => {
     document.title = t("meta.title");
   }, [t]);
 
-  // Where the user left off: read once on mount.
-  const [initialPosition] = useState(getLastPosition);
+  // The lesson to continue with.
+  const [lastPosition] = useState(getLastPosition);
+  const next = useMemo(
+    () => getResumeConcept(phases, isCompleted, lastPosition.subPhaseKey),
+    [phases, isCompleted, lastPosition]
+  );
+
+  // Sub-phase that starts open: the one of the lesson the user is coming back from, or the one to continue with.
+  const [cameFromLesson] = useState(wasLessonVisited);
+  const [initial] = useState(() =>
+    cameFromLesson || !next
+      ? lastPosition
+      : { phaseNumber: next.phase.phaseNumber, subPhaseKey: subPhaseKey(next.phase.phaseNumber, next.subIndex) }
+  );
   const [forcedSubPhase, setForcedSubPhase] = useState<string | null>(null);
-  const lastSubPhase = forcedSubPhase ?? initialPosition.subPhaseKey;
+  const lastSubPhase = forcedSubPhase ?? initial.subPhaseKey;
   // Expanded phase, identified by its phaseNumber. Defaults to the first phase.
   const [expandedPhase, setExpandedPhase] = useState<number | null>(
-    initialPosition.phaseNumber ?? phases[0]?.phaseNumber ?? null
+    initial.phaseNumber ?? phases[0]?.phaseNumber ?? null
   );
 
   // Set when coming back from a lesson that was just completed (and already saved).
   const celebrateId = (location.state as { celebrateId?: string } | null)?.celebrateId;
 
-  // On mount, scroll to where the user left off (unless we're returning from a lesson,
-  // which has its own flow below).
+  // Coming back from a lesson without completing it: show the roadmap where the user left it.
+  // (A completed one has its own flow below; a fresh visit starts at the top.)
   useEffect(() => {
-    if (celebrateId || initialPosition.phaseNumber === null) return;
-    const phaseNumber = initialPosition.phaseNumber;
-    schedule(() => {
-      document.getElementById(`phase-${phaseNumber}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 1200);
+    markLessonVisited(false);
+    if (celebrateId || !cameFromLesson) return;
+    document
+      .querySelector(`[data-subphase="${initial.subPhaseKey}"]`)
+      ?.scrollIntoView({ behavior: "instant", block: "center" });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const overallProgress = useMemo(() => totalProgress(phases), [totalProgress, phases]);
@@ -445,7 +501,7 @@ const Index = () => {
         x: (rect.left + rect.width / 2) / window.innerWidth,
         y: (rect.top + rect.height / 2) / window.innerHeight,
       },
-      colors: SPARK_COLORS,
+      colors: CONFETTI_COLORS,
       disableForReducedMotion: true,
     });
   }, []);
@@ -542,7 +598,7 @@ const Index = () => {
             <div data-parallax="0.1" className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(var(--primary)/0.1),transparent_50%)]" />
             <FloatingParticles count={25} />
 
-            <div className="relative container mx-auto px-4 py-16 md:py-24">
+            <div className="relative container mx-auto px-4 py-16">
               <div className="text-center max-w-5xl mx-auto">
                 <div
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-accent-foreground/20 mb-6 opacity-0"
@@ -552,13 +608,15 @@ const Index = () => {
                   <span className="text-sm font-medium text-accent-foreground">{t("hero.badge")}</span>
                 </div>
 
-                <div data-parallax="0.08" className="h-[5.5rem] md:h-[9rem] mb-6">
+                <div data-parallax="0.08" className="h-[8.5rem] min-[540px]:h-[5.5rem] md:h-[9rem] mb-6">
                   <TypingTitle line1={t("hero.title1")} line2={t("hero.title2")} />
                 </div>
 
+                <HeroIntro phases={phases} next={next} started={overallProgress.completed > 0 || lastPosition.subPhaseKey !== null} />
+
                 {/* Outer layer: parallax/fade on scroll. Inner layer: entrance animation.
                     They must be separate elements or the animation overrides the scroll styles. */}
-                <div data-parallax="0.2" data-parallax-fade className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem] mx-auto mb-8">
+                <div data-parallax="0.2" data-parallax-fade className="relative w-52 h-52 md:w-64 md:h-64 lg:w-72 lg:h-72 mx-auto mb-4">
                   <div className="w-full h-full animate-fade-in opacity-0 [animation-delay:0.4s]">
                     {/* Glows and swells while the progress bar celebrates. */}
                     <div

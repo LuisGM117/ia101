@@ -60,6 +60,56 @@ describe("completing a lesson", () => {
   });
 });
 
+describe("moving between lessons", () => {
+  const slide = () => screen.getAllByRole("button", { name: /^Ir al paso/ }).findIndex((b) => b.getAttribute("aria-current") === "step");
+  const lessonReady = () => screen.findByRole("navigation", {}, { timeout: 5000 });
+  const press = (key: string) => act(async () => void fireEvent.keyDown(window, { key }));
+
+  it("keeps the slide in the URL without adding history entries", async () => {
+    open("/learn/0-0-0?slide=3");
+    await lessonReady();
+    expect(slide()).toBe(2);
+    const entries = window.history.length;
+    await press("ArrowRight");
+    expect(slide()).toBe(3);
+    expect(window.location.search).toBe("?slide=4");
+    for (let i = 0; i < 3; i++) await press("ArrowLeft");
+    expect(window.location.search).toBe("");
+    expect(window.history.length).toBe(entries);
+  });
+
+  it.each(["0", "99", "abc", "-1", "2.5", ""])("opens the first slide when the URL says slide=%s", async (value) => {
+    open(`/learn/0-0-0?slide=${value}`);
+    await lessonReady();
+    expect(slide()).toBe(0);
+    expect(window.location.search).toBe("");
+  });
+
+  it("completes the lesson from its last slide and opens the next one", async () => {
+    open("/learn/0-0-1?slide=7");
+    await lessonReady();
+    const finish = screen.getByRole("button", { name: "Completar y seguir →" });
+    expect(screen.getByRole("status").textContent).toContain("Padres fundadores");
+
+    // A click right after arriving is someone skipping through the slides.
+    fireEvent.click(finish);
+    expect(stored()).toEqual([]);
+
+    await act(() => new Promise((r) => setTimeout(r, 750)));
+    fireEvent.click(finish);
+    expect(stored()).toEqual(["0-0-1"]);
+    expect(window.location.pathname).toBe("/learn/0-1-0");
+    await lessonReady();
+    expect(slide()).toBe(0);
+  });
+
+  it("offers the lesson to continue with on the home page", () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(["0-0-0"]));
+    open("/");
+    expect(screen.getByRole("link", { name: "Continuar" }).getAttribute("href")).toBe("/learn/0-0-1");
+  });
+});
+
 describe("a lesson that fails to download", () => {
   const original = lessonComponents["0-0-0"];
   afterEach(() => {

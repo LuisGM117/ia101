@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ChevronDown, BookOpen, CheckCircle2, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -20,7 +20,6 @@ interface SubPhaseCardProps {
 
 export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, defaultExpanded = false }: SubPhaseCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const navigate = useNavigate();
   const { t } = useLanguage();
   const [animatingItems, setAnimatingItems] = useState<Set<string>>(new Set());
 
@@ -142,63 +141,71 @@ export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, tog
             {subPhase.concepts.map((concept) => {
               const itemId = concept.id;
               const checked = isCompleted(itemId);
-              const lessonAvailable = hasLesson(itemId);
+              const text = (
+                // On phones the text takes the whole row and the button goes below.
+                <span className="grow basis-full sm:basis-0 min-w-0">
+                  <span className={cn(
+                    "block font-medium text-base transition-all duration-300",
+                    checked ? "text-primary line-through decoration-primary/50" : "text-foreground"
+                  )}>
+                    {concept.title}
+                  </span>
+                  {concept.description && (
+                    <span className={cn(
+                      "block text-sm mt-1 transition-colors",
+                      checked ? "text-muted-foreground/80" : "text-muted-foreground"
+                    )}>
+                      {concept.description}
+                    </span>
+                  )}
+                </span>
+              );
               return (
-                <div key={itemId} className="flex items-center gap-2">
-                  <label
-                    htmlFor={itemId}
-                    className={cn(
-                      "flex-1 flex items-start gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-all duration-200 border ml-2 border-l-2",
-                      checked
-                        ? "bg-primary/8 border-primary/15 border-l-primary/40"
-                        : "border-border/30 border-l-border/40 hover:bg-secondary/40 hover:border-primary/20 hover:border-l-primary/30"
-                    )}
-                  >
-                    <div className={cn(
-                      "transition-transform duration-300",
+                <div
+                  key={itemId}
+                  className={cn(
+                    "flex items-stretch rounded-lg transition-all duration-200 border ml-2 border-l-2",
+                    checked
+                      ? "bg-primary/8 border-primary/15 border-l-primary/40"
+                      : "border-border/30 border-l-border/40 hover:bg-secondary/40 hover:border-primary/20 hover:border-l-primary/30"
+                  )}
+                >
+                  {/* The padding belongs to the label, so the whole left strip checks the concept. */}
+                  <label htmlFor={itemId} className="shrink-0 pl-3 pr-3 py-2.5 cursor-pointer">
+                    <span className={cn(
+                      "block transition-transform duration-300",
                       animatingItems.has(itemId) && "scale-125"
                     )}>
                       <Checkbox
                         id={itemId}
                         checked={checked}
                         onCheckedChange={() => handleToggle(itemId)}
-                        className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-all duration-200 data-[state=checked]:scale-110"
+                        aria-label={`${t("btn.markComplete")}: ${concept.title}`}
+                        className="mt-1 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-all duration-200 data-[state=checked]:scale-110"
                       />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <span className={cn(
-                        "font-medium text-base transition-all duration-300",
-                        checked ? "text-primary/70 line-through" : "text-foreground"
-                      )}>
-                        {concept.title}
-                      </span>
-                      {concept.description && (
-                        <p className={cn(
-                          "text-sm mt-1 transition-colors",
-                          checked ? "text-muted-foreground/50" : "text-muted-foreground"
-                        )}>
-                          {concept.description}
-                        </p>
-                      )}
-                    </div>
+                    </span>
                   </label>
-                  {lessonAvailable && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigate(`/learn/${itemId}`);
-                      }}
+                  {hasLesson(itemId) ? (
+                    <Link
+                      to={`/learn/${itemId}`}
                       aria-label={`${t("btn.learn")}: ${concept.title}`}
-                      className={cn(
-                        "shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 border",
-                        checked
-                          ? "bg-green-500/15 text-green-800 dark:text-green-500 border-green-500/30"
-                          : "bg-primary/15 text-primary border-primary/30 hover:bg-primary/25 hover:scale-105"
-                      )}
+                      className="group/lesson flex-1 min-w-0 flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 py-2.5 pr-3 rounded-r-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <GraduationCap className="w-3.5 h-3.5" />
-                      {checked ? "✓ " : ""}{t("btn.learn")}
-                    </button>
+                      {text}
+                      <span
+                        className={cn(
+                          "shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 border",
+                          checked
+                            ? "bg-green-500/15 text-green-800 dark:text-green-500 border-green-500/30"
+                            : "bg-primary/15 text-primary border-primary/30 group-hover/lesson:bg-primary/25 group-hover/lesson:scale-105"
+                        )}
+                      >
+                        <GraduationCap className="w-3.5 h-3.5" />
+                        {checked ? "✓ " : ""}{t("btn.learn")}
+                      </span>
+                    </Link>
+                  ) : (
+                    <div className="flex-1 min-w-0 flex py-2.5 pr-3">{text}</div>
                   )}
                 </div>
               );

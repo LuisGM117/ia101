@@ -478,7 +478,7 @@ export function CompleteCTA({ y = 462, delay = 1.6 }: { y?: number; delay?: numb
       animate={reduced ? { opacity: 1, y: 0 } : { opacity: [0, 1, 0.6, 1], y: 0 }}
       transition={{ y: { duration: 0.6, delay, ease: EASE_OUT }, opacity: { duration: 2.4, delay, repeat: Infinity, repeatType: "reverse" } }}
     >
-      {en ? "Mark this concept as completed! ↑" : "¡Marca este concepto como completado! ↑"}
+      {en ? "Mark this concept as completed! ↓" : "¡Marca este concepto como completado! ↓"}
     </m.text>
   );
 }

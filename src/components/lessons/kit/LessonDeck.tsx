@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { RotateCcw } from "lucide-react";
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from "motion/react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { LessonNav } from "../LessonNav";
-import { DeckContext, type DeckContextValue, type SlideIds } from "./context";
+import { DeckContext, LessonHostContext, type DeckContextValue, type SlideIds } from "./context";
 import { EASE_OUT, INK, makeTone, type Tone } from "./theme";
 
 export interface LessonDeckProps {
@@ -21,19 +22,29 @@ const SWIPE_MAX_MS = 600;
 const slideVariants = {
   enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 90 : dir < 0 ? -90 : 0, scale: 0.98 }),
   center: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.5, ease: EASE_OUT } },
-  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -90 : 90, scale: 0.98, transition: { duration: 0.3, ease: EASE_OUT } }),
+  // dir 0 = replaying the same slide: it fades in place.
+  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -90 : dir < 0 ? 90 : 0, scale: 0.98, transition: { duration: 0.3, ease: EASE_OUT } }),
 };
 
 /** Shared container for every animated lesson: header, slide stage, transitions and navigation. */
 export function LessonDeck({ title, subtitle, hue, sat = 70, slides }: LessonDeckProps) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
+  const { initialStep = 0, onStepChange, finish } = useContext(LessonHostContext);
   const en = lang === "en";
   const reduced = useReducedMotion() ?? false;
   const tone = useMemo(() => makeTone(hue, sat), [hue, sat]);
   const total = slides.length;
 
   // [current step, direction of the last move] so exit/enter slide the right way.
-  const [[step, dir], setState] = useState<[number, number]>([0, 0]);
+  const [[step, dir], setState] = useState<[number, number]>(() => [initialStep > 0 && initialStep < total ? initialStep : 0, 0]);
+  // Mounting the slide again plays its animations from the start.
+  const [replays, setReplays] = useState(0);
+  const replay = useCallback(() => {
+    setState(([current]) => [current, 0]);
+    setReplays((n) => n + 1);
+  }, []);
+  useEffect(() => onStepChange?.(step), [onStepChange, step]);
+
   const goTo = useCallback(
     (next: number) =>
       setState(([current]) => {
@@ -43,7 +54,7 @@ export function LessonDeck({ title, subtitle, hue, sat = 70, slides }: LessonDec
     [total]
   );
 
-  // Keyboard: ← → change slides (ignored while typing or with modifier keys).
+  // Keyboard: ← → change slides, R replays (ignored while typing or with modifier keys).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -51,10 +62,11 @@ export function LessonDeck({ title, subtitle, hue, sat = 70, slides }: LessonDec
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
       if (e.key === "ArrowRight") setState(([s]) => (s < total - 1 ? [s + 1, 1] : [s, 0]));
       else if (e.key === "ArrowLeft") setState(([s]) => (s > 0 ? [s - 1, -1] : [s, 0]));
+      else if (e.key.toLowerCase() === "r" && !e.repeat) replay();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [total]);
+  }, [total, replay]);
 
   // Touch swipe. When the canvas is horizontally scrollable (narrow phones), a swipe only
   // changes slide once the canvas is already scrolled to that edge.
@@ -95,7 +107,7 @@ export function LessonDeck({ title, subtitle, hue, sat = 70, slides }: LessonDec
             <div className="lesson-stage">
               <AnimatePresence custom={dir}>
                 <m.svg
-                  key={step}
+                  key={`${step}-${replays}`}
                   custom={dir}
                   variants={slideVariants}
                   initial="enter"
@@ -116,10 +128,25 @@ export function LessonDeck({ title, subtitle, hue, sat = 70, slides }: LessonDec
           <p className="sr-only" aria-live="polite">
             {en ? `Step ${step + 1} of ${total}` : `Paso ${step + 1} de ${total}`}
           </p>
-          <LessonNav step={step} maxSteps={total} setStep={goTo} />
-          <p className="hidden md:block text-center text-xs text-muted-foreground/70 -mt-4">
-            {en ? "Tip: use the ← → keys" : "Tip: usa las teclas ← →"}
-          </p>
+          <LessonNav step={step} maxSteps={total} setStep={goTo} finish={finish} />
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground !mt-4">
+            {!reduced && (
+              <button
+                type="button"
+                onClick={replay}
+                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md hover:text-foreground hover:bg-secondary/60 transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> {t("btn.replay")}
+              </button>
+            )}
+            {step === total - 1 && finish?.hint ? (
+              <p role="status" className="text-sm text-center">
+                {finish.hint}
+              </p>
+            ) : (
+              <span className="hidden md:inline">{t("learn.keysTip")}</span>
+            )}
+          </div>
         </div>
       </MotionConfig>
     </LazyMotion>

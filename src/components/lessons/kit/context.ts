@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import type { Tone } from "./theme";
 
 export interface SlideIds {
@@ -18,6 +18,17 @@ export interface DeckContextValue {
   /** SVG ids of the current slide's shared <defs> (unique per slide). */
   ids: SlideIds;
 }
+
+/** What the page that shows a lesson can plug into its deck. Everything is optional: a deck also works on its own. */
+export interface LessonHost {
+  /** Slide to open first (0-based). Out-of-range values open the first one. */
+  initialStep?: number;
+  onStepChange?: (step: number) => void;
+  /** Turns the "next" button of the last slide into the way out of the lesson. `hint` says what comes next. */
+  finish?: { label: string; hint?: ReactNode; onFinish: () => void };
+}
+
+export const LessonHostContext = createContext<LessonHost>({});
 
 export const DeckContext = createContext<DeckContextValue | null>(null);
 

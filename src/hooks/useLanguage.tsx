@@ -15,6 +15,18 @@ const translations: Record<string, Record<Language, string>> = {
   "hero.badge": { es: "Guía Interactiva", en: "Interactive Guide" },
   "hero.title1": { es: "Roadmap de", en: "Artificial" },
   "hero.title2": { es: "Inteligencia Artificial", en: "Intelligence Roadmap" },
+  "hero.tagline": {
+    es: "Entiende la IA desde cero, paso a paso, con lecciones animadas: de Turing a los agentes.",
+    en: "Understand AI from scratch, step by step, with animated lessons: from Turing to agents.",
+  },
+  "hero.lessons": { es: "lecciones", en: "lessons" },
+  "hero.phases": { es: "fases", en: "phases" },
+  "hero.free": { es: "gratis y sin registro", en: "free, no sign-up" },
+  "hero.start": { es: "Empezar", en: "Start" },
+  "hero.continue": { es: "Continuar", en: "Continue" },
+  "hero.review": { es: "Repasar desde el inicio", en: "Review from the start" },
+  "hero.nextUp": { es: "Te toca:", en: "Up next:" },
+  "hero.allDone": { es: "¡Completaste todo el roadmap!", en: "You completed the whole roadmap!" },
   "hero.progress": { es: "Tu progreso", en: "Your Progress" },
 
   // Roadmap section
@@ -36,11 +48,17 @@ const translations: Record<string, Record<Language, string>> = {
   "btn.back": { es: "Volver al Roadmap", en: "Back to Roadmap" },
   "btn.markComplete": { es: "Marcar como completado", en: "Mark as Completed" },
   "btn.completed": { es: "Completado", en: "Completed" },
+  "btn.completeAndNext": { es: "Completar y seguir →", en: "Complete & continue →" },
+  "btn.nextLesson": { es: "Siguiente lección →", en: "Next lesson →" },
+  "btn.completeAndFinish": { es: "Completar y terminar", en: "Complete & finish" },
+  "btn.replay": { es: "Repetir animación", en: "Replay animation" },
   "btn.return": { es: "Volver", en: "Return" },
   "btn.retry": { es: "Reintentar", en: "Try again" },
 
   // Learn page
   "learn.notFound": { es: "Lección no encontrada", en: "Lesson not found" },
+  "learn.nextLesson": { es: "Siguiente lección:", en: "Next lesson:" },
+  "learn.keysTip": { es: "Teclas: ← → cambiar · R repetir", en: "Keys: ← → move · R replay" },
   "learn.loadError": {
     es: "No se pudo cargar la lección. Revisa tu conexión e inténtalo de nuevo.",
     en: "The lesson could not be loaded. Check your connection and try again.",

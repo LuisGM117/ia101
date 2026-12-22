@@ -98,6 +98,13 @@ export function getLastPosition(): { phaseNumber: number | null; subPhaseKey: st
   return { phaseNumber, subPhaseKey: readStorage(LAST_SUBPHASE_KEY) };
 }
 
+// Set while a lesson is open, so the roadmap knows the user is coming back from it (also with the browser's Back).
+let lessonVisited = false;
+export const markLessonVisited = (visited: boolean): void => {
+  lessonVisited = visited;
+};
+export const wasLessonVisited = (): boolean => lessonVisited;
+
 export function setLastPosition(phaseNumber: number, subPhaseKey: string): void {
   writeStorage(LAST_PHASE_KEY, String(phaseNumber));
   writeStorage(LAST_SUBPHASE_KEY, subPhaseKey);

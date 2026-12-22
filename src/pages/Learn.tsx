@@ -1,48 +1,77 @@
-import { Suspense, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Suspense, useEffect, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { setLastPosition, useProgress } from "@/hooks/useProgress";
+import { markLessonVisited, setLastPosition, useProgress } from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PageTransition } from "@/components/PageTransition";
 import { SettingsToggles } from "@/components/SettingsToggles";
 import { lessonComponents, hasLesson } from "@/components/lessons/registry";
-import { findConcept, getPhases, subPhaseKey } from "@/data/roadmap";
+import { LessonHostContext, type LessonHost } from "@/components/lessons/kit/context";
+import { findConcept, getNextConcept, getPhases, subPhaseKey, type ConceptLocation } from "@/data/roadmap";
+import { CONFETTI_COLORS } from "@/lib/confetti";
+import confetti from "canvas-confetti";
+
+/** 0-based slide from "?slide=4"; anything that isn't a plain number opens the first slide. */
+const slideFromUrl = (search: string): number => {
+  const value = new URLSearchParams(search).get("slide") ?? "";
+  return /^\d{1,3}$/.test(value) ? Number(value) - 1 : 0;
+};
 
 const Learn = () => {
   const { id } = useParams<{ id: string }>();
+  const { lang, t } = useLanguage();
+  const found = id && hasLesson(id) ? findConcept(getPhases(lang), id) : null;
+
+  // The key gives every lesson a fresh page when moving from one to the next.
+  if (found) return <LessonPage key={found.concept.id} lesson={found} />;
+
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <SettingsToggles />
+      <div className="text-center space-y-4">
+        <p className="text-muted-foreground text-lg">{t("learn.notFound")}</p>
+        <Button variant="outline" asChild>
+          <Link to="/">
+            <ArrowLeft className="w-4 h-4 mr-2" /> {t("btn.return")}
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+function LessonPage({ lesson }: { lesson: ConceptLocation }) {
+  const { id, title } = lesson.concept;
+  const { phase, subPhase, subIndex } = lesson;
   const navigate = useNavigate();
+  const { search } = useLocation();
   const { completeItem, isCompleted } = useProgress();
   const { lang, t } = useLanguage();
-
-  const valid = !!id && hasLesson(id);
-  const found = valid ? findConcept(getPhases(lang), id) : null;
-  const title = found?.concept.title ?? "";
+  const completed = isCompleted(id);
+  const next = getNextConcept(getPhases(lang), id);
 
   useEffect(() => {
-    document.title = title ? `${title} · ${t("meta.title")}` : t("meta.title");
+    document.title = `${title} · ${t("meta.title")}`;
     return () => {
       document.title = t("meta.title");
     };
   }, [title, t]);
 
-  if (!valid) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <SettingsToggles />
-        <div className="text-center space-y-4">
-          <p className="text-muted-foreground text-lg">{t("learn.notFound")}</p>
-          <Button variant="outline" onClick={() => navigate("/")}>
-            <ArrowLeft className="w-4 h-4 mr-2" /> {t("btn.return")}
-          </Button>
-        </div>
-      </div>
-    );
-  }
+  // Opening a lesson already counts as "where I left off".
+  useEffect(() => {
+    markLessonVisited(true);
+    setLastPosition(phase.phaseNumber, subPhaseKey(phase.phaseNumber, subIndex));
+  }, [phase.phaseNumber, subIndex]);
 
-  const LessonComponent = lessonComponents[id];
-  const completed = isCompleted(id);
+  // Keep the current slide in the URL. It replaces the history entry, so Back still leaves the lesson.
+  const [initialStep] = useState(() => slideFromUrl(search));
+  const [step, setStep] = useState<number | null>(null);
+  const slideSearch = step === null ? search : step > 0 ? `?slide=${step + 1}` : "";
+  useEffect(() => {
+    if (slideSearch !== search) navigate({ search: slideSearch }, { replace: true });
+  }, [slideSearch, search, navigate]);
 
   const handleComplete = () => {
     if (completed) {
@@ -51,9 +80,38 @@ const Learn = () => {
     }
     // Saved here, before leaving: the roadmap only plays the celebration.
     completeItem(id);
-    if (found) setLastPosition(found.phase.phaseNumber, subPhaseKey(found.phase.phaseNumber, found.subIndex));
     navigate("/", { state: { celebrateId: id } });
   };
+
+  const handleFinish = () => {
+    if (!next) {
+      handleComplete();
+      return;
+    }
+    if (!completed) {
+      completeItem(id);
+      if (subPhase.concepts.every((c) => c.id === id || isCompleted(c.id))) {
+        confetti({ particleCount: 90, spread: 80, origin: { y: 0.8 }, colors: CONFETTI_COLORS, disableForReducedMotion: true });
+      }
+    }
+    navigate(`/learn/${next.concept.id}`);
+  };
+
+  const finishLabel = completed
+    ? t(next ? "btn.nextLesson" : "btn.back")
+    : t(next ? "btn.completeAndNext" : "btn.completeAndFinish");
+  const finishHint = next && (
+    <>
+      {t("learn.nextLesson")} <span className="font-semibold text-foreground">{next.concept.title}</span>
+      {next.phase.phaseNumber !== phase.phaseNumber && ` · ${t("phase.label")} ${next.phase.phaseNumber}, ${next.phase.title}`}
+    </>
+  );
+  const host: LessonHost = {
+    initialStep,
+    onStepChange: setStep,
+    finish: { label: finishLabel, hint: finishHint, onFinish: handleFinish },
+  };
+  const LessonComponent = lessonComponents[id];
 
   return (
     <PageTransition>
@@ -115,13 +173,15 @@ const Learn = () => {
                 </p>
               }
             >
-              <LessonComponent />
+              <LessonHostContext.Provider value={host}>
+                <LessonComponent />
+              </LessonHostContext.Provider>
             </Suspense>
           </ErrorBoundary>
         </main>
       </div>
     </PageTransition>
   );
-};
+}
 
 export default Learn;

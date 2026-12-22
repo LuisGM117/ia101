@@ -61,4 +61,15 @@ describe("animated lessons respond to the keyboard", () => {
     });
     expect(currentStep()).toBe(0);
   });
+
+  it("R replays the current slide", async () => {
+    await renderLesson("2-0-0", "es");
+    const before = document.querySelector("svg.lesson-slide");
+    await act(async () => {
+      fireEvent.keyDown(window, { key: "r" });
+    });
+    const slides = document.querySelectorAll("svg.lesson-slide");
+    expect(slides[slides.length - 1]).not.toBe(before);
+    expect(currentStep()).toBe(0);
+  });
 });
