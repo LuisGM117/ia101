@@ -410,7 +410,7 @@ function SourcesSlide() {
         {
           icon: Smartphone,
           label: "Redes Sociales",
-          amount: "500M tweets + 2B posts/día",
+          amount: "500M tweets + 2,000M posts/día",
         },
         { icon: Video, label: "YouTube", amount: "500 hrs de video/minuto" },
         {
@@ -549,7 +549,7 @@ function ScalingSlide() {
         { x: 200, y: 360, label: "100 ejemplos" },
         { x: 320, y: 320, label: "10K ejemplos" },
         { x: 480, y: 200, label: "1M ejemplos" },
-        { x: 620, y: 140, label: "1B+ ejemplos" },
+        { x: 620, y: 140, label: "1,000M+ ejemplos" },
       ];
   return (
     <g>
@@ -778,7 +778,7 @@ function PipelineSlide() {
           x: 400,
           to: 1,
           prefix: "$",
-          suffix: "B+",
+          suffix: ",000M+",
           label: ["gastados al año", "en etiquetado"],
         },
         {
@@ -925,31 +925,31 @@ function ModelsSlide() {
     {
       model: "GPT-2 (2019)",
       data: "WebText (Reddit links)",
-      tokens: "~10B",
+      tokens: en ? "~10B" : "~10,000M",
       barW: 30,
     },
     {
       model: "GPT-3 (2020)",
       data: "Common Crawl + books",
-      tokens: "~300B",
+      tokens: en ? "~300B" : "~300,000M",
       barW: 90,
     },
     {
       model: "LLaMA (2023)",
       data: "Web + code + Wikipedia",
-      tokens: "~1.4T",
+      tokens: en ? "~1.4T" : "~1.4 billones",
       barW: 190,
     },
     {
       model: "GPT-4 (2023)",
       data: en ? "Internet-scale (unknown)" : "Escala internet (desconocido)",
-      tokens: "~13T?",
+      tokens: en ? "~13T?" : "~13 billones?",
       barW: 350,
     },
     {
       model: "LLaMA 3 (2024)",
-      data: en ? "15T tokens from web" : "15T tokens de la web",
-      tokens: "~15T",
+      data: en ? "15T tokens from web" : "Texto público de la web",
+      tokens: en ? "~15T" : "~15 billones",
       barW: 400,
     },
   ];
@@ -1033,11 +1033,11 @@ function ModelsSlide() {
               {r.data}
             </text>
             <text
-              x="530"
+              x={en ? 530 : 516}
               y={y + 28}
               textAnchor="middle"
               fill={tone(68)}
-              fontSize="14"
+              fontSize={en ? 14 : 12.5}
               fontWeight="800"
             >
               {r.tokens}

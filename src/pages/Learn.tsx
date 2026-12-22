@@ -1,22 +1,24 @@
 import { Suspense, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useProgress } from "@/hooks/useProgress";
+import { setLastPosition, useProgress } from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PageTransition } from "@/components/PageTransition";
 import { SettingsToggles } from "@/components/SettingsToggles";
 import { lessonComponents, hasLesson } from "@/components/lessons/registry";
-import { findConcept, getPhases } from "@/data/roadmap";
+import { findConcept, getPhases, subPhaseKey } from "@/data/roadmap";
 
 const Learn = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { isCompleted } = useProgress();
+  const { completeItem, isCompleted } = useProgress();
   const { lang, t } = useLanguage();
 
   const valid = !!id && hasLesson(id);
-  const title = valid ? findConcept(getPhases(lang), id)?.concept.title ?? "" : "";
+  const found = valid ? findConcept(getPhases(lang), id) : null;
+  const title = found?.concept.title ?? "";
 
   useEffect(() => {
     document.title = title ? `${title} · ${t("meta.title")}` : t("meta.title");
@@ -43,12 +45,14 @@ const Learn = () => {
   const completed = isCompleted(id);
 
   const handleComplete = () => {
-    if (!completed) {
-      // Navigate back with state so Index auto-completes with animations
-      navigate("/", { state: { autoCompleteId: id } });
-    } else {
+    if (completed) {
       navigate("/");
+      return;
     }
+    // Saved here, before leaving: the roadmap only plays the celebration.
+    completeItem(id);
+    if (found) setLastPosition(found.phase.phaseNumber, subPhaseKey(found.phase.phaseNumber, found.subIndex));
+    navigate("/", { state: { celebrateId: id } });
   };
 
   return (
@@ -92,15 +96,28 @@ const Learn = () => {
         {/* Lesson content */}
         <main className="max-w-6xl mx-auto px-4 md:px-6 py-8">
           <p className="sm:hidden text-xs text-muted-foreground text-center mb-4">{t("learn.scrollHint")}</p>
-          <Suspense
+          <ErrorBoundary
+            key={id}
             fallback={
-              <p className="text-center text-muted-foreground py-24" role="status">
-                {t("learn.loading")}
-              </p>
+              <div className="text-center py-24 space-y-4" role="alert">
+                <p className="text-muted-foreground">{t("learn.loadError")}</p>
+                {/* A full reload: React remembers the failed download, so rendering again would fail too. */}
+                <Button variant="outline" onClick={() => window.location.reload()}>
+                  <RefreshCw className="w-4 h-4 mr-2" /> {t("btn.retry")}
+                </Button>
+              </div>
             }
           >
-            <LessonComponent />
-          </Suspense>
+            <Suspense
+              fallback={
+                <p className="text-center text-muted-foreground py-24" role="status">
+                  {t("learn.loading")}
+                </p>
+              }
+            >
+              <LessonComponent />
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
     </PageTransition>

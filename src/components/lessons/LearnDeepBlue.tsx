@@ -252,24 +252,24 @@ function MatchSlide() {
     ? [
         "200M positions/second",
         "1.4 tons of hardware",
-        "256 specialized chess chips",
+        "480 specialized chess chips",
         "700K grandmaster games in DB",
       ]
     : [
         "200M posiciones/segundo",
         "1.4 toneladas de hardware",
-        "256 chips especializados de ajedrez",
+        "480 chips especializados de ajedrez",
         "700K partidas de GMs en su BD",
       ];
   const gkStats = en
     ? [
-        "Highest ELO ever: 2851",
+        "Peak ELO 2851: record until 2013",
         "World #1 for 20 years",
         "Considered the GOAT",
         "Beat Deep Blue in 1996",
       ]
     : [
-        "ELO más alto de la historia: 2851",
+        "Récord de ELO hasta 2013: 2851",
         "Nº1 mundial por 20 años",
         "Considerado el mejor de la historia",
         "Venció a Deep Blue en 1996",
@@ -918,7 +918,7 @@ function HowSlide() {
         {
           icon: Cog,
           title: "Hardware",
-          desc: "256 custom chess chips + RS/6000 SP supercomputer",
+          desc: "480 custom chess chips + RS/6000 SP supercomputer",
         },
       ]
     : [
@@ -940,7 +940,7 @@ function HowSlide() {
         {
           icon: Cog,
           title: "Hardware",
-          desc: "256 chips de ajedrez + supercomputadora RS/6000 SP",
+          desc: "480 chips de ajedrez + supercomputadora RS/6000 SP",
         },
       ];
   // Search tree: root → 3 → 9 leaves, some branches pruned

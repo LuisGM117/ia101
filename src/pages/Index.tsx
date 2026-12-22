@@ -5,7 +5,7 @@ import { RoadmapConnector } from "@/components/RoadmapConnector";
 import { FloatingParticles } from "@/components/FloatingParticles";
 import BrainVector from "@/components/BrainVector";
 import { SettingsToggles } from "@/components/SettingsToggles";
-import { getPhases, findConcept, subPhaseKey } from "@/data/roadmap";
+import { getPhases, findConcept, subPhaseKey, type ConceptLocation } from "@/data/roadmap";
 import { useProgress, getLastPosition, setLastPosition, type Progress } from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useTheme } from "@/hooks/useTheme";
@@ -160,7 +160,8 @@ function useCountUp(target: number, duration = 1100) {
 }
 
 const MILESTONES = [0, 25, 50, 75, 100];
-const SPARK_COLORS = ["hsl(25, 100%, 55%)", "hsl(35, 100%, 60%)", "hsl(45, 100%, 65%)", "hsl(15, 100%, 50%)"];
+// canvas-confetti only understands hex colors.
+const SPARK_COLORS = ["#ff791a", "#ffaa33", "#ffd24d", "#ff4000"];
 
 interface ProgressBurst {
   id: number;
@@ -204,6 +205,7 @@ function HeroProgress({
       const track = trackRef.current;
       if (!track) return;
       const r = track.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return; // the bar is off-screen
       const origin = {
         x: (r.left + (r.width * progress.percentage) / 100) / window.innerWidth,
         y: (r.top + r.height / 2) / window.innerHeight,
@@ -333,7 +335,7 @@ function HeroProgress({
           <div className="absolute inset-0 flex items-center justify-center">
             <span
               className={cn(
-                "text-base font-black text-foreground drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] tracking-wide transition-all duration-700 tabular-nums",
+                "text-base font-black text-foreground dark:drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] tracking-wide transition-all duration-700 tabular-nums",
                 pulse && "text-xl"
               )}
             >
@@ -391,12 +393,13 @@ const Index = () => {
     initialPosition.phaseNumber ?? phases[0]?.phaseNumber ?? null
   );
 
-  const autoCompleteId = (location.state as { autoCompleteId?: string } | null)?.autoCompleteId;
+  // Set when coming back from a lesson that was just completed (and already saved).
+  const celebrateId = (location.state as { celebrateId?: string } | null)?.celebrateId;
 
   // On mount, scroll to where the user left off (unless we're returning from a lesson,
   // which has its own flow below).
   useEffect(() => {
-    if (autoCompleteId || initialPosition.phaseNumber === null) return;
+    if (celebrateId || initialPosition.phaseNumber === null) return;
     const phaseNumber = initialPosition.phaseNumber;
     schedule(() => {
       document.getElementById(`phase-${phaseNumber}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -407,7 +410,11 @@ const Index = () => {
 
   // While the completion animation runs, the hero bar keeps showing the old value
   // (heldProgress) until the page has scrolled up to it, then it animates to the new one.
-  const [heldProgress, setHeldProgress] = useState<Progress | null>(null);
+  const [heldProgress, setHeldProgress] = useState<Progress | null>(() => {
+    if (!celebrateId || !isCompleted(celebrateId)) return null;
+    const { completed, total } = overallProgress;
+    return { completed: completed - 1, total, percentage: Math.round(((completed - 1) / total) * 100) };
+  });
   const displayedProgress = heldProgress ?? overallProgress;
   const [progressPulse, setProgressPulse] = useState(false);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -438,93 +445,65 @@ const Index = () => {
         x: (rect.left + rect.width / 2) / window.innerWidth,
         y: (rect.top + rect.height / 2) / window.innerHeight,
       },
-      colors: ["hsl(25, 100%, 50%)", "hsl(35, 100%, 55%)", "hsl(15, 100%, 45%)"],
+      colors: SPARK_COLORS,
       disableForReducedMotion: true,
     });
   }, []);
 
+  /** Confetti if `id` finished its sub-phase, then open the next phase if it finished the whole phase. */
+  const celebrateMilestones = useCallback(
+    ({ phase, subPhase, subIndex }: ConceptLocation, id: string, startMs: number) => {
+      // The state may not include `id` yet, so count it as done.
+      const done = (c: { id: string }) => c.id === id || isCompleted(c.id);
+      if (subPhase.concepts.every(done)) {
+        schedule(() => fireSubPhaseConfetti(subPhaseKey(phase.phaseNumber, subIndex)), startMs);
+      }
+      if (phase.subPhases.every((sp) => sp.concepts.every(done))) {
+        const next = phases[phases.findIndex((p) => p.phaseNumber === phase.phaseNumber) + 1];
+        if (next) schedule(() => setExpandedPhase(next.phaseNumber), startMs + 1500);
+      }
+    },
+    [phases, isCompleted, schedule, fireSubPhaseConfetti]
+  );
+
+  // Checking a concept in the list: celebrated in place, without moving the page.
   const handleToggleItem = useCallback(
     (id: string) => {
       const found = findConcept(phases, id);
       if (!found) return;
       const wasCompleted = isCompleted(id);
-      if (wasCompleted) {
-        // Unchecking: update right away, no animation.
-        toggleItem(id);
-        return;
-      }
-
-      const { phase, subPhase, subIndex } = found;
-      const key = subPhaseKey(phase.phaseNumber, subIndex);
-      setLastPosition(phase.phaseNumber, key);
-
-      // State hasn't updated yet, so count the item being checked as done.
-      const done = (conceptId: string) => conceptId === id || isCompleted(conceptId);
-      const subPhaseComplete = subPhase.concepts.every((c) => done(c.id));
-      const phaseComplete = phase.subPhases.every((sp) => sp.concepts.every((c) => done(c.id)));
-
-      // Freeze the hero bar at the old value, then record the completion.
-      setHeldProgress(overallProgress);
       toggleItem(id);
-
-      // 1. Scroll up to the progress bar under the brain.
-      schedule(() => progressBarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 400);
-
-      // 2. Once there, let the bar grow to the new value with a pulse.
-      schedule(() => {
-        setHeldProgress(null);
-        setProgressPulse(true);
-      }, 1400);
-
-      // 3. Go back to where the user was in the roadmap.
-      schedule(() => {
-        setProgressPulse(false);
-        const target =
-          document.querySelector(`[data-subphase="${key}"]`) ?? document.getElementById(`phase-${phase.phaseNumber}`);
-        target?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 3200);
-
-      // 4. Celebrate a finished sub-phase, then open the next phase if this one is done.
-      if (subPhaseComplete) schedule(() => fireSubPhaseConfetti(key), 4200);
-      if (phaseComplete) {
-        const next = phases[phases.findIndex((p) => p.phaseNumber === phase.phaseNumber) + 1];
-        if (next) schedule(() => setExpandedPhase(next.phaseNumber), 5200);
-      }
+      if (wasCompleted) return;
+      setLastPosition(found.phase.phaseNumber, subPhaseKey(found.phase.phaseNumber, found.subIndex));
+      celebrateMilestones(found, id, 400);
     },
-    [phases, isCompleted, toggleItem, schedule, fireSubPhaseConfetti, overallProgress]
+    [phases, isCompleted, toggleItem, celebrateMilestones]
   );
 
-  // Auto-complete the concept when returning from its lesson ("Mark as completed").
+  // Coming back from a completed lesson: grow the progress bar, then go to the concept in the roadmap.
   useEffect(() => {
-    if (!autoCompleteId) return;
-    const id = autoCompleteId;
-    // Clear the state so it doesn't re-trigger on refresh / back navigation.
+    if (!celebrateId) return;
+    // Clear the state so it doesn't play again on refresh / back navigation.
     navigate("/", { replace: true, state: {} });
 
-    const found = findConcept(phases, id);
-    if (!found) return;
-    const key = subPhaseKey(found.phase.phaseNumber, found.subIndex);
-    setExpandedPhase(found.phase.phaseNumber);
+    const found = findConcept(phases, celebrateId);
+    if (!found || !isCompleted(celebrateId)) return;
+    const { phaseNumber } = found.phase;
+    const key = subPhaseKey(phaseNumber, found.subIndex);
+    setExpandedPhase(phaseNumber);
     setForcedSubPhase(key);
 
-    // Wait for the phase and sub-phase to expand before scrolling and checking.
-    let attempts = 0;
-    const tryFind = () => {
-      attempts++;
-      const subEl = document.querySelector(`[data-subphase="${key}"]`);
-      if (subEl?.getAttribute("data-expanded") === "true") {
-        subEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        schedule(() => {
-          if (!isCompleted(id)) handleToggleItem(id);
-          setForcedSubPhase(null);
-        }, 900);
-      } else if (attempts < 24) {
-        schedule(tryFind, 200);
-      } else {
-        setForcedSubPhase(null);
-      }
-    };
-    schedule(tryFind, 600);
+    schedule(() => progressBarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 500);
+    schedule(() => {
+      setHeldProgress(null);
+      setProgressPulse(true);
+    }, 1400);
+    schedule(() => {
+      setProgressPulse(false);
+      const target = document.querySelector(`[data-subphase="${key}"]`) ?? document.getElementById(`phase-${phaseNumber}`);
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 3400);
+    celebrateMilestones(found, celebrateId, 4400);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const activePhaseNumber = useMemo(() => {

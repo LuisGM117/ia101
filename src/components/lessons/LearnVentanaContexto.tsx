@@ -324,7 +324,7 @@ function FitsSlide() {
     {
       tokens: "4K",
       icon: File,
-      text: en ? "~3 pages of text" : "~3 páginas de texto",
+      text: en ? "~10 pages of text" : "~10 páginas de texto",
       pages: 1,
     },
     {
@@ -349,8 +349,8 @@ function FitsSlide() {
       tokens: "2M",
       icon: Landmark,
       text: en
-        ? "~10 books or an entire codebase"
-        : "~10 libros o un codebase entero",
+        ? "~15 books or an entire codebase"
+        : "~15 libros o un codebase entero",
       pages: 10,
     },
   ];

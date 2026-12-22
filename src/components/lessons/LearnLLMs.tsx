@@ -769,11 +769,11 @@ function DataSlide() {
         y={c.y + 34}
         textAnchor="middle"
         fill={INK.body}
-        fontSize="15"
+        fontSize={en ? 15 : 13}
         fontWeight="700"
         to={15}
         prefix="~"
-        suffix="T+ tokens"
+        suffix={en ? "T+ tokens" : " billones de tokens"}
         delay={0.6}
         duration={2}
       />

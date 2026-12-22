@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { useProgress, getLastPosition, setLastPosition } from "@/hooks/useProgress";
 import { roadmapPhases } from "@/data/roadmapData";
@@ -36,6 +36,41 @@ describe("useProgress", () => {
     act(() => result.current.toggleItem("0-0-0"));
     expect(result.current.totalProgress(roadmapPhases).completed).toBe(1);
     expect(result.current.isCompleted("0-0-0")).toBe(false);
+  });
+
+  it("completing twice keeps the item completed", () => {
+    const { result } = renderHook(() => useProgress());
+    act(() => result.current.completeItem("0-0-0"));
+    act(() => result.current.completeItem("0-0-0"));
+    expect(result.current.isCompleted("0-0-0")).toBe(true);
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]")).toEqual(["0-0-0"]);
+  });
+
+  it("two open tabs keep each other's progress", () => {
+    const a = renderHook(() => useProgress());
+    const b = renderHook(() => useProgress());
+    act(() => a.result.current.toggleItem("0-0-0"));
+    act(() => b.result.current.toggleItem("0-0-1"));
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]")).toEqual(["0-0-0", "0-0-1"]);
+
+    // The browser tells the other tab about the change.
+    act(() => window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY })));
+    expect(a.result.current.isCompleted("0-0-1")).toBe(true);
+  });
+
+  it("keeps working in memory when storage is blocked", () => {
+    const get = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    const { result } = renderHook(() => useProgress());
+    act(() => result.current.toggleItem("0-0-0"));
+    act(() => result.current.toggleItem("0-0-1"));
+    expect(result.current.totalProgress(roadmapPhases).completed).toBe(2);
+    get.mockRestore();
+    set.mockRestore();
   });
 
   it("reports per-phase progress", () => {

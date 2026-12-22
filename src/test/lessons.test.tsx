@@ -19,7 +19,9 @@ async function renderLesson(id: string, lang: "es" | "en") {
       </Suspense>
     </LanguageProvider>
   );
-  return screen.findByRole("navigation", {}, { timeout: 5000 });
+  await screen.findByRole("navigation", {}, { timeout: 5000 });
+  // Let the lesson attach its listeners before the test uses it.
+  await act(async () => {});
 }
 
 const stepDots = () => screen.getAllByRole("button", { name: /^(Ir al paso|Go to step) \d+ (de|of) \d+$/ });

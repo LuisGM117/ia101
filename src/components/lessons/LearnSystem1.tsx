@@ -767,9 +767,9 @@ function HallucinationSlide() {
     },
     {
       q: en
-        ? '"What happened on March 15, 2027?"'
-        : '"¿Qué pasó el 15 de marzo de 2027?"',
-      a: `"${en ? "The Global Summit on..." : "La Cumbre Global de..."}"`,
+        ? '"Who won the Lunar Chess World Cup?"'
+        : '"¿Quién ganó el Mundial de Ajedrez Lunar?"',
+      a: `"${en ? "The 2019 champion was..." : "En 2019 lo ganó..."}"`,
       note: en
         ? "HALLUCINATION: invents plausible-sounding facts"
         : "ALUCINACIÓN: inventa hechos que suenan plausibles",

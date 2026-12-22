@@ -74,7 +74,7 @@ function WhatSlide() {
   const { en, tone } = useDeck();
   const c = tone(62);
   const steps: { icon: LucideIcon; label: string; sub: string }[] = [
-    { icon: Globe, label: "Internet", sub: "~15T tokens" },
+    { icon: Globe, label: "Internet", sub: en ? "~15T tokens" : "Billones de tokens" },
     {
       icon: Brush,
       label: en ? "Cleaning" : "Limpieza",
@@ -217,7 +217,7 @@ function PipelineSlide() {
   const steps = [
     en
       ? "Collect massive internet data (~15T tokens)"
-      : "Recopilar datos masivos de internet (~15T tokens)",
+      : "Recopilar texto de internet (~15 billones de tokens)",
     en
       ? "Clean: remove spam, duplicates, toxic content"
       : "Limpiar: quitar spam, duplicados, contenido tóxico",

@@ -898,7 +898,7 @@ function EvolutionSlide() {
         {
           year: "2009",
           title: "ImageNet",
-          desc: "14M images, 1000 cls",
+          desc: "14M labeled images",
           color: tone(55, 1, 5),
         },
         {

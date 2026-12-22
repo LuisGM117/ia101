@@ -37,9 +37,14 @@ const translations: Record<string, Record<Language, string>> = {
   "btn.markComplete": { es: "Marcar como completado", en: "Mark as Completed" },
   "btn.completed": { es: "Completado", en: "Completed" },
   "btn.return": { es: "Volver", en: "Return" },
+  "btn.retry": { es: "Reintentar", en: "Try again" },
 
   // Learn page
   "learn.notFound": { es: "Lección no encontrada", en: "Lesson not found" },
+  "learn.loadError": {
+    es: "No se pudo cargar la lección. Revisa tu conexión e inténtalo de nuevo.",
+    en: "The lesson could not be loaded. Check your connection and try again.",
+  },
   "learn.loading": { es: "Cargando lección…", en: "Loading lesson…" },
   "learn.scrollHint": { es: "Desliza el diagrama hacia los lados para verlo completo →", en: "Swipe the diagram sideways to see all of it →" },
 

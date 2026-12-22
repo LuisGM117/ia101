@@ -1,0 +1,78 @@
+import { lazy } from "react";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import App from "@/App";
+import { lessonComponents } from "@/components/lessons/registry";
+
+vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
+
+const STORAGE_KEY = "ai-roadmap-progress";
+const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as string[];
+const scrollIntoView = vi.fn();
+
+function open(path: string) {
+  window.history.pushState({}, "", path);
+  render(<App />);
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  scrollIntoView.mockClear();
+  // Browser APIs that jsdom doesn't implement.
+  Element.prototype.scrollIntoView = scrollIntoView;
+  window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+  (SVGElement.prototype as unknown as { getTotalLength: () => number }).getTotalLength = () => 100;
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    }
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("completing a lesson", () => {
+  it("saves the progress at the moment of the click, then animates the roadmap bar", async () => {
+    open("/learn/0-0-0");
+    fireEvent.click(screen.getByRole("button", { name: "Marcar como completado" }));
+    expect(stored()).toEqual(["0-0-0"]);
+
+    // The bar starts at the old value and grows once the celebration begins.
+    const bar = await screen.findByRole("progressbar", { name: "Tu progreso" });
+    expect(bar.getAttribute("aria-valuenow")).toBe("0");
+    await waitFor(() => expect(bar.getAttribute("aria-valuenow")).toBe("2"), { timeout: 3000 });
+    expect(stored()).toEqual(["0-0-0"]);
+  });
+
+  it("does not move the page when concepts are checked in the list", async () => {
+    open("/");
+    fireEvent.click(document.getElementById("0-0-0")!);
+    fireEvent.click(document.getElementById("0-0-1")!);
+    fireEvent.click(document.getElementById("0-1-0")!);
+    expect(stored()).toEqual(["0-0-0", "0-0-1", "0-1-0"]);
+    await act(() => new Promise((r) => setTimeout(r, 1500)));
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+});
+
+describe("a lesson that fails to download", () => {
+  const original = lessonComponents["0-0-0"];
+  afterEach(() => {
+    lessonComponents["0-0-0"] = original;
+    vi.restoreAllMocks();
+  });
+
+  it("shows a message with a retry button and keeps the page usable", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    lessonComponents["0-0-0"] = lazy(() => Promise.reject(new Error("offline")));
+    open("/learn/0-0-0");
+    expect((await screen.findByRole("alert")).textContent).toContain("No se pudo cargar la lección");
+    expect(screen.getByRole("button", { name: "Reintentar" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Volver al Roadmap/ })).toBeTruthy();
+  });
+});

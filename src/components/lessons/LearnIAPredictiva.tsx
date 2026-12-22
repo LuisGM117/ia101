@@ -529,7 +529,7 @@ function IndustrySlide() {
           {
             label: "Pronóstico Ventas",
             sub: "Amazon, Walmart",
-            stat: "$2T+",
+            stat: "$2 billones+",
             statLabel: "optimizado",
           },
           {
@@ -559,7 +559,7 @@ function IndustrySlide() {
           {
             label: "Ads Targeting",
             sub: "Google, Meta",
-            stat: "$500B",
+            stat: "$500,000M",
             statLabel: "mercado",
           },
           {

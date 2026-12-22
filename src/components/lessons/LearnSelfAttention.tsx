@@ -736,9 +736,9 @@ function QuadraticSlide() {
   const rows = [
     { tokens: "1K", ops: "1M", time: "~1ms" },
     { tokens: "8K", ops: "64M", time: "~10ms" },
-    { tokens: "32K", ops: "1B", time: "~100ms" },
-    { tokens: "128K", ops: "16B", time: "~1.6s" },
-    { tokens: "1M", ops: "1T", time: "~100s" },
+    { tokens: "32K", ops: en ? "1B" : "1,000M", time: "~100ms" },
+    { tokens: "128K", ops: en ? "16B" : "16,000M", time: "~1.6s" },
+    { tokens: "1M", ops: en ? "1T" : "1 billón de", time: "~100s" },
   ];
   const N = 8;
   const cell = 21;
@@ -775,7 +775,7 @@ function QuadraticSlide() {
               {r.tokens + " tokens"}
             </FadeText>
             <FadeText
-              x="200"
+              x={en ? 200 : 190}
               y={y + 32}
               fill={INK.body}
               fontSize="13.5"

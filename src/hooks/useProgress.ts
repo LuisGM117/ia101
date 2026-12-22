@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import type { Phase } from "@/data/roadmapData";
 import { readJSON, readStorage, writeStorage } from "@/lib/storage";
 
@@ -21,23 +21,41 @@ const toProgress = (completed: number, total: number): Progress => ({
   percentage: total > 0 ? Math.round((completed / total) * 100) : 0,
 });
 
+const loadCompleted = () => new Set(readJSON(STORAGE_KEY, isStringArray, []));
+
 export function useProgress() {
-  const [completedItems, setCompletedItems] = useState<Set<string>>(
-    () => new Set(readJSON(STORAGE_KEY, isStringArray, []))
+  const [completedItems, setCompletedItems] = useState<Set<string>>(loadCompleted);
+  const latest = useRef(completedItems);
+
+  const show = useCallback((items: Set<string>) => {
+    latest.current = items;
+    setCompletedItems(items);
+  }, []);
+
+  // Another tab changed the progress.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY || e.key === null) show(loadCompleted());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [show]);
+
+  /** Saves right away, on top of what is stored now, so two open tabs never erase each other's progress. */
+  const setCompleted = useCallback(
+    (id: string, completed: boolean) => {
+      // Nothing stored: first use, or storage is blocked and the progress only lives in memory.
+      const next = readStorage(STORAGE_KEY) === null ? new Set(latest.current) : loadCompleted();
+      if (completed) next.add(id);
+      else next.delete(id);
+      writeStorage(STORAGE_KEY, JSON.stringify([...next]));
+      show(next);
+    },
+    [show]
   );
 
-  useEffect(() => {
-    writeStorage(STORAGE_KEY, JSON.stringify([...completedItems]));
-  }, [completedItems]);
-
-  const toggleItem = useCallback((id: string) => {
-    setCompletedItems((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }, []);
+  const completeItem = useCallback((id: string) => setCompleted(id, true), [setCompleted]);
+  const toggleItem = useCallback((id: string) => setCompleted(id, !latest.current.has(id)), [setCompleted]);
 
   const isCompleted = useCallback((id: string) => completedItems.has(id), [completedItems]);
 
@@ -70,7 +88,7 @@ export function useProgress() {
     [getPhaseProgress]
   );
 
-  return { toggleItem, isCompleted, getPhaseProgress, totalProgress };
+  return { completeItem, toggleItem, isCompleted, getPhaseProgress, totalProgress };
 }
 
 /** Where the user last made progress, so the roadmap can reopen there. */

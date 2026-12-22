@@ -1279,13 +1279,13 @@ function DailySlide() {
             icon: Search,
             app: "Google Search",
             task: "Comprensión de intención de búsqueda",
-            users: "8.5B/día",
+            users: "8,500M/día",
           },
           {
             icon: Mail,
             app: "Gmail",
             task: "Filtro spam, respuestas inteligentes",
-            users: "1.8B",
+            users: "1,800M",
           },
           {
             icon: Mic,
@@ -1297,7 +1297,7 @@ function DailySlide() {
             icon: Smartphone,
             app: "Autocompletar",
             task: "Predicción de siguiente palabra",
-            users: "3B+",
+            users: "3,000M+",
           },
         ];
   const c = tone(66);

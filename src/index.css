@@ -82,7 +82,7 @@ All colors MUST be HSL.
     --popover: 30 15% 93%;
     --popover-foreground: 0 0% 12%;
 
-    --primary: 25 100% 50%;
+    --primary: 20 100% 36%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 30 10% 88%;
@@ -92,14 +92,14 @@ All colors MUST be HSL.
     --muted-foreground: 0 0% 40%;
 
     --accent: 25 60% 90%;
-    --accent-foreground: 25 100% 40%;
+    --accent-foreground: 20 100% 36%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 30 10% 82%;
     --input: 30 10% 82%;
-    --ring: 25 100% 50%;
+    --ring: 20 100% 36%;
 
     --sidebar-background: 30 15% 92%;
     --sidebar-foreground: 0 0% 12%;
