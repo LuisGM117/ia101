@@ -1,10 +1,10 @@
-# Roadmap de Inteligencia Artificial
+# Roadmapia
 
-Una guía interactiva para entender la IA desde cero, paso a paso: de Alan Turing a los agentes. Son 58 lecciones animadas, en español e inglés, sin registro.
+**Roadmap + IA.** Una guía interactiva para entender la inteligencia artificial desde cero, paso a paso: de Alan Turing a los agentes. Son 58 lecciones animadas, en español e inglés, sin registro.
 
 ![Portada del sitio](docs/portada.png)
 
-> **In English:** an interactive guide to understanding AI from scratch. 58 animated lessons in 6 phases, each with a short quiz, fully available in Spanish and English. Switch the language with the button at the top left.
+> **In English:** Roadmapia is an interactive guide to understanding AI from scratch. 58 animated lessons in 6 phases, each with a short quiz, fully available in Spanish and English. Switch the language with the button at the top left.
 
 ## Lecciones que se mueven
 
@@ -50,8 +50,8 @@ React 18, TypeScript, Vite, Tailwind CSS, Motion para las animaciones, React Rou
 Necesitas Node.js 22.12 o superior.
 
 ```sh
-git clone https://github.com/LuisGM117/remix-of-ai-roadmap-explorer.git
-cd remix-of-ai-roadmap-explorer
+git clone https://github.com/LuisGM117/roadmapia.git
+cd roadmapia
 npm install
 npm run dev
 ```

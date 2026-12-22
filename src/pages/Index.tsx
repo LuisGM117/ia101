@@ -103,16 +103,16 @@ function useHeroParallax(containerRef: React.RefObject<HTMLElement>) {
   }, [containerRef]);
 }
 
-/** Hero title with a typewriter effect. Isolated so its frequent updates only re-render itself. */
-function TypingTitle({ line1, line2 }: { line1: string; line2: string }) {
-  const total = line1.length + 1 + line2.length;
+/** Site name, always visible, over a subtitle with a typewriter effect. Isolated so its frequent updates only re-render itself. */
+function HeroTitle({ subtitle }: { subtitle: string }) {
+  const total = subtitle.length;
   const [chars, setChars] = useState(() => (prefersReducedMotion() ? total : 0));
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     setChars(prefersReducedMotion() ? total : 0);
     setDeleting(false);
-  }, [line1, line2, total]);
+  }, [subtitle, total]);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -125,23 +125,18 @@ function TypingTitle({ line1, line2 }: { line1: string; line2: string }) {
     return () => clearTimeout(timeout);
   }, [chars, deleting, total]);
 
-  const line1Chars = Math.min(chars, line1.length);
-  const line2Chars = Math.max(0, chars - line1.length - 1); // -1 for the line break
-  const caret = <span className="inline-block w-[3px] h-[1em] bg-primary align-middle animate-pulse ml-0.5" />;
-
   return (
     // Screen readers and search engines get the full title, not the animated fragments.
-    <h1
-      aria-label={`${line1} ${line2}`}
-      className="text-4xl md:text-6xl font-bold text-foreground leading-tight animate-fade-in-up opacity-0 [animation-delay:0.2s]"
-    >
+    <h1 aria-label={`Roadmapia: ${subtitle}`} className="font-bold text-foreground animate-fade-in-up opacity-0 [animation-delay:0.2s]">
       <span aria-hidden="true">
-        {line1.slice(0, line1Chars)}
-        {chars <= line1.length && caret}
-        <br />
-        <span className="text-primary dark:drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">
-          {line2.slice(0, line2Chars)}
-          {chars > line1.length && caret}
+        <span className="block text-5xl sm:text-7xl md:text-8xl leading-tight tracking-tight">
+          Roadmap
+          <span className="text-primary dark:drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">ia</span>
+        </span>
+        {/* The height is fixed so that nothing below moves while the text is typed. */}
+        <span className="block h-[1.5em] mt-1 text-xl sm:text-2xl md:text-3xl leading-normal whitespace-nowrap">
+          {subtitle.slice(0, chars)}
+          <span className="inline-block w-[3px] h-[1em] bg-primary align-middle animate-pulse ml-0.5" />
         </span>
       </span>
     </h1>
@@ -608,8 +603,8 @@ const Index = () => {
                   <span className="text-sm font-medium text-accent-foreground">{t("hero.badge")}</span>
                 </div>
 
-                <div data-parallax="0.08" className="h-[8.5rem] min-[540px]:h-[5.5rem] md:h-[9rem] mb-6">
-                  <TypingTitle line1={t("hero.title1")} line2={t("hero.title2")} />
+                <div data-parallax="0.08" className="mb-6">
+                  <HeroTitle subtitle={t("hero.subtitle")} />
                 </div>
 
                 <HeroIntro phases={phases} next={next} started={overallProgress.completed > 0 || lastPosition.subPhaseKey !== null} />

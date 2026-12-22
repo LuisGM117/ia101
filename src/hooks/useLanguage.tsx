@@ -13,8 +13,7 @@ interface LanguageContextType {
 const translations: Record<string, Record<Language, string>> = {
   // Hero
   "hero.badge": { es: "Guía Interactiva", en: "Interactive Guide" },
-  "hero.title1": { es: "Roadmap de", en: "Artificial" },
-  "hero.title2": { es: "Inteligencia Artificial", en: "Intelligence Roadmap" },
+  "hero.subtitle": { es: "Inteligencia Artificial", en: "Artificial Intelligence" },
   "hero.tagline": {
     es: "Entiende la IA desde cero, paso a paso, con lecciones animadas: de Turing a los agentes.",
     en: "Understand AI from scratch, step by step, with animated lessons: from Turing to agents.",
@@ -98,7 +97,7 @@ const translations: Record<string, Record<Language, string>> = {
   "notFound.home": { es: "Volver al inicio", en: "Return to Home" },
 
   // Meta
-  "meta.title": { es: "Roadmap de Inteligencia Artificial", en: "Artificial Intelligence Roadmap" },
+  "meta.title": { es: "Roadmapia: Inteligencia Artificial paso a paso", en: "Roadmapia: Artificial Intelligence step by step" },
 
   // Footer
   "footer.tagline": { es: "Creado para entender la IA de forma simple y visual", en: "Built to understand AI in a simple and visual way" },
