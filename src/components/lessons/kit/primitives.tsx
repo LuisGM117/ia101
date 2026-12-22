@@ -1,6 +1,6 @@
 /* Reusable animated SVG building blocks for lessons. All coordinates are in the 800x500 slide space. */
 import { useEffect, useState, type ReactNode, type SVGProps } from "react";
-import { animate, m } from "motion/react";
+import { animate, m, paced } from "./motion";
 import type { LucideIcon } from "lucide-react";
 import { useDeck } from "./context";
 import { EASE_OUT, INK, SPRING } from "./theme";
@@ -138,8 +138,8 @@ export function Typewriter({ text, delay = 0, speed = 28, ...rest }: TextProps &
           }
           return c + 1;
         });
-      }, 1000 / speed);
-    }, delay * 1000);
+      }, paced(1000 / speed));
+    }, paced(delay) * 1000);
     return () => {
       clearTimeout(start);
       clearInterval(interval);
@@ -252,11 +252,11 @@ export function FlowDots({
   return (
     <m.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay, duration: 0.4 }}>
       {Array.from({ length: count }).map((_, i) => {
-        const begin = `${delay + (i * dur) / count}s`;
+        const begin = `${paced(delay + (i * dur) / count)}s`;
         return (
           <circle key={i} r={r} fill={color} opacity={0} filter={glow ? `url(#${ids.glow})` : undefined}>
-            <animateMotion dur={`${dur}s`} begin={begin} repeatCount="indefinite" path={path} />
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur={`${dur}s`} begin={begin} repeatCount="indefinite" />
+            <animateMotion dur={`${paced(dur)}s`} begin={begin} repeatCount="indefinite" path={path} />
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur={`${paced(dur)}s`} begin={begin} repeatCount="indefinite" />
           </circle>
         );
       })}
@@ -545,11 +545,11 @@ export function FlowGlyphs({
   return (
     <m.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay, duration: 0.4 }}>
       {glyphs.map((g, i) => {
-        const begin = `${delay + (i * dur) / glyphs.length}s`;
+        const begin = `${paced(delay + (i * dur) / glyphs.length)}s`;
         return (
           <text key={i} textAnchor="middle" dy="0.35em" fill={color} fontSize={fontSize} fontWeight={fontWeight} opacity={0}>
-            <animateMotion dur={`${dur}s`} begin={begin} repeatCount="indefinite" path={path} />
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur={`${dur}s`} begin={begin} repeatCount="indefinite" />
+            <animateMotion dur={`${paced(dur)}s`} begin={begin} repeatCount="indefinite" path={path} />
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur={`${paced(dur)}s`} begin={begin} repeatCount="indefinite" />
             {g}
           </text>
         );

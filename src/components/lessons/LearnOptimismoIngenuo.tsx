@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   Brain,
   Calculator,
@@ -100,10 +100,10 @@ function ClaimSlide() {
             return (
               <line
                 key={i}
-                x1={400 + 58 * Math.cos(a)}
-                y1={156 + 58 * Math.sin(a)}
-                x2={400 + 74 * Math.cos(a)}
-                y2={156 + 74 * Math.sin(a)}
+                x1={400 + 54 * Math.cos(a)}
+                y1={160 + 54 * Math.sin(a)}
+                x2={400 + 69 * Math.cos(a)}
+                y2={160 + 69 * Math.sin(a)}
                 stroke={GOLD}
                 strokeWidth="3"
                 strokeLinecap="round"
@@ -114,21 +114,21 @@ function ClaimSlide() {
         <Pulse scale={1.05} duration={2.6}>
           <circle
             cx="400"
-            cy="156"
-            r="48"
+            cy="160"
+            r="47"
             fill="hsl(42,80%,16%)"
             stroke={GOLD}
             strokeWidth="2.5"
             filter={`url(#${ids.glowLg})`}
           />
         </Pulse>
-        <Sun x={384} y={128} width={32} height={32} color={GOLD} />
+        <Sun x={384} y={129} width={32} height={32} color={GOLD} />
         <text
           x="400"
-          y="182"
+          y="180"
           textAnchor="middle"
           fill={GOLD}
-          fontSize="12"
+          fontSize="10.5"
           fontWeight="800"
         >
           {en ? "SUMMER 1956" : "VERANO 1956"}
@@ -348,7 +348,7 @@ function PredictionsSlide() {
       {items.map((it, i) => {
         const y = 94 + i * 92;
         const d = 0.2 + i * 0.35;
-        const barX = 540;
+        const barX = 530;
         const promisedW = it.promised * unit;
         const realW = it.took ? it.took * unit : 180;
         return (
@@ -506,17 +506,19 @@ function GapSlide() {
         delay={0.1}
         duration={0.6}
       />
+      {/* The rotation sits on a wrapper: motion overrides `transform` on animated text */}
+      <g transform="rotate(-90,100,260)">
       <FadeText
-        x="70"
+        x="100"
         y="260"
         textAnchor="middle"
         fill={INK.muted}
         fontSize="12.5"
-        transform="rotate(-90,70,260)"
         delay={0.4}
       >
         {en ? "AI Capability" : "Capacidad de IA"}
       </FadeText>
+      </g>
       <FadeText
         x="415"
         y="462"
@@ -588,14 +590,14 @@ function GapSlide() {
       </FadeText>
 
       {[
-        { x: 260, y: 336, label: en ? "1st Winter" : "1er Invierno" },
-        { x: 390, y: 350, label: en ? "2nd Winter" : "2do Invierno" },
+        { x: 304, y: 350, label: en ? "1st Winter" : "1er Invierno" },
+        { x: 396, y: 312, label: en ? "2nd Winter" : "2do Invierno" },
       ].map((w, i) => (
         <Reveal key={w.x} from="down" spring delay={2.4 + i * 0.4}>
           <rect
-            x={w.x - 54}
+            x={w.x - 62}
             y={w.y - 14}
-            width="108"
+            width="124"
             height="28"
             rx="8"
             fill="hsl(205,40%,12%)"
@@ -607,7 +609,7 @@ function GapSlide() {
             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
           >
             <Snowflake
-              x={w.x - 46}
+              x={w.x - 53}
               y={w.y - 8}
               width={16}
               height={16}
@@ -615,7 +617,7 @@ function GapSlide() {
             />
           </m.g>
           <text
-            x={w.x + 8}
+            x={w.x + 11}
             y={w.y + 4.5}
             textAnchor="middle"
             fill={BLUE}
@@ -832,7 +834,7 @@ function CycleSlide() {
         },
         {
           icon: Frown,
-          label: "Disappoint",
+          label: "Letdown",
           desc: "Results fall short",
           color: RED,
         },
@@ -945,33 +947,39 @@ function CycleSlide() {
                 />
                 <n.icon
                   x={x - 14}
-                  y={y - 24}
+                  y={y - 25}
                   width={28}
                   height={28}
                   color={n.color}
                 />
                 <text
                   x={x}
-                  y={y + 22}
+                  y={y + 18}
                   textAnchor="middle"
                   fill={n.color}
-                  fontSize="12.5"
+                  fontSize="11.5"
                   fontWeight="800"
                 >
                   {n.label}
                 </text>
               </m.g>
             </Reveal>
-            <FadeText
-              x={x}
-              y={y + 60}
-              textAnchor="middle"
-              fill={INK.muted}
-              fontSize="12"
-              delay={d + 0.3}
-            >
-              {n.desc}
-            </FadeText>
+            {/* The side nodes put their text outside the ring, which runs right below them */}
+            {(i === 1 || i === 4 ? n.desc.split(/ (.+)/, 2) : [n.desc]).map(
+              (line, k) => (
+                <FadeText
+                  key={line}
+                  x={i === 1 ? x + 52 : i === 4 ? x - 52 : x}
+                  y={i === 1 || i === 4 ? y - 3 + k * 16 : y + 60}
+                  textAnchor={i === 1 ? "start" : i === 4 ? "end" : "middle"}
+                  fill={INK.muted}
+                  fontSize="12"
+                  delay={d + 0.3}
+                >
+                  {line}
+                </FadeText>
+              )
+            )}
           </g>
         );
       })}
@@ -1161,9 +1169,9 @@ function TodaySlide() {
       </Pulse>
 
       <Card
-        x={140}
+        x={110}
         y={380}
-        w={520}
+        w={580}
         h={74}
         r={16}
         delay={2.2}
@@ -1172,7 +1180,7 @@ function TodaySlide() {
         glow
       >
         <text
-          x="420"
+          x="425"
           y="410"
           textAnchor="middle"
           fill={tone(78)}
@@ -1184,7 +1192,7 @@ function TodaySlide() {
             : "El pensamiento crítico es esencial"}
         </text>
         <text
-          x="420"
+          x="425"
           y="436"
           textAnchor="middle"
           fill={INK.body}
@@ -1197,7 +1205,7 @@ function TodaySlide() {
       </Card>
       <IconBadge
         icon={Lightbulb}
-        x={182}
+        x={150}
         y={417}
         size={36}
         color={GOLD}
@@ -1301,7 +1309,7 @@ function SummarySlide() {
                 },
                 {
                   icon: Lightbulb,
-                  text: "Lección: el progreso es real, pero los plazos no son fiables",
+                  text: "Lección: el progreso es real, los plazos no son fiables",
                   color: GOLD,
                 },
               ]

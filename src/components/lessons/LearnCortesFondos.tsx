@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   Bomb,
   Briefcase,
@@ -183,7 +183,7 @@ function WintersSlide() {
       ];
   // Temperature curve: warm high, cold low
   const temp =
-    "M104,262 C164,250 200,250 224,280 C260,350 348,350 384,290 C425,250 466,250 494,290 C526,345 579,345 600,280 C633,200 667,190 700,180";
+    "M104,262 C164,250 200,250 224,280 C260,350 348,350 384,290 C425,250 466,250 494,290 C526,345 579,345 600,280 C614,237 655,226 700,220";
   return (
     <g>
       <Snowfall delay={0.5} />
@@ -633,7 +633,7 @@ function ThawSlide() {
       })}
       {/* Crash trajectory */}
       <DrawPath
-        d="M440,112 Q500,110 540,250 T640,300"
+        d="M472,124 Q518,130 534,224 M558,248 Q606,254 630,284"
         stroke={RED}
         strokeWidth="2"
         strokeDasharray="5 5"
@@ -882,7 +882,7 @@ function HumanCostSlide() {
         {
           icon: Presentation,
           title: "Profesores",
-          text: "Forzados a renombrar su investigación para conseguir fondos.",
+          text: "Renombraban su investigación para conseguir fondos.",
           color: GOLD,
         },
         {
@@ -894,7 +894,7 @@ function HumanCostSlide() {
         {
           icon: Microscope,
           title: "Investigadores",
-          text: "Años de trabajo descartados. Tuvieron que empezar de cero.",
+          text: "Años de trabajo perdidos. Tocó empezar de cero.",
           color: PURPLE,
         },
       ];
@@ -1001,7 +1001,7 @@ function BreakSlide() {
           x: 400,
           icon: Globe,
           title: "Big Data",
-          sub: ["The internet created", "billions of training examples"],
+          sub: ["The internet created", "billions of examples"],
           year: "2000s",
           color: ICE,
         },

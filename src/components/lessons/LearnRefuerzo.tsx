@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m, paced } from "./kit/motion";
 import {
   Bone,
   Bot,
@@ -933,10 +933,10 @@ function ExploreSlide() {
       {!reduced && (
         <circle r="7" fill={BLUE}>
           <animateMotion
-            dur="3.2s"
+            dur={`${paced(3.2)}s`}
             repeatCount="indefinite"
             path={wander}
-            begin="0.6s"
+            begin={`${paced(0.6)}s`}
           />
         </circle>
       )}

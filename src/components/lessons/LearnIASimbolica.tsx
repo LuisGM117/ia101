@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   Banknote,
   Bomb,

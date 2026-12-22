@@ -1,5 +1,5 @@
 /* Structured list blocks: numbered steps and icon card grids. Coordinates are in the 800x500 slide space. */
-import { m } from "motion/react";
+import { m } from "./motion";
 import type { LucideIcon } from "lucide-react";
 import { useDeck } from "./context";
 import { INK, SPRING } from "./theme";

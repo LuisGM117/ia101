@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   BarChart3,
   Brain,
@@ -116,7 +116,7 @@ function TuringSlide() {
           {en ? '"Can machines think?"' : '"¿Pueden las máquinas pensar?"'}
         </text>
       </m.g>
-      <DrawLine x1={72} y1={206} x2={338} y2={206} stroke={INK.bad} strokeWidth="2.5" delay={2.5} duration={0.5} />
+      <DrawLine x1={en ? 104 : 72} y1={206} x2={en ? 306 : 338} y2={206} stroke={INK.bad} strokeWidth="2.5" delay={2.5} duration={0.5} />
       <FadeText x="205" y="322" textAnchor="middle" fill={INK.bad} fontSize="11.5" fontWeight="600" delay={2.8}>
         {en ? "✕ No clear definition: can't be measured" : "✕ Sin definición clara: no se puede medir"}
       </FadeText>
@@ -261,7 +261,7 @@ const SWAP = 3.2;
 
 function ActorsSlide() {
   const { en, tone, reduced, ids } = useDeck();
-  const seatTop = 128;
+  const seatTop = 132;
   return (
     <g>
       <SlideTitle sub={en ? "Turing started from a parlor game" : "Turing partió de un juego de salón"}>
@@ -270,10 +270,10 @@ function ActorsSlide() {
 
       {/* Version switch: original game → Turing's version */}
       <Reveal from="fade" delay={0.1}>
-        <rect x="225" y="90" width="350" height="28" rx="14" fill={INK.panel} stroke={INK.stroke} />
+        <rect x="225" y="93" width="350" height="28" rx="14" fill={INK.panel} stroke={INK.stroke} />
       </Reveal>
       <m.rect
-        y="93"
+        y="96"
         width="168"
         height="22"
         rx="11"
@@ -283,10 +283,10 @@ function ActorsSlide() {
         animate={{ x: reduced ? 403 : [229, 229, 403], opacity: 1 }}
         transition={{ x: { duration: SWAP, times: [0, 0.88, 1], ease: "easeInOut" }, opacity: { delay: 0.2 } }}
       />
-      <FadeText x="313" y="108" textAnchor="middle" fill={INK.body} fontSize="11.5" fontWeight="700" delay={0.2}>
+      <FadeText x="313" y="111" textAnchor="middle" fill={INK.body} fontSize="11.5" fontWeight="700" delay={0.2}>
         {en ? "Parlor game" : "Juego de salón"}
       </FadeText>
-      <FadeText x="487" y="108" textAnchor="middle" fill={tone(82)} fontSize="11.5" fontWeight="700" delay={0.2}>
+      <FadeText x="487" y="111" textAnchor="middle" fill={tone(82)} fontSize="11.5" fontWeight="700" delay={0.2}>
         {en ? "Turing's version" : "Versión de Turing"}
       </FadeText>
 
@@ -376,7 +376,7 @@ function ActorsSlide() {
       <IconCardGrid
         cols={3}
         x={40}
-        y={326}
+        y={328}
         w={230}
         h={100}
         gapX={15}
@@ -522,7 +522,7 @@ function RulesSlide() {
       <ChatBubble
         x={740}
         y={290}
-        w={230}
+        w={240}
         side="right"
         color="hsl(270,40%,30%)"
         delay={2.6}
@@ -539,7 +539,7 @@ function RulesSlide() {
       <ChatBubble
         x={70}
         y={340}
-        w={230}
+        w={250}
         side="left"
         color="hsl(205,60%,26%)"
         delay={3.4}
@@ -638,11 +638,11 @@ function VerdictSlide() {
         >
           {en
             ? '"I can\'t tell which is the machine"'
-            : '"No puedo distinguir cuál es la máquina"'}
+            : '"No distingo cuál es la máquina"'}
         </text>
         <text
           x="220"
-          y="346"
+          y="349"
           textAnchor="middle"
           fill={INK.good}
           fontSize="13"
@@ -660,7 +660,7 @@ function VerdictSlide() {
         <g key={x}>
           <rect
             x={x - 40}
-            y="304"
+            y="298"
             width="80"
             height="10"
             rx="5"
@@ -668,7 +668,7 @@ function VerdictSlide() {
           />
           <GrowBar
             x={x - 40}
-            y={304}
+            y={298}
             w={40}
             h={10}
             r={5}
@@ -677,7 +677,7 @@ function VerdictSlide() {
           />
           <FadeText
             x={x}
-            y="330"
+            y="323"
             textAnchor="middle"
             fill={INK.body}
             fontSize="13"
@@ -724,7 +724,7 @@ function VerdictSlide() {
         </text>
         <text
           x="580"
-          y="346"
+          y="349"
           textAnchor="middle"
           fill={INK.bad}
           fontSize="13"
@@ -1208,9 +1208,9 @@ function TodaySlide() {
             fill={INK.panel}
             stroke={tone(35)}
           />
-          <Robot x={mdl.x - 78} y={374} s={0.42} delay={2.1 + i * 0.2} />
+          <Robot x={mdl.x - 82} y={374} s={0.42} delay={2.1 + i * 0.2} />
           <text
-            x={mdl.x + 16}
+            x={mdl.x + 20}
             y="376"
             textAnchor="middle"
             fill={INK.text}
@@ -1220,11 +1220,11 @@ function TodaySlide() {
             {mdl.name}
           </text>
           <text
-            x={mdl.x + 16}
+            x={mdl.x + 20}
             y="396"
             textAnchor="middle"
             fill={INK.muted}
-            fontSize="12"
+            fontSize="11.5"
           >
             {mdl.label}
           </text>

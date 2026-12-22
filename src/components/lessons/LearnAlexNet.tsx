@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   Brain,
   Camera,
@@ -206,7 +206,7 @@ function ImageNetSlide() {
         </Pulse>
       </Reveal>
       <FadeText
-        x="440"
+        x="400"
         y="466"
         textAnchor="middle"
         fill={tone(66)}

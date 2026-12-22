@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   AlertTriangle,
   Ban,

@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   AlertTriangle,
   Angry,
@@ -75,16 +75,16 @@ function PromiseMachineSlide() {
   const { en, tone, ids, reduced } = useDeck();
   const promises = en
     ? [
-        { x: 340, y: 132, text: '"Intelligent robots by 1970"', w: 250 },
-        { x: 360, y: 182, text: '"Machines will think like humans"', w: 290 },
-        { x: 350, y: 232, text: '"Perfect translation in 5 years"', w: 270 },
-        { x: 365, y: 282, text: '"AI will solve everything"', w: 230 },
+        { x: 340, y: 132, text: '"Intelligent robots by 1970"' },
+        { x: 360, y: 182, text: '"Machines will think like humans"' },
+        { x: 350, y: 232, text: '"Perfect translation in 5 years"' },
+        { x: 365, y: 282, text: '"AI will solve everything"' },
       ]
     : [
-        { x: 340, y: 132, text: '"Robots inteligentes para 1970"', w: 270 },
-        { x: 360, y: 182, text: '"Máquinas pensarán como humanos"', w: 300 },
-        { x: 350, y: 232, text: '"Traducción perfecta en 5 años"', w: 270 },
-        { x: 365, y: 282, text: '"La IA resolverá todo"', w: 210 },
+        { x: 340, y: 132, text: '"Robots inteligentes para 1970"' },
+        { x: 360, y: 182, text: '"Máquinas pensarán como humanos"' },
+        { x: 350, y: 232, text: '"Traducción perfecta en 5 años"' },
+        { x: 365, y: 282, text: '"La IA resolverá todo"' },
       ];
   return (
     <g>
@@ -168,7 +168,7 @@ function PromiseMachineSlide() {
             <rect
               x={p.x - 12}
               y={p.y - 18}
-              width={p.w}
+              width={p.text.length * 7.8 + 32}
               height="30"
               rx="15"
               fill="hsl(45,70%,11%)"
@@ -221,21 +221,21 @@ function HypeCycleSlide() {
   const labels = en
     ? [
         {
-          x: 140,
-          y: 350,
+          x: 230,
+          y: 362,
           dot: [128, 368],
           l: ["Innovation", "Trigger"],
           color: BLUE,
         },
         {
-          x: 276,
-          y: 62,
+          x: 370,
+          y: 90,
           dot: [272, 92],
           l: ["Peak of Inflated", "Expectations"],
           color: GOLD,
         },
         {
-          x: 380,
+          x: 334,
           y: 330,
           dot: [380, 300],
           l: ["Trough of", "Disillusionment"],
@@ -258,21 +258,21 @@ function HypeCycleSlide() {
       ]
     : [
         {
-          x: 140,
-          y: 350,
+          x: 230,
+          y: 362,
           dot: [128, 368],
           l: ["Detonante", "Tecnológico"],
           color: BLUE,
         },
         {
-          x: 276,
-          y: 62,
+          x: 356,
+          y: 90,
           dot: [272, 92],
           l: ["Pico de", "Expectativas"],
           color: GOLD,
         },
         {
-          x: 380,
+          x: 334,
           y: 330,
           dot: [380, 300],
           l: ["Valle de", "Decepción"],
@@ -316,17 +316,19 @@ function HypeCycleSlide() {
         delay={0.1}
         duration={0.6}
       />
+      {/* The rotation sits on a wrapper: motion overrides `transform` on animated text */}
+      <g transform="rotate(-90,78,234)">
       <FadeText
-        x="60"
+        x="78"
         y="234"
         textAnchor="middle"
         fill={INK.muted}
         fontSize="12.5"
-        transform="rotate(-90,60,234)"
         delay={0.3}
       >
         {en ? "Expectations" : "Expectativas"}
       </FadeText>
+      </g>
       <FadeText
         x="415"
         y="420"
@@ -871,7 +873,7 @@ function DominoSlide() {
                     y={(t.l.length > 2 ? 212 : 218) + li * 16}
                     textAnchor="middle"
                     fill={t.color}
-                    fontSize="12.5"
+                    fontSize="11.5"
                     fontWeight="700"
                   >
                     {line}
@@ -1040,9 +1042,9 @@ function RepeatSlide() {
       {[0, 1, 2, 3].map((i) => (
         <DrawLine
           key={i}
-          x1={346}
+          x1={384}
           y1={180 + i * 48}
-          x2={414}
+          x2={416}
           y2={180 + i * 48}
           stroke={tone(45)}
           strokeWidth="1.5"

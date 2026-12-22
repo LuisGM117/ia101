@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   Banknote,
   Bomb,
@@ -158,7 +158,7 @@ function WhatSlide() {
         fill={tone(8)}
       >
         <text
-          x="420"
+          x="400"
           y="222"
           textAnchor="middle"
           fill={tone(75)}
@@ -172,7 +172,7 @@ function WhatSlide() {
           y="246"
           textAnchor="middle"
           fill={INK.body}
-          fontSize="12.5"
+          fontSize="12"
         >
           {en
             ? "Hundreds/thousands of IF → THEN rules"
@@ -188,7 +188,7 @@ function WhatSlide() {
         ripple={false}
       />
       <FlowGlyphs
-        path="M560,206 L560,256"
+        path="M566,256 L566,206"
         glyphs={en ? ["IF", "→", "THEN"] : ["SI", "→", "ENT."]}
         dur={2}
         color={tone(70)}
@@ -592,7 +592,7 @@ function GoldenSlide() {
                 y={y + 39}
                 textAnchor="middle"
                 fill={s.color}
-                fontSize="12.5"
+                fontSize="11.5"
                 fontWeight="800"
               >
                 {s.impact}
@@ -891,7 +891,7 @@ function CollapseSlide() {
           color: PURPLE,
         },
       ];
-  const crack = "M706,90 L690,140 L712,190 L684,250 L708,300 L686,360 L704,420";
+  const crack = "M714,90 L698,140 L720,190 L692,250 L716,300 L694,360 L712,420";
   return (
     <g>
       <SlideTitle
@@ -943,7 +943,7 @@ function CollapseSlide() {
       />
       <Reveal from="scale" spring delay={2.6}>
         <Pulse scale={1.15} duration={1.2}>
-          <Bomb x={692} y={424} width={26} height={26} color={RED} />
+          <Bomb x={700} y={424} width={26} height={26} color={RED} />
         </Pulse>
       </Reveal>
       <FadeText
@@ -1084,14 +1084,14 @@ function LegacySlide() {
             >
               <text
                 x="196"
-                y={y + 30}
+                y={y + 29}
                 fill={it.color}
                 fontSize="15"
                 fontWeight="800"
               >
                 {it.title}
               </text>
-              <text x="196" y={y + 53} fill={INK.body} fontSize="12.5">
+              <text x="196" y={y + 57} fill={INK.body} fontSize="12.5">
                 {it.desc}
               </text>
             </Card>
@@ -1111,8 +1111,8 @@ function LegacySlide() {
             >
               <rect
                 x="446"
-                y={y + 16}
-                width="266"
+                y={y + 10}
+                width="262"
                 height="26"
                 rx="13"
                 fill={it.color}
@@ -1121,11 +1121,11 @@ function LegacySlide() {
                 strokeOpacity="0.5"
               />
               <text
-                x="579"
-                y={y + 34}
+                x="577"
+                y={y + 27}
                 textAnchor="middle"
                 fill={it.color}
-                fontSize="12"
+                fontSize="11.5"
                 fontWeight="700"
               >
                 {it.modern}
@@ -1170,7 +1170,7 @@ function TakeawaysSlide() {
                 },
                 {
                   icon: Hospital,
-                  text: "MYCIN (1976): diagnosed infections better than junior doctors",
+                  text: "MYCIN (1976): beat junior doctors at diagnosis",
                   color: RED,
                 },
                 {

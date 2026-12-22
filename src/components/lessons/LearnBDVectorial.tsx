@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   BarChart3,
   Binary,

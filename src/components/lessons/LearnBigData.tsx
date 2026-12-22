@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   BarChart3,
   Binary,
@@ -99,7 +99,7 @@ function WhatSlide() {
       </SlideTitle>
 
       {vs.map((v, i) => {
-        const path = `M400,150 C400,175 ${v.x},170 ${v.x},200`;
+        const path = `M400,158 C400,180 ${v.x},170 ${v.x},200`;
         return (
           <g key={v.label}>
             <DrawPath
@@ -125,14 +125,14 @@ function WhatSlide() {
         <Pulse scale={1.06} duration={2}>
           <circle
             cx="400"
-            cy="124"
-            r="34"
+            cy="128"
+            r="30"
             fill={INK.panel}
             stroke={tone(55)}
             strokeWidth="2.5"
             filter={`url(#${ids.glow})`}
           />
-          <Database x={382} y={106} width={36} height={36} color={tone(65)} />
+          <Database x={384} y={112} width={32} height={32} color={tone(65)} />
         </Pulse>
       </Reveal>
       {!reduced &&
@@ -140,12 +140,12 @@ function WhatSlide() {
           <m.circle
             key={i}
             cx="400"
-            cy="124"
-            r="34"
+            cy="128"
+            r="30"
             fill="none"
             stroke={tone(60)}
             initial={{ opacity: 0 }}
-            animate={{ opacity: [0.6, 0], scale: [1, 1.8] }}
+            animate={{ opacity: [0.6, 0], scale: [1, 1.4] }}
             transition={{ duration: 2, repeat: Infinity, delay: 1 + i }}
           />
         ))}
@@ -178,7 +178,7 @@ function WhatSlide() {
                 y="288"
                 textAnchor="middle"
                 fill={INK.muted}
-                fontSize="12"
+                fontSize="11"
               >
                 {v.sub}
               </text>
@@ -239,7 +239,7 @@ function WhatSlide() {
           fill={tone(70)}
           fontWeight="800"
         />
-        {en ? " quintillion bytes of data" : " quintillones de bytes de datos"}
+        {en ? " quintillion bytes of data" : " trillones de bytes de datos"}
       </FadeText>
       <FlowDots
         path="M60,460 L740,460"
@@ -267,7 +267,7 @@ function ExplosionSlide() {
     { x: 670, h: 300, year: "2030", amount: "612 ZB" },
   ];
   const base = 410;
-  const curve = `M${bars.map((b) => `${b.x},${base - b.h - 26}`).join(" L")}`;
+  const curve = `M${bars.map((b) => `${b.x},${base - b.h - 44}`).join(" L")}`;
   return (
     <g>
       <SlideTitle
@@ -349,7 +349,7 @@ function ExplosionSlide() {
         delay={3.2}
       />
       <Reveal from="scale" spring delay={3}>
-        <TrendingUp x={690} y={70} width={30} height={30} color={tone(70)} />
+        <TrendingUp x={680} y={42} width={30} height={30} color={tone(70)} />
       </Reveal>
       <FadeText
         x="400"
@@ -584,17 +584,19 @@ function ScalingSlide() {
         delay={0.1}
         duration={0.6}
       />
+      {/* The rotation sits on a wrapper: motion overrides `transform` on animated text */}
+      <g transform="rotate(-90,100,250)">
       <FadeText
-        x="70"
+        x="100"
         y="250"
         textAnchor="middle"
         fill={INK.muted}
         fontSize="12.5"
-        transform="rotate(-90,70,250)"
         delay={0.3}
       >
         {en ? "Performance" : "Rendimiento"}
       </FadeText>
+      </g>
       <FadeText
         x="415"
         y="410"
@@ -642,9 +644,9 @@ function ScalingSlide() {
             />
           </Reveal>
           <FadeText
-            x={p.x}
-            y={p.y - 16}
-            textAnchor="middle"
+            x={i ? p.x - 10 : p.x}
+            y={i ? p.y - 12 : p.y - 20}
+            textAnchor={i ? "end" : "middle"}
             fill={INK.text}
             fontSize="12.5"
             fontWeight="600"
@@ -655,9 +657,9 @@ function ScalingSlide() {
         </g>
       ))}
       <Card
-        x={180}
+        x={160}
         y={428}
-        w={440}
+        w={480}
         h={42}
         r={10}
         delay={2.6}
@@ -669,7 +671,7 @@ function ScalingSlide() {
           y="454"
           textAnchor="middle"
           fill={tone(75)}
-          fontSize="13.5"
+          fontSize="13"
           fontWeight="700"
         >
           {en

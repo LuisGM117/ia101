@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   Angry,
   BrainCircuit,
@@ -372,13 +372,13 @@ function MatchSlide() {
       </Card>
       <Person
         x={626}
-        y={134}
-        s={1}
+        y={147}
+        s={0.82}
         color="hsl(220,25%,28%)"
         hair="hsl(20,30%,15%)"
         delay={0.6}
       >
-        <Crown x={612} y={88} width={28} height={28} color={GOLD} />
+        <Crown x={614} y={104} width={24} height={24} color={GOLD} />
       </Person>
       {gkStats.map((t, i) => (
         <FadeText
@@ -714,8 +714,8 @@ function Game2Slide() {
     by + row * sq + sq / 2,
   ];
   const [qx, qy] = c(1, 3);
-  const [gx, gy] = c(3, 0);
-  const [px, py] = c(2, 1);
+  const [gx, gy] = c(3, 1);
+  const [px, py] = c(0, 2);
   return (
     <g>
       <SlideTitle
@@ -757,7 +757,7 @@ function Game2Slide() {
         />
       </Board>
       <DrawPath
-        d={`M${qx + 6},${qy - 8} L${gx - 6},${gy + 8}`}
+        d={`M${qx + 10},${qy - 10} L${gx - 10},${gy + 10}`}
         stroke={RED}
         strokeWidth="2.5"
         strokeDasharray="4 4"
@@ -775,7 +775,7 @@ function Game2Slide() {
         />
       </Reveal>
       <DrawPath
-        d={`M${qx},${qy - 10} L${px},${py + 10}`}
+        d={`M${qx - 9},${qy - 9} L${px + 9},${py + 9}`}
         stroke={GREEN}
         strokeWidth="2.5"
         delay={2.2}
@@ -1327,7 +1327,7 @@ function BruteSlide() {
         glow
       >
         <text
-          x="400"
+          x="422"
           y="404"
           textAnchor="middle"
           fill={PURPLE}
@@ -1338,7 +1338,7 @@ function BruteSlide() {
             ? "Deep Blue was ANI: Artificial Narrow Intelligence"
             : "Deep Blue era ANI: Inteligencia Artificial Estrecha"}
         </text>
-        <text x="400" y="430" textAnchor="middle" fill={INK.body} fontSize="13">
+        <text x="422" y="430" textAnchor="middle" fill={INK.body} fontSize="13">
           {en
             ? "Superhuman at ONE task, useless at everything else"
             : "Sobrehumano en UNA tarea, inútil en todo lo demás"}

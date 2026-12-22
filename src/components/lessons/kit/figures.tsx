@@ -1,6 +1,6 @@
 /* Animated characters and story blocks: people, robots, chat bubbles and timelines. */
 import type { ReactNode } from "react";
-import { m } from "motion/react";
+import { m } from "./motion";
 import type { LucideIcon } from "lucide-react";
 import { useDeck } from "./context";
 import { EASE_OUT, INK, SPRING } from "./theme";

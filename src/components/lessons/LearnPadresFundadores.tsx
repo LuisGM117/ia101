@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { m } from "motion/react";
+import { m, paced } from "./kit/motion";
 import type { LucideIcon } from "lucide-react";
 import {
   BarChart3,
@@ -111,7 +111,7 @@ function DartmouthSlide() {
 
       {/* The college hall draws itself, then its windows light up */}
       <DrawPath
-        d="M270,112 L400,90 L530,112 Z"
+        d="M262,116 L400,91 L538,116 Z"
         stroke={GOLD}
         strokeWidth="2"
         fill="none"
@@ -119,7 +119,7 @@ function DartmouthSlide() {
         duration={0.8}
       />
       <DrawPath
-        d="M278,112 L278,196 L522,196 L522,112"
+        d="M278,116 L278,196 L522,196 L522,116"
         stroke={GOLD}
         strokeWidth="2"
         fill="none"
@@ -128,10 +128,10 @@ function DartmouthSlide() {
       />
       <FadeText
         x="400"
-        y="108"
+        y="111"
         textAnchor="middle"
         fill={GOLD}
-        fontSize="12"
+        fontSize="10"
         fontWeight="800"
         delay={1}
       >
@@ -731,7 +731,7 @@ function ShannonSlide() {
               {
                 icon: Binary,
                 title: 'Invented the "Bit"',
-                desc: "The fundamental unit of digital information (0 or 1)",
+                desc: "The basic unit of digital information (0 or 1)",
                 color: GOLD,
               },
               {
@@ -757,7 +757,7 @@ function ShannonSlide() {
               {
                 icon: Binary,
                 title: 'Inventó el "Bit"',
-                desc: "La unidad fundamental de información digital (0 o 1)",
+                desc: "La unidad básica de información digital (0 o 1)",
                 color: GOLD,
               },
               {
@@ -846,8 +846,8 @@ function MazeAndBits() {
           opacity="0"
         >
           <animateMotion
-            dur="4s"
-            begin="1.6s"
+            dur={`${paced(4)}s`}
+            begin={`${paced(1.6)}s`}
             repeatCount="indefinite"
             path={route}
           />
@@ -855,8 +855,8 @@ function MazeAndBits() {
             attributeName="opacity"
             values="0;1;1;0"
             keyTimes="0;0.05;0.9;1"
-            dur="4s"
-            begin="1.6s"
+            dur={`${paced(4)}s`}
+            begin={`${paced(1.6)}s`}
             repeatCount="indefinite"
           />
         </circle>
@@ -865,7 +865,7 @@ function MazeAndBits() {
         <circle cx="238" cy="435" r="5" fill={GREEN} />
       </Pulse>
       <FlowGlyphs
-        path="M286,300 L286,460"
+        path="M277,300 L277,460"
         glyphs={["0", "1", "1", "0", "1"]}
         dur={3}
         color={GOLD}
@@ -917,7 +917,7 @@ function AttendeesSlide() {
         {
           icon: Target,
           name: "Nathaniel Rochester",
-          desc: "Ingeniero de IBM, diseñó la IBM 701 — 1ª computadora científica de IBM",
+          desc: "Ingeniero de IBM, diseñó la IBM 701 — su 1ª computadora científica",
           color: BLUE,
         },
         {
@@ -929,7 +929,7 @@ function AttendeesSlide() {
         {
           icon: Building2,
           name: "Herbert Simon",
-          desc: "Premio Nobel, pionero en racionalidad limitada y resolución de problemas",
+          desc: "Nobel, pionero en racionalidad limitada y resolución de problemas",
           color: GOLD,
         },
         {
@@ -1099,7 +1099,7 @@ function LegacySlide() {
       </SlideTitle>
 
       {items.map((it, i) => {
-        const y = 108 + i * 64;
+        const y = 118 + i * 63;
         const d = `M${root.x + 40},${root.y} C${root.x + 110},${root.y} ${root.x + 90},${y} 222,${y}`;
         const delay = 0.6 + i * 0.22;
         return (

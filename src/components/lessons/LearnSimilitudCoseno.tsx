@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { animate, m, useMotionValue, useTransform } from "motion/react";
+import { useMotionValue, useTransform } from "motion/react";
+import { animate, m } from "./kit/motion";
 import {
   BarChart3,
   Bot,

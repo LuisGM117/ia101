@@ -1,4 +1,4 @@
-import { m } from "motion/react";
+import { m } from "./kit/motion";
 import {
   BookOpen,
   Bot,
@@ -204,7 +204,7 @@ function BigQuestionSlide() {
         <Pulse scale={1.15} duration={2}>
           <text
             x="400"
-            y="203"
+            y="195"
             textAnchor="middle"
             fill={tone(70)}
             fontSize="30"
@@ -216,10 +216,10 @@ function BigQuestionSlide() {
       </Reveal>
       <FadeText
         x="400"
-        y="226"
+        y="217"
         textAnchor="middle"
         fill={INK.muted}
-        fontSize="12.5"
+        fontSize="12"
         delay={1.3}
       >
         {en ? "or the same?" : "¿o lo mismo?"}
@@ -316,7 +316,7 @@ function ChineseRoomSlide() {
           rx="9"
           fill="hsl(40,40%,12%)"
         />
-        <Lock x={318} y={106} width={18} height={18} color={GOLD} />
+        <Lock x={en ? 334 : 306} y={106} width={18} height={18} color={GOLD} />
         <text
           x="410"
           y="122"
@@ -721,9 +721,9 @@ function ArgumentSlide() {
       ).map((item, i) => (
         <g key={item.x}>
           <Card
-            x={item.x - 86}
+            x={item.x - 94}
             y={388}
-            w={172}
+            w={188}
             h={70}
             r={12}
             delay={2.3 + i * 0.2}
@@ -905,14 +905,14 @@ function StrongWeakSlide() {
                 strokeOpacity="0.6"
               />
               <Target
-                x={s.x + 42}
+                x={s.x + 39}
                 y={323}
                 width={18}
                 height={18}
                 color={s.color}
               />
               <text
-                x={s.x + 68}
+                x={s.x + 63}
                 y="337"
                 fill={s.color}
                 fontSize="12.5"
@@ -1184,7 +1184,7 @@ function ModernDebateSlide() {
 
       <FadeText
         x="400"
-        y="210"
+        y="203"
         textAnchor="middle"
         fill={INK.muted}
         fontSize="12.5"
@@ -1325,7 +1325,7 @@ function ModernDebateSlide() {
       />
       <ChatBubble
         x={720}
-        y={326}
+        y={398}
         w={70}
         side="right"
         color={tone(30)}
