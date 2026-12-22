@@ -97,7 +97,7 @@ const translations: Record<string, Record<Language, string>> = {
   "notFound.home": { es: "Volver al inicio", en: "Return to Home" },
 
   // Meta
-  "meta.title": { es: "Roadmapia: Inteligencia Artificial paso a paso", en: "Roadmapia: Artificial Intelligence step by step" },
+  "meta.title": { es: "ia101: Inteligencia Artificial paso a paso", en: "ia101: Artificial Intelligence step by step" },
 
   // Footer
   "footer.tagline": { es: "Creado para entender la IA de forma simple y visual", en: "Built to understand AI in a simple and visual way" },

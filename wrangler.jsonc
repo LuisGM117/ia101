@@ -1,7 +1,7 @@
 {
   // Publicación en Cloudflare Pages: sirve la carpeta dist/ tal cual, sin código de servidor.
   // Las rutas como /learn/2-1-2 funcionan porque Pages entrega index.html cuando no hay un 404.html.
-  "name": "roadmapia",
+  "name": "ia101",
   "compatibility_date": "2026-12-21",
   "pages_build_output_dir": "./dist"
 }

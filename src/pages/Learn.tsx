@@ -55,7 +55,7 @@ function LessonPage({ lesson }: { lesson: ConceptLocation }) {
   const next = getNextConcept(getPhases(lang), id);
 
   useEffect(() => {
-    document.title = `${title} · Roadmapia`;
+    document.title = `${title} · ia101`;
     return () => {
       document.title = t("meta.title");
     };

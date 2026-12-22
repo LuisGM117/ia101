@@ -1,10 +1,12 @@
-# Roadmapia
+# ia101
 
-**Roadmap + IA.** Una guía interactiva para entender la inteligencia artificial desde cero, paso a paso: de Alan Turing a los agentes. Son 58 lecciones animadas, en español e inglés, sin registro.
+**[ia101.pages.dev](https://ia101.pages.dev)** · La clase introductoria de IA.
+
+Una guía interactiva para entender la inteligencia artificial desde cero, paso a paso: de Alan Turing a los agentes. Son 58 lecciones animadas, en español e inglés, sin registro.
 
 ![Portada del sitio](docs/portada.png)
 
-> **In English:** Roadmapia is an interactive guide to understanding AI from scratch. 58 animated lessons in 6 phases, each with a short quiz, fully available in Spanish and English. Switch the language with the button at the top left.
+> **In English:** ia101 (“AI 101” in Spanish) is an interactive guide to understanding AI from scratch. 58 animated lessons in 6 phases, each with a short quiz, fully available in Spanish and English. Switch the language with the button at the top left.
 
 ## Lecciones que se mueven
 
@@ -50,8 +52,8 @@ React 18, TypeScript, Vite, Tailwind CSS, Motion para las animaciones, React Rou
 Necesitas Node.js 22.12 o superior.
 
 ```sh
-git clone https://github.com/LuisGM117/roadmapia.git
-cd roadmapia
+git clone https://github.com/LuisGM117/ia101.git
+cd ia101
 npm install
 npm run dev
 ```

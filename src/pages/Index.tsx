@@ -127,11 +127,11 @@ function HeroTitle({ subtitle }: { subtitle: string }) {
 
   return (
     // Screen readers and search engines get the full title, not the animated fragments.
-    <h1 aria-label={`Roadmapia: ${subtitle}`} className="font-bold text-foreground animate-fade-in-up opacity-0 [animation-delay:0.2s]">
+    <h1 aria-label={`ia101: ${subtitle}`} className="font-bold text-foreground animate-fade-in-up opacity-0 [animation-delay:0.2s]">
       <span aria-hidden="true">
-        <span className="block text-5xl sm:text-7xl md:text-8xl leading-tight tracking-tight">
-          Roadmap
+        <span className="block text-6xl sm:text-7xl md:text-8xl leading-tight tracking-tight">
           <span className="text-primary dark:drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">ia</span>
+          101
         </span>
         {/* The height is fixed so that nothing below moves while the text is typed. */}
         <span className="block h-[1.5em] mt-1 text-xl sm:text-2xl md:text-3xl leading-normal whitespace-nowrap">
