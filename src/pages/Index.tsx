@@ -83,7 +83,7 @@ function useHeroParallax(containerRef: React.RefObject<HTMLElement>) {
         const speed = Number(el.dataset.parallax) || 0;
         if (el.dataset.parallaxFade !== undefined) {
           el.style.transform = `translateY(${y * speed}px) scale(${Math.max(0.5, 1 - y * 0.0003)})`;
-          el.style.opacity = String(Math.max(0, 1 - y * 0.002));
+          el.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.9)));
         } else {
           el.style.transform = `translateY(${y * speed}px)`;
         }
@@ -129,12 +129,12 @@ function HeroTitle({ subtitle }: { subtitle: string }) {
     // Screen readers and search engines get the full title, not the animated fragments.
     <h1 aria-label={`ia101: ${subtitle}`} className="font-bold text-foreground animate-fade-in-up opacity-0 [animation-delay:0.2s]">
       <span aria-hidden="true">
-        <span className="block text-6xl sm:text-7xl md:text-8xl leading-tight tracking-tight">
+        <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-none lg:leading-tight tracking-tight">
           <span className="text-primary dark:drop-shadow-[0_0_15px_hsl(var(--primary)/0.5)]">ia</span>
           101
         </span>
         {/* The height is fixed so that nothing below moves while the text is typed. */}
-        <span className="block h-[1.5em] mt-1 text-xl sm:text-2xl md:text-3xl leading-normal whitespace-nowrap">
+        <span className="block h-[1.5em] mt-1 text-lg sm:text-2xl lg:text-base xl:text-xl 2xl:text-2xl leading-normal whitespace-nowrap">
           {subtitle.slice(0, chars)}
           <span className="inline-block w-[3px] h-[1em] bg-primary align-middle animate-pulse ml-0.5" />
         </span>
@@ -242,7 +242,7 @@ function HeroProgress({
   const celebrating = burst !== null;
 
   return (
-    <div ref={barRef} className="max-w-3xl mx-auto mt-8 animate-scale-in opacity-0 [animation-delay:0.6s]">
+    <div ref={barRef} className="max-w-3xl mx-auto mt-8 scroll-mb-6 animate-scale-in opacity-0 [animation-delay:0.6s]">
       {/* Inner wrapper: the entrance animation above owns `transform`, so the pulse scale lives here. */}
       <div className={cn("transition-transform duration-500", pulse && "scale-105")}>
         <div className="flex items-center justify-between mb-5">
@@ -384,15 +384,15 @@ function HeroIntro({ phases, next, started }: { phases: Phase[]; next: ConceptLo
   const all = listConcepts(phases);
   const target = next ?? all[0];
   return (
-    <div className="animate-fade-in-up opacity-0 [animation-delay:0.3s] mb-8">
-      <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-5">{t("hero.tagline")}</p>
+    <div className="animate-fade-in-up opacity-0 [animation-delay:0.3s]">
+      <p className="text-sm sm:text-base xl:text-lg text-muted-foreground max-w-md mx-auto lg:mx-0 mb-4 lg:mb-6">{t("hero.tagline")}</p>
       <Button asChild size="lg" className="text-base font-bold hover:scale-105 active:scale-95 transition-all duration-300">
         <Link to={`/learn/${target.concept.id}`}>
           {t(!next ? "hero.review" : started ? "hero.continue" : "hero.start")}
           <ArrowRight className="w-5 h-5 ml-1" aria-hidden="true" />
         </Link>
       </Button>
-      <p className="text-sm text-muted-foreground mt-3 px-2">
+      <p className="text-sm text-muted-foreground mt-3">
         {!next ? (
           t("hero.allDone")
         ) : started ? (
@@ -544,7 +544,7 @@ const Index = () => {
     setExpandedPhase(phaseNumber);
     setForcedSubPhase(key);
 
-    schedule(() => progressBarRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 500);
+    schedule(() => progressBarRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }), 500);
     schedule(() => {
       setHeldProgress(null);
       setProgressPulse(true);
@@ -593,40 +593,48 @@ const Index = () => {
             <div data-parallax="0.1" className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(var(--primary)/0.1),transparent_50%)]" />
             <FloatingParticles count={25} />
 
-            <div className="relative container mx-auto px-4 py-16">
-              <div className="text-center max-w-5xl mx-auto">
-                <div
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-accent-foreground/20 mb-6 opacity-0"
-                  style={{ animation: "fade-in 0.6s ease-out 0.1s forwards, spinPause 6s ease-in-out 1s infinite" }}
-                >
-                  <Sparkles className="w-4 h-4 text-accent-foreground" />
-                  <span className="text-sm font-medium text-accent-foreground">{t("hero.badge")}</span>
-                </div>
-
-                <div data-parallax="0.08" className="mb-6">
+            {/* The brain is the centrepiece: from lg up the texts go to its sides, below that above and under it. */}
+            <div className="relative max-w-[100rem] mx-auto px-4 lg:px-10 pt-16 pb-10 lg:py-8 lg:min-h-svh flex flex-col justify-center">
+              <div className="flex flex-col items-center text-center lg:grid lg:grid-cols-[1fr_auto_1fr] lg:text-left">
+                <div data-parallax="0.08">
+                  <div
+                    className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-accent-foreground/20 mb-4 opacity-0"
+                    style={{ animation: "fade-in 0.6s ease-out 0.1s forwards, spinPause 6s ease-in-out 1s infinite" }}
+                  >
+                    <Sparkles className="w-4 h-4 text-accent-foreground" />
+                    <span className="text-sm font-medium text-accent-foreground">{t("hero.badge")}</span>
+                  </div>
                   <HeroTitle subtitle={t("hero.subtitle")} />
                 </div>
 
-                <HeroIntro phases={phases} next={next} started={overallProgress.completed > 0 || lastPosition.subPhaseKey !== null} />
-
                 {/* Outer layer: parallax/fade on scroll. Inner layer: entrance animation.
                     They must be separate elements or the animation overrides the scroll styles. */}
-                <div data-parallax="0.2" data-parallax-fade className="relative w-52 h-52 md:w-64 md:h-64 lg:w-72 lg:h-72 mx-auto mb-4">
+                <div
+                  data-parallax="0.1"
+                  data-parallax-fade
+                  className="relative aspect-square w-[max(13rem,min(92vw,46svh))] lg:w-[min(46vw,78svh)]"
+                >
                   <div className="w-full h-full animate-fade-in opacity-0 [animation-delay:0.4s]">
-                    {/* Glows and swells while the progress bar celebrates. */}
-                    <div
-                      className={cn(
-                        "w-full h-full transition-all duration-700",
-                        progressPulse
-                          ? "scale-110 drop-shadow-[0_0_90px_hsl(var(--primary)/0.95)]"
-                          : "drop-shadow-[0_0_40px_hsl(var(--primary)/0.6)]"
-                      )}
-                    >
-                      <BrainVector className="w-full h-full" />
+                    {/* Glows and swells while the progress bar celebrates. The glow is a gradient and not a
+                        drop-shadow: at this size, blurring the animated drawing on every frame is too slow. */}
+                    <div className={cn("relative w-full h-full transition-transform duration-700", progressPulse && "scale-110")}>
+                      <div
+                        className={cn(
+                          "absolute inset-0 bg-[radial-gradient(closest-side,hsl(var(--primary)/0.45),hsl(var(--primary)/0.12)_60%,transparent)] transition-opacity duration-700",
+                          progressPulse ? "opacity-100" : "opacity-50"
+                        )}
+                      />
+                      <BrainVector className="relative w-full h-full" />
                     </div>
                   </div>
                 </div>
 
+                <div data-parallax="0.08" className="lg:pl-4">
+                  <HeroIntro phases={phases} next={next} started={overallProgress.completed > 0 || lastPosition.subPhaseKey !== null} />
+                </div>
+              </div>
+
+              <div className="w-full max-w-5xl mx-auto text-center mt-8 lg:mt-0">
                 <HeroProgress progress={displayedProgress} pulse={progressPulse} label={t("hero.progress")} barRef={progressBarRef} />
               </div>
             </div>
