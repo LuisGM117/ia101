@@ -296,10 +296,10 @@ function SizeSlide() {
   const { en, tone, reduced } = useDeck();
   const models = [
     {
-      label: en ? "GPT-4 (est.)" : "GPT-4 (estim.)",
+      label: "DeepSeek V4-Pro",
       w: 420,
-      to: 1800,
-      prefix: "~",
+      to: 1600,
+      prefix: "",
       suffix: "B",
       decimals: 0,
       color: BLUE,
@@ -307,7 +307,7 @@ function SizeSlide() {
     },
     {
       label: "Llama 3.1",
-      w: 190,
+      w: 106,
       to: 405,
       prefix: "",
       suffix: "B",
@@ -316,9 +316,9 @@ function SizeSlide() {
       big: true,
     },
     {
-      label: "Mistral 7B",
-      w: 30,
-      to: 7,
+      label: "Ministral 3",
+      w: 14,
+      to: 8,
       prefix: "",
       suffix: "B",
       decimals: 0,
@@ -326,8 +326,8 @@ function SizeSlide() {
       big: false,
     },
     {
-      label: "Phi-3",
-      w: 18,
+      label: "Phi-4-mini",
+      w: 9,
       to: 3.8,
       prefix: "",
       suffix: "B",
@@ -465,8 +465,8 @@ function SizeSlide() {
           fontWeight="700"
         >
           {en
-            ? "SLMs are 100-1800x smaller than LLMs"
-            : "Los SLMs son 100-1800x más pequeños que los LLMs"}
+            ? "SLMs are 50 to 1,600 times smaller than LLMs"
+            : "Los SLMs son de 50 a 1,600 veces más pequeños que los LLMs"}
         </text>
       </Card>
     </g>
@@ -479,7 +479,7 @@ function PopularSlide() {
   const { en, tone, reduced } = useDeck();
   const models = [
     {
-      name: "Phi-3 (Microsoft)",
+      name: "Phi-4-mini (Microsoft)",
       size: "3.8B",
       note: en ? "Runs on laptops" : "Corre en laptops",
       color: PURPLE,
@@ -491,21 +491,21 @@ function PopularSlide() {
       color: ORANGE,
     },
     {
-      name: "Gemma 2 (Google)",
-      size: "2-9B",
-      note: en ? "Open weights" : "Pesos abiertos",
+      name: "Gemma 4 (Google)",
+      size: "E2B-E4B",
+      note: en ? "Phones; hears audio too" : "Móviles; también oye audio",
       color: "hsl(210,75%,62%)",
     },
     {
-      name: "Mistral 7B",
-      size: "7B",
-      note: en ? "Best quality/size ratio" : "Mejor ratio calidad/tamaño",
+      name: "Ministral 3 (Mistral)",
+      size: "3-14B",
+      note: en ? "It also sees images" : "También ve imágenes",
       color: "hsl(0,0%,72%)",
     },
     {
-      name: "Qwen 2.5 (Alibaba)",
-      size: "0.5-7B",
-      note: en ? "Benchmark leader" : "Líder en benchmarks",
+      name: "gpt-oss-20b (OpenAI)",
+      size: "21B",
+      note: en ? "Runs with 16 GB of memory" : "Funciona con 16 GB",
       color: "hsl(50,85%,60%)",
     },
   ];

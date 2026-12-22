@@ -1152,9 +1152,9 @@ function ImpactSlide() {
   }[] = [
     {
       icon: Users,
-      to: 200,
-      suffix: "M+",
-      label: en ? "ChatGPT weekly users" : "Usuarios semanales ChatGPT",
+      to: 900,
+      suffix: "M",
+      label: en ? "ChatGPT weekly (Feb 2026)" : "ChatGPT semanal (feb 2026)",
     },
     {
       icon: Coins,

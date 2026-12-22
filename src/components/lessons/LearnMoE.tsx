@@ -459,14 +459,15 @@ function NumbersSlide() {
           fontSize="18"
           fontWeight="800"
         >
-          DeepSeek R1
+          DeepSeek V4-Pro (2026)
         </text>
         <text x="260" y="132" textAnchor="middle" fill={INK.body} fontSize="14">
           Total:{" "}
           <CountUp
             inline
-            to={671}
-            suffix="B"
+            to={1.6}
+            decimals={1}
+            suffix="T"
             fontWeight="800"
             fill={tone(65)}
             delay={0.6}
@@ -478,7 +479,7 @@ function NumbersSlide() {
           {en ? "Active:" : "Activos:"}{" "}
           <CountUp
             inline
-            to={37}
+            to={49}
             suffix="B"
             fontWeight="800"
             fill={GREEN}
@@ -495,11 +496,11 @@ function NumbersSlide() {
           fontSize="12.5"
         >
           {en
-            ? "= Only ~5.5% of the parameters work per token"
-            : "= Solo ~5.5% de los parámetros trabaja por token"}
+            ? "= Only ~3% of the parameters work per token"
+            : "= Solo ~3% de los parámetros trabaja por token"}
         </text>
       </Card>
-      {bar(150, 0.055, 0.6)}
+      {bar(150, 0.031, 0.6)}
 
       <Card
         x={100}
@@ -518,7 +519,7 @@ function NumbersSlide() {
           fontSize="16"
           fontWeight="800"
         >
-          Mixtral 8x7B
+          Mixtral 8x7B (2023)
         </text>
         <text
           x="260"
@@ -570,8 +571,8 @@ function NumbersSlide() {
         delay={1.8}
       >
         {en
-          ? "8 experts per layer, 2 active per token"
-          : "8 expertos por capa, 2 activos por token"}
+          ? "Mixtral: 8 experts per layer, 2 active per token"
+          : "Mixtral: 8 expertos por capa, 2 activos por token"}
       </FadeText>
       {Array.from({ length: 8 }).map((_, k) => {
         // Two experts light up at a time, the pair moving along with each token
@@ -795,7 +796,7 @@ function ProsSlide() {
         ? "Less compute per token than an equally large dense model"
         : "Menos cómputo por token que un denso igual de grande",
       color: tone(62),
-      stat: { to: 5.5, decimals: 1, suffix: "%" },
+      stat: { to: 3, suffix: "%" },
     },
     {
       icon: Coins,
@@ -810,7 +811,7 @@ function ProsSlide() {
         ? "Many total parameters with moderate compute"
         : "Muchos parámetros totales con cómputo moderado",
       color: PURPLE,
-      stat: { to: 671, suffix: "B" },
+      stat: { to: 1.6, decimals: 1, suffix: "T" },
     },
     {
       icon: TrendingUp,

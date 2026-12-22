@@ -154,8 +154,8 @@ function WhatSlide() {
           {
             icon: MessageCircleMore,
             text: en
-              ? "o1, o3, DeepSeek R1, Claude with thinking"
-              : "o1, o3, DeepSeek R1, Claude con thinking",
+              ? "From o1 (2024) to almost every top model today"
+              : "De o1 (2024) a casi todos los modelos punta de hoy",
             color: BLUE,
           },
           {
@@ -573,8 +573,8 @@ function VersusSlide() {
         delay={1.6}
       >
         {en
-          ? "The future: models that choose when to think deeply"
-          : "El futuro: modelos que eligen cuándo pensar profundo"}
+          ? "Already here: models that decide how much to think"
+          : "Ya es realidad: modelos que deciden cuánto pensar"}
       </FadeText>
     </g>
   );
@@ -594,30 +594,30 @@ function ModelsSlide() {
       color: "hsl(140,55%,55%)",
     },
     {
-      name: "o3 (OpenAI)",
-      date: "2025",
-      desc: en ? "Improved successor to o1" : "Sucesor mejorado de o1",
-      color: "hsl(140,60%,60%)",
-    },
-    {
       name: "DeepSeek R1",
-      date: "Jan 2025",
-      desc: "Open weights, MoE + reasoning",
+      date: en ? "Jan 2025" : "Ene 2025",
+      desc: en ? "Large and with open weights" : "Grande y con pesos abiertos",
       color: "hsl(0,0%,72%)",
     },
     {
       name: "Claude 3.7 Sonnet",
       date: "Feb 2025",
       desc: en
-        ? "Optional extended thinking"
-        : "Pensamiento extendido opcional",
+        ? "You choose whether it thinks or not"
+        : "Tú eliges si piensa o no",
       color: "hsl(270,60%,70%)",
     },
     {
-      name: "Gemini 2.0 Flash Thinking",
-      date: "Dec 2024",
-      desc: en ? "Google's fast reasoning" : "Razonamiento rápido de Google",
+      name: "Gemini Carbon (Google)",
+      date: "Nov 2026",
+      desc: en ? "Google's strongest at reasoning" : "El más fuerte de Google razonando",
       color: BLUE,
+    },
+    {
+      name: "Claude Opus 5.6 (Anthropic)",
+      date: "2026",
+      desc: en ? "Always thinks, and decides how much" : "Siempre piensa y decide cuánto",
+      color: "hsl(270,60%,70%)",
     },
   ];
   return (
@@ -729,6 +729,16 @@ function ModelsSlide() {
           </g>
         );
       })}
+      <FadeText
+        x="400"
+        y="458"
+        textAnchor="middle"
+        fill={INK.dim}
+        fontSize="12"
+        delay={1.6}
+      >
+        {en ? "Data: Dec 2026" : "Datos: dic 2026"}
+      </FadeText>
     </g>
   );
 }

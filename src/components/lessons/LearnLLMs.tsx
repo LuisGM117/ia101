@@ -267,7 +267,7 @@ function ScaleSlide() {
   const models = [
     {
       label: "GPT-2 (2019)",
-      w: 30,
+      w: 3,
       to: 1.5,
       decimals: 1,
       prefix: "",
@@ -276,7 +276,7 @@ function ScaleSlide() {
     },
     {
       label: "GPT-3 (2020)",
-      w: 120,
+      w: 30,
       to: 175,
       decimals: 0,
       prefix: "",
@@ -285,7 +285,7 @@ function ScaleSlide() {
     },
     {
       label: "Llama 3.1 (2024)",
-      w: 220,
+      w: 69,
       to: 405,
       decimals: 0,
       prefix: "",
@@ -293,21 +293,21 @@ function ScaleSlide() {
       color: tone(52),
     },
     {
-      label: "DeepSeek R1 (2025)",
-      w: 320,
-      to: 671,
-      decimals: 0,
+      label: "DeepSeek V4-Pro (2026)",
+      w: 274,
+      to: 1.6,
+      decimals: 1,
       prefix: "",
-      suffix: "B",
+      suffix: "T",
       color: tone(58),
     },
     {
-      label: en ? "GPT-4 (2023, est.)" : "GPT-4 (2023, estim.)",
+      label: "Kimi K3 (2026)",
       w: 480,
-      to: 1.8,
+      to: 2.8,
       decimals: 1,
-      prefix: "~",
-      suffix: "T?",
+      prefix: "",
+      suffix: "T",
       color: PURPLE,
     },
   ];
@@ -373,7 +373,7 @@ function ScaleSlide() {
             <CountUp
               x={260 + w}
               y={y + 20}
-              fill={md.color}
+              fill={INK.text}
               fontSize="13.5"
               fontWeight="800"
               to={md.to}
@@ -420,6 +420,18 @@ function ScaleSlide() {
             : "Más parámetros ≠ siempre mejor (la eficiencia importa)"}
         </text>
       </Card>
+      <FadeText
+        x="400"
+        y="474"
+        textAnchor="middle"
+        fill={INK.dim}
+        fontSize="12"
+        delay={2.1}
+      >
+        {en
+          ? "Only models with a published size · B = billion, T = trillion · Data: Dec 2026"
+          : "Solo modelos con tamaño publicado · B = mil millones, T = billón · Datos: dic 2026"}
+      </FadeText>
     </g>
   );
 }
@@ -430,33 +442,33 @@ function MajorSlide() {
   const { en, tone, reduced } = useDeck();
   const models = [
     {
-      name: "GPT-4 (OpenAI)",
-      params: "~1.8T?",
+      name: "GPT-6.3 Astra (OpenAI)",
+      params: "?",
       note: en ? "Most well-known" : "El más conocido",
       color: GREEN,
     },
     {
-      name: "Claude (Anthropic)",
+      name: "Claude Opus 5.6 (Anthropic)",
       params: "?",
       note: en ? "Safety focus" : "Énfasis en seguridad",
       color: PURPLE,
     },
     {
-      name: "Gemini (Google)",
+      name: "Gemini Carbon (Google)",
       params: "?",
       note: en ? "Native multimodal" : "Multimodal nativo",
       color: "hsl(210,75%,62%)",
     },
     {
-      name: "Llama 3.1 (Meta)",
-      params: "405B",
-      note: en ? "Open weights" : "Pesos abiertos",
+      name: "Mistral Large 4 (Mistral)",
+      params: "1.05T",
+      note: en ? "Open weights, multimodal" : "Pesos abiertos, multimodal",
       color: ORANGE,
     },
     {
-      name: "DeepSeek R1",
-      params: "671B",
-      note: en ? "MoE + reasoning" : "MoE + razonamiento",
+      name: "DeepSeek V4-Pro",
+      params: "1.6T",
+      note: en ? "Open weights, MoE" : "Pesos abiertos, MoE",
       color: "hsl(0,0%,72%)",
     },
   ];
@@ -542,8 +554,8 @@ function MajorSlide() {
         delay={1.4}
       >
         {en
-          ? "? = size not published (GPT-4's ~1.8T comes from leaks)"
-          : "? = tamaño no publicado (los ~1.8T de GPT-4 vienen de filtraciones)"}
+          ? "? = size not published · Data: Dec 2026"
+          : "? = tamaño no publicado · Datos: dic 2026"}
       </FadeText>
     </g>
   );
@@ -1009,8 +1021,8 @@ function MultimodalSlide() {
         delay={2.2}
       >
         {en
-          ? "GPT-4o, Gemini 2.0, Claude 3.5 → all multimodal"
-          : "GPT-4o, Gemini 2.0, Claude 3.5 → todos multimodales"}
+          ? "The GPT, Gemini and Claude families are already multimodal"
+          : "Las familias GPT, Gemini y Claude ya son multimodales"}
       </FadeText>
     </g>
   );
@@ -1068,7 +1080,7 @@ function SummarySlide() {
                 },
                 {
                   icon: Lightbulb,
-                  text: "GPT-4, Claude, Gemini, Llama, DeepSeek",
+                  text: "GPT, Claude, Gemini, Llama, Mistral, DeepSeek",
                   color: "hsl(45,85%,62%)",
                 },
               ]
@@ -1100,7 +1112,7 @@ function SummarySlide() {
                 },
                 {
                   icon: Lightbulb,
-                  text: "GPT-4, Claude, Gemini, Llama, DeepSeek",
+                  text: "GPT, Claude, Gemini, Llama, Mistral, DeepSeek",
                   color: "hsl(45,85%,62%)",
                 },
               ]

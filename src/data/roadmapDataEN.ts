@@ -48,6 +48,15 @@ export const roadmapPhasesEN: Phase[] = [
           { id: "0-4-1", title: "AlexNet", description: "The model that proved Deep Learning was the way forward." },
         ],
       },
+      {
+        title: "From AlphaGo to ChatGPT (2016–2022)",
+        definition: "Six years in which Deep Learning beat the best at Go, found its defining architecture and reached millions of people.",
+        concepts: [
+          { id: "0-5-0", title: "AlphaGo (2016)", description: "The machine that learned to play Go and beat Lee Sedol with moves nobody expected." },
+          { id: "0-5-1", title: "Attention Is All You Need (2017)", description: "The paper that introduced the Transformer, the architecture behind GPT, Claude and Gemini." },
+          { id: "0-5-2", title: "The ChatGPT Moment (2022)", description: "How a free chat took AI to 100 million people in about two months." },
+        ],
+      },
     ],
   },
   {
@@ -111,6 +120,7 @@ export const roadmapPhasesEN: Phase[] = [
         title: "Embeddings & Vectors",
         definition: "The translation of abstract concepts into coordinates in a multidimensional map.",
         concepts: [
+          { id: "2-1-2", title: "Embeddings", description: "Turning words, sentences or images into lists of numbers, so that similar things end up close together." },
           { id: "2-1-0", title: "Vector Database", description: "A special type of database designed exclusively for storing and quickly searching these coordinates." },
           { id: "2-1-1", title: "Cosine Similarity", description: "The technique the AI uses to measure how close one coordinate is to another, determining whether two things mean the same." },
         ],
@@ -182,6 +192,7 @@ export const roadmapPhasesEN: Phase[] = [
         title: "Prompting & Inference Parameters",
         definition: "The user's manual controls.",
         concepts: [
+          { id: "4-1-3", title: "Prompt Engineering", description: "How to ask so you get good answers: context, format, examples, and trial and error." },
           { id: "4-1-0", title: "System Prompt", description: "The invisible, pre-configured rules (e.g., 'Do not give medical advice')." },
           { id: "4-1-1", title: "Temperature", description: "Controls randomness. Near 0 it almost always picks the most likely word; higher values (1 or more) give more varied and riskier answers." },
           { id: "4-1-2", title: "Top-P & Top-K", description: "Filters that discard the least likely options when choosing the next word, preventing the AI from saying nonsensical things." },
@@ -208,6 +219,7 @@ export const roadmapPhasesEN: Phase[] = [
         title: "RAG (Retrieval-Augmented Generation)",
         definition: "Reducing hallucinations by giving the AI a library of documents to consult.",
         concepts: [
+          { id: "5-0-2", title: "Hallucinations", description: "When the AI makes things up with total confidence: why it happens, real cases and how to reduce it." },
           { id: "5-0-0", title: "Semantic Chunking", description: "Breaking your PDFs into logical paragraphs (chunks) so the AI can read them easily." },
           { id: "5-0-1", title: "Grounding", description: "Making the AI base its answer on the retrieved sources (and cite them) instead of on its memory." },
         ],

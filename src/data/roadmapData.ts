@@ -68,6 +68,15 @@ export const roadmapPhases: Phase[] = [
           { id: "0-4-1", title: "AlexNet", description: "El modelo que demostró que el Deep Learning era el camino a seguir." },
         ],
       },
+      {
+        title: "De AlphaGo a ChatGPT (2016-2022)",
+        definition: "Seis años en los que el Deep Learning venció al mejor en Go, encontró su arquitectura definitiva y llegó a millones de personas.",
+        concepts: [
+          { id: "0-5-0", title: "AlphaGo (2016)", description: "La máquina que aprendió a jugar al Go y venció a Lee Sedol con jugadas que nadie esperaba." },
+          { id: "0-5-1", title: "Attention Is All You Need (2017)", description: "El artículo que presentó el Transformer, la arquitectura detrás de GPT, Claude y Gemini." },
+          { id: "0-5-2", title: "El momento ChatGPT (2022)", description: "Cómo un chat gratuito llevó la IA a 100 millones de personas en unos dos meses." },
+        ],
+      },
     ],
   },
   {
@@ -131,6 +140,7 @@ export const roadmapPhases: Phase[] = [
         title: "Embeddings y Vectores",
         definition: "La traducción de conceptos abstractos a coordenadas en un mapa multidimensional.",
         concepts: [
+          { id: "2-1-2", title: "Embeddings", description: "Convertir palabras, frases o imágenes en listas de números, de modo que lo parecido quede cerca." },
           { id: "2-1-0", title: "Base de Datos Vectorial", description: "Un tipo especial de base de datos diseñada exclusivamente para almacenar y buscar rápidamente estas coordenadas." },
           { id: "2-1-1", title: "Similitud del Coseno", description: "La técnica (conceptual) con la que la IA mide qué tan cerca está una coordenada de otra para saber si dos cosas significan lo mismo." },
         ],
@@ -202,6 +212,7 @@ export const roadmapPhases: Phase[] = [
         title: "Prompting y Parámetros de Inferencia",
         definition: "Los controles manuales del usuario.",
         concepts: [
+          { id: "4-1-3", title: "Prompt Engineering", description: "Cómo pedir las cosas para obtener buenas respuestas: contexto, formato, ejemplos y prueba y error." },
           { id: "4-1-0", title: "System Prompt", description: "Las reglas invisibles preconfiguradas (ej. \"No des consejos médicos\")." },
           { id: "4-1-1", title: "Temperatura", description: "Controla la aleatoriedad. Cerca de 0 casi siempre elige la palabra más probable; valores altos (1 o más) dan respuestas más variadas y arriesgadas." },
           { id: "4-1-2", title: "Top-P y Top-K", description: "Filtros que descartan las opciones menos probables al elegir la siguiente palabra, evitando que la IA diga cosas sin sentido." },
@@ -228,6 +239,7 @@ export const roadmapPhases: Phase[] = [
         title: "RAG (Retrieval-Augmented Generation)",
         definition: "Reducir las alucinaciones dándole a la IA una biblioteca de documentos para consultar.",
         concepts: [
+          { id: "5-0-2", title: "Alucinaciones", description: "Cuando la IA inventa datos con total seguridad: por qué ocurre, casos reales y cómo reducirlo." },
           { id: "5-0-0", title: "Semantic Chunking", description: "Romper tus PDFs en párrafos lógicos (chunks) para que la IA los lea fácilmente." },
           { id: "5-0-1", title: "Grounding (Anclaje)", description: "Obligar a la IA a basar su respuesta en las fuentes recuperadas (y citarlas), en lugar de en su memoria." },
         ],

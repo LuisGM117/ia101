@@ -219,11 +219,11 @@ function WhatSlide() {
 function SizesSlide() {
   const { en, tone } = useDeck();
   const rows = [
-    { model: "GPT-3.5", tokens: "4K", words: "~3,000", w: 18 },
-    { model: "GPT-4 Turbo", tokens: "128K", words: "~96,000", w: 92 },
-    { model: "Claude 3.5", tokens: "200K", words: "~150,000", w: 147 },
-    { model: "Llama 3.1", tokens: "128K", words: "~96,000", w: 92 },
-    { model: "Gemini 1.5 Pro", tokens: "2M", words: "~1.5M", w: 460 },
+    { model: "GPT-3.5", year: "2022", tokens: "4K", words: "~3,000", w: 3 },
+    { model: "GPT-4 Turbo", year: "2023", tokens: "128K", words: "~96,000", w: 27 },
+    { model: "Gemini 1.5 Pro", year: "2024", tokens: "2M", words: "~1.5M", w: 424 },
+    { model: "Claude Opus 5.6", year: "2026", tokens: "1M", words: "~555,000", w: 212 },
+    { model: "GPT-6.3 Astra", year: "2026", tokens: "1.05M", words: "~790,000", w: 223 },
   ];
   return (
     <g>
@@ -231,7 +231,7 @@ function SizesSlide() {
       {rows.map((r, i) => {
         const y = 82 + i * 70;
         const d = 0.2 + i * 0.25;
-        const big = i === 4;
+        const big = i === 2;
         return (
           <g key={r.model}>
             <FadeText
@@ -251,29 +251,29 @@ function SizesSlide() {
               fontSize="12"
               delay={d + 0.05}
             >
-              {r.words + (en ? " words" : " palabras")}
+              {`${r.year} · ${r.words} ${en ? "words" : "palabras"}`}
             </FadeText>
             <rect
-              x="200"
+              x="250"
               y={y + 12}
-              width="540"
+              width="490"
               height="30"
               rx="7"
               fill={INK.panel}
             />
             <GrowBar
-              x={200}
+              x={250}
               y={y + 12}
               w={r.w}
               h={30}
               r={7}
-              fill={tone(30 + r.w / 12, 0.85)}
+              fill={tone(38 + r.w / 16, 0.85)}
               delay={d + 0.2}
               duration={big ? 1.8 : 0.9}
             />
             <Reveal from="scale" delay={d + (big ? 1.9 : 1)}>
               <text
-                x={210 + r.w}
+                x={260 + r.w}
                 y={y + 32}
                 fill={tone(72)}
                 fontSize="14"
@@ -285,7 +285,7 @@ function SizesSlide() {
             {big && (
               <Pulse scale={1.06} duration={1.6} delay={2.4}>
                 <rect
-                  x="200"
+                  x="250"
                   y={y + 12}
                   width={r.w}
                   height="30"
@@ -300,11 +300,11 @@ function SizesSlide() {
         );
       })}
       <Reveal from="up" delay={2.4}>
-        <TrendingUp x={192} y={437} width={20} height={20} color={GREEN} />
+        <TrendingUp x={150} y={437} width={20} height={20} color={GREEN} />
         <text x="412" y="452" textAnchor="middle" fill={INK.body} fontSize="14">
           {en
-            ? "Trend: windows are getting bigger every year"
-            : "Tendencia: las ventanas crecen cada año"}
+            ? "In 2026 the usual size is ~1M tokens · Data: Dec 2026"
+            : "En 2026 lo habitual es ~1M de tokens · Datos: dic 2026"}
         </text>
       </Reveal>
     </g>
@@ -1016,8 +1016,8 @@ function SummarySlide() {
           {
             icon: Ruler,
             text: en
-              ? "From 4K (GPT-3.5, 2022) to 2M (Gemini 1.5 Pro, 2024)"
-              : "De 4K (GPT-3.5, 2022) a 2M (Gemini 1.5 Pro, 2024)",
+              ? "From 4K tokens (2022) to ~1M as the usual size (2026)"
+              : "De 4K tokens (2022) a ~1M como tamaño habitual (2026)",
             color: PURPLE,
           },
           {

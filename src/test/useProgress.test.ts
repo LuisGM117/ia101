@@ -78,7 +78,7 @@ describe("useProgress", () => {
     act(() => result.current.toggleItem("0-0-0"));
     const phase0 = result.current.getPhaseProgress(roadmapPhases[0]);
     expect(phase0.completed).toBe(1);
-    expect(phase0.total).toBe(10);
+    expect(phase0.total).toBe(13);
   });
 });
 

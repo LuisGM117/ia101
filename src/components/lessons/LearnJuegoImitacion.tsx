@@ -1188,12 +1188,12 @@ function TodaySlide() {
 
       {(en
         ? [
-            { x: 160, name: "GPT-4", label: "Often judged human" },
+            { x: 160, name: "GPT-4.5", label: "Taken for human: 73%" },
             { x: 400, name: "Claude", label: "Nuanced answers" },
             { x: 640, name: "Gemini", label: "Multimodal" },
           ]
         : [
-            { x: 160, name: "GPT-4", label: "A menudo parece humano" },
+            { x: 160, name: "GPT-4.5", label: "Pasó por humano: 73%" },
             { x: 400, name: "Claude", label: "Respuestas matizadas" },
             { x: 640, name: "Gemini", label: "Multimodal" },
           ]
@@ -1241,8 +1241,20 @@ function TodaySlide() {
         delay={2.8}
       >
         {en
-          ? "Today's LLMs would pass Turing's original test — the bar has moved"
-          : "Los LLMs actuales pasarían el test original de Turing — la vara ha subido"}
+          ? "Some LLMs already pass a three-way Turing test — the bar has moved"
+          : "Algunos LLMs ya pasan un test de Turing a tres bandas: la vara ha subido"}
+      </FadeText>
+      <FadeText
+        x="400"
+        y="482"
+        textAnchor="middle"
+        fill={INK.dim}
+        fontSize="11.5"
+        delay={3}
+      >
+        {en
+          ? "GPT-4.5 acting as a persona · Jones and Bergen, 2025 (preprint)"
+          : "GPT-4.5 interpretando a un personaje · Jones y Bergen, 2025 (preprint)"}
       </FadeText>
     </g>
   );

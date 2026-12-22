@@ -669,15 +669,15 @@ function LicensesSlide() {
       color: BLUE,
     },
     {
-      name: "Gemma",
+      name: "Gemma 1-3",
       license: "Gemma Terms",
       perm: {
         ok: true,
         t: en ? "Free for most uses" : "Gratis para la mayoría",
       },
       restrict: {
-        ok: false,
-        t: en ? "Google reserves rights" : "Google reserva derechos",
+        ok: true,
+        t: en ? "Gemma 4: Apache 2.0" : "Gemma 4: Apache 2.0",
       },
       color: "hsl(215,75%,66%)",
     },
@@ -979,8 +979,8 @@ function TrendSlide() {
       </SlideTitle>
       <Timeline
         x={110}
-        y={118}
-        dy={74}
+        y={108}
+        dy={64}
         delay={0.2}
         stagger={0.4}
         titleSize={14}
@@ -1014,6 +1014,14 @@ function TrendSlide() {
               : "OLMo (AI2): pesos, datos y código",
             color: INK.good,
             icon: CheckCircle2,
+          },
+          {
+            year: "2025",
+            title: en
+              ? "gpt-oss: OpenAI also opens weights"
+              : "gpt-oss: OpenAI también abre pesos",
+            color: "hsl(80,60%,55%)",
+            icon: LockOpen,
           },
         ]}
       />
