@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { RoadmapPhase } from "@/components/RoadmapPhase";
+import type { OpenSubPhaseRequest } from "@/components/SubPhaseCard";
 import { RoadmapConnector } from "@/components/RoadmapConnector";
 import { FloatingParticles } from "@/components/FloatingParticles";
 import BrainVector from "@/components/BrainVector";
@@ -437,8 +438,8 @@ const Index = () => {
       ? lastPosition
       : { phaseNumber: next.phase.phaseNumber, subPhaseKey: subPhaseKey(next.phase.phaseNumber, next.subIndex) }
   );
-  const [forcedSubPhase, setForcedSubPhase] = useState<string | null>(null);
-  const lastSubPhase = forcedSubPhase ?? initial.subPhaseKey;
+  // Every new object is a new request to open that sub-phase, even if the user had closed it before.
+  const [subPhaseToOpen, setSubPhaseToOpen] = useState<OpenSubPhaseRequest>({ key: initial.subPhaseKey });
   // Expanded phase, identified by its phaseNumber. Defaults to the first phase.
   const [expandedPhase, setExpandedPhase] = useState<number | null>(
     initial.phaseNumber ?? phases[0]?.phaseNumber ?? null
@@ -501,18 +502,24 @@ const Index = () => {
     });
   }, []);
 
-  /** Confetti if `id` finished its sub-phase, then open the next phase if it finished the whole phase. */
+  /** If `id` finished its sub-phase: confetti, then open the next pending one, which may be in another phase. */
   const celebrateMilestones = useCallback(
     ({ phase, subPhase, subIndex }: ConceptLocation, id: string, startMs: number) => {
       // The state may not include `id` yet, so count it as done.
-      const done = (c: { id: string }) => c.id === id || isCompleted(c.id);
-      if (subPhase.concepts.every(done)) {
-        schedule(() => fireSubPhaseConfetti(subPhaseKey(phase.phaseNumber, subIndex)), startMs);
-      }
-      if (phase.subPhases.every((sp) => sp.concepts.every(done))) {
-        const next = phases[phases.findIndex((p) => p.phaseNumber === phase.phaseNumber) + 1];
-        if (next) schedule(() => setExpandedPhase(next.phaseNumber), startMs + 1500);
-      }
+      const done = (conceptId: string) => conceptId === id || isCompleted(conceptId);
+      if (!subPhase.concepts.every((c) => done(c.id))) return;
+      const key = subPhaseKey(phase.phaseNumber, subIndex);
+      schedule(() => fireSubPhaseConfetti(key), startMs);
+
+      const upNext = getResumeConcept(phases, done, key);
+      if (!upNext) return; // everything is completed
+      const { phaseNumber } = upNext.phase;
+      // Changing phase closes the current one, so the confetti gets more time.
+      const delay = phaseNumber === phase.phaseNumber ? 600 : 1500;
+      schedule(() => {
+        setExpandedPhase(phaseNumber);
+        setSubPhaseToOpen({ key: subPhaseKey(phaseNumber, upNext.subIndex) });
+      }, startMs + delay);
     },
     [phases, isCompleted, schedule, fireSubPhaseConfetti]
   );
@@ -542,7 +549,7 @@ const Index = () => {
     const { phaseNumber } = found.phase;
     const key = subPhaseKey(phaseNumber, found.subIndex);
     setExpandedPhase(phaseNumber);
-    setForcedSubPhase(key);
+    setSubPhaseToOpen({ key });
 
     schedule(() => progressBarRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }), 500);
     schedule(() => {
@@ -668,7 +675,7 @@ const Index = () => {
                           progress={phaseProgress}
                           isCompleted={isCompleted}
                           toggleItem={handleToggleItem}
-                          lastSubPhase={lastSubPhase}
+                          subPhaseToOpen={subPhaseToOpen}
                           isExpanded={expandedPhase === phase.phaseNumber}
                           onToggle={() =>
                             setExpandedPhase((current) => (current === phase.phaseNumber ? null : phase.phaseNumber))

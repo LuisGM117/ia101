@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 import { ChevronDown, Check, PartyPopper, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SubPhaseCard } from "@/components/SubPhaseCard";
+import { SubPhaseCard, type OpenSubPhaseRequest } from "@/components/SubPhaseCard";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { SubPhase } from "@/data/roadmapData";
 import { subPhaseKey } from "@/data/roadmap";
@@ -18,7 +18,7 @@ interface RoadmapPhaseProps {
   accentClass?: string;
   isCompleted: (id: string) => boolean;
   toggleItem: (id: string) => void;
-  lastSubPhase: string | null;
+  subPhaseToOpen: OpenSubPhaseRequest;
 }
 
 export function RoadmapPhase({
@@ -32,7 +32,7 @@ export function RoadmapPhase({
   progress,
   isCompleted,
   toggleItem,
-  lastSubPhase,
+  subPhaseToOpen,
 }: RoadmapPhaseProps) {
   const { t } = useLanguage();
   const allCompleted = progress.completed === progress.total;
@@ -309,7 +309,7 @@ export function RoadmapPhase({
                     subIndex={si}
                     isCompleted={isCompleted}
                     toggleItem={toggleItem}
-                    defaultExpanded={lastSubPhase === subPhaseKey(phaseNumber, si)}
+                    openRequest={subPhaseToOpen.key === subPhaseKey(phaseNumber, si) ? subPhaseToOpen : null}
                   />
                 ))}
               </div>

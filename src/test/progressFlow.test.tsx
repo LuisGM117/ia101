@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import App from "@/App";
 import { lessonComponents } from "@/components/lessons/registry";
 import { loadQuiz } from "@/data/quizzes";
+import { roadmapPhases } from "@/data/roadmapData";
 
 vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
 
@@ -59,6 +60,54 @@ describe("completing a lesson", () => {
     await act(() => new Promise((r) => setTimeout(r, 1500)));
     expect(scrollIntoView).not.toHaveBeenCalled();
   });
+});
+
+describe("finishing a sub-phase", () => {
+  const isOpen = (key: string) => document.querySelector(`[data-subphase="${key}"]`)?.getAttribute("data-expanded") === "true";
+  const isPhaseOpen = (n: number) => document.querySelector(`#phase-${n} button`)?.getAttribute("aria-expanded") === "true";
+  const complete = (...ids: string[]) => localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+  const check = (id: string) => fireEvent.click(document.getElementById(id)!);
+
+  it("opens the next one only when its last concept is checked", async () => {
+    open("/");
+    check("0-0-0");
+    await act(() => new Promise((r) => setTimeout(r, 1300)));
+    expect(isOpen("0-1")).toBe(false);
+    check("0-0-1");
+    await waitFor(() => expect(isOpen("0-1")).toBe(true), { timeout: 2000 });
+    expect(isOpen("0-0")).toBe(true);
+  });
+
+  it("moves on to the next phase, past the sub-phases already completed", async () => {
+    const phase0 = roadmapPhases[0].subPhases.flatMap((s) => s.concepts.map((c) => c.id));
+    complete(...phase0.slice(0, -1), "1-0-0", "1-0-1");
+    open("/");
+    check(phase0[phase0.length - 1]);
+    await waitFor(() => expect(isPhaseOpen(1)).toBe(true), { timeout: 3000 });
+    expect(isPhaseOpen(0)).toBe(false);
+    expect(isOpen("1-0")).toBe(false);
+    expect(isOpen("1-1")).toBe(true);
+  });
+
+  it("opens it again if the user had closed it", async () => {
+    complete("0-0-0");
+    localStorage.setItem("ai-roadmap-last-subphase", "0-1");
+    open("/");
+    expect(isOpen("0-1")).toBe(true);
+    fireEvent.click(document.querySelector('[data-subphase="0-1"] button')!);
+    expect(isOpen("0-1")).toBe(false);
+    check("0-0-1");
+    await waitFor(() => expect(isOpen("0-1")).toBe(true), { timeout: 2000 });
+  });
+
+  it("also opens it when coming back from the lesson that finished it", async () => {
+    complete("0-0-0");
+    open("/learn/0-0-1");
+    fireEvent.click(screen.getByRole("button", { name: "Marcar como completado" }));
+    await waitFor(() => expect(isOpen("0-0")).toBe(true));
+    expect(isOpen("0-1")).toBe(false);
+    await waitFor(() => expect(isOpen("0-1")).toBe(true), { timeout: 7000 });
+  }, 10000);
 });
 
 describe("moving between lessons", () => {

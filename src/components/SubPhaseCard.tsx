@@ -8,26 +8,32 @@ import type { SubPhase } from "@/data/roadmapData";
 import { hasLesson } from "@/components/lessons/registry";
 import { subPhaseKey } from "@/data/roadmap";
 
+/** Asks the sub-phase with that key to open. */
+export interface OpenSubPhaseRequest {
+  key: string | null;
+}
+
 interface SubPhaseCardProps {
   subPhase: SubPhase;
   phaseNumber: number;
   subIndex: number;
   isCompleted: (id: string) => boolean;
   toggleItem: (id: string) => void;
-  defaultExpanded?: boolean;
+  /** Opens the card each time a new request arrives; the user can still close it. */
+  openRequest?: OpenSubPhaseRequest | null;
 }
 
 
-export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, defaultExpanded = false }: SubPhaseCardProps) {
-  const [expanded, setExpanded] = useState(defaultExpanded);
+export function SubPhaseCard({ subPhase, phaseNumber, subIndex, isCompleted, toggleItem, openRequest = null }: SubPhaseCardProps) {
+  const [expanded, setExpanded] = useState(openRequest !== null);
   const { t } = useLanguage();
   const [animatingItems, setAnimatingItems] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    if (defaultExpanded) {
+    if (openRequest) {
       setExpanded(true);
     }
-  }, [defaultExpanded]);
+  }, [openRequest]);
 
   const handleToggle = (itemId: string) => {
     const wasCompleted = isCompleted(itemId);
