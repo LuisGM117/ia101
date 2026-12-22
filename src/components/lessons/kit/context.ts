@@ -23,7 +23,7 @@ export interface DeckContextValue {
 export interface LessonHost {
   /** Slide to open first (0-based). Out-of-range values open the first one. */
   initialStep?: number;
-  onStepChange?: (step: number) => void;
+  onStepChange?: (step: number, isLast: boolean) => void;
   /** Turns the "next" button of the last slide into the way out of the lesson. `hint` says what comes next. */
   finish?: { label: string; hint?: ReactNode; onFinish: () => void };
 }

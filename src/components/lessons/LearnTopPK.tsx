@@ -335,7 +335,7 @@ function TopPSlide() {
     { word: en ? "blue" : "azul", prob: 45, cum: 45, inc: true },
     { word: en ? "clear" : "claro", prob: 25, cum: 70, inc: true },
     { word: en ? "vast" : "inmenso", prob: 15, cum: 85, inc: true },
-    { word: en ? "bright" : "brillante", prob: 8, cum: 93, inc: false },
+    { word: en ? "bright" : "brillante", prob: 8, cum: 93, inc: true },
     { word: en ? "purple" : "morado", prob: 4, cum: 97, inc: false },
   ];
   const gx = 660;
@@ -496,8 +496,8 @@ function TopPSlide() {
       >
         {"P=0.9 → " +
           (en
-            ? "stops at 85% (3 tokens included)"
-            : "para en 85% (3 tokens incluidos)")}
+            ? "stops once it reaches 90%: 4 tokens included"
+            : "para al llegar al 90%: 4 tokens incluidos")}
       </FadeText>
       <FadeText
         x="400"
@@ -983,8 +983,8 @@ function SummarySlide() {
           {
             icon: Scissors,
             text: en
-              ? "Filters that limit options before temperature"
-              : "Filtros que limitan opciones antes de temperatura",
+              ? "Filters that limit options before the draw"
+              : "Filtros que limitan opciones antes del sorteo",
             color: c,
           },
           {

@@ -43,7 +43,7 @@ export function LessonDeck({ title, subtitle, hue, sat = 70, slides }: LessonDec
     setState(([current]) => [current, 0]);
     setReplays((n) => n + 1);
   }, []);
-  useEffect(() => onStepChange?.(step), [onStepChange, step]);
+  useEffect(() => onStepChange?.(step, step === total - 1), [onStepChange, step, total]);
 
   const goTo = useCallback(
     (next: number) =>
@@ -54,12 +54,14 @@ export function LessonDeck({ title, subtitle, hue, sat = 70, slides }: LessonDec
     [total]
   );
 
-  // Keyboard: ← → change slides, R replays (ignored while typing or with modifier keys).
+  // Keyboard: ← → change slides, R replays. Ignored with modifier keys, in form controls and in
+  // parts of the page that keep the keys for themselves (data-own-keys).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const target = e.target as HTMLElement | null;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (target instanceof Element && target.closest("[data-own-keys]")) return;
       if (e.key === "ArrowRight") setState(([s]) => (s < total - 1 ? [s + 1, 1] : [s, 0]));
       else if (e.key === "ArrowLeft") setState(([s]) => (s > 0 ? [s - 1, -1] : [s, 0]));
       else if (e.key.toLowerCase() === "r" && !e.repeat) replay();

@@ -29,6 +29,8 @@ All colors MUST be HSL.
     --accent: 25 100% 15%;
     --accent-foreground: 25 100% 50%;
 
+    --success: 142 60% 50%;
+
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 98%;
 
@@ -93,6 +95,8 @@ All colors MUST be HSL.
 
     --accent: 25 60% 90%;
     --accent-foreground: 20 100% 36%;
+
+    --success: 142 75% 26%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 98%;
@@ -208,7 +212,7 @@ All colors MUST be HSL.
     cursor: none !important;
   }
 
-  .has-custom-cursor input,
+  .has-custom-cursor input:not([type="range"]),
   .has-custom-cursor textarea,
   .has-custom-cursor [contenteditable="true"] {
     cursor: text !important;

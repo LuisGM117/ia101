@@ -219,14 +219,14 @@ function HowSlide() {
   const { en, reduced } = useDeck();
   const low = en
     ? [
-        { w: "blue", p: 95 },
-        { w: "clear", p: 4 },
-        { w: "dark", p: 1 },
+        { w: "blue", p: 96 },
+        { w: "vast", p: 3 },
+        { w: "infinite", p: 1 },
       ]
     : [
-        { w: "azul", p: 92 },
-        { w: "claro", p: 6 },
-        { w: "oscuro", p: 2 },
+        { w: "azul", p: 91 },
+        { w: "inmenso", p: 6 },
+        { w: "infinito", p: 3 },
       ];
   const high = en
     ? [
@@ -246,7 +246,7 @@ function HowSlide() {
   const cols = [
     {
       x: 60,
-      label: "T=0.0",
+      label: "T=0.2",
       color: COLD,
       items: low,
       scale: 1.7,

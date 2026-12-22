@@ -1,12 +1,14 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, RefreshCw } from "lucide-react";
+import { ArrowLeft, CheckCircle2, FlaskConical, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { markLessonVisited, setLastPosition, useProgress } from "@/hooks/useProgress";
 import { useLanguage } from "@/hooks/useLanguage";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { LessonQuiz } from "@/components/LessonQuiz";
 import { PageTransition } from "@/components/PageTransition";
 import { SettingsToggles } from "@/components/SettingsToggles";
+import { lessonLabs } from "@/components/labs/registry";
 import { lessonComponents, hasLesson } from "@/components/lessons/registry";
 import { LessonHostContext, type LessonHost } from "@/components/lessons/kit/context";
 import { findConcept, getNextConcept, getPhases, subPhaseKey, type ConceptLocation } from "@/data/roadmap";
@@ -68,6 +70,12 @@ function LessonPage({ lesson }: { lesson: ConceptLocation }) {
   // Keep the current slide in the URL. It replaces the history entry, so Back still leaves the lesson.
   const [initialStep] = useState(() => slideFromUrl(search));
   const [step, setStep] = useState<number | null>(null);
+  // Once the end is reached, the quiz stays: going back to check a slide doesn't lose the answers.
+  const [reachedEnd, setReachedEnd] = useState(false);
+  const handleStepChange = useCallback((current: number, isLast: boolean) => {
+    setStep(current);
+    if (isLast) setReachedEnd(true);
+  }, []);
   const slideSearch = step === null ? search : step > 0 ? `?slide=${step + 1}` : "";
   useEffect(() => {
     if (slideSearch !== search) navigate({ search: slideSearch }, { replace: true });
@@ -100,18 +108,33 @@ function LessonPage({ lesson }: { lesson: ConceptLocation }) {
   const finishLabel = completed
     ? t(next ? "btn.nextLesson" : "btn.back")
     : t(next ? "btn.completeAndNext" : "btn.completeAndFinish");
-  const finishHint = next && (
+  const quizRef = useRef<HTMLDivElement>(null);
+  const finishHint = (
     <>
-      {t("learn.nextLesson")} <span className="font-semibold text-foreground">{next.concept.title}</span>
-      {next.phase.phaseNumber !== phase.phaseNumber && ` · ${t("phase.label")} ${next.phase.phaseNumber}, ${next.phase.title}`}
+      {next && (
+        <>
+          {t("learn.nextLesson")} <span className="font-semibold text-foreground">{next.concept.title}</span>
+          {next.phase.phaseNumber !== phase.phaseNumber && ` · ${t("phase.label")} ${next.phase.phaseNumber}, ${next.phase.title}`}
+          {" · "}
+        </>
+      )}
+      <button
+        type="button"
+        onClick={() => quizRef.current?.scrollIntoView({ block: "center" })}
+        className="font-semibold text-primary underline-offset-4 hover:underline"
+      >
+        {t("quiz.title")} ↓
+      </button>
     </>
   );
   const host: LessonHost = {
     initialStep,
-    onStepChange: setStep,
+    onStepChange: handleStepChange,
     finish: { label: finishLabel, hint: finishHint, onFinish: handleFinish },
   };
   const LessonComponent = lessonComponents[id];
+  const Lab = lessonLabs[id];
+  const labRef = useRef<HTMLDivElement>(null);
 
   return (
     <PageTransition>
@@ -153,6 +176,13 @@ function LessonPage({ lesson }: { lesson: ConceptLocation }) {
 
         {/* Lesson content */}
         <main className="max-w-6xl mx-auto px-4 md:px-6 py-8">
+          {Lab && (
+            <div className="flex justify-center mb-5">
+              <Button variant="outline" size="sm" className="rounded-full" onClick={() => labRef.current?.scrollIntoView({ block: "start" })}>
+                <FlaskConical aria-hidden="true" /> {t("learn.goToLab")}
+              </Button>
+            </div>
+          )}
           <p className="sm:hidden text-xs text-muted-foreground text-center mb-4">{t("learn.scrollHint")}</p>
           <ErrorBoundary
             key={id}
@@ -178,6 +208,21 @@ function LessonPage({ lesson }: { lesson: ConceptLocation }) {
               </LessonHostContext.Provider>
             </Suspense>
           </ErrorBoundary>
+          {reachedEnd && (
+            <div ref={quizRef}>
+              <LessonQuiz lessonId={id} finishLabel={finishLabel} onFinish={handleFinish} />
+            </div>
+          )}
+          {/* The lab waits for the lesson, so it doesn't jump down when the slides appear. */}
+          {Lab && step !== null && (
+            <div ref={labRef} className="scroll-mt-16">
+              <ErrorBoundary fallback={null}>
+                <Suspense fallback={null}>
+                  <Lab />
+                </Suspense>
+              </ErrorBoundary>
+            </div>
+          )}
         </main>
       </div>
     </PageTransition>

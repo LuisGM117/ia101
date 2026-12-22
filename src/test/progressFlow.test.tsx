@@ -1,8 +1,9 @@
 import { lazy } from "react";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "@/App";
 import { lessonComponents } from "@/components/lessons/registry";
+import { loadQuiz } from "@/data/quizzes";
 
 vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
 
@@ -107,6 +108,73 @@ describe("moving between lessons", () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(["0-0-0"]));
     open("/");
     expect(screen.getByRole("link", { name: "Continuar" }).getAttribute("href")).toBe("/learn/0-0-1");
+  });
+});
+
+describe("the quiz at the end of a lesson", () => {
+  const quizBox = async () => within(await screen.findByRole("region", { name: "Ponte a prueba" }, { timeout: 5000 }));
+  const click = (box: ReturnType<typeof within>, name: string | RegExp) => fireEvent.click(box.getByRole("button", { name }));
+
+  it("only shows up on the last slide, and stays when going back", async () => {
+    open("/learn/0-0-0?slide=6");
+    await screen.findByRole("navigation", {}, { timeout: 5000 });
+    expect(screen.queryByRole("region", { name: "Ponte a prueba" })).toBeNull();
+    await act(async () => void fireEvent.keyDown(window, { key: "ArrowRight" }));
+    await quizBox();
+    await act(async () => void fireEvent.keyDown(window, { key: "ArrowLeft" }));
+    expect(window.location.search).toBe("?slide=6");
+    await quizBox();
+  });
+
+  it("explains every answer, counts the right ones and can be retaken", async () => {
+    const quiz = (await loadQuiz("0-0-0"))!;
+    open("/learn/0-0-0?slide=7");
+    const box = await quizBox();
+    click(box, "Empezar quiz");
+
+    for (const [i, question] of quiz.entries()) {
+      const { ask, options, why } = question.es;
+      expect(document.activeElement?.textContent).toBe(ask);
+      expect(box.queryByText(why, { exact: false })).toBeNull();
+      // The second question is answered wrong on purpose.
+      const right = i !== 1;
+      click(box, options[right ? 0 : 1]);
+      expect(box.getByRole("status").textContent).toBe(`${right ? "¡Correcto!" : "No es esa."} ${why}`);
+      // The first answer is the one that counts.
+      click(box, new RegExp(`^${options[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+      expect(box.getByRole("status").textContent).toContain(right ? "¡Correcto!" : "No es esa.");
+      click(box, i < 2 ? "Siguiente pregunta" : "Ver resultado");
+    }
+
+    expect(box.getByText("2/3")).toBeTruthy();
+    // The quiz is optional: it doesn't complete the lesson by itself.
+    expect(stored()).toEqual([]);
+    click(box, "Repetir quiz");
+    expect(box.getByText("Pregunta 1/3")).toBeTruthy();
+    expect(box.getByRole("status").textContent).toBe("");
+  });
+
+  it("keeps the arrow keys away from the slides while answering", async () => {
+    open("/learn/0-0-0?slide=7");
+    const box = await quizBox();
+    click(box, "Empezar quiz");
+    await act(async () => void fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" }));
+    expect(window.location.search).toBe("?slide=7");
+  });
+
+  it("offers the way to the next lesson with the result", async () => {
+    const quiz = (await loadQuiz("0-0-1"))!;
+    open("/learn/0-0-1?slide=7");
+    const box = await quizBox();
+    click(box, "Empezar quiz");
+    quiz.forEach((question, i) => {
+      click(box, question.es.options[0]);
+      click(box, i < 2 ? "Siguiente pregunta" : "Ver resultado");
+    });
+    expect(box.getByText("3/3")).toBeTruthy();
+    click(box, "Completar y seguir →");
+    expect(stored()).toEqual(["0-0-1"]);
+    expect(window.location.pathname).toBe("/learn/0-1-0");
   });
 });
 

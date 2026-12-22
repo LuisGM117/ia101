@@ -66,6 +66,25 @@ const translations: Record<string, Record<Language, string>> = {
   "learn.loading": { es: "Cargando lección…", en: "Loading lesson…" },
   "learn.scrollHint": { es: "Desliza el diagrama hacia los lados para verlo completo →", en: "Swipe the diagram sideways to see all of it →" },
 
+  "learn.goToLab": { es: "Laboratorio: pruébalo tú ↓", en: "Lab: try it yourself ↓" },
+
+  // Quiz
+  "quiz.title": { es: "Ponte a prueba", en: "Test yourself" },
+  "quiz.intro": { es: "3 preguntas rápidas sobre la lección. Es opcional.", en: "3 quick questions about the lesson. It is optional." },
+  "quiz.start": { es: "Empezar quiz", en: "Start quiz" },
+  "quiz.question": { es: "Pregunta", en: "Question" },
+  "quiz.result": { es: "Resultado", en: "Result" },
+  "quiz.right": { es: "¡Correcto!", en: "Correct!" },
+  "quiz.wrong": { es: "No es esa.", en: "Not that one." },
+  "quiz.rightOption": { es: "(respuesta correcta)", en: "(right answer)" },
+  "quiz.yourOption": { es: "(tu respuesta, incorrecta)", en: "(your answer, wrong)" },
+  "quiz.next": { es: "Siguiente pregunta", en: "Next question" },
+  "quiz.seeResult": { es: "Ver resultado", en: "See result" },
+  "quiz.perfect": { es: "¡Perfecto! Lo tienes dominado.", en: "Perfect! You have mastered it." },
+  "quiz.almost": { es: "¡Muy bien! Solo se te escapó una.", en: "Well done! You only missed one." },
+  "quiz.retryHint": { es: "Buen intento. Repasa la lección y prueba otra vez.", en: "Good try. Review the lesson and have another go." },
+  "quiz.again": { es: "Repetir quiz", en: "Retake quiz" },
+
   // Toggles
   "toggle.theme": { es: "Cambiar tema claro/oscuro", en: "Toggle light/dark theme" },
   "toggle.lang": { es: "Switch to English", en: "Cambiar a español" },
