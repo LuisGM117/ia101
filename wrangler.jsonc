@@ -1,0 +1,10 @@
+{
+  // Publicación en Cloudflare: sirve la carpeta dist/ tal cual, sin código de servidor.
+  "name": "roadmapia",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./dist/",
+    // Las rutas como /learn/2-1-2 las resuelve React Router, así que siempre se entrega index.html.
+    "not_found_handling": "single-page-application"
+  }
+}
